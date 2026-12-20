@@ -173,7 +173,7 @@ namespace UniversalPatcher
         {
             if (!AppSettings.disableTunerAutoloadSettings)
             {
-                cmpPCM.AutoLoadTunerConfig();
+                cmpPCM.AutoLoadTunerConfig(false);
                 if (cmpPCM.tunerFile.Length > 0)
                 {
                     bool haveDTC = false;

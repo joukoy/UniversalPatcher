@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
@@ -12,7 +12,6 @@ namespace UniversalPatcher
         public GraphSettings() 
         {
             ZoomStartTime = 0;
-            pointDataGroups = new List<PointDataGroup>();
             ZoomEndTime = long.MaxValue;
             zoomStarts = new List<long>();
             zoomEnds = new List<long>();
@@ -20,7 +19,6 @@ namespace UniversalPatcher
         public GraphSettings(Chart chart)
         {
             this.chart = chart;
-            pointDataGroups = new List<PointDataGroup>();
             ZoomStartTime = 0;
             ZoomEndTime = long.MaxValue;
             zoomStarts = new List<long>();
@@ -33,15 +31,8 @@ namespace UniversalPatcher
             set
             {
                 startTime = value;
-                startPoint = 0;
-                for (int p=0; p<pointDataGroups.Count;p++)
-                {
-                    if (pointDataGroups[p].pointDatas[0].TimeStamp >= value)
-                    {
-                        startPoint = p;
-                        break;
-                    }
-                }
+                int row = Samples.FindRow(value);
+                startPoint = row < Samples.Count ? row : 0;
             }
         }
         public long ZoomEndTime
@@ -50,15 +41,8 @@ namespace UniversalPatcher
             set
             {
                 endTime = value;
-                endPoint = SampleCount - 1; 
-                for (int p = 0; p < pointDataGroups.Count; p++)
-                {
-                    if (pointDataGroups[p].pointDatas[0].TimeStamp >= value)
-                    {
-                        endPoint = p;
-                        break;
-                    }
-                }
+                int row = Samples.FindRow(value);
+                endPoint = row < Samples.Count ? row : SampleCount - 1;
             }
         }
         public long NextStartTime { get; set; }
@@ -67,18 +51,19 @@ namespace UniversalPatcher
         {
             get
             {
-                if (pointDataGroups.Count == 0)
+                if (Samples.Count == 0)
                     return DateTime.MinValue.Ticks;
-                return pointDataGroups[0].pointDatas[0].TimeStamp;
+                return Samples.TimeStamp(0);
             }
         }
         public long LastSampleTime
         {
             get
             {
-                if (pointDataGroups.Count == 0)
+                int n = Samples.Count;
+                if (n == 0)
                     return DateTime.MinValue.Ticks;
-                return pointDataGroups.Last().pointDatas[0].TimeStamp;
+                return Samples.TimeStamp(n - 1);
             }
         }
         public int ZoomStartPoint
@@ -92,7 +77,7 @@ namespace UniversalPatcher
                 if (SampleCount == 0)
                     ZoomStartTime = 0;
                 else
-                    ZoomStartTime = pointDataGroups[value].pointDatas[0].TimeStamp;
+                    ZoomStartTime = Samples.TimeStamp(value);
             }
         }
         public int ZoomEndPoint
@@ -106,14 +91,15 @@ namespace UniversalPatcher
                 if (SampleCount == 0)
                     ZoomEndTime = long.MaxValue;
                 else
-                    ZoomEndTime = pointDataGroups[value].pointDatas[0].TimeStamp;
+                    ZoomEndTime = Samples.TimeStamp(value);
             }
         }
         public int ZoomAreaLength { get { return ZoomEndPoint - ZoomStartPoint; } }
-        public int SampleCount { get { return pointDataGroups.Count; } }
+        public int SampleCount { get { return Samples.Count; } }
         public List<long> zoomStarts = new List<long>();
         public List<long> zoomEnds = new List<long>();
-        public List<PointDataGroup> pointDataGroups;
+        // The samples (time stamps and the calculated values of the shown pids)
+        public readonly SampleStore Samples = new SampleStore();
         private int startPoint;
         private int endPoint;
         private long startTime;
@@ -127,22 +113,19 @@ namespace UniversalPatcher
             int rangeLen = ZoomAreaLength;
             DateTime dtCurrent = new DateTime(ZoomStartTime);
             long target = dtCurrent.AddMilliseconds(ms).Ticks;
-            for (int p = ZoomStartPoint; p < pointDataGroups.Count; p++)
+            int p = Samples.FindRow(target, ZoomStartPoint);
+            if (p < SampleCount)
             {
-                if (pointDataGroups[p].pointDatas[0].TimeStamp >= target)
+                if (p + rangeLen >= SampleCount)
                 {
-                    if (p + rangeLen >= SampleCount)
-                    {
-                        Debug.WriteLine("Zoom end out of range");
-                        ZoomStartPoint = SampleCount - rangeLen;
-                        ZoomEndPoint = SampleCount - 1;
-                    }
-                    else
-                    {
-                        ZoomStartPoint = p;
-                        ZoomEndPoint = p + rangeLen;
-                    }
-                    break;
+                    Debug.WriteLine("Zoom end out of range");
+                    ZoomStartPoint = SampleCount - rangeLen;
+                    ZoomEndPoint = SampleCount - 1;
+                }
+                else
+                {
+                    ZoomStartPoint = p;
+                    ZoomEndPoint = p + rangeLen;
                 }
             }
         }
@@ -173,6 +156,8 @@ namespace UniversalPatcher
             pointDatas = new PointData[count];
         }
         public PointData[] pointDatas { get; set; }
+        // Not used any more (rows are read on demand from the SampleStore), kept for compatibility
+        public DataLogger.LogData Source;
     }
 
 

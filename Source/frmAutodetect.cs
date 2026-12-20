@@ -150,7 +150,7 @@ namespace UniversalPatcher
             try
             {
                 Logger("Saving file autodetect.xml");
-                string FileName = Path.Combine(Application.StartupPath, "XML", "autodetect.xml");
+                string FileName = XmlPaths.Get("autodetect.xml");
                 using (FileStream stream = new FileStream(FileName, FileMode.Create))
                 {
                     System.Xml.Serialization.XmlSerializer writer = new System.Xml.Serialization.XmlSerializer(typeof(List<DetectRule>));

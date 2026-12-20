@@ -325,6 +325,11 @@ namespace UniversalPatcher
             try
             {
                 int patcherMode = AppSettings.WorkingMode;
+                //Settings menu is always available (Mode is there, user must not get stuck in Tourist mode).
+                //Show all items first, code below hides what is not needed
+                toolStripMenuItem1.Visible = true;
+                foreach (ToolStripItem ti in toolStripMenuItem1.DropDownItems)
+                    ti.Visible = true;
                 switch (patcherMode)
                 {
                     case 0:
@@ -357,7 +362,6 @@ namespace UniversalPatcher
                     labelShowMax.Visible = false;
                     labelPatchRows.Visible = false;
                     numSuppress.Visible = false;
-                    toolStripMenuItem1.Visible = false;
 
                     btnSearch.Visible = false;
                     btnSaveFileInfo.Visible = false;
@@ -480,6 +484,12 @@ namespace UniversalPatcher
                     rememberWindowSizeToolStripMenuItem.Visible = false;
                     disableTunerAutloadConfigToolStripMenuItem.Visible = false;
 
+                }
+                if (patcherMode == 0)
+                {
+                    //Tourist: Settings shows only Mode and shortcuts
+                    foreach (ToolStripItem ti in toolStripMenuItem1.DropDownItems)
+                        ti.Visible = (ti == modeToolStripMenuItem || ti == createProgramShortcutsToolStripMenuItem);
                 }
             }
             catch (Exception ex)
@@ -616,7 +626,7 @@ namespace UniversalPatcher
             {
                 CheckBox chk = new CheckBox();
                 tabCreate.Controls.Add(chk);
-                chk.Location = new Point(Left, 80);
+                chk.Location = new Point(Left, 110);
                 chk.Text = basefile.Segments[s].Name;
                 chk.AutoSize = true;
                 chk.Tag = s;
@@ -626,7 +636,7 @@ namespace UniversalPatcher
 
                 chk = new CheckBox();
                 tabExtractSegments.Controls.Add(chk);
-                chk.Location = new Point(Left, 80);
+                chk.Location = new Point(Left, 110);
                 chk.Text = basefile.Segments[s].Name;
                 chk.AutoSize = true;
                 chk.Tag = s;
@@ -963,13 +973,15 @@ namespace UniversalPatcher
         {
             try
             {
-                Stopwatch timer = new Stopwatch();
-                timer.Start();
 
-                if (fileName.Length == 0)
-                    fileName = SelectFile();
-                if (fileName.Length > 1)
+                if (string.IsNullOrEmpty(fileName))
                 {
+                    fileName = SelectFile();
+                }
+                if (!string.IsNullOrEmpty(fileName))
+                {
+                    Stopwatch timer = new Stopwatch();
+                    timer.Start();
                     //basefile.tableCategories = new List<string>(); //Clear list
                     string oldConfigFile = basefile.configFileFullName;
                     txtBaseFile.Text = fileName;
@@ -984,9 +996,9 @@ namespace UniversalPatcher
                     txtOS.Text = basefile.OS;
                     ClearFakeCVN();
                     RefreshExtraInfoTab();
+                    timer.Stop();
+                    Debug.WriteLine("OpenBaseFile Time Taken: " + timer.Elapsed.TotalMilliseconds.ToString("#,##0.00 'milliseconds'"));
                 }
-                timer.Stop();
-                Debug.WriteLine("OpenBaseFile Time Taken: " + timer.Elapsed.TotalMilliseconds.ToString("#,##0.00 'milliseconds'"));
 
             }
             catch (Exception ex)
@@ -1111,8 +1123,9 @@ namespace UniversalPatcher
         {
             try
             {
-                uint fsize = (uint)new System.IO.FileInfo(txtBaseFile.Text).Length;
-                uint fsize2 = (uint)new System.IO.FileInfo(txtModifierFile.Text).Length;
+                //Image sizes (for a .phz the main image, not the zip)
+                uint fsize = basefile.fsize;
+                uint fsize2 = modfile.fsize;
                 if (fsize != fsize2)
                 {
                     Logger("Files are different size, will not compare!");
@@ -3107,7 +3120,18 @@ namespace UniversalPatcher
                 else
                 {
                     fName = basefile.TableSeekFile;
-                    frmE.EditCurrentTableSeek(fName);
+                    List<string> cands = basefile.FindTableSeekCandidates();
+                    if (cands.Count > 1)
+                    {
+                        //Several TableSeek files for this platform: edit the selected file
+                        string sel = FileSelectDialog.ShowSingle("Edit TableSeek", "Several TableSeek files found for this platform. Select the file to edit:",
+                            cands, basefile.TableSeekFiles.Count > 0 ? basefile.TableSeekFiles[0] : fName);
+                        if (sel == null)
+                            return;
+                        frmE.LoadTableSeek(sel);
+                    }
+                    else
+                        frmE.EditCurrentTableSeek(fName);
                 }
                 frmE.Show();
             }
@@ -3920,7 +3944,7 @@ namespace UniversalPatcher
                         StockCVN.Add(stock);
                         /*
                         Logger("Saving file stockcvn.xml");
-                        string FileName = Path.Combine(Application.StartupPath, "XML", "stockcvn.xml");
+                        string FileName = XmlPaths.Get("stockcvn.xml");
                         using (FileStream stream = new FileStream(FileName, FileMode.Create))
                         {
                             System.Xml.Serialization.XmlSerializer writer = new System.Xml.Serialization.XmlSerializer(typeof(List<CVN>));
@@ -4114,7 +4138,7 @@ namespace UniversalPatcher
                 if (fpe.ShowDialog() == DialogResult.OK)
                 {
                     string fName = basefile.PlatformConfigFile;
-                    if (basefile.configFile.Length == 0)
+                    if (string.IsNullOrEmpty(basefile.configFile))
                         fName = SelectSaveFile(PlatformConfigFilter, "new-platform.xml");
                     if (fName.Length == 0)
                         return;
@@ -4438,7 +4462,7 @@ namespace UniversalPatcher
                     }
                 }
             }
-            string pidDfile = Path.Combine(Application.StartupPath, "XML", "PidDescriptions.xml");
+            string pidDfile = XmlPaths.Get("PidDescriptions.xml");
             Logger("Saving file " + pidDfile + "...", false);
             using (FileStream stream = new FileStream(pidDfile, FileMode.Create))
             {
@@ -4594,7 +4618,6 @@ namespace UniversalPatcher
                 return;
             }
             frmChecksumResearch fcr = new frmChecksumResearch();
-            //fcr.basefile = basefile;
             fcr.Show();
         }
 
@@ -4617,7 +4640,7 @@ namespace UniversalPatcher
 
         private void button1_Click_1(object sender, EventArgs e)
         {
-            string defname = Path.Combine(Application.StartupPath, "XML", "ngc3tables.txt");
+            string defname = XmlPaths.Get("ngc3tables.txt");
             string fName = SelectSaveFile(TxtFilter, defname);
             if (string.IsNullOrEmpty(fName))
                 return;
@@ -4715,6 +4738,69 @@ namespace UniversalPatcher
         {
             chkDebugToLogfile.Checked = !chkDebugToLogfile.Checked;
             createDebugLogToolStripMenuItem.Checked = chkDebugToLogfile.Checked;
+        }
+
+        private void flasherToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            StartFlashApp(null, false);
+        }
+
+        private void launcherToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            FrmMain fMain = new FrmMain();
+            fMain.Show();
+
+        }
+
+        private void histogramToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmHistogram HstForm = new frmHistogram(false, basefile);
+            HstForm.Show();
+        }
+
+        private void cheksumReasearchToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            if (basefile.FileName == null)
+            {
+                Logger("No BIN file selected");
+                return;
+            }
+            frmChecksumResearch fcr = new frmChecksumResearch();
+            fcr.Show();
+
+        }
+
+        private void loggerToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            StartLogger(basefile);
+
+        }
+
+        private void tunerToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                if (AppSettings.TunerUseSessionTabs)
+                {
+                    frmTunerMain ftm = new frmTunerMain(basefile);
+                    ftm.Show();
+                }
+                else
+                {
+                    FrmTuner ft = new FrmTuner(basefile);
+                    ft.Show();
+                }
+            }
+            catch (Exception ex)
+            {
+                var st = new StackTrace(ex, true);
+                // Get the top stack frame
+                var frame = st.GetFrame(st.FrameCount - 1);
+                // Get the line number from the stack frame
+                var line = frame.GetFileLineNumber();
+                LoggerBold("frmPatcher, line " + line + ": " + ex.Message);
+            }
+
         }
     }
 }

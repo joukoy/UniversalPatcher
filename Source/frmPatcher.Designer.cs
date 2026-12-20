@@ -29,13 +29,39 @@
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle5 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle6 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle7 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle8 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle9 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle10 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle11 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle12 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle13 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle14 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle15 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle16 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle17 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle18 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle19 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle20 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle21 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle22 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle23 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle24 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle25 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle26 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle27 = new System.Windows.Forms.DataGridViewCellStyle();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FrmPatcher));
             this.btnOrgFile = new System.Windows.Forms.Button();
             this.btnModFile = new System.Windows.Forms.Button();
             this.txtBaseFile = new System.Windows.Forms.TextBox();
             this.txtModifierFile = new System.Windows.Forms.TextBox();
             this.btnCompare = new System.Windows.Forms.Button();
-            this.btnSaveBin = new System.Windows.Forms.Button();
             this.txtPatchDescription = new System.Windows.Forms.TextBox();
             this.labelBinSize = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
@@ -144,17 +170,14 @@
             this.btnLoadFolder = new System.Windows.Forms.Button();
             this.tabFunction = new System.Windows.Forms.TabControl();
             this.tabApply = new System.Windows.Forms.TabPage();
-            this.btnLauncher = new System.Windows.Forms.Button();
-            this.btnHistogram = new System.Windows.Forms.Button();
-            this.btnCsutilSelectSettings = new System.Windows.Forms.Button();
-            this.btnByteSwap = new System.Windows.Forms.Button();
-            this.btnStartFlashApp = new System.Windows.Forms.Button();
-            this.btnLogger = new System.Windows.Forms.Button();
-            this.btnTuner = new System.Windows.Forms.Button();
-            this.btnFixFilesChecksum = new System.Windows.Forms.Button();
+            this.groupSwap = new System.Windows.Forms.GroupBox();
             this.btnSwapSegments = new System.Windows.Forms.Button();
-            this.btnBinLoadPatch = new System.Windows.Forms.Button();
+            this.btnByteSwap = new System.Windows.Forms.Button();
+            this.groupChecksum = new System.Windows.Forms.GroupBox();
             this.btnCheckSums = new System.Windows.Forms.Button();
+            this.btnFixFilesChecksum = new System.Windows.Forms.Button();
+            this.groupPatch = new System.Windows.Forms.GroupBox();
+            this.btnBinLoadPatch = new System.Windows.Forms.Button();
             this.btnApplypatch = new System.Windows.Forms.Button();
             this.tabFileinfo = new System.Windows.Forms.TabPage();
             this.btnDisplayFileInfo = new System.Windows.Forms.Button();
@@ -253,41 +276,51 @@
             this.openToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.saveToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.saveAsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.toolStripMenuItem1 = new System.Windows.Forms.ToolStripMenuItem();
             this.modeToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.touristToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.basicToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.advancedToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.createProgramShortcutsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.toolStripSeparator1 = new System.Windows.Forms.ToolStripSeparator();
-            this.createDebugLogToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.toolStripMenuItem1 = new System.Windows.Forms.ToolStripMenuItem();
-            this.loadConfigToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.toolStripSeparatorSettingsMode = new System.Windows.Forms.ToolStripSeparator();
             this.setupSegmentsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.loadPlatformConfigToolStripMenuItem1 = new System.Windows.Forms.ToolStripMenuItem();
+            this.tableSeekToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.segmentSeekToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.oBD2CodesToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.editPlatformConfigToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.loadConfigToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.loadPlatformConfigToolStripMenuItem1 = new System.Windows.Forms.ToolStripMenuItem();
+            this.toolStripSeparator2 = new System.Windows.Forms.ToolStripSeparator();
             this.autodetectToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.editTableSearchToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.cANModulesToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.cVNDatabaseToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.deviceNamesToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.disableTunerAutloadConfigToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.fileTypesToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.functionNamesToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.dTCSearchToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.pIDSearchToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.pIDDescriptionsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.realtimeControlCommandsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.segmentSeekToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.tableSeekToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.oBD2CodesToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.deviceNamesToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.functionNamesToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.cANModulesToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.cVNDatabaseToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.xDFChecksumPluginsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.rememberWindowSizeToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.disableTunerAutloadConfigToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.moreSettingsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.editTableSearchToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.xDFChecksumPluginsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.toolStripSeparator3 = new System.Windows.Forms.ToolStripSeparator();
             this.allSettingsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.moreSettingsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripMenuItem2 = new System.Windows.Forms.ToolStripMenuItem();
             this.aboutToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.homepageToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.creditsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.homepageToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.toolStripSeparator1 = new System.Windows.Forms.ToolStripSeparator();
+            this.createDebugLogToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.toolsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.cheksumReasearchToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.flasherToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.loggerToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.launcherToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.tunerToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.histogramToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.splitPatcher = new System.Windows.Forms.SplitContainer();
             this.timerDebug = new System.Windows.Forms.Timer(this.components);
             ((System.ComponentModel.ISupportInitialize)(this.numSuppress)).BeginInit();
@@ -320,6 +353,9 @@
             ((System.ComponentModel.ISupportInitialize)(this.dataGridTableSeek)).BeginInit();
             this.tabFunction.SuspendLayout();
             this.tabApply.SuspendLayout();
+            this.groupSwap.SuspendLayout();
+            this.groupChecksum.SuspendLayout();
+            this.groupPatch.SuspendLayout();
             this.tabFileinfo.SuspendLayout();
             this.groupSearch.SuspendLayout();
             this.tabCreate.SuspendLayout();
@@ -347,7 +383,7 @@
             // 
             // btnOrgFile
             // 
-            this.btnOrgFile.Location = new System.Drawing.Point(12, 31);
+            this.btnOrgFile.Location = new System.Drawing.Point(6, 6);
             this.btnOrgFile.Name = "btnOrgFile";
             this.btnOrgFile.Size = new System.Drawing.Size(78, 25);
             this.btnOrgFile.TabIndex = 14;
@@ -357,7 +393,7 @@
             // 
             // btnModFile
             // 
-            this.btnModFile.Location = new System.Drawing.Point(6, 3);
+            this.btnModFile.Location = new System.Drawing.Point(6, 31);
             this.btnModFile.Name = "btnModFile";
             this.btnModFile.Size = new System.Drawing.Size(78, 25);
             this.btnModFile.TabIndex = 110;
@@ -369,23 +405,23 @@
             // 
             this.txtBaseFile.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.txtBaseFile.Location = new System.Drawing.Point(96, 34);
+            this.txtBaseFile.Location = new System.Drawing.Point(91, 9);
             this.txtBaseFile.Name = "txtBaseFile";
-            this.txtBaseFile.Size = new System.Drawing.Size(782, 20);
+            this.txtBaseFile.Size = new System.Drawing.Size(774, 20);
             this.txtBaseFile.TabIndex = 15;
             // 
             // txtModifierFile
             // 
             this.txtModifierFile.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.txtModifierFile.Location = new System.Drawing.Point(90, 6);
+            this.txtModifierFile.Location = new System.Drawing.Point(90, 34);
             this.txtModifierFile.Name = "txtModifierFile";
-            this.txtModifierFile.Size = new System.Drawing.Size(757, 20);
+            this.txtModifierFile.Size = new System.Drawing.Size(775, 20);
             this.txtModifierFile.TabIndex = 111;
             // 
             // btnCompare
             // 
-            this.btnCompare.Location = new System.Drawing.Point(6, 29);
+            this.btnCompare.Location = new System.Drawing.Point(6, 57);
             this.btnCompare.Name = "btnCompare";
             this.btnCompare.Size = new System.Drawing.Size(78, 25);
             this.btnCompare.TabIndex = 112;
@@ -393,23 +429,13 @@
             this.btnCompare.UseVisualStyleBackColor = true;
             this.btnCompare.Click += new System.EventHandler(this.btnCompare_Click);
             // 
-            // btnSaveBin
-            // 
-            this.btnSaveBin.Location = new System.Drawing.Point(760, 6);
-            this.btnSaveBin.Name = "btnSaveBin";
-            this.btnSaveBin.Size = new System.Drawing.Size(108, 25);
-            this.btnSaveBin.TabIndex = 188;
-            this.btnSaveBin.Text = "Save bin";
-            this.btnSaveBin.UseVisualStyleBackColor = true;
-            this.btnSaveBin.Click += new System.EventHandler(this.btnSaveBin_Click);
-            // 
             // txtPatchDescription
             // 
             this.txtPatchDescription.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.txtPatchDescription.Location = new System.Drawing.Point(129, 56);
+            this.txtPatchDescription.Location = new System.Drawing.Point(129, 84);
             this.txtPatchDescription.Name = "txtPatchDescription";
-            this.txtPatchDescription.Size = new System.Drawing.Size(486, 20);
+            this.txtPatchDescription.Size = new System.Drawing.Size(736, 20);
             this.txtPatchDescription.TabIndex = 116;
             // 
             // labelBinSize
@@ -433,7 +459,7 @@
             // labelDescr
             // 
             this.labelDescr.AutoSize = true;
-            this.labelDescr.Location = new System.Drawing.Point(24, 59);
+            this.labelDescr.Location = new System.Drawing.Point(24, 87);
             this.labelDescr.Name = "labelDescr";
             this.labelDescr.Size = new System.Drawing.Size(92, 13);
             this.labelDescr.TabIndex = 11;
@@ -443,7 +469,7 @@
             // 
             this.labelXML.AutoSize = true;
             this.labelXML.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.labelXML.Location = new System.Drawing.Point(275, 9);
+            this.labelXML.Location = new System.Drawing.Point(334, 7);
             this.labelXML.Name = "labelXML";
             this.labelXML.Size = new System.Drawing.Size(13, 16);
             this.labelXML.TabIndex = 16;
@@ -487,7 +513,7 @@
             // chkCompareAll
             // 
             this.chkCompareAll.AutoSize = true;
-            this.chkCompareAll.Location = new System.Drawing.Point(241, 35);
+            this.chkCompareAll.Location = new System.Drawing.Point(241, 63);
             this.chkCompareAll.Name = "chkCompareAll";
             this.chkCompareAll.Size = new System.Drawing.Size(167, 17);
             this.chkCompareAll.TabIndex = 114;
@@ -499,7 +525,7 @@
             this.chkAutodetect.AutoSize = true;
             this.chkAutodetect.Checked = true;
             this.chkAutodetect.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.chkAutodetect.Location = new System.Drawing.Point(150, 7);
+            this.chkAutodetect.Location = new System.Drawing.Point(218, 8);
             this.chkAutodetect.Name = "chkAutodetect";
             this.chkAutodetect.Size = new System.Drawing.Size(110, 17);
             this.chkAutodetect.TabIndex = 11;
@@ -525,7 +551,7 @@
             this.tabControl1.Location = new System.Drawing.Point(0, 0);
             this.tabControl1.Name = "tabControl1";
             this.tabControl1.SelectedIndex = 0;
-            this.tabControl1.Size = new System.Drawing.Size(881, 346);
+            this.tabControl1.Size = new System.Drawing.Size(881, 366);
             this.tabControl1.TabIndex = 200;
             // 
             // tabInfo
@@ -545,7 +571,7 @@
             this.tabInfo.Location = new System.Drawing.Point(4, 22);
             this.tabInfo.Name = "tabInfo";
             this.tabInfo.Padding = new System.Windows.Forms.Padding(3);
-            this.tabInfo.Size = new System.Drawing.Size(873, 320);
+            this.tabInfo.Size = new System.Drawing.Size(873, 340);
             this.tabInfo.TabIndex = 0;
             this.tabInfo.Text = "Log";
             this.tabInfo.UseVisualStyleBackColor = true;
@@ -593,7 +619,7 @@
             this.txtResult.HideSelection = false;
             this.txtResult.Location = new System.Drawing.Point(2, 26);
             this.txtResult.Name = "txtResult";
-            this.txtResult.Size = new System.Drawing.Size(871, 293);
+            this.txtResult.Size = new System.Drawing.Size(871, 311);
             this.txtResult.TabIndex = 202;
             this.txtResult.Text = "";
             // 
@@ -618,7 +644,7 @@
             this.tabDebug.Location = new System.Drawing.Point(4, 22);
             this.tabDebug.Name = "tabDebug";
             this.tabDebug.Padding = new System.Windows.Forms.Padding(3);
-            this.tabDebug.Size = new System.Drawing.Size(873, 320);
+            this.tabDebug.Size = new System.Drawing.Size(873, 340);
             this.tabDebug.TabIndex = 1;
             this.tabDebug.Text = "Debug";
             this.tabDebug.UseVisualStyleBackColor = true;
@@ -697,7 +723,7 @@
             this.tabPatch.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.tabPatch.Location = new System.Drawing.Point(4, 22);
             this.tabPatch.Name = "tabPatch";
-            this.tabPatch.Size = new System.Drawing.Size(873, 320);
+            this.tabPatch.Size = new System.Drawing.Size(873, 340);
             this.tabPatch.TabIndex = 2;
             this.tabPatch.Text = "Patch editor";
             this.tabPatch.UseVisualStyleBackColor = true;
@@ -705,7 +731,7 @@
             // btnSaveAllPatches
             // 
             this.btnSaveAllPatches.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnSaveAllPatches.Location = new System.Drawing.Point(764, 2);
+            this.btnSaveAllPatches.Location = new System.Drawing.Point(799, 4);
             this.btnSaveAllPatches.Name = "btnSaveAllPatches";
             this.btnSaveAllPatches.Size = new System.Drawing.Size(67, 23);
             this.btnSaveAllPatches.TabIndex = 262;
@@ -718,7 +744,7 @@
             this.splitContainer1.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.splitContainer1.Location = new System.Drawing.Point(3, 25);
+            this.splitContainer1.Location = new System.Drawing.Point(3, 31);
             this.splitContainer1.Name = "splitContainer1";
             // 
             // splitContainer1.Panel1
@@ -730,14 +756,14 @@
             // splitContainer1.Panel2
             // 
             this.splitContainer1.Panel2.Controls.Add(this.dataPatch);
-            this.splitContainer1.Size = new System.Drawing.Size(777, 282);
-            this.splitContainer1.SplitterDistance = 207;
+            this.splitContainer1.Size = new System.Drawing.Size(813, 306);
+            this.splitContainer1.SplitterDistance = 216;
             this.splitContainer1.TabIndex = 261;
             // 
             // btnDelPatch
             // 
             this.btnDelPatch.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.btnDelPatch.Location = new System.Drawing.Point(53, 252);
+            this.btnDelPatch.Location = new System.Drawing.Point(53, 276);
             this.btnDelPatch.Name = "btnDelPatch";
             this.btnDelPatch.Size = new System.Drawing.Size(46, 20);
             this.btnDelPatch.TabIndex = 262;
@@ -748,7 +774,7 @@
             // btnAddPatch
             // 
             this.btnAddPatch.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.btnAddPatch.Location = new System.Drawing.Point(5, 252);
+            this.btnAddPatch.Location = new System.Drawing.Point(5, 276);
             this.btnAddPatch.Name = "btnAddPatch";
             this.btnAddPatch.Size = new System.Drawing.Size(42, 20);
             this.btnAddPatch.TabIndex = 261;
@@ -764,7 +790,7 @@
             this.listPatches.FormattingEnabled = true;
             this.listPatches.Location = new System.Drawing.Point(0, 0);
             this.listPatches.Name = "listPatches";
-            this.listPatches.Size = new System.Drawing.Size(207, 212);
+            this.listPatches.Size = new System.Drawing.Size(216, 225);
             this.listPatches.TabIndex = 260;
             this.listPatches.SelectedIndexChanged += new System.EventHandler(this.listPatches_SelectedIndexChanged);
             // 
@@ -775,14 +801,14 @@
             this.dataPatch.Dock = System.Windows.Forms.DockStyle.Fill;
             this.dataPatch.Location = new System.Drawing.Point(0, 0);
             this.dataPatch.Name = "dataPatch";
-            this.dataPatch.Size = new System.Drawing.Size(566, 282);
+            this.dataPatch.Size = new System.Drawing.Size(593, 306);
             this.dataPatch.TabIndex = 0;
             this.dataPatch.CellContentDoubleClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataPatch_CellContentDoubleClick);
             // 
             // btnRefresh
             // 
             this.btnRefresh.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnRefresh.Location = new System.Drawing.Point(536, 2);
+            this.btnRefresh.Location = new System.Drawing.Point(571, 4);
             this.btnRefresh.Name = "btnRefresh";
             this.btnRefresh.Size = new System.Drawing.Size(59, 23);
             this.btnRefresh.TabIndex = 250;
@@ -793,7 +819,7 @@
             // btnNew
             // 
             this.btnNew.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnNew.Location = new System.Drawing.Point(601, 2);
+            this.btnNew.Location = new System.Drawing.Point(636, 4);
             this.btnNew.Name = "btnNew";
             this.btnNew.Size = new System.Drawing.Size(49, 23);
             this.btnNew.TabIndex = 251;
@@ -804,7 +830,7 @@
             // btnLoadPatch
             // 
             this.btnLoadPatch.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnLoadPatch.Location = new System.Drawing.Point(654, 2);
+            this.btnLoadPatch.Location = new System.Drawing.Point(689, 4);
             this.btnLoadPatch.Name = "btnLoadPatch";
             this.btnLoadPatch.Size = new System.Drawing.Size(49, 23);
             this.btnLoadPatch.TabIndex = 252;
@@ -815,7 +841,7 @@
             // btnSave
             // 
             this.btnSave.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnSave.Location = new System.Drawing.Point(709, 2);
+            this.btnSave.Location = new System.Drawing.Point(744, 4);
             this.btnSave.Name = "btnSave";
             this.btnSave.Size = new System.Drawing.Size(49, 23);
             this.btnSave.TabIndex = 253;
@@ -826,7 +852,7 @@
             // btnHelp
             // 
             this.btnHelp.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnHelp.Location = new System.Drawing.Point(786, 113);
+            this.btnHelp.Location = new System.Drawing.Point(822, 113);
             this.btnHelp.Name = "btnHelp";
             this.btnHelp.Size = new System.Drawing.Size(43, 22);
             this.btnHelp.TabIndex = 257;
@@ -837,7 +863,7 @@
             // btnEdit
             // 
             this.btnEdit.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnEdit.Location = new System.Drawing.Point(786, 31);
+            this.btnEdit.Location = new System.Drawing.Point(822, 31);
             this.btnEdit.Name = "btnEdit";
             this.btnEdit.Size = new System.Drawing.Size(43, 22);
             this.btnEdit.TabIndex = 254;
@@ -848,7 +874,7 @@
             // btnDown
             // 
             this.btnDown.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnDown.Location = new System.Drawing.Point(787, 183);
+            this.btnDown.Location = new System.Drawing.Point(823, 183);
             this.btnDown.Name = "btnDown";
             this.btnDown.Size = new System.Drawing.Size(43, 22);
             this.btnDown.TabIndex = 259;
@@ -859,7 +885,7 @@
             // btnUp
             // 
             this.btnUp.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnUp.Location = new System.Drawing.Point(786, 155);
+            this.btnUp.Location = new System.Drawing.Point(822, 155);
             this.btnUp.Name = "btnUp";
             this.btnUp.Size = new System.Drawing.Size(43, 22);
             this.btnUp.TabIndex = 258;
@@ -870,7 +896,7 @@
             // btnDelete
             // 
             this.btnDelete.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnDelete.Location = new System.Drawing.Point(786, 85);
+            this.btnDelete.Location = new System.Drawing.Point(822, 85);
             this.btnDelete.Name = "btnDelete";
             this.btnDelete.Size = new System.Drawing.Size(43, 22);
             this.btnDelete.TabIndex = 256;
@@ -881,7 +907,7 @@
             // btnManualPatch
             // 
             this.btnManualPatch.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnManualPatch.Location = new System.Drawing.Point(786, 59);
+            this.btnManualPatch.Location = new System.Drawing.Point(822, 59);
             this.btnManualPatch.Name = "btnManualPatch";
             this.btnManualPatch.Size = new System.Drawing.Size(43, 22);
             this.btnManualPatch.TabIndex = 255;
@@ -907,7 +933,7 @@
             this.tabCVN.Controls.Add(this.dataCVN);
             this.tabCVN.Location = new System.Drawing.Point(4, 22);
             this.tabCVN.Name = "tabCVN";
-            this.tabCVN.Size = new System.Drawing.Size(873, 320);
+            this.tabCVN.Size = new System.Drawing.Size(873, 340);
             this.tabCVN.TabIndex = 3;
             this.tabCVN.Text = "CVN";
             this.tabCVN.UseVisualStyleBackColor = true;
@@ -961,9 +987,33 @@
             this.dataCVN.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
+            dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle1.BackColor = System.Drawing.SystemColors.Control;
+            dataGridViewCellStyle1.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle1.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle1.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle1.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dataCVN.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             this.dataCVN.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = System.Drawing.SystemColors.Window;
+            dataGridViewCellStyle2.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle2.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle2.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle2.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dataCVN.DefaultCellStyle = dataGridViewCellStyle2;
             this.dataCVN.Location = new System.Drawing.Point(0, 33);
             this.dataCVN.Name = "dataCVN";
+            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle3.BackColor = System.Drawing.SystemColors.Control;
+            dataGridViewCellStyle3.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle3.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle3.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle3.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dataCVN.RowHeadersDefaultCellStyle = dataGridViewCellStyle3;
             this.dataCVN.Size = new System.Drawing.Size(870, 282);
             this.dataCVN.TabIndex = 0;
             // 
@@ -974,7 +1024,7 @@
             this.tabBadCvn.Controls.Add(this.dataGridBadCvn);
             this.tabBadCvn.Location = new System.Drawing.Point(4, 22);
             this.tabBadCvn.Name = "tabBadCvn";
-            this.tabBadCvn.Size = new System.Drawing.Size(873, 320);
+            this.tabBadCvn.Size = new System.Drawing.Size(873, 340);
             this.tabBadCvn.TabIndex = 9;
             this.tabBadCvn.Text = "Mismatch CVN";
             this.tabBadCvn.UseVisualStyleBackColor = true;
@@ -1004,10 +1054,34 @@
             this.dataGridBadCvn.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
+            dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle4.BackColor = System.Drawing.SystemColors.Control;
+            dataGridViewCellStyle4.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle4.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle4.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle4.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle4.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dataGridBadCvn.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle4;
             this.dataGridBadCvn.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle5.BackColor = System.Drawing.SystemColors.Window;
+            dataGridViewCellStyle5.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle5.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle5.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle5.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle5.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dataGridBadCvn.DefaultCellStyle = dataGridViewCellStyle5;
             this.dataGridBadCvn.Location = new System.Drawing.Point(0, 34);
             this.dataGridBadCvn.Name = "dataGridBadCvn";
-            this.dataGridBadCvn.Size = new System.Drawing.Size(873, 281);
+            dataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle6.BackColor = System.Drawing.SystemColors.Control;
+            dataGridViewCellStyle6.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle6.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle6.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle6.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle6.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dataGridBadCvn.RowHeadersDefaultCellStyle = dataGridViewCellStyle6;
+            this.dataGridBadCvn.Size = new System.Drawing.Size(873, 303);
             this.dataGridBadCvn.TabIndex = 1;
             // 
             // tabFinfo
@@ -1020,7 +1094,7 @@
             this.tabFinfo.Controls.Add(this.dataFileInfo);
             this.tabFinfo.Location = new System.Drawing.Point(4, 22);
             this.tabFinfo.Name = "tabFinfo";
-            this.tabFinfo.Size = new System.Drawing.Size(873, 320);
+            this.tabFinfo.Size = new System.Drawing.Size(873, 340);
             this.tabFinfo.TabIndex = 4;
             this.tabFinfo.Text = "File info";
             this.tabFinfo.UseVisualStyleBackColor = true;
@@ -1085,10 +1159,34 @@
             this.dataFileInfo.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
+            dataGridViewCellStyle7.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle7.BackColor = System.Drawing.SystemColors.Control;
+            dataGridViewCellStyle7.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle7.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle7.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle7.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle7.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dataFileInfo.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle7;
             this.dataFileInfo.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dataGridViewCellStyle8.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle8.BackColor = System.Drawing.SystemColors.Window;
+            dataGridViewCellStyle8.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle8.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle8.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle8.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle8.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dataFileInfo.DefaultCellStyle = dataGridViewCellStyle8;
             this.dataFileInfo.Location = new System.Drawing.Point(1, 31);
             this.dataFileInfo.Name = "dataFileInfo";
-            this.dataFileInfo.Size = new System.Drawing.Size(873, 284);
+            dataGridViewCellStyle9.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle9.BackColor = System.Drawing.SystemColors.Control;
+            dataGridViewCellStyle9.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle9.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle9.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle9.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle9.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dataFileInfo.RowHeadersDefaultCellStyle = dataGridViewCellStyle9;
+            this.dataFileInfo.Size = new System.Drawing.Size(873, 306);
             this.dataFileInfo.TabIndex = 0;
             this.dataFileInfo.CellContentDoubleClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataFileInfo_CellContentDoubleClick);
             // 
@@ -1100,7 +1198,7 @@
             this.tabCsAddress.Controls.Add(this.listCSAddresses);
             this.tabCsAddress.Location = new System.Drawing.Point(4, 22);
             this.tabCsAddress.Name = "tabCsAddress";
-            this.tabCsAddress.Size = new System.Drawing.Size(873, 320);
+            this.tabCsAddress.Size = new System.Drawing.Size(873, 340);
             this.tabCsAddress.TabIndex = 5;
             this.tabCsAddress.Text = "Gm-v6 info";
             this.tabCsAddress.UseVisualStyleBackColor = true;
@@ -1143,7 +1241,7 @@
             this.listCSAddresses.HideSelection = false;
             this.listCSAddresses.Location = new System.Drawing.Point(2, 31);
             this.listCSAddresses.Name = "listCSAddresses";
-            this.listCSAddresses.Size = new System.Drawing.Size(868, 284);
+            this.listCSAddresses.Size = new System.Drawing.Size(868, 306);
             this.listCSAddresses.TabIndex = 0;
             this.listCSAddresses.UseCompatibleStateImageBehavior = false;
             // 
@@ -1157,7 +1255,7 @@
             this.tabBadChkFile.Controls.Add(this.dataBadChkFile);
             this.tabBadChkFile.Location = new System.Drawing.Point(4, 22);
             this.tabBadChkFile.Name = "tabBadChkFile";
-            this.tabBadChkFile.Size = new System.Drawing.Size(873, 320);
+            this.tabBadChkFile.Size = new System.Drawing.Size(873, 340);
             this.tabBadChkFile.TabIndex = 6;
             this.tabBadChkFile.Text = "bad chk file";
             this.tabBadChkFile.UseVisualStyleBackColor = true;
@@ -1219,10 +1317,34 @@
             this.dataBadChkFile.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
+            dataGridViewCellStyle10.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle10.BackColor = System.Drawing.SystemColors.Control;
+            dataGridViewCellStyle10.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle10.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle10.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle10.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle10.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dataBadChkFile.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle10;
             this.dataBadChkFile.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dataGridViewCellStyle11.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle11.BackColor = System.Drawing.SystemColors.Window;
+            dataGridViewCellStyle11.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle11.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle11.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle11.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle11.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dataBadChkFile.DefaultCellStyle = dataGridViewCellStyle11;
             this.dataBadChkFile.Location = new System.Drawing.Point(-1, 30);
             this.dataBadChkFile.Name = "dataBadChkFile";
-            this.dataBadChkFile.Size = new System.Drawing.Size(875, 289);
+            dataGridViewCellStyle12.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle12.BackColor = System.Drawing.SystemColors.Control;
+            dataGridViewCellStyle12.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle12.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle12.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle12.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle12.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dataBadChkFile.RowHeadersDefaultCellStyle = dataGridViewCellStyle12;
+            this.dataBadChkFile.Size = new System.Drawing.Size(875, 307);
             this.dataBadChkFile.TabIndex = 6;
             this.dataBadChkFile.CellContentDoubleClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataBadChkFile_CellContentDoubleClick);
             // 
@@ -1235,7 +1357,7 @@
             this.tabSearchedTables.Controls.Add(this.dataGridSearchedTables);
             this.tabSearchedTables.Location = new System.Drawing.Point(4, 22);
             this.tabSearchedTables.Name = "tabSearchedTables";
-            this.tabSearchedTables.Size = new System.Drawing.Size(873, 320);
+            this.tabSearchedTables.Size = new System.Drawing.Size(873, 340);
             this.tabSearchedTables.TabIndex = 7;
             this.tabSearchedTables.Text = "Searched Tables";
             this.tabSearchedTables.UseVisualStyleBackColor = true;
@@ -1286,10 +1408,34 @@
             this.dataGridSearchedTables.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
+            dataGridViewCellStyle13.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle13.BackColor = System.Drawing.SystemColors.Control;
+            dataGridViewCellStyle13.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle13.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle13.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle13.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle13.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dataGridSearchedTables.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle13;
             this.dataGridSearchedTables.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dataGridViewCellStyle14.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle14.BackColor = System.Drawing.SystemColors.Window;
+            dataGridViewCellStyle14.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle14.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle14.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle14.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle14.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dataGridSearchedTables.DefaultCellStyle = dataGridViewCellStyle14;
             this.dataGridSearchedTables.Location = new System.Drawing.Point(1, 35);
             this.dataGridSearchedTables.Name = "dataGridSearchedTables";
-            this.dataGridSearchedTables.Size = new System.Drawing.Size(869, 283);
+            dataGridViewCellStyle15.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle15.BackColor = System.Drawing.SystemColors.Control;
+            dataGridViewCellStyle15.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle15.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle15.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle15.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle15.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dataGridSearchedTables.RowHeadersDefaultCellStyle = dataGridViewCellStyle15;
+            this.dataGridSearchedTables.Size = new System.Drawing.Size(869, 305);
             this.dataGridSearchedTables.TabIndex = 0;
             this.dataGridSearchedTables.CellContentDoubleClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridSearchedTables_CellContentDoubleClick);
             // 
@@ -1300,7 +1446,7 @@
             this.tabPIDList.Controls.Add(this.dataGridPIDlist);
             this.tabPIDList.Location = new System.Drawing.Point(4, 22);
             this.tabPIDList.Name = "tabPIDList";
-            this.tabPIDList.Size = new System.Drawing.Size(873, 320);
+            this.tabPIDList.Size = new System.Drawing.Size(873, 340);
             this.tabPIDList.TabIndex = 8;
             this.tabPIDList.Text = "PIDs";
             this.tabPIDList.UseVisualStyleBackColor = true;
@@ -1330,10 +1476,34 @@
             this.dataGridPIDlist.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
+            dataGridViewCellStyle16.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle16.BackColor = System.Drawing.SystemColors.Control;
+            dataGridViewCellStyle16.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle16.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle16.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle16.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle16.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dataGridPIDlist.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle16;
             this.dataGridPIDlist.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dataGridViewCellStyle17.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle17.BackColor = System.Drawing.SystemColors.Window;
+            dataGridViewCellStyle17.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle17.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle17.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle17.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle17.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dataGridPIDlist.DefaultCellStyle = dataGridViewCellStyle17;
             this.dataGridPIDlist.Location = new System.Drawing.Point(1, 33);
             this.dataGridPIDlist.Name = "dataGridPIDlist";
-            this.dataGridPIDlist.Size = new System.Drawing.Size(869, 282);
+            dataGridViewCellStyle18.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle18.BackColor = System.Drawing.SystemColors.Control;
+            dataGridViewCellStyle18.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle18.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle18.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle18.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle18.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dataGridPIDlist.RowHeadersDefaultCellStyle = dataGridViewCellStyle18;
+            this.dataGridPIDlist.Size = new System.Drawing.Size(869, 307);
             this.dataGridPIDlist.TabIndex = 0;
             // 
             // tabDTC
@@ -1346,7 +1516,7 @@
             this.tabDTC.Controls.Add(this.dataGridDTC);
             this.tabDTC.Location = new System.Drawing.Point(4, 22);
             this.tabDTC.Name = "tabDTC";
-            this.tabDTC.Size = new System.Drawing.Size(873, 320);
+            this.tabDTC.Size = new System.Drawing.Size(873, 340);
             this.tabDTC.TabIndex = 10;
             this.tabDTC.Text = "DTC";
             this.tabDTC.UseVisualStyleBackColor = true;
@@ -1432,11 +1602,35 @@
             this.dataGridDTC.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
+            dataGridViewCellStyle19.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle19.BackColor = System.Drawing.SystemColors.Control;
+            dataGridViewCellStyle19.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle19.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle19.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle19.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle19.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dataGridDTC.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle19;
             this.dataGridDTC.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dataGridViewCellStyle20.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle20.BackColor = System.Drawing.SystemColors.Window;
+            dataGridViewCellStyle20.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle20.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle20.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle20.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle20.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dataGridDTC.DefaultCellStyle = dataGridViewCellStyle20;
             this.dataGridDTC.Location = new System.Drawing.Point(1, 32);
             this.dataGridDTC.MultiSelect = false;
             this.dataGridDTC.Name = "dataGridDTC";
-            this.dataGridDTC.Size = new System.Drawing.Size(873, 283);
+            dataGridViewCellStyle21.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle21.BackColor = System.Drawing.SystemColors.Control;
+            dataGridViewCellStyle21.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle21.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle21.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle21.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle21.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dataGridDTC.RowHeadersDefaultCellStyle = dataGridViewCellStyle21;
+            this.dataGridDTC.Size = new System.Drawing.Size(873, 308);
             this.dataGridDTC.TabIndex = 5;
             this.dataGridDTC.CellContentDoubleClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridDTC_CellContentDoubleClick);
             // 
@@ -1452,7 +1646,7 @@
             this.tabTableSeek.Controls.Add(this.btnClearTableSeek);
             this.tabTableSeek.Location = new System.Drawing.Point(4, 22);
             this.tabTableSeek.Name = "tabTableSeek";
-            this.tabTableSeek.Size = new System.Drawing.Size(873, 320);
+            this.tabTableSeek.Size = new System.Drawing.Size(873, 340);
             this.tabTableSeek.TabIndex = 11;
             this.tabTableSeek.Text = "Table Seek";
             this.tabTableSeek.UseVisualStyleBackColor = true;
@@ -1522,10 +1716,34 @@
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.dataGridTableSeek.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.AllCells;
+            dataGridViewCellStyle22.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle22.BackColor = System.Drawing.SystemColors.Control;
+            dataGridViewCellStyle22.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle22.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle22.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle22.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle22.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dataGridTableSeek.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle22;
             this.dataGridTableSeek.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dataGridViewCellStyle23.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle23.BackColor = System.Drawing.SystemColors.Window;
+            dataGridViewCellStyle23.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle23.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle23.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle23.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle23.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dataGridTableSeek.DefaultCellStyle = dataGridViewCellStyle23;
             this.dataGridTableSeek.Location = new System.Drawing.Point(-2, 32);
             this.dataGridTableSeek.Name = "dataGridTableSeek";
-            this.dataGridTableSeek.Size = new System.Drawing.Size(875, 286);
+            dataGridViewCellStyle24.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle24.BackColor = System.Drawing.SystemColors.Control;
+            dataGridViewCellStyle24.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle24.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle24.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle24.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle24.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dataGridTableSeek.RowHeadersDefaultCellStyle = dataGridViewCellStyle24;
+            this.dataGridTableSeek.Size = new System.Drawing.Size(875, 308);
             this.dataGridTableSeek.TabIndex = 1;
             this.dataGridTableSeek.CellContentDoubleClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridTableSeek_CellContentDoubleClick);
             // 
@@ -1543,7 +1761,7 @@
             // 
             this.label13.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.label13.AutoSize = true;
-            this.label13.Location = new System.Drawing.Point(729, 36);
+            this.label13.Location = new System.Drawing.Point(748, 63);
             this.label13.Name = "label13";
             this.label13.Size = new System.Drawing.Size(73, 13);
             this.label13.TabIndex = 120;
@@ -1553,7 +1771,7 @@
             // btnCrossTableSearch
             // 
             this.btnCrossTableSearch.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnCrossTableSearch.Location = new System.Drawing.Point(732, 57);
+            this.btnCrossTableSearch.Location = new System.Drawing.Point(626, 57);
             this.btnCrossTableSearch.Name = "btnCrossTableSearch";
             this.btnCrossTableSearch.Size = new System.Drawing.Size(116, 23);
             this.btnCrossTableSearch.TabIndex = 118;
@@ -1646,115 +1864,36 @@
             this.tabFunction.Location = new System.Drawing.Point(0, 0);
             this.tabFunction.Name = "tabFunction";
             this.tabFunction.SelectedIndex = 0;
-            this.tabFunction.Size = new System.Drawing.Size(881, 215);
+            this.tabFunction.Size = new System.Drawing.Size(881, 227);
             this.tabFunction.TabIndex = 100;
             // 
             // tabApply
             // 
-            this.tabApply.Controls.Add(this.btnLauncher);
-            this.tabApply.Controls.Add(this.btnHistogram);
-            this.tabApply.Controls.Add(this.btnCsutilSelectSettings);
-            this.tabApply.Controls.Add(this.btnByteSwap);
-            this.tabApply.Controls.Add(this.btnStartFlashApp);
-            this.tabApply.Controls.Add(this.btnLogger);
-            this.tabApply.Controls.Add(this.btnTuner);
-            this.tabApply.Controls.Add(this.btnFixFilesChecksum);
-            this.tabApply.Controls.Add(this.btnSwapSegments);
-            this.tabApply.Controls.Add(this.btnBinLoadPatch);
-            this.tabApply.Controls.Add(this.btnCheckSums);
-            this.tabApply.Controls.Add(this.btnApplypatch);
-            this.tabApply.Controls.Add(this.btnSaveBin);
+            this.tabApply.Controls.Add(this.groupSwap);
+            this.tabApply.Controls.Add(this.groupChecksum);
+            this.tabApply.Controls.Add(this.groupPatch);
             this.tabApply.Location = new System.Drawing.Point(4, 22);
             this.tabApply.Name = "tabApply";
             this.tabApply.Padding = new System.Windows.Forms.Padding(3);
-            this.tabApply.Size = new System.Drawing.Size(873, 189);
+            this.tabApply.Size = new System.Drawing.Size(873, 201);
             this.tabApply.TabIndex = 1;
             this.tabApply.Text = "Modify bin";
             this.tabApply.UseVisualStyleBackColor = true;
             // 
-            // btnLauncher
+            // groupSwap
             // 
-            this.btnLauncher.Location = new System.Drawing.Point(349, 36);
-            this.btnLauncher.Name = "btnLauncher";
-            this.btnLauncher.Size = new System.Drawing.Size(107, 25);
-            this.btnLauncher.TabIndex = 194;
-            this.btnLauncher.Text = "Launcher";
-            this.btnLauncher.UseVisualStyleBackColor = true;
-            this.btnLauncher.Click += new System.EventHandler(this.btnLauncher_Click);
-            // 
-            // btnHistogram
-            // 
-            this.btnHistogram.Location = new System.Drawing.Point(574, 6);
-            this.btnHistogram.Name = "btnHistogram";
-            this.btnHistogram.Size = new System.Drawing.Size(85, 24);
-            this.btnHistogram.TabIndex = 193;
-            this.btnHistogram.Text = "Histogram";
-            this.btnHistogram.UseVisualStyleBackColor = true;
-            this.btnHistogram.Click += new System.EventHandler(this.btnHistogram_Click);
-            // 
-            // btnCsutilSelectSettings
-            // 
-            this.btnCsutilSelectSettings.Location = new System.Drawing.Point(665, 6);
-            this.btnCsutilSelectSettings.Name = "btnCsutilSelectSettings";
-            this.btnCsutilSelectSettings.Size = new System.Drawing.Size(89, 56);
-            this.btnCsutilSelectSettings.TabIndex = 167;
-            this.btnCsutilSelectSettings.Text = "Checksum Research";
-            this.btnCsutilSelectSettings.UseVisualStyleBackColor = true;
-            this.btnCsutilSelectSettings.Click += new System.EventHandler(this.btnCsutilSelectSettings_Click);
-            // 
-            // btnByteSwap
-            // 
-            this.btnByteSwap.Location = new System.Drawing.Point(349, 6);
-            this.btnByteSwap.Name = "btnByteSwap";
-            this.btnByteSwap.Size = new System.Drawing.Size(107, 25);
-            this.btnByteSwap.TabIndex = 192;
-            this.btnByteSwap.Text = "Byteswap";
-            this.btnByteSwap.UseVisualStyleBackColor = true;
-            this.btnByteSwap.Click += new System.EventHandler(this.btnByteSwap_Click);
-            // 
-            // btnStartFlashApp
-            // 
-            this.btnStartFlashApp.Location = new System.Drawing.Point(462, 6);
-            this.btnStartFlashApp.Name = "btnStartFlashApp";
-            this.btnStartFlashApp.Size = new System.Drawing.Size(106, 24);
-            this.btnStartFlashApp.TabIndex = 191;
-            this.btnStartFlashApp.Text = "Flasher";
-            this.btnStartFlashApp.UseVisualStyleBackColor = true;
-            this.btnStartFlashApp.Click += new System.EventHandler(this.btnStartFlashApp_Click);
-            // 
-            // btnLogger
-            // 
-            this.btnLogger.Location = new System.Drawing.Point(574, 37);
-            this.btnLogger.Name = "btnLogger";
-            this.btnLogger.Size = new System.Drawing.Size(85, 24);
-            this.btnLogger.TabIndex = 190;
-            this.btnLogger.Text = "Logger";
-            this.btnLogger.UseVisualStyleBackColor = true;
-            this.btnLogger.Click += new System.EventHandler(this.btnLogger_Click);
-            // 
-            // btnTuner
-            // 
-            this.btnTuner.Location = new System.Drawing.Point(462, 37);
-            this.btnTuner.Name = "btnTuner";
-            this.btnTuner.Size = new System.Drawing.Size(106, 25);
-            this.btnTuner.TabIndex = 189;
-            this.btnTuner.Text = "Tuner";
-            this.btnTuner.UseVisualStyleBackColor = true;
-            this.btnTuner.Click += new System.EventHandler(this.btnTuner_Click);
-            // 
-            // btnFixFilesChecksum
-            // 
-            this.btnFixFilesChecksum.Location = new System.Drawing.Point(181, 37);
-            this.btnFixFilesChecksum.Name = "btnFixFilesChecksum";
-            this.btnFixFilesChecksum.Size = new System.Drawing.Size(162, 25);
-            this.btnFixFilesChecksum.TabIndex = 186;
-            this.btnFixFilesChecksum.Text = "Fix checksum of files...";
-            this.btnFixFilesChecksum.UseVisualStyleBackColor = true;
-            this.btnFixFilesChecksum.Click += new System.EventHandler(this.btnFixFilesChecksum_Click);
+            this.groupSwap.Controls.Add(this.btnSwapSegments);
+            this.groupSwap.Controls.Add(this.btnByteSwap);
+            this.groupSwap.Location = new System.Drawing.Point(333, 6);
+            this.groupSwap.Name = "groupSwap";
+            this.groupSwap.Size = new System.Drawing.Size(127, 97);
+            this.groupSwap.TabIndex = 195;
+            this.groupSwap.TabStop = false;
+            this.groupSwap.Text = "Swap";
             // 
             // btnSwapSegments
             // 
-            this.btnSwapSegments.Location = new System.Drawing.Point(236, 6);
+            this.btnSwapSegments.Location = new System.Drawing.Point(6, 19);
             this.btnSwapSegments.Name = "btnSwapSegments";
             this.btnSwapSegments.Size = new System.Drawing.Size(107, 25);
             this.btnSwapSegments.TabIndex = 183;
@@ -1762,19 +1901,30 @@
             this.btnSwapSegments.UseVisualStyleBackColor = true;
             this.btnSwapSegments.Click += new System.EventHandler(this.btnSwapSegments_Click);
             // 
-            // btnBinLoadPatch
+            // btnByteSwap
             // 
-            this.btnBinLoadPatch.Location = new System.Drawing.Point(9, 6);
-            this.btnBinLoadPatch.Name = "btnBinLoadPatch";
-            this.btnBinLoadPatch.Size = new System.Drawing.Size(107, 25);
-            this.btnBinLoadPatch.TabIndex = 181;
-            this.btnBinLoadPatch.Text = "Load patch";
-            this.btnBinLoadPatch.UseVisualStyleBackColor = true;
-            this.btnBinLoadPatch.Click += new System.EventHandler(this.btnBinLoadPatch_Click);
+            this.btnByteSwap.Location = new System.Drawing.Point(6, 50);
+            this.btnByteSwap.Name = "btnByteSwap";
+            this.btnByteSwap.Size = new System.Drawing.Size(107, 25);
+            this.btnByteSwap.TabIndex = 192;
+            this.btnByteSwap.Text = "Byteswap";
+            this.btnByteSwap.UseVisualStyleBackColor = true;
+            this.btnByteSwap.Click += new System.EventHandler(this.btnByteSwap_Click);
+            // 
+            // groupChecksum
+            // 
+            this.groupChecksum.Controls.Add(this.btnCheckSums);
+            this.groupChecksum.Controls.Add(this.btnFixFilesChecksum);
+            this.groupChecksum.Location = new System.Drawing.Point(140, 6);
+            this.groupChecksum.Name = "groupChecksum";
+            this.groupChecksum.Size = new System.Drawing.Size(183, 96);
+            this.groupChecksum.TabIndex = 194;
+            this.groupChecksum.TabStop = false;
+            this.groupChecksum.Text = "Checksum";
             // 
             // btnCheckSums
             // 
-            this.btnCheckSums.Location = new System.Drawing.Point(10, 37);
+            this.btnCheckSums.Location = new System.Drawing.Point(12, 19);
             this.btnCheckSums.Name = "btnCheckSums";
             this.btnCheckSums.Size = new System.Drawing.Size(165, 25);
             this.btnCheckSums.TabIndex = 184;
@@ -1782,9 +1932,40 @@
             this.btnCheckSums.UseVisualStyleBackColor = true;
             this.btnCheckSums.Click += new System.EventHandler(this.btnCheckSums_Click);
             // 
+            // btnFixFilesChecksum
+            // 
+            this.btnFixFilesChecksum.Location = new System.Drawing.Point(12, 50);
+            this.btnFixFilesChecksum.Name = "btnFixFilesChecksum";
+            this.btnFixFilesChecksum.Size = new System.Drawing.Size(162, 25);
+            this.btnFixFilesChecksum.TabIndex = 186;
+            this.btnFixFilesChecksum.Text = "Fix checksum of files...";
+            this.btnFixFilesChecksum.UseVisualStyleBackColor = true;
+            this.btnFixFilesChecksum.Click += new System.EventHandler(this.btnFixFilesChecksum_Click);
+            // 
+            // groupPatch
+            // 
+            this.groupPatch.Controls.Add(this.btnBinLoadPatch);
+            this.groupPatch.Controls.Add(this.btnApplypatch);
+            this.groupPatch.Location = new System.Drawing.Point(11, 6);
+            this.groupPatch.Name = "groupPatch";
+            this.groupPatch.Size = new System.Drawing.Size(124, 97);
+            this.groupPatch.TabIndex = 193;
+            this.groupPatch.TabStop = false;
+            this.groupPatch.Text = "Patch";
+            // 
+            // btnBinLoadPatch
+            // 
+            this.btnBinLoadPatch.Location = new System.Drawing.Point(6, 19);
+            this.btnBinLoadPatch.Name = "btnBinLoadPatch";
+            this.btnBinLoadPatch.Size = new System.Drawing.Size(107, 25);
+            this.btnBinLoadPatch.TabIndex = 181;
+            this.btnBinLoadPatch.Text = "Load patch";
+            this.btnBinLoadPatch.UseVisualStyleBackColor = true;
+            this.btnBinLoadPatch.Click += new System.EventHandler(this.btnBinLoadPatch_Click);
+            // 
             // btnApplypatch
             // 
-            this.btnApplypatch.Location = new System.Drawing.Point(123, 6);
+            this.btnApplypatch.Location = new System.Drawing.Point(6, 50);
             this.btnApplypatch.Name = "btnApplypatch";
             this.btnApplypatch.Size = new System.Drawing.Size(107, 25);
             this.btnApplypatch.TabIndex = 182;
@@ -1809,7 +1990,7 @@
             this.tabFileinfo.Controls.Add(this.chkSize);
             this.tabFileinfo.Location = new System.Drawing.Point(4, 22);
             this.tabFileinfo.Name = "tabFileinfo";
-            this.tabFileinfo.Size = new System.Drawing.Size(873, 189);
+            this.tabFileinfo.Size = new System.Drawing.Size(873, 201);
             this.tabFileinfo.TabIndex = 2;
             this.tabFileinfo.Text = "File info";
             this.tabFileinfo.UseVisualStyleBackColor = true;
@@ -1991,7 +2172,9 @@
             this.tabCreate.Controls.Add(this.chkForceCompare);
             this.tabCreate.Controls.Add(this.label13);
             this.tabCreate.Controls.Add(this.numCrossVariation);
+            this.tabCreate.Controls.Add(this.txtBaseFile);
             this.tabCreate.Controls.Add(this.btnCrossTableSearch);
+            this.tabCreate.Controls.Add(this.btnOrgFile);
             this.tabCreate.Controls.Add(this.checkAppendPatch);
             this.tabCreate.Controls.Add(this.txtOS);
             this.tabCreate.Controls.Add(this.label7);
@@ -2004,7 +2187,7 @@
             this.tabCreate.Location = new System.Drawing.Point(4, 22);
             this.tabCreate.Name = "tabCreate";
             this.tabCreate.Padding = new System.Windows.Forms.Padding(3);
-            this.tabCreate.Size = new System.Drawing.Size(873, 189);
+            this.tabCreate.Size = new System.Drawing.Size(873, 201);
             this.tabCreate.TabIndex = 0;
             this.tabCreate.Text = "Create Patch";
             this.tabCreate.UseVisualStyleBackColor = true;
@@ -2012,7 +2195,7 @@
             // chkForceCompare
             // 
             this.chkForceCompare.AutoSize = true;
-            this.chkForceCompare.Location = new System.Drawing.Point(414, 35);
+            this.chkForceCompare.Location = new System.Drawing.Point(414, 63);
             this.chkForceCompare.Name = "chkForceCompare";
             this.chkForceCompare.Size = new System.Drawing.Size(110, 17);
             this.chkForceCompare.TabIndex = 121;
@@ -2023,7 +2206,7 @@
             // numCrossVariation
             // 
             this.numCrossVariation.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.numCrossVariation.Location = new System.Drawing.Point(811, 32);
+            this.numCrossVariation.Location = new System.Drawing.Point(830, 59);
             this.numCrossVariation.Name = "numCrossVariation";
             this.numCrossVariation.Size = new System.Drawing.Size(36, 20);
             this.numCrossVariation.TabIndex = 119;
@@ -2037,7 +2220,7 @@
             // checkAppendPatch
             // 
             this.checkAppendPatch.AutoSize = true;
-            this.checkAppendPatch.Location = new System.Drawing.Point(537, 35);
+            this.checkAppendPatch.Location = new System.Drawing.Point(537, 63);
             this.checkAppendPatch.Name = "checkAppendPatch";
             this.checkAppendPatch.Size = new System.Drawing.Size(63, 17);
             this.checkAppendPatch.TabIndex = 117;
@@ -2046,7 +2229,7 @@
             // 
             // txtOS
             // 
-            this.txtOS.Location = new System.Drawing.Point(129, 32);
+            this.txtOS.Location = new System.Drawing.Point(129, 60);
             this.txtOS.Name = "txtOS";
             this.txtOS.Size = new System.Drawing.Size(106, 20);
             this.txtOS.TabIndex = 113;
@@ -2054,7 +2237,7 @@
             // label7
             // 
             this.label7.AutoSize = true;
-            this.label7.Location = new System.Drawing.Point(91, 36);
+            this.label7.Location = new System.Drawing.Point(91, 64);
             this.label7.Name = "label7";
             this.label7.Size = new System.Drawing.Size(25, 13);
             this.label7.TabIndex = 12;
@@ -2071,7 +2254,7 @@
             this.tabExtract.Controls.Add(this.txtExtractRange);
             this.tabExtract.Location = new System.Drawing.Point(4, 22);
             this.tabExtract.Name = "tabExtract";
-            this.tabExtract.Size = new System.Drawing.Size(873, 189);
+            this.tabExtract.Size = new System.Drawing.Size(873, 201);
             this.tabExtract.TabIndex = 3;
             this.tabExtract.Text = "Extract table";
             this.tabExtract.UseVisualStyleBackColor = true;
@@ -2146,7 +2329,7 @@
             this.tabExtractSegments.Controls.Add(this.btnExtractSegments);
             this.tabExtractSegments.Location = new System.Drawing.Point(4, 22);
             this.tabExtractSegments.Name = "tabExtractSegments";
-            this.tabExtractSegments.Size = new System.Drawing.Size(873, 189);
+            this.tabExtractSegments.Size = new System.Drawing.Size(873, 201);
             this.tabExtractSegments.TabIndex = 4;
             this.tabExtractSegments.Text = "Extract segments";
             this.tabExtractSegments.UseVisualStyleBackColor = true;
@@ -2272,7 +2455,7 @@
             this.tabFakeCvn.Controls.Add(this.label3);
             this.tabFakeCvn.Location = new System.Drawing.Point(4, 22);
             this.tabFakeCvn.Name = "tabFakeCvn";
-            this.tabFakeCvn.Size = new System.Drawing.Size(873, 189);
+            this.tabFakeCvn.Size = new System.Drawing.Size(873, 201);
             this.tabFakeCvn.TabIndex = 6;
             this.tabFakeCvn.Text = "CVN Research";
             this.tabFakeCvn.UseVisualStyleBackColor = true;
@@ -2517,7 +2700,7 @@
             this.tabEditExtra.Controls.Add(this.comboExtrainfoSegment);
             this.tabEditExtra.Location = new System.Drawing.Point(4, 22);
             this.tabEditExtra.Name = "tabEditExtra";
-            this.tabEditExtra.Size = new System.Drawing.Size(873, 189);
+            this.tabEditExtra.Size = new System.Drawing.Size(873, 201);
             this.tabEditExtra.TabIndex = 7;
             this.tabEditExtra.Text = "Edit Extrainfo";
             this.tabEditExtra.UseVisualStyleBackColor = true;
@@ -2600,7 +2783,7 @@
             this.tabSorter.Controls.Add(this.groupBox8);
             this.tabSorter.Location = new System.Drawing.Point(4, 22);
             this.tabSorter.Name = "tabSorter";
-            this.tabSorter.Size = new System.Drawing.Size(873, 189);
+            this.tabSorter.Size = new System.Drawing.Size(873, 201);
             this.tabSorter.TabIndex = 8;
             this.tabSorter.Text = "Sort files";
             this.tabSorter.UseVisualStyleBackColor = true;
@@ -2673,11 +2856,35 @@
             // 
             this.dataGridViewRenParts.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left)));
+            dataGridViewCellStyle25.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle25.BackColor = System.Drawing.SystemColors.Control;
+            dataGridViewCellStyle25.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle25.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle25.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle25.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle25.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dataGridViewRenParts.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle25;
             this.dataGridViewRenParts.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dataGridViewCellStyle26.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle26.BackColor = System.Drawing.SystemColors.Window;
+            dataGridViewCellStyle26.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle26.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle26.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle26.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle26.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dataGridViewRenParts.DefaultCellStyle = dataGridViewCellStyle26;
             this.dataGridViewRenParts.Location = new System.Drawing.Point(363, 23);
             this.dataGridViewRenParts.Name = "dataGridViewRenParts";
+            dataGridViewCellStyle27.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle27.BackColor = System.Drawing.SystemColors.Control;
+            dataGridViewCellStyle27.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle27.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle27.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle27.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle27.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dataGridViewRenParts.RowHeadersDefaultCellStyle = dataGridViewCellStyle27;
             this.dataGridViewRenParts.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dataGridViewRenParts.Size = new System.Drawing.Size(204, 163);
+            this.dataGridViewRenParts.Size = new System.Drawing.Size(204, 175);
             this.dataGridViewRenParts.TabIndex = 4;
             // 
             // groupBox9
@@ -2818,7 +3025,8 @@
             this.menuStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.toolStripMenuItem3,
             this.toolStripMenuItem1,
-            this.toolStripMenuItem2});
+            this.toolStripMenuItem2,
+            this.toolsToolStripMenuItem});
             this.menuStrip1.Location = new System.Drawing.Point(0, 0);
             this.menuStrip1.Name = "menuStrip1";
             this.menuStrip1.Size = new System.Drawing.Size(881, 24);
@@ -2831,11 +3039,7 @@
             this.toolStripMenuItem3.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.openToolStripMenuItem,
             this.saveToolStripMenuItem,
-            this.saveAsToolStripMenuItem,
-            this.modeToolStripMenuItem,
-            this.createProgramShortcutsToolStripMenuItem,
-            this.toolStripSeparator1,
-            this.createDebugLogToolStripMenuItem});
+            this.saveAsToolStripMenuItem});
             this.toolStripMenuItem3.Name = "toolStripMenuItem3";
             this.toolStripMenuItem3.Size = new System.Drawing.Size(37, 20);
             this.toolStripMenuItem3.Text = "&File";
@@ -2843,23 +3047,62 @@
             // openToolStripMenuItem
             // 
             this.openToolStripMenuItem.Name = "openToolStripMenuItem";
-            this.openToolStripMenuItem.Size = new System.Drawing.Size(209, 22);
-            this.openToolStripMenuItem.Text = "&Open";
+            this.openToolStripMenuItem.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.O)));
+            this.openToolStripMenuItem.Size = new System.Drawing.Size(217, 22);
+            this.openToolStripMenuItem.Text = "&Open BIN...";
             this.openToolStripMenuItem.Click += new System.EventHandler(this.openToolStripMenuItem_Click);
             // 
             // saveToolStripMenuItem
             // 
             this.saveToolStripMenuItem.Name = "saveToolStripMenuItem";
-            this.saveToolStripMenuItem.Size = new System.Drawing.Size(209, 22);
-            this.saveToolStripMenuItem.Text = "&Save bin";
+            this.saveToolStripMenuItem.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.S)));
+            this.saveToolStripMenuItem.Size = new System.Drawing.Size(217, 22);
+            this.saveToolStripMenuItem.Text = "&Save BIN";
             this.saveToolStripMenuItem.Click += new System.EventHandler(this.saveToolStripMenuItem_Click_1);
             // 
             // saveAsToolStripMenuItem
             // 
             this.saveAsToolStripMenuItem.Name = "saveAsToolStripMenuItem";
-            this.saveAsToolStripMenuItem.Size = new System.Drawing.Size(209, 22);
-            this.saveAsToolStripMenuItem.Text = "Save bin &as...";
+            this.saveAsToolStripMenuItem.ShortcutKeys = ((System.Windows.Forms.Keys)(((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Shift) 
+            | System.Windows.Forms.Keys.S)));
+            this.saveAsToolStripMenuItem.Size = new System.Drawing.Size(217, 22);
+            this.saveAsToolStripMenuItem.Text = "Save BIN &As...";
             this.saveAsToolStripMenuItem.Click += new System.EventHandler(this.saveAsToolStripMenuItem_Click);
+            // 
+            // toolStripMenuItem1
+            // 
+            this.toolStripMenuItem1.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.modeToolStripMenuItem,
+            this.createProgramShortcutsToolStripMenuItem,
+            this.toolStripSeparatorSettingsMode,
+            this.setupSegmentsToolStripMenuItem,
+            this.tableSeekToolStripMenuItem,
+            this.segmentSeekToolStripMenuItem,
+            this.oBD2CodesToolStripMenuItem,
+            this.editPlatformConfigToolStripMenuItem,
+            this.loadConfigToolStripMenuItem,
+            this.loadPlatformConfigToolStripMenuItem1,
+            this.toolStripSeparator2,
+            this.autodetectToolStripMenuItem,
+            this.cANModulesToolStripMenuItem,
+            this.cVNDatabaseToolStripMenuItem,
+            this.deviceNamesToolStripMenuItem,
+            this.disableTunerAutloadConfigToolStripMenuItem,
+            this.fileTypesToolStripMenuItem,
+            this.functionNamesToolStripMenuItem,
+            this.dTCSearchToolStripMenuItem,
+            this.pIDSearchToolStripMenuItem,
+            this.pIDDescriptionsToolStripMenuItem,
+            this.realtimeControlCommandsToolStripMenuItem,
+            this.rememberWindowSizeToolStripMenuItem,
+            this.editTableSearchToolStripMenuItem,
+            this.xDFChecksumPluginsToolStripMenuItem,
+            this.toolStripSeparator3,
+            this.allSettingsToolStripMenuItem,
+            this.moreSettingsToolStripMenuItem});
+            this.toolStripMenuItem1.Name = "toolStripMenuItem1";
+            this.toolStripMenuItem1.Size = new System.Drawing.Size(61, 20);
+            this.toolStripMenuItem1.Text = "&Settings";
             // 
             // modeToolStripMenuItem
             // 
@@ -2868,7 +3111,7 @@
             this.basicToolStripMenuItem,
             this.advancedToolStripMenuItem});
             this.modeToolStripMenuItem.Name = "modeToolStripMenuItem";
-            this.modeToolStripMenuItem.Size = new System.Drawing.Size(209, 22);
+            this.modeToolStripMenuItem.Size = new System.Drawing.Size(230, 22);
             this.modeToolStripMenuItem.Text = "Mode";
             // 
             // touristToolStripMenuItem
@@ -2895,58 +3138,14 @@
             // createProgramShortcutsToolStripMenuItem
             // 
             this.createProgramShortcutsToolStripMenuItem.Name = "createProgramShortcutsToolStripMenuItem";
-            this.createProgramShortcutsToolStripMenuItem.Size = new System.Drawing.Size(209, 22);
+            this.createProgramShortcutsToolStripMenuItem.Size = new System.Drawing.Size(230, 22);
             this.createProgramShortcutsToolStripMenuItem.Text = "Create program shortcuts";
             this.createProgramShortcutsToolStripMenuItem.Click += new System.EventHandler(this.createProgramShortcutsToolStripMenuItem_Click);
             // 
-            // toolStripSeparator1
+            // toolStripSeparatorSettingsMode
             // 
-            this.toolStripSeparator1.Name = "toolStripSeparator1";
-            this.toolStripSeparator1.Size = new System.Drawing.Size(206, 6);
-            // 
-            // createDebugLogToolStripMenuItem
-            // 
-            this.createDebugLogToolStripMenuItem.Name = "createDebugLogToolStripMenuItem";
-            this.createDebugLogToolStripMenuItem.Size = new System.Drawing.Size(209, 22);
-            this.createDebugLogToolStripMenuItem.Text = "Create debug log";
-            this.createDebugLogToolStripMenuItem.Click += new System.EventHandler(this.createDebugLogToolStripMenuItem_Click);
-            // 
-            // toolStripMenuItem1
-            // 
-            this.toolStripMenuItem1.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.loadConfigToolStripMenuItem,
-            this.setupSegmentsToolStripMenuItem,
-            this.loadPlatformConfigToolStripMenuItem1,
-            this.editPlatformConfigToolStripMenuItem,
-            this.autodetectToolStripMenuItem,
-            this.editTableSearchToolStripMenuItem,
-            this.fileTypesToolStripMenuItem,
-            this.dTCSearchToolStripMenuItem,
-            this.pIDSearchToolStripMenuItem,
-            this.pIDDescriptionsToolStripMenuItem,
-            this.realtimeControlCommandsToolStripMenuItem,
-            this.segmentSeekToolStripMenuItem,
-            this.tableSeekToolStripMenuItem,
-            this.oBD2CodesToolStripMenuItem,
-            this.deviceNamesToolStripMenuItem,
-            this.functionNamesToolStripMenuItem,
-            this.cANModulesToolStripMenuItem,
-            this.cVNDatabaseToolStripMenuItem,
-            this.xDFChecksumPluginsToolStripMenuItem,
-            this.rememberWindowSizeToolStripMenuItem,
-            this.disableTunerAutloadConfigToolStripMenuItem,
-            this.moreSettingsToolStripMenuItem,
-            this.allSettingsToolStripMenuItem});
-            this.toolStripMenuItem1.Name = "toolStripMenuItem1";
-            this.toolStripMenuItem1.Size = new System.Drawing.Size(61, 20);
-            this.toolStripMenuItem1.Text = "&Settings";
-            // 
-            // loadConfigToolStripMenuItem
-            // 
-            this.loadConfigToolStripMenuItem.Name = "loadConfigToolStripMenuItem";
-            this.loadConfigToolStripMenuItem.Size = new System.Drawing.Size(230, 22);
-            this.loadConfigToolStripMenuItem.Text = "Load config (XML)";
-            this.loadConfigToolStripMenuItem.Click += new System.EventHandler(this.loadConfigToolStripMenuItem_Click);
+            this.toolStripSeparatorSettingsMode.Name = "toolStripSeparatorSettingsMode";
+            this.toolStripSeparatorSettingsMode.Size = new System.Drawing.Size(227, 6);
             // 
             // setupSegmentsToolStripMenuItem
             // 
@@ -2955,12 +3154,26 @@
             this.setupSegmentsToolStripMenuItem.Text = "Edit segment config (XML)";
             this.setupSegmentsToolStripMenuItem.Click += new System.EventHandler(this.setupSegmentsToolStripMenuItem_Click);
             // 
-            // loadPlatformConfigToolStripMenuItem1
+            // tableSeekToolStripMenuItem
             // 
-            this.loadPlatformConfigToolStripMenuItem1.Name = "loadPlatformConfigToolStripMenuItem1";
-            this.loadPlatformConfigToolStripMenuItem1.Size = new System.Drawing.Size(230, 22);
-            this.loadPlatformConfigToolStripMenuItem1.Text = "Load platform config";
-            this.loadPlatformConfigToolStripMenuItem1.Click += new System.EventHandler(this.loadPlatformConfigToolStripMenuItem_Click);
+            this.tableSeekToolStripMenuItem.Name = "tableSeekToolStripMenuItem";
+            this.tableSeekToolStripMenuItem.Size = new System.Drawing.Size(230, 22);
+            this.tableSeekToolStripMenuItem.Text = "Edit TableSeek";
+            this.tableSeekToolStripMenuItem.Click += new System.EventHandler(this.tableSeekToolStripMenuItem_Click);
+            // 
+            // segmentSeekToolStripMenuItem
+            // 
+            this.segmentSeekToolStripMenuItem.Name = "segmentSeekToolStripMenuItem";
+            this.segmentSeekToolStripMenuItem.Size = new System.Drawing.Size(230, 22);
+            this.segmentSeekToolStripMenuItem.Text = "Edit SegmentSeek";
+            this.segmentSeekToolStripMenuItem.Click += new System.EventHandler(this.segmentSeekToolStripMenuItem_Click);
+            // 
+            // oBD2CodesToolStripMenuItem
+            // 
+            this.oBD2CodesToolStripMenuItem.Name = "oBD2CodesToolStripMenuItem";
+            this.oBD2CodesToolStripMenuItem.Size = new System.Drawing.Size(230, 22);
+            this.oBD2CodesToolStripMenuItem.Text = "Edit OBD2 codes";
+            this.oBD2CodesToolStripMenuItem.Click += new System.EventHandler(this.oBD2CodesToolStripMenuItem_Click);
             // 
             // editPlatformConfigToolStripMenuItem
             // 
@@ -2969,6 +3182,25 @@
             this.editPlatformConfigToolStripMenuItem.Text = "Edit platform config";
             this.editPlatformConfigToolStripMenuItem.Click += new System.EventHandler(this.editPlatformConfigToolStripMenuItem_Click);
             // 
+            // loadConfigToolStripMenuItem
+            // 
+            this.loadConfigToolStripMenuItem.Name = "loadConfigToolStripMenuItem";
+            this.loadConfigToolStripMenuItem.Size = new System.Drawing.Size(230, 22);
+            this.loadConfigToolStripMenuItem.Text = "Load segment config (XML)";
+            this.loadConfigToolStripMenuItem.Click += new System.EventHandler(this.loadConfigToolStripMenuItem_Click);
+            // 
+            // loadPlatformConfigToolStripMenuItem1
+            // 
+            this.loadPlatformConfigToolStripMenuItem1.Name = "loadPlatformConfigToolStripMenuItem1";
+            this.loadPlatformConfigToolStripMenuItem1.Size = new System.Drawing.Size(230, 22);
+            this.loadPlatformConfigToolStripMenuItem1.Text = "Load platform config";
+            this.loadPlatformConfigToolStripMenuItem1.Click += new System.EventHandler(this.loadPlatformConfigToolStripMenuItem_Click);
+            // 
+            // toolStripSeparator2
+            // 
+            this.toolStripSeparator2.Name = "toolStripSeparator2";
+            this.toolStripSeparator2.Size = new System.Drawing.Size(227, 6);
+            // 
             // autodetectToolStripMenuItem
             // 
             this.autodetectToolStripMenuItem.Name = "autodetectToolStripMenuItem";
@@ -2976,12 +3208,33 @@
             this.autodetectToolStripMenuItem.Text = "Autodetect";
             this.autodetectToolStripMenuItem.Click += new System.EventHandler(this.autodetectToolStripMenuItem_Click);
             // 
-            // editTableSearchToolStripMenuItem
+            // cANModulesToolStripMenuItem
             // 
-            this.editTableSearchToolStripMenuItem.Name = "editTableSearchToolStripMenuItem";
-            this.editTableSearchToolStripMenuItem.Size = new System.Drawing.Size(230, 22);
-            this.editTableSearchToolStripMenuItem.Text = "Table Search ";
-            this.editTableSearchToolStripMenuItem.Click += new System.EventHandler(this.editTableSearchToolStripMenuItem_Click);
+            this.cANModulesToolStripMenuItem.Name = "cANModulesToolStripMenuItem";
+            this.cANModulesToolStripMenuItem.Size = new System.Drawing.Size(230, 22);
+            this.cANModulesToolStripMenuItem.Text = "CAN modules";
+            this.cANModulesToolStripMenuItem.Click += new System.EventHandler(this.cANModulesToolStripMenuItem_Click);
+            // 
+            // cVNDatabaseToolStripMenuItem
+            // 
+            this.cVNDatabaseToolStripMenuItem.Name = "cVNDatabaseToolStripMenuItem";
+            this.cVNDatabaseToolStripMenuItem.Size = new System.Drawing.Size(230, 22);
+            this.cVNDatabaseToolStripMenuItem.Text = "CVN database";
+            this.cVNDatabaseToolStripMenuItem.Click += new System.EventHandler(this.cVNDatabaseToolStripMenuItem_Click);
+            // 
+            // deviceNamesToolStripMenuItem
+            // 
+            this.deviceNamesToolStripMenuItem.Name = "deviceNamesToolStripMenuItem";
+            this.deviceNamesToolStripMenuItem.Size = new System.Drawing.Size(230, 22);
+            this.deviceNamesToolStripMenuItem.Text = "Device Names";
+            this.deviceNamesToolStripMenuItem.Click += new System.EventHandler(this.deviceNamesToolStripMenuItem_Click);
+            // 
+            // disableTunerAutloadConfigToolStripMenuItem
+            // 
+            this.disableTunerAutloadConfigToolStripMenuItem.Name = "disableTunerAutloadConfigToolStripMenuItem";
+            this.disableTunerAutloadConfigToolStripMenuItem.Size = new System.Drawing.Size(230, 22);
+            this.disableTunerAutloadConfigToolStripMenuItem.Text = "Disable tuner autoload config";
+            this.disableTunerAutloadConfigToolStripMenuItem.Click += new System.EventHandler(this.disableTunerAutoloadConfigToolStripMenuItem_Click);
             // 
             // fileTypesToolStripMenuItem
             // 
@@ -2989,6 +3242,13 @@
             this.fileTypesToolStripMenuItem.Size = new System.Drawing.Size(230, 22);
             this.fileTypesToolStripMenuItem.Text = "File Types";
             this.fileTypesToolStripMenuItem.Click += new System.EventHandler(this.fileTypesToolStripMenuItem_Click);
+            // 
+            // functionNamesToolStripMenuItem
+            // 
+            this.functionNamesToolStripMenuItem.Name = "functionNamesToolStripMenuItem";
+            this.functionNamesToolStripMenuItem.Size = new System.Drawing.Size(230, 22);
+            this.functionNamesToolStripMenuItem.Text = "Function Names";
+            this.functionNamesToolStripMenuItem.Click += new System.EventHandler(this.functionNamesToolStripMenuItem_Click);
             // 
             // dTCSearchToolStripMenuItem
             // 
@@ -3018,54 +3278,19 @@
             this.realtimeControlCommandsToolStripMenuItem.Text = "Realtime Control Commands";
             this.realtimeControlCommandsToolStripMenuItem.Click += new System.EventHandler(this.realtimeControlCommandsToolStripMenuItem_Click);
             // 
-            // segmentSeekToolStripMenuItem
+            // rememberWindowSizeToolStripMenuItem
             // 
-            this.segmentSeekToolStripMenuItem.Name = "segmentSeekToolStripMenuItem";
-            this.segmentSeekToolStripMenuItem.Size = new System.Drawing.Size(230, 22);
-            this.segmentSeekToolStripMenuItem.Text = "SegmentSeek";
-            this.segmentSeekToolStripMenuItem.Click += new System.EventHandler(this.segmentSeekToolStripMenuItem_Click);
+            this.rememberWindowSizeToolStripMenuItem.Name = "rememberWindowSizeToolStripMenuItem";
+            this.rememberWindowSizeToolStripMenuItem.Size = new System.Drawing.Size(230, 22);
+            this.rememberWindowSizeToolStripMenuItem.Text = "Remember window size";
+            this.rememberWindowSizeToolStripMenuItem.Click += new System.EventHandler(this.rememberWindowSizeToolStripMenuItem_Click);
             // 
-            // tableSeekToolStripMenuItem
+            // editTableSearchToolStripMenuItem
             // 
-            this.tableSeekToolStripMenuItem.Name = "tableSeekToolStripMenuItem";
-            this.tableSeekToolStripMenuItem.Size = new System.Drawing.Size(230, 22);
-            this.tableSeekToolStripMenuItem.Text = "TableSeek";
-            this.tableSeekToolStripMenuItem.Click += new System.EventHandler(this.tableSeekToolStripMenuItem_Click);
-            // 
-            // oBD2CodesToolStripMenuItem
-            // 
-            this.oBD2CodesToolStripMenuItem.Name = "oBD2CodesToolStripMenuItem";
-            this.oBD2CodesToolStripMenuItem.Size = new System.Drawing.Size(230, 22);
-            this.oBD2CodesToolStripMenuItem.Text = "OBD2 Codes";
-            this.oBD2CodesToolStripMenuItem.Click += new System.EventHandler(this.oBD2CodesToolStripMenuItem_Click);
-            // 
-            // deviceNamesToolStripMenuItem
-            // 
-            this.deviceNamesToolStripMenuItem.Name = "deviceNamesToolStripMenuItem";
-            this.deviceNamesToolStripMenuItem.Size = new System.Drawing.Size(230, 22);
-            this.deviceNamesToolStripMenuItem.Text = "Device Names";
-            this.deviceNamesToolStripMenuItem.Click += new System.EventHandler(this.deviceNamesToolStripMenuItem_Click);
-            // 
-            // functionNamesToolStripMenuItem
-            // 
-            this.functionNamesToolStripMenuItem.Name = "functionNamesToolStripMenuItem";
-            this.functionNamesToolStripMenuItem.Size = new System.Drawing.Size(230, 22);
-            this.functionNamesToolStripMenuItem.Text = "Function Names";
-            this.functionNamesToolStripMenuItem.Click += new System.EventHandler(this.functionNamesToolStripMenuItem_Click);
-            // 
-            // cANModulesToolStripMenuItem
-            // 
-            this.cANModulesToolStripMenuItem.Name = "cANModulesToolStripMenuItem";
-            this.cANModulesToolStripMenuItem.Size = new System.Drawing.Size(230, 22);
-            this.cANModulesToolStripMenuItem.Text = "CAN modules";
-            this.cANModulesToolStripMenuItem.Click += new System.EventHandler(this.cANModulesToolStripMenuItem_Click);
-            // 
-            // cVNDatabaseToolStripMenuItem
-            // 
-            this.cVNDatabaseToolStripMenuItem.Name = "cVNDatabaseToolStripMenuItem";
-            this.cVNDatabaseToolStripMenuItem.Size = new System.Drawing.Size(230, 22);
-            this.cVNDatabaseToolStripMenuItem.Text = "CVN database";
-            this.cVNDatabaseToolStripMenuItem.Click += new System.EventHandler(this.cVNDatabaseToolStripMenuItem_Click);
+            this.editTableSearchToolStripMenuItem.Name = "editTableSearchToolStripMenuItem";
+            this.editTableSearchToolStripMenuItem.Size = new System.Drawing.Size(230, 22);
+            this.editTableSearchToolStripMenuItem.Text = "Table Search ";
+            this.editTableSearchToolStripMenuItem.Click += new System.EventHandler(this.editTableSearchToolStripMenuItem_Click);
             // 
             // xDFChecksumPluginsToolStripMenuItem
             // 
@@ -3074,26 +3299,10 @@
             this.xDFChecksumPluginsToolStripMenuItem.Text = "XDF Checksum Plugins";
             this.xDFChecksumPluginsToolStripMenuItem.Click += new System.EventHandler(this.xDFChecksumPluginsToolStripMenuItem_Click);
             // 
-            // rememberWindowSizeToolStripMenuItem
+            // toolStripSeparator3
             // 
-            this.rememberWindowSizeToolStripMenuItem.Name = "rememberWindowSizeToolStripMenuItem";
-            this.rememberWindowSizeToolStripMenuItem.Size = new System.Drawing.Size(230, 22);
-            this.rememberWindowSizeToolStripMenuItem.Text = "Remember window size";
-            this.rememberWindowSizeToolStripMenuItem.Click += new System.EventHandler(this.rememberWindowSizeToolStripMenuItem_Click);
-            // 
-            // disableTunerAutloadConfigToolStripMenuItem
-            // 
-            this.disableTunerAutloadConfigToolStripMenuItem.Name = "disableTunerAutloadConfigToolStripMenuItem";
-            this.disableTunerAutloadConfigToolStripMenuItem.Size = new System.Drawing.Size(230, 22);
-            this.disableTunerAutloadConfigToolStripMenuItem.Text = "Disable tuner autoload config";
-            this.disableTunerAutloadConfigToolStripMenuItem.Click += new System.EventHandler(this.disableTunerAutoloadConfigToolStripMenuItem_Click);
-            // 
-            // moreSettingsToolStripMenuItem
-            // 
-            this.moreSettingsToolStripMenuItem.Name = "moreSettingsToolStripMenuItem";
-            this.moreSettingsToolStripMenuItem.Size = new System.Drawing.Size(230, 22);
-            this.moreSettingsToolStripMenuItem.Text = "More settings...";
-            this.moreSettingsToolStripMenuItem.Click += new System.EventHandler(this.moreSettingsToolStripMenuItem_Click);
+            this.toolStripSeparator3.Name = "toolStripSeparator3";
+            this.toolStripSeparator3.Size = new System.Drawing.Size(227, 6);
             // 
             // allSettingsToolStripMenuItem
             // 
@@ -3102,12 +3311,21 @@
             this.allSettingsToolStripMenuItem.Text = "All settings";
             this.allSettingsToolStripMenuItem.Click += new System.EventHandler(this.allSettingsToolStripMenuItem_Click);
             // 
+            // moreSettingsToolStripMenuItem
+            // 
+            this.moreSettingsToolStripMenuItem.Name = "moreSettingsToolStripMenuItem";
+            this.moreSettingsToolStripMenuItem.Size = new System.Drawing.Size(230, 22);
+            this.moreSettingsToolStripMenuItem.Text = "More settings...";
+            this.moreSettingsToolStripMenuItem.Click += new System.EventHandler(this.moreSettingsToolStripMenuItem_Click);
+            // 
             // toolStripMenuItem2
             // 
             this.toolStripMenuItem2.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.aboutToolStripMenuItem,
+            this.creditsToolStripMenuItem,
             this.homepageToolStripMenuItem,
-            this.creditsToolStripMenuItem});
+            this.toolStripSeparator1,
+            this.createDebugLogToolStripMenuItem});
             this.toolStripMenuItem2.Name = "toolStripMenuItem2";
             this.toolStripMenuItem2.Size = new System.Drawing.Size(44, 20);
             this.toolStripMenuItem2.Text = "&Help";
@@ -3115,30 +3333,97 @@
             // aboutToolStripMenuItem
             // 
             this.aboutToolStripMenuItem.Name = "aboutToolStripMenuItem";
-            this.aboutToolStripMenuItem.Size = new System.Drawing.Size(133, 22);
+            this.aboutToolStripMenuItem.Size = new System.Drawing.Size(165, 22);
             this.aboutToolStripMenuItem.Text = "&About";
             this.aboutToolStripMenuItem.Click += new System.EventHandler(this.aboutToolStripMenuItem_Click);
-            // 
-            // homepageToolStripMenuItem
-            // 
-            this.homepageToolStripMenuItem.Name = "homepageToolStripMenuItem";
-            this.homepageToolStripMenuItem.Size = new System.Drawing.Size(133, 22);
-            this.homepageToolStripMenuItem.Text = "&Homepage";
-            this.homepageToolStripMenuItem.Click += new System.EventHandler(this.homepageToolStripMenuItem_Click);
             // 
             // creditsToolStripMenuItem
             // 
             this.creditsToolStripMenuItem.Name = "creditsToolStripMenuItem";
-            this.creditsToolStripMenuItem.Size = new System.Drawing.Size(133, 22);
+            this.creditsToolStripMenuItem.Size = new System.Drawing.Size(165, 22);
             this.creditsToolStripMenuItem.Text = "Credits";
             this.creditsToolStripMenuItem.Click += new System.EventHandler(this.creditsToolStripMenuItem_Click);
+            // 
+            // homepageToolStripMenuItem
+            // 
+            this.homepageToolStripMenuItem.Name = "homepageToolStripMenuItem";
+            this.homepageToolStripMenuItem.Size = new System.Drawing.Size(165, 22);
+            this.homepageToolStripMenuItem.Text = "&Homepage";
+            this.homepageToolStripMenuItem.Click += new System.EventHandler(this.homepageToolStripMenuItem_Click);
+            // 
+            // toolStripSeparator1
+            // 
+            this.toolStripSeparator1.Name = "toolStripSeparator1";
+            this.toolStripSeparator1.Size = new System.Drawing.Size(162, 6);
+            // 
+            // createDebugLogToolStripMenuItem
+            // 
+            this.createDebugLogToolStripMenuItem.Name = "createDebugLogToolStripMenuItem";
+            this.createDebugLogToolStripMenuItem.Size = new System.Drawing.Size(165, 22);
+            this.createDebugLogToolStripMenuItem.Text = "Create debug log";
+            this.createDebugLogToolStripMenuItem.Click += new System.EventHandler(this.createDebugLogToolStripMenuItem_Click);
+            // 
+            // toolsToolStripMenuItem
+            // 
+            this.toolsToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.cheksumReasearchToolStripMenuItem,
+            this.flasherToolStripMenuItem,
+            this.loggerToolStripMenuItem,
+            this.launcherToolStripMenuItem,
+            this.tunerToolStripMenuItem,
+            this.histogramToolStripMenuItem});
+            this.toolsToolStripMenuItem.Name = "toolsToolStripMenuItem";
+            this.toolsToolStripMenuItem.Size = new System.Drawing.Size(46, 20);
+            this.toolsToolStripMenuItem.Text = "Tools";
+            // 
+            // cheksumReasearchToolStripMenuItem
+            // 
+            this.cheksumReasearchToolStripMenuItem.Name = "cheksumReasearchToolStripMenuItem";
+            this.cheksumReasearchToolStripMenuItem.Size = new System.Drawing.Size(177, 22);
+            this.cheksumReasearchToolStripMenuItem.Text = "Cheksum reasearch";
+            this.cheksumReasearchToolStripMenuItem.Click += new System.EventHandler(this.cheksumReasearchToolStripMenuItem_Click);
+            // 
+            // flasherToolStripMenuItem
+            // 
+            this.flasherToolStripMenuItem.Name = "flasherToolStripMenuItem";
+            this.flasherToolStripMenuItem.Size = new System.Drawing.Size(177, 22);
+            this.flasherToolStripMenuItem.Text = "Flasher";
+            this.flasherToolStripMenuItem.Click += new System.EventHandler(this.flasherToolStripMenuItem_Click);
+            // 
+            // loggerToolStripMenuItem
+            // 
+            this.loggerToolStripMenuItem.Name = "loggerToolStripMenuItem";
+            this.loggerToolStripMenuItem.Size = new System.Drawing.Size(177, 22);
+            this.loggerToolStripMenuItem.Text = "Logger";
+            this.loggerToolStripMenuItem.Click += new System.EventHandler(this.loggerToolStripMenuItem_Click);
+            // 
+            // launcherToolStripMenuItem
+            // 
+            this.launcherToolStripMenuItem.Name = "launcherToolStripMenuItem";
+            this.launcherToolStripMenuItem.Size = new System.Drawing.Size(177, 22);
+            this.launcherToolStripMenuItem.Text = "Launcher";
+            this.launcherToolStripMenuItem.Click += new System.EventHandler(this.launcherToolStripMenuItem_Click);
+            // 
+            // tunerToolStripMenuItem
+            // 
+            this.tunerToolStripMenuItem.Name = "tunerToolStripMenuItem";
+            this.tunerToolStripMenuItem.Size = new System.Drawing.Size(177, 22);
+            this.tunerToolStripMenuItem.Text = "Tuner";
+            this.tunerToolStripMenuItem.Click += new System.EventHandler(this.tunerToolStripMenuItem_Click);
+            // 
+            // histogramToolStripMenuItem
+            // 
+            this.histogramToolStripMenuItem.Name = "histogramToolStripMenuItem";
+            this.histogramToolStripMenuItem.Size = new System.Drawing.Size(177, 22);
+            this.histogramToolStripMenuItem.Text = "Histogram";
+            this.histogramToolStripMenuItem.Click += new System.EventHandler(this.histogramToolStripMenuItem_Click);
             // 
             // splitPatcher
             // 
             this.splitPatcher.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.splitPatcher.Location = new System.Drawing.Point(0, 62);
+            this.splitPatcher.Location = new System.Drawing.Point(0, 30);
             this.splitPatcher.Name = "splitPatcher";
             this.splitPatcher.Orientation = System.Windows.Forms.Orientation.Horizontal;
             // 
@@ -3149,8 +3434,8 @@
             // splitPatcher.Panel2
             // 
             this.splitPatcher.Panel2.Controls.Add(this.tabControl1);
-            this.splitPatcher.Size = new System.Drawing.Size(881, 565);
-            this.splitPatcher.SplitterDistance = 215;
+            this.splitPatcher.Size = new System.Drawing.Size(881, 597);
+            this.splitPatcher.SplitterDistance = 227;
             this.splitPatcher.TabIndex = 201;
             // 
             // timerDebug
@@ -3165,8 +3450,6 @@
             this.Controls.Add(this.splitPatcher);
             this.Controls.Add(this.chkAutodetect);
             this.Controls.Add(this.labelXML);
-            this.Controls.Add(this.txtBaseFile);
-            this.Controls.Add(this.btnOrgFile);
             this.Controls.Add(this.menuStrip1);
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.MainMenuStrip = this.menuStrip1;
@@ -3215,6 +3498,9 @@
             ((System.ComponentModel.ISupportInitialize)(this.dataGridTableSeek)).EndInit();
             this.tabFunction.ResumeLayout(false);
             this.tabApply.ResumeLayout(false);
+            this.groupSwap.ResumeLayout(false);
+            this.groupChecksum.ResumeLayout(false);
+            this.groupPatch.ResumeLayout(false);
             this.tabFileinfo.ResumeLayout(false);
             this.tabFileinfo.PerformLayout();
             this.groupSearch.ResumeLayout(false);
@@ -3262,7 +3548,6 @@
         private System.Windows.Forms.TextBox txtBaseFile;
         private System.Windows.Forms.TextBox txtModifierFile;
         private System.Windows.Forms.Button btnCompare;
-        private System.Windows.Forms.Button btnSaveBin;
         private System.Windows.Forms.TextBox txtPatchDescription;
         private System.Windows.Forms.Label labelBinSize;
         private System.Windows.Forms.Label label1;
@@ -3415,7 +3700,6 @@
         private System.Windows.Forms.Label label15;
         private System.Windows.Forms.CheckBox chkForceCompare;
         private System.Windows.Forms.TextBox txtSearchTableSeek;
-        private System.Windows.Forms.Button btnTuner;
         private System.Windows.Forms.Label label16;
         private System.Windows.Forms.ToolStripMenuItem toolStripMenuItem3;
         private System.Windows.Forms.ToolStripMenuItem openToolStripMenuItem;
@@ -3435,6 +3719,7 @@
         private System.Windows.Forms.GroupBox groupSearch;
         private System.Windows.Forms.SplitContainer splitPatcher;
         private System.Windows.Forms.ToolStripMenuItem modeToolStripMenuItem;
+        private System.Windows.Forms.ToolStripSeparator toolStripSeparatorSettingsMode;
         private System.Windows.Forms.ToolStripMenuItem touristToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem basicToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem advancedToolStripMenuItem;
@@ -3491,8 +3776,6 @@
         private System.Windows.Forms.GroupBox groupBoxSortMode;
         private System.Windows.Forms.RadioButton radioSortMove;
         private System.Windows.Forms.RadioButton radioSortCopy;
-        private System.Windows.Forms.Button btnLogger;
-        private System.Windows.Forms.Button btnStartFlashApp;
         public System.Windows.Forms.CheckBox chkDebug;
         private System.Windows.Forms.ToolStripMenuItem creditsToolStripMenuItem;
         private System.Windows.Forms.Timer timerDebug;
@@ -3503,9 +3786,7 @@
         private System.Windows.Forms.Button btnByteSwap;
         private System.Windows.Forms.ToolStripMenuItem cANModulesToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem realtimeControlCommandsToolStripMenuItem;
-        private System.Windows.Forms.Button btnCsutilSelectSettings;
         private System.Windows.Forms.Button btnCustomFindStop;
-        private System.Windows.Forms.Button btnHistogram;
         private System.Windows.Forms.TextBox txtSeparRenParts;
         private System.Windows.Forms.Label label18;
         private System.Windows.Forms.Button btnRemoveRenParts;
@@ -3515,9 +3796,20 @@
         private System.Windows.Forms.DataGridView dataGridViewRenParts;
         private System.Windows.Forms.ToolStripMenuItem xDFChecksumPluginsToolStripMenuItem;
         private System.Windows.Forms.CheckBox chkDebugToLogfile;
-        private System.Windows.Forms.Button btnLauncher;
         private System.Windows.Forms.ToolStripSeparator toolStripSeparator1;
         private System.Windows.Forms.ToolStripMenuItem createDebugLogToolStripMenuItem;
         private System.Windows.Forms.CheckBox chkSortSkipUnknownOS;
+        private System.Windows.Forms.ToolStripSeparator toolStripSeparator2;
+        private System.Windows.Forms.ToolStripMenuItem toolsToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem flasherToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem loggerToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem launcherToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem tunerToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem histogramToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem cheksumReasearchToolStripMenuItem;
+        private System.Windows.Forms.GroupBox groupSwap;
+        private System.Windows.Forms.GroupBox groupChecksum;
+        private System.Windows.Forms.GroupBox groupPatch;
+        private System.Windows.Forms.ToolStripSeparator toolStripSeparator3;
     }
 }

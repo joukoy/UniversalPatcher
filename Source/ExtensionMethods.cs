@@ -139,10 +139,11 @@ namespace UniversalPatcher
         /// Call this in the constructor just after InitializeComponent().
         /// </summary>
         /// <param name="control">The Control on which to set DoubleBuffered to true.</param>
-        public static void SetDoubleBuffered(Control control)
+        public static void SetDoubleBuffered(Control control, bool alsoInRemoteSession = false)
         {
             // if not remote desktop session then enable double-buffering optimization
-            if (!System.Windows.Forms.SystemInformation.TerminalServerSession)
+            // (alsoInRemoteSession = true: enable it in RDP sessions too)
+            if (alsoInRemoteSession || !System.Windows.Forms.SystemInformation.TerminalServerSession)
             {
 
                 // set instance non-public property with name "DoubleBuffered" to true

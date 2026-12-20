@@ -551,7 +551,7 @@ namespace UniversalPatcher
 
                 if (CustomSearch == "")
                 {
-                    string searchXMLFile = Path.Combine(Application.StartupPath, "XML", "SearchTables-" + PCM.configFile + ".xml");
+                    string searchXMLFile = XmlPaths.Get("SearchTables-" + PCM.configFile + ".xml", PCM.configFileFullName);
 
                     if (!File.Exists(searchXMLFile))
                         return;

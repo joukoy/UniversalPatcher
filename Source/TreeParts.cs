@@ -351,6 +351,8 @@ namespace UniversalPatcher
                 string txt = "All";
                 if (AppSettings.TunerShowTableCount)
                     txt += " [" + filteredtables.Count.ToString() + "]";
+                if (pcm1 != null && pcm1.altTableDatas != null && pcm1.altTableDatas.Count > 1)
+                    txt += " - " + pcm1.CurrentTableListDisplayName;      //Show active tablelist when there are several
                 Tnode tn = new Tnode(txt, "All", NType.Root, "FolderClosed.png");
                 tn.filteredTds = filteredtables;
                 tn.Isroot = true; 

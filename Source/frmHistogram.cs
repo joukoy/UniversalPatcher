@@ -54,11 +54,13 @@ namespace UniversalPatcher
         //private DateTime logUpdateTime = DateTime.MinValue;
         private List<int> updatedHitDatas = new List<int>();
         private List<Histogram.HistSettings> hSets;
+        private int[] needed;
         private void frmHistogram_Load(object sender, EventArgs e)
         {
             tabTemplateBin.Enter += TabTable_Enter;
             tabSavedSettings.Enter += TabSavedSettings_Enter;
             this.FormClosing += FrmHistogram_FormClosing;
+            AddAiMenu();
             string fName;
             if (liveData)
             {
@@ -96,6 +98,7 @@ namespace UniversalPatcher
             try 
             {
                 LoggerDataEvents.LogDataAdded -= LogEvents_LogDataAdded;
+                datalogger.ClearDemand(this);
                 if (liveData)
                     FileName = Path.Combine(Application.StartupPath, "Histogram", "autosave-live.xml");
                 else
@@ -202,7 +205,7 @@ namespace UniversalPatcher
                 if (pcm != null && tData.ColumnHeaders.ToLower().StartsWith("table:") || tData.ColumnHeaders.ToLower().StartsWith("guid:"))
                 {
                     TableData headerTd = pcm.GetTdbyHeader(tData.ColumnHeaders);
-                    cHeaders = LoadHeaderFromTable(headerTd, tData.Columns, pcm);
+                    cHeaders = LoadHeaderFromTable(headerTd, tData.Columns, pcm, false);   //Same units as the log values
                     ColumnHeaders = LoadHeaderValuesFromTable(headerTd, tData.Columns, pcm);
                 }
                 else
@@ -234,7 +237,7 @@ namespace UniversalPatcher
                 if (pcm != null && tData.RowHeaders.ToLower().StartsWith("table:") || tData.RowHeaders.ToLower().StartsWith("guid:"))
                 {
                     TableData headerTd = pcm.GetTdbyHeader(tData.RowHeaders);
-                    rHeaders = LoadHeaderFromTable(headerTd, tData.Rows, pcm);
+                    rHeaders = LoadHeaderFromTable(headerTd, tData.Rows, pcm, false);
                     RowHeaders = LoadHeaderValuesFromTable(headerTd, tData.Rows, pcm);
                 }
                 else
@@ -718,6 +721,61 @@ namespace UniversalPatcher
             colorDialog.Dispose();
         }
 
+        //Copy for AI: histogram grid (average, hits, min/max) with the table it is built on
+        private void AddAiMenu()
+        {
+            ToolStripMenuItem ai = new ToolStripMenuItem("Copy for AI");
+            ai.ToolTipText = "Copy the histogram and the table with a question to the clipboard, paste into an AI chat";
+            ai.Click += (s, e) => CopyHistogramForAi();
+            if (contextMenuStrip1 != null)
+                contextMenuStrip1.Items.Add(ai);
+            ToolStripMenuItem ai2 = new ToolStripMenuItem("Copy for AI");
+            ai2.ToolTipText = ai.ToolTipText;
+            ai2.Click += (s, e) => CopyHistogramForAi();
+            menuStrip1.Items.Add(ai2);
+        }
+
+        private void CopyHistogramForAi()
+        {
+            try
+            {
+                if (histogram == null || histogram.HitDatas == null || dataGridView1.Columns.Count == 0)
+                {
+                    Logger("Load a log file or start live data first");
+                    return;
+                }
+                int cols = dataGridView1.Columns.Count;
+                int rows = dataGridView1.Rows.Count;
+                if (dataGridView1.AllowUserToAddRows && rows > 0)
+                    rows--;
+                string[] cHeaders = new string[cols];
+                for (int c = 0; c < cols; c++)
+                    cHeaders[c] = dataGridView1.Columns[c].HeaderText;
+                string[] rHeaders = new string[rows];
+                for (int r = 0; r < rows; r++)
+                    rHeaders[r] = Convert.ToString(dataGridView1.Rows[r].HeaderCell.Value);
+                //Snapshot: live data may add values while copying
+                Histogram.HitData[,] hits = new Histogram.HitData[rows, cols];
+                foreach (Histogram.HitData hd in histogram.HitDatas.ToArray())
+                {
+                    if (hd == null || hd.Row < 0 || hd.Row >= rows || hd.Column < 0 || hd.Column >= cols)
+                        continue;
+                    Histogram.HitData copy = new Histogram.HitData(hd.Column, hd.Row, (ushort)numDecimals.Value);
+                    foreach (double v in hd.Values.ToArray())
+                        copy.AddValue(v);
+                    hits[hd.Row, hd.Column] = copy;
+                }
+                Histogram.HistogramSetup setup = hSetup ?? GetHistogramSettings();
+                string txt = AiExport.HistogramPrompt(cHeaders, rHeaders, hits, setup, (int)numDecimals.Value, tData, PCM, liveData ? "(live data)" : txtLogFile.Text);
+                Clipboard.SetText(txt);
+                Logger("Copied histogram for AI (" + txt.Length.ToString() + " chars): paste into an AI chat");
+            }
+            catch (Exception ex)
+            {
+                LoggerBold("Copy for AI: " + ex.Message);
+            }
+        }
+
         private void CopyToClipboard()
         {
             //Copy to clipboard
@@ -791,11 +849,19 @@ namespace UniversalPatcher
             if (chkGetLiveData.Checked)
             {
                 hSetup = GetHistogramSettings();
+                var idx = new List<int>();
+                foreach (string name in new[] { comboXparam.Text, comboYparam.Text, comboValueparam.Text, comboSkipParam.Text })
+                {
+                    int i = Array.IndexOf(histogram.Parameters, name);
+                    if (i >= 0 && !idx.Contains(i)) idx.Add(i);
+                }
+                datalogger.SetDemand(this, idx.ToArray());
                 LoggerDataEvents.LogDataAdded += LogEvents_LogDataAdded;
             }
             else
             {
                 LoggerDataEvents.LogDataAdded -= LogEvents_LogDataAdded;
+                datalogger.ClearDemand(this);
             }
         }
 
@@ -821,9 +887,14 @@ namespace UniversalPatcher
         {
             try
             {
+                double[] vals = new double[histogram.Parameters.Length];
+                for (int i = 0; i < vals.Length; i++) vals[i] = double.MinValue;
+                foreach (int i in needed)
+                    if (i < e.Data.Values.Length) vals[i] = e.Data.GetValue(i);
                 this.Invoke((MethodInvoker)delegate () //Event handler, can't directly handle UI
                 {
-                    int idx = histogram.CountHitsIncrement(e.Data.CalculatedValues, comboXparam.Text, comboYparam.Text, comboValueparam.Text, comboSkipParam.Text, (double)numSkipValue.Value, (ushort)numDecimals.Value);
+                    int idx = histogram.CountHitsIncrement(vals, comboXparam.Text, comboYparam.Text,
+                        comboValueparam.Text, comboSkipParam.Text, (double)numSkipValue.Value, (ushort)numDecimals.Value);
                     if (idx >= 0 && !updatedHitDatas.Contains(idx))
                     {
                         updatedHitDatas.Add(idx);

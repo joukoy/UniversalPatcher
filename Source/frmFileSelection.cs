@@ -47,19 +47,14 @@ namespace UniversalPatcher
             else
                 Files = d.GetFiles("*.*");
 
-            string[] filters;
+            //filter may hold several extensions separated by ';' (e.g. ".upx;.xml")
+            List<string> filterList = new List<string>(filter.Split(new char[] { ';' }, StringSplitOptions.RemoveEmptyEntries));
             if (fileTypeList != null && fileTypeList.Count > 0 && chkIncludeCustomFileTypes.Checked)
             {
-                filters = new string[fileTypeList.Count + 1];
-                filters[0] = filter;
                 for (int f = 0; f < fileTypeList.Count; f++)
-                    filters[f + 1] = "." + fileTypeList[f].Extension;
+                    filterList.Add("." + fileTypeList[f].Extension);
             }
-            else
-            {
-                filters = new string[1];
-                filters[0] = filter;
-            }
+            string[] filters = filterList.ToArray();
             foreach (FileInfo file in Files)
             {
                 for (int f = 0; f < filters.Length; f++)

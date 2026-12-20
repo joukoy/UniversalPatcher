@@ -14,7 +14,7 @@ namespace UniversalPatcher
     {
         public Ngc3Checksum()
         {
-            string tbFile = Path.Combine(Application.StartupPath, "XML", "ngc3tables.txt");
+            string tbFile = XmlPaths.Get("ngc3tables.txt");
             if (File.Exists(tbFile))
             {
                 string tablestr = File.ReadAllText(tbFile);

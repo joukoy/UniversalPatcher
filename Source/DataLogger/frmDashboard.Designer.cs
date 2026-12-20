@@ -41,6 +41,7 @@ namespace UniversalPatcher
             this.saveToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.saveAsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.timerDisplay = new System.Windows.Forms.Timer(this.components);
+            this.btnTest = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.numRows)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numColumns)).BeginInit();
             this.menuStrip1.SuspendLayout();
@@ -156,11 +157,22 @@ namespace UniversalPatcher
             this.timerDisplay.Enabled = true;
             this.timerDisplay.Tick += new System.EventHandler(this.timerDisplay_Tick);
             // 
+            // btnTest
+            // 
+            this.btnTest.Location = new System.Drawing.Point(214, 27);
+            this.btnTest.Name = "btnTest";
+            this.btnTest.Size = new System.Drawing.Size(70, 20);
+            this.btnTest.TabIndex = 7;
+            this.btnTest.Text = "Test";
+            this.btnTest.UseVisualStyleBackColor = true;
+            this.btnTest.Click += new System.EventHandler(this.btnTest_Click);
+            // 
             // frmDashboard
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(800, 450);
+            this.Controls.Add(this.btnTest);
             this.Controls.Add(this.label2);
             this.Controls.Add(this.numColumns);
             this.Controls.Add(this.label1);
@@ -192,5 +204,6 @@ namespace UniversalPatcher
         private System.Windows.Forms.ToolStripMenuItem saveToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem saveAsToolStripMenuItem;
         private System.Windows.Forms.Timer timerDisplay;
+        private System.Windows.Forms.Button btnTest;
     }
 }

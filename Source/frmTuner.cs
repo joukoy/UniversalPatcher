@@ -27,6 +27,10 @@ namespace UniversalPatcher
             InitializeComponent();
             //FrmTunerTheme.Apply(this);
             DrawingControl.SetDoubleBuffered(dataGridView1);
+            //Placeholder: submenu arrow and DropDownOpening need at least one item. Real list built in DropDownOpening
+            recentFilesToolStripMenuItem.DropDownItems.Add(new ToolStripMenuItem("(empty)") { Enabled = false });
+            closeLoadedBINToolStripMenuItem.DropDownItems.Add(new ToolStripMenuItem("(empty)") { Enabled = false });
+            AddAiMenu();
 
             PCM = PCM1;
             //tableDataList = PCM.tableDatas;
@@ -48,6 +52,9 @@ namespace UniversalPatcher
             hstForm = frmH;
             InitializeComponent();
             DrawingControl.SetDoubleBuffered(dataGridView1);
+            recentFilesToolStripMenuItem.DropDownItems.Add(new ToolStripMenuItem("(empty)") { Enabled = false });
+            closeLoadedBINToolStripMenuItem.DropDownItems.Add(new ToolStripMenuItem("(empty)") { Enabled = false });
+            AddAiMenu();
 
             PCM = PCM1;
             //tableDataList = PCM.tableDatas;
@@ -99,6 +106,7 @@ namespace UniversalPatcher
             }
             public List<NaviSetting> NaviSettings { get; set; }
             public string BinFile { get; set; }
+            public int TunImage { get; set; }       //File with several images: .tun 0 = ECM, 1 = TCM; plugin format: its image
             public int NaviCurrent { get; set; }
             public int CurrentTdList { get; set; }
             public List<string> TdListNames { get; set; }
@@ -205,6 +213,14 @@ namespace UniversalPatcher
                 ResetBindings();
             }
         }
+        private class OriginItem
+        {
+            public string Origin;
+            public string File;      // "" = kaikki
+            public string Text;
+            public override string ToString() { return Text; }
+        }
+
         public PcmFile PCM;
         public List<PcmFile> LoadedPcms = new List<PcmFile>();
         public List<string> FileLetters = new List<string>();
@@ -247,7 +263,9 @@ namespace UniversalPatcher
         private List<TableLink> tablelinks = new List<TableLink>();
         private decimal hitPercent = 0;
         //private SessionSettings sessionsettings;
-        private List<ExtraOffset> extraoffsets;
+        private List<ExtraOffset> extraoffsets = new List<ExtraOffset>();
+        private string SelectedOrigin = "";
+        public string selectedCompareBin;
         public String SessionName
         {
             get { return sessionname; }
@@ -299,7 +317,7 @@ namespace UniversalPatcher
             splitContainerListTree.Panel2Collapsed = true;
             splitContainerListTree.Dock = DockStyle.Fill;
             this.KeyDown += FrmTuner_KeyDown;
-            selectedCompareBin = "";
+            //selectedCompareBin = "";
             SetWorkingMode();
             disableConfigAutoloadToolStripMenuItem.Checked = AppSettings.disableTunerAutoloadSettings;
             chkShowCategorySubfolder.Checked = AppSettings.TableExplorerUseCategorySubfolder;
@@ -346,7 +364,6 @@ namespace UniversalPatcher
 
 
             comboFilterBy.Text = "TableName";
-            labelTableName.Text = "";
             if (PCM != null && PCM.tableDatas.Count > 0)
             {
                 filteredTableDatas.AddRange(PCM.tableDatas);
@@ -472,7 +489,7 @@ namespace UniversalPatcher
         {
             txtDescription.Cursor = Cursors.IBeam;
         }
-
+        
         private void TxtDescription_MouseMove(object sender, MouseEventArgs e)
         {
             int charIndex = txtDescription.GetCharIndexFromPosition(e.Location);
@@ -486,74 +503,160 @@ namespace UniversalPatcher
             txtDescription.Cursor = overLink ? Cursors.Hand : Cursors.IBeam;
         }
 
+        private class AhoCorasick
+        {
+            private readonly Dictionary<long, int> edges = new Dictionary<long, int>();
+            private readonly List<int> fail = new List<int> { 0 };
+            private readonly List<int> outLink = new List<int> { 0 };      //Nearest fail-ancestor with output
+            private readonly List<List<int>> outputs = new List<List<int>> { null };
+            private readonly List<int> parent = new List<int> { 0 };
+            private readonly List<char> chr = new List<char> { '\0' };
+            private readonly List<int> depth = new List<int> { 0 };
+
+            private static long Key(int node, char c) { return ((long)node << 16) | c; }
+
+            public void Add(string word, int id)
+            {
+                int node = 0;
+                foreach (char c in word)
+                {
+                    int next;
+                    if (!edges.TryGetValue(Key(node, c), out next))
+                    {
+                        next = fail.Count;
+                        edges[Key(node, c)] = next;
+                        fail.Add(0);
+                        outLink.Add(0);
+                        outputs.Add(null);
+                        parent.Add(node);
+                        chr.Add(c);
+                        depth.Add(depth[node] + 1);
+                    }
+                    node = next;
+                }
+                if (outputs[node] == null)
+                    outputs[node] = new List<int>();
+                outputs[node].Add(id);
+            }
+
+            public void Build()
+            {
+                //Process nodes in depth order so fail[parent] is always ready
+                int[] order = Enumerable.Range(1, fail.Count - 1).OrderBy(v => depth[v]).ToArray();
+                foreach (int v in order)
+                {
+                    int p = parent[v];
+                    char c = chr[v];
+                    int f = 0;
+                    if (p != 0)
+                    {
+                        f = fail[p];
+                        while (true)
+                        {
+                            int t;
+                            if (edges.TryGetValue(Key(f, c), out t)) { f = t; break; }
+                            if (f == 0) break;
+                            f = fail[f];
+                        }
+                    }
+                    fail[v] = f;
+                    outLink[v] = outputs[f] != null ? f : outLink[f];
+                }
+            }
+
+            //Returns ids of all words found in text (may contain duplicates)
+            public void Search(string text, List<int> hits)
+            {
+                int state = 0;
+                foreach (char c in text)
+                {
+                    while (true)
+                    {
+                        int t;
+                        if (edges.TryGetValue(Key(state, c), out t)) { state = t; break; }
+                        if (state == 0) break;
+                        state = fail[state];
+                    }
+                    int node = outputs[state] != null ? state : outLink[state];
+                    while (node != 0)
+                    {
+                        hits.AddRange(outputs[node]);
+                        node = outLink[node];
+                    }
+                }
+            }
+        }
         //Run in background after tablelist load and check if description includes tablenames
         private void FindTableLinks(PcmFile pcm)
         {
             Logger("Searching table references in background...");
+            List<TableData> tds = pcm.tableDatas.ToList();   //Snapshot on UI thread
             Task.Factory.StartNew(() =>
             {
                 try
                 {
-                    Stopwatch timer = new Stopwatch();
-                    timer.Start();
+                    Stopwatch timer = Stopwatch.StartNew();
 
-                    foreach (TableData yTd in pcm.tableDatas)
+                    //names[i] = canonical table name, all its searchable forms go to the automaton
+                    List<string> names = new List<string>();
+                    AhoCorasick ac = new AhoCorasick();
+                    HashSet<string> seen = new HashSet<string>();
+                    int counter = 0;
+                    foreach (TableData td in tds)
                     {
-                        string searchedTable = yTd.TableName;
-                        int idx = searchedTable.IndexOf(" - ");
-                        string searchedTable2 = searchedTable;
-                        string searchedTable3 = searchedTable;
+                        string n = td.TableName;
+                        if (string.IsNullOrEmpty(n) || !seen.Add(n))
+                            continue;
+                        int id = names.Count;
+                        names.Add(n);
+                        ac.Add(n, id);
+                        int idx = n.IndexOf(" - ", StringComparison.Ordinal);
                         if (idx > 0)
                         {
-                            searchedTable2 = "{" + searchedTable.Substring(0, idx) + "} \"" + searchedTable.Substring(idx + 3) + "\"";
-                            searchedTable3 = "{" + searchedTable.Substring(0, idx) + "} " + searchedTable.Substring(idx + 3);
+                            string head = "{" + n.Substring(0, idx) + "}";
+                            string tail = n.Substring(idx + 3);
+                            ac.Add(head + " \"" + tail + "\"", id);
+                            ac.Add(head + " " + tail, id);
                         }
-                        foreach (TableData xTd in pcm.tableDatas)
-                        {
-                            bool found = false;
-                            if (!string.IsNullOrEmpty(xTd.TableDescription))
-                            {
-                                if (xTd.TableDescription.Contains(searchedTable))
-                                {
-                                    found = true;
-                                }
-                                else if (idx > 0 && (xTd.TableDescription.Contains(searchedTable2) || xTd.TableDescription.Contains(searchedTable3)))
-                                {
-                                    found = true;
-                                }
-                            }
-                            if (!found && !string.IsNullOrEmpty(xTd.ExtraDescription))
-                            {
-                                if (xTd.ExtraDescription.Contains(searchedTable))
-                                {
-                                    found = true;
-                                }
-                                else if (idx > 0 && (xTd.ExtraDescription.Contains(searchedTable2) || xTd.ExtraDescription.Contains(searchedTable3)))
-                                {
-                                    found = true;
-                                }
-                            }
-                            if (found)
-                            {
-                                Debug.WriteLine("Adding table reference, Table: " + xTd.TableName + ", Referenced table: " + searchedTable);
-                                xTd.LinkTables.Add(searchedTable);
-                            }
-                        }
-                    }                                
-                    this.Invoke((MethodInvoker)delegate ()
-                    {
-                        Logger("Table reference search done for: " + Path.GetFileName(pcm.FileName));
-                    });
-                    timer.Stop();
-                    Debug.WriteLine("Table link search time Taken: " + timer.Elapsed.TotalMilliseconds.ToString("#,##0.00 'milliseconds'"));
+                    }
+                    ac.Build();
 
+                    List<int> hits = new List<int>();
+                    foreach (TableData xTd in tds)
+                    {
+                        string text = (xTd.TableDescription ?? "") + "\0" + (xTd.ExtraDescription ?? "");
+                        if (text.Length < 2)
+                            continue;
+                        hits.Clear();
+                        ac.Search(text, hits);
+                        if (hits.Count == 0)
+                            continue;
+                        hits.Sort();               //Same order as names list
+                        int prev = -1;
+                        foreach (int id in hits)
+                        {
+                            if (id == prev)
+                                continue;
+                            prev = id;
+                            if (!xTd.LinkTables.Contains(names[id]))
+                            {
+                                xTd.LinkTables.Add(names[id]);
+                                counter++;
+                            }
+                        }
+                    }
+                    timer.Stop();
+                    string msg = "Table reference search done for: " + Path.GetFileName(pcm.FileName) +
+                        " (" + timer.Elapsed.TotalMilliseconds.ToString("#,##0") + " ms, found " + counter.ToString() + " links)";
+                    if (!this.IsDisposed && this.IsHandleCreated)
+                    {
+                        this.BeginInvoke((MethodInvoker)delegate () { Logger(msg); });
+                    }
                 }
                 catch (Exception ex)
                 {
                     var st = new StackTrace(ex, true);
-                    // Get the top stack frame
                     var frame = st.GetFrame(st.FrameCount - 1);
-                    // Get the line number from the stack frame
                     var line = frame.GetFileLineNumber();
                     Debug.WriteLine("Error, frmTuner line " + line + ": " + ex.Message);
                 }
@@ -852,7 +955,7 @@ namespace UniversalPatcher
         {
             try
             {
-                this.Text = "Tuner " + PCM.FileName;
+                this.Text = "Tuner " + PCM.FileName + PCM.ImageLabel;
                 if (!string.IsNullOrEmpty(PCM.tunerFile))
                 {
                     this.Text += " [" + PCM.tunerFile + "]";
@@ -862,22 +965,7 @@ namespace UniversalPatcher
                 {
                     TunerMain.Text = this.Text;
                 }
-                for (int m = tableListToolStripMenuItem.DropDownItems.Count - 1; m >= 0; m--)
-                {
-
-                    if (tableListToolStripMenuItem.DropDownItems[m].Tag != null)
-                        tableListToolStripMenuItem.DropDownItems.RemoveAt(m);
-                }
-                for (int i = 0; i < PCM.altTableDatas.Count; i++)
-                {
-                    ToolStripMenuItem miNew = new ToolStripMenuItem(PCM.altTableDatas[i].Name);
-                    miNew.Name = PCM.altTableDatas[i].Name;
-                    miNew.Tag = i;
-                    if (i == 0)
-                        miNew.Checked = true;
-                    tableListToolStripMenuItem.DropDownItems.Add(miNew);
-                    miNew.Click += tablelistSelect_Click;
-                }
+                RebuildTablelistMenu();
                 if (PCM.Segments.Count > 0 && PCM.Segments[0].CS1Address.StartsWith("GM-V6"))
                     tinyTunerDBV6OnlyToolStripMenuItem.Enabled = true;
                 else
@@ -889,17 +977,22 @@ namespace UniversalPatcher
                 foreach (ToolStripMenuItem mi in findDifferencesHEXToolStripMenuItem.DropDownItems)
                     mi.Enabled = true;
 
+                //Find menu items by Tag: several open PcmFiles can share a file name (ECM + TCM of one .tun)
                 foreach (ToolStripMenuItem fmi in addSegmentOffsetNodeToolStripMenuItem.DropDownItems)
                 {
-                    if (fmi.Text == PCM.FileName)
+                    if (fmi.Tag == PCM)
                         fmi.Enabled = false;
                     else
                         fmi.Enabled = true;
                 }
-                findDifferencesToolStripMenuItem.DropDownItems[PCM.FileName].Enabled = false;
-                findDifferencesHEXToolStripMenuItem.DropDownItems[PCM.FileName].Enabled = false;
+                ToolStripMenuItem cmpItem = FindTaggedMenuItem(findDifferencesToolStripMenuItem, PCM);
+                if (cmpItem != null)
+                    cmpItem.Enabled = false;
+                ToolStripMenuItem cmpHexItem = FindTaggedMenuItem(findDifferencesHEXToolStripMenuItem, PCM);
+                if (cmpHexItem != null)
+                    cmpHexItem.Enabled = false;
 
-                ToolStripMenuItem mitem = (ToolStripMenuItem)currentFileToolStripMenuItem.DropDownItems[PCM.FileName];
+                ToolStripMenuItem mitem = FindTaggedMenuItem(currentFileToolStripMenuItem, PCM);
                 mitem.Checked = true;
                 string tmpFL = currentBin;
                 currentBin = GetFileLetter(mitem.Text);
@@ -942,9 +1035,9 @@ namespace UniversalPatcher
                 if (!AppSettings.disableTunerAutoloadSettings)
                 {
                     newPCM.AutoLoadTunerConfig();
-                    if (newPCM.tunerFile.Length == 0)
+                    if (newPCM.tunerFile == null || newPCM.tunerFile.Length == 0)
                     {
-                        ImportTableSeek(ref newPCM);
+                        //ImportTableSeek(ref newPCM);
                         if (newPCM.Segments.Count > 0 && newPCM.Segments[0].CS1Address.StartsWith("GM-V6"))
                             ImportTinyTunerDB(ref newPCM);
                     }
@@ -1188,6 +1281,96 @@ namespace UniversalPatcher
             this.comboTableCategory.SelectedIndexChanged += new System.EventHandler(this.comboTableCategory_SelectedIndexChanged);
         }
 
+        private void UpdateOriginList()
+        {
+            originToolStripMenuItem.DropDownItems.Clear();
+            ToolStripMenuItem aitm = new ToolStripMenuItem("All");
+            OriginItem oiAll = new OriginItem { Origin = "", File = "", Text = "All" };
+            aitm.Tag = oiAll;
+            originToolStripMenuItem.DropDownItems.Add(aitm);
+
+            var files = PCM.tableDatas
+                  .Where(t => !string.IsNullOrEmpty(t.OriginFile))
+                  .GroupBy(t => t.OriginFile)
+                  .Select(g => new { File = g.Key, Origin = g.First().Origin, Count = g.Count() })
+                  .OrderBy(x => x.Origin).ThenBy(x => x.File)
+                  .ToList();
+            aitm.Click += Origin_Click;
+            if (!string.IsNullOrEmpty(SelectedOrigin) && !files.Any(f => f.File == SelectedOrigin))
+            {
+                SelectedOrigin = "";        //File not loaded anymore => show all
+                SetOriginText();
+            }
+            if (files.Count > 0)
+                originToolStripMenuItem.DropDownItems.Add(new ToolStripSeparator());
+            bool haveselected = false;
+            if (string.IsNullOrEmpty(SelectedOrigin))
+            {
+                aitm.Checked = true;
+                haveselected = true;
+            }
+            foreach (var f in files)
+            {
+                string origin = string.IsNullOrEmpty(f.Origin) ? "xml" : f.Origin;
+                string txt = origin + ": " + f.File + "  (" + f.Count.ToString() + ")";
+                ToolStripMenuItem mitm = new ToolStripMenuItem(txt);
+                mitm.Tag = new OriginItem
+                {
+                    Origin = f.Origin,
+                    File = f.File,
+                    Text = txt
+                };
+                mitm.Click += Origin_Click;
+                originToolStripMenuItem.DropDownItems.Add(mitm);
+                if (SelectedOrigin == f.File)
+                {
+                    mitm.Checked = true;
+                    haveselected = true;
+                }
+            }
+            if (!haveselected)
+            {
+                aitm.Checked = true;
+            }
+        }
+
+        private void SetOriginText()
+        {
+            if (string.IsNullOrEmpty(SelectedOrigin))
+            {
+                btnOriginFilter.Text = "All";
+                List<TableData> tds = GetSelectedTableTds();
+                if (tds.Count > 0)
+                {
+                    string origTxt = " [" + (string.IsNullOrEmpty(tds[0].Origin) ? "xml" : tds[0].Origin) +
+                        (string.IsNullOrEmpty(tds[0].OriginFile) ? "" : ":" + tds[0].OriginFile + "]");
+
+                    btnOriginFilter.Text += origTxt;
+                }
+            }
+            else
+            {
+                btnOriginFilter.Text = SelectedOrigin;
+            }
+
+        }
+
+        private void Origin_Click(object sender, EventArgs e)
+        {
+            ToolStripMenuItem mitm = (ToolStripMenuItem)sender;
+            OriginItem oi = (OriginItem)mitm.Tag;
+            SelectedOrigin = oi.File;
+            foreach (ToolStripItem ti in originToolStripMenuItem.DropDownItems)
+            {
+                ToolStripMenuItem itm = ti as ToolStripMenuItem;    //Skip separator
+                if (itm != null)
+                    itm.Checked = false;
+            }
+            mitm.Checked = true;
+            SetOriginText();
+            FilterTables(true);
+        }
+
         public void RefreshTablelist(bool RestorePath)
         {
             try
@@ -1205,6 +1388,7 @@ namespace UniversalPatcher
                 RefreshCategories();
                 Application.DoEvents();
                 List<string> currentPath = TreeParts.GetCurrentNodePath(treeView1);
+                UpdateOriginList();
                 FilterTables(RestorePath);
                 treeView1.SelectedNodes.Clear();
                 treeView1.Nodes.Clear();
@@ -1239,11 +1423,11 @@ namespace UniversalPatcher
             }
         }
 
-        private void ImportTableSeek(ref PcmFile _PCM)
+        private void ImportTableSeek(ref PcmFile PCM)
         {
             Logger("Importing tableseek...", false);
             Application.DoEvents();
-            _PCM.ImportSeekTables();
+            PCM.ImportSeekTables();
             Logger(" [OK]");
         }
 
@@ -1272,7 +1456,8 @@ namespace UniversalPatcher
             {
                 for (int c=0;c<columnorder.Count;c++)
                 {
-                    if (dataGridView1.Columns.Count > c)
+                    //if (dataGridView1.Columns.Count > c)
+                    if (dataGridView1.Columns.Contains(columnorder[c].Column) && dataGridView1.Columns.Count > c)
                     {
                         dataGridView1.Columns[columnorder[c].Column].DisplayIndex = c;
                         dataGridView1.Columns[columnorder[c].Column].Visible = columnorder[c].Visible;
@@ -1302,23 +1487,35 @@ namespace UniversalPatcher
         }
         private void SortTables()
         {
-            int pos = dataGridView1.FirstDisplayedScrollingColumnIndex;
-            this.dataGridView1.SelectionChanged -= new System.EventHandler(this.DataGridView1_SelectionChanged);
-            DrawingControl.SuspendDrawing(dataGridView1);
-            List<TableData> results = filteredTableDatas.ToList();
-            if (strSortOrder == SortOrder.Ascending)
-                results = results.OrderBy(x => typeof(TableData).GetProperty(sortBy).GetValue(x, null)).ToList();
-            else
-                results = results.OrderByDescending(x => typeof(TableData).GetProperty(sortBy).GetValue(x, null)).ToList();
+            try
+            {
+                int pos = dataGridView1.FirstDisplayedScrollingColumnIndex;
+                this.dataGridView1.SelectionChanged -= new System.EventHandler(this.DataGridView1_SelectionChanged);
+                DrawingControl.SuspendDrawing(dataGridView1);
+                List<TableData> results = filteredTableDatas.ToList();
+                if (strSortOrder == SortOrder.Ascending)
+                    results = results.OrderBy(x => typeof(TableData).GetProperty(sortBy).GetValue(x, null)).ToList();
+                else
+                    results = results.OrderByDescending(x => typeof(TableData).GetProperty(sortBy).GetValue(x, null)).ToList();
 
-            filteredTableDatas.Clear();
-            filteredTableDatas.AddRange(results);
-            dataGridView1.Invalidate();
-            this.dataGridView1.SelectionChanged += new System.EventHandler(this.DataGridView1_SelectionChanged);
-            DrawingControl.ResumeDrawing(dataGridView1);
-            dataGridView1.Columns[sortIndex].HeaderCell.SortGlyphDirection = strSortOrder;
-            FilterTree(true);
-            dataGridView1.FirstDisplayedScrollingColumnIndex = pos;
+                filteredTableDatas.Clear();
+                filteredTableDatas.AddRange(results);
+                dataGridView1.Invalidate();
+                this.dataGridView1.SelectionChanged += new System.EventHandler(this.DataGridView1_SelectionChanged);
+                DrawingControl.ResumeDrawing(dataGridView1);
+                dataGridView1.Columns[sortIndex].HeaderCell.SortGlyphDirection = strSortOrder;
+                FilterTree(true);
+                dataGridView1.FirstDisplayedScrollingColumnIndex = pos;
+            }
+            catch (Exception ex)
+            {
+                var st = new StackTrace(ex, true);
+                // Get the top stack frame
+                var frame = st.GetFrame(st.FrameCount - 1);
+                // Get the line number from the stack frame
+                var line = frame.GetFileLineNumber();
+                Debug.WriteLine("Error, frmTuner, line " + line + ": " + ex.Message);
+            }
         }
         private void FilterTables(bool RestorePath)
         {
@@ -1355,7 +1552,10 @@ namespace UniversalPatcher
                     }
                     compareList = newTDList;
                 }
-
+                if (!string.IsNullOrEmpty(SelectedOrigin))
+                {
+                    compareList = compareList.Where(X => X.OriginFile == SelectedOrigin).ToList();
+                }
                 Debug.WriteLine("Total table count: " + compareList.Count.ToString());
                 if (showOnlyMappedTablesToolStripMenuItem.Checked)
                 {
@@ -1671,6 +1871,7 @@ namespace UniversalPatcher
             PCM.LoadTableList();
             FindTableLinks(PCM);
             comboTableCategory.Text = "_All";
+            RebuildTablelistMenu();     //List may be renamed after loaded file
             RefreshTablelist(false);
         }
 
@@ -1713,6 +1914,9 @@ namespace UniversalPatcher
 
         private void clearTableToolStripMenuItem_Click(object sender, EventArgs e)
         {
+            if (PCM.tableDatas.Count > 0 && MessageBox.Show(this, "Clear all " + PCM.tableDatas.Count.ToString() + " tables from tablelist \"" + PCM.CurrentTableListDisplayName + "\"?",
+                "Clear tablelist", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
             PCM.ClearTableList();
             RefreshTablelist(false);
         }
@@ -2273,9 +2477,66 @@ namespace UniversalPatcher
             fe.LoadUnits();
         }
 
+        //Settings -> Displayed units: metric/imperial display conversion (UnitConversion.cs)
+        private void displayedUnitsToolStripMenuItem_DropDownOpening(object sender, EventArgs e)
+        {
+            UpdateUnitSystemMenu();
+        }
+
+        private void UpdateUnitSystemMenu()
+        {
+            UnitSystemSelection sel = AppSettings.TunerUnitSystem;
+            unitsNativeToolStripMenuItem.Checked = sel == UnitSystemSelection.Native;
+            unitsMetricToolStripMenuItem.Checked = sel == UnitSystemSelection.Metric;
+            unitsImperialToolStripMenuItem.Checked = sel == UnitSystemSelection.Imperial;
+        }
+
+        private void SetUnitSystem(UnitSystemSelection sel)
+        {
+            if (AppSettings.TunerUnitSystem == sel)
+                return;
+            AppSettings.TunerUnitSystem = sel;
+            AppSettings.Save();
+            UnitConverter.ClearCache();
+            UpdateUnitSystemMenu();
+            Logger("Displayed units: " + sel.ToString());
+            try
+            {
+                //Reopen the table shown in tree mode, so it uses the new units
+                if (DisplayMode == DispMode.Tree && splitTree.Panel2.Controls.Count > 0 && splitTree.Panel2.Controls[0].Name == "frmTableEditor")
+                    OpenTableEditor();
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine(ex.Message);
+            }
+        }
+
+        private void unitsNativeToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            SetUnitSystem(UnitSystemSelection.Native);
+        }
+
+        private void unitsMetricToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            SetUnitSystem(UnitSystemSelection.Metric);
+        }
+
+        private void unitsImperialToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            SetUnitSystem(UnitSystemSelection.Imperial);
+        }
+
+        private void editUnitConversionsToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmEditXML fe = new frmEditXML();
+            fe.Show();
+            fe.LoadUnitSystems();
+        }
+
         private void DataGridView1_UserAddedRow(object sender, DataGridViewRowEventArgs e)
         {
-            if (dataGridView1.CurrentCell != null)
+            if (dataGridView1.CurrentCell != null && CurrentTd != null)
             {
                 TableData rTd = CurrentTd;
                 AddToRedoLog(rTd, PCM.tableDatas,"TableData",rTd.TableName, "", ReDo.RedoAction.Add, "", "", dataGridView1.CurrentCell.RowIndex);
@@ -2286,7 +2547,7 @@ namespace UniversalPatcher
         {
             var oldValue = dataGridView1[e.ColumnIndex, e.RowIndex].Value;
             var newValue = e.FormattedValue;
-            if (CurrentTd.GetType() == typeof(TableData))
+            if (CurrentTd != null && CurrentTd.GetType() == typeof(TableData))
             {
                 TableData rTd = CurrentTd;
                 string prop = dataGridView1.Columns[e.ColumnIndex].HeaderText;
@@ -2422,7 +2683,7 @@ namespace UniversalPatcher
                                     sb.Clear();
                                     currentColor = newColor;
                                 }
-                                sb.Append("[" + ((double)tc.lastValue).ToString("#0.0")+"]");
+                                sb.Append("[" + Convert.ToDouble(tc.lastValue).ToString("#0.0")+"]");
                             }
                             sb.Append(Environment.NewLine);
                         }
@@ -2450,7 +2711,7 @@ namespace UniversalPatcher
                     }
                     else
                     {
-                        labelMatch.BackColor = labelTableName.BackColor;
+                        labelMatch.BackColor = this.BackColor;
                     }
                     labelMatch.Text = "Match: " + hitPercent.ToString("0.#") + " %";
                     labelMatch.Visible = true;
@@ -2479,10 +2740,10 @@ namespace UniversalPatcher
             peekpcms.Add(new PcmPeekBytes(peekPCM,shTd,true));
             txtDescription.SelectionColor = color;
             txtDescription.SelectionFont = new Font(txtDescription.Font, FontStyle.Bold);
-            txtDescription.AppendText(shTd.TableName + Environment.NewLine);
             txtDescription.SelectionFont = new Font(txtDescription.Font, FontStyle.Regular);
             ShowPeekText();
             txtDescription.ResumeLayout();
+            SetOriginText();
         }
 
         private void PeekTableValuesWithCompare(TableData shTd)
@@ -2570,11 +2831,12 @@ namespace UniversalPatcher
                 txtDescription2.SelectionFont = new Font(txtDescription.Font, FontStyle.Regular);
                 txtDescription2.SelectionColor = color;
 
+                DisplayConversion peekConv = UnitConverter.For(mapTd);     //Metric/imperial display units
                 string minMax = " [";
                 if (mapTd.Min > double.MinValue)
-                    minMax += " Min: " + mapTd.Min.ToString();
+                    minMax += " Min: " + mapTd.DisplayMin().ToString();
                 if (mapTd.Max < double.MaxValue)
-                    minMax += " Max: " + mapTd.Max.ToString();
+                    minMax += " Max: " + mapTd.DisplayMax().ToString();
                 if (minMax == " [")
                     minMax = "";
                 else
@@ -2585,10 +2847,10 @@ namespace UniversalPatcher
                 }
                 if (mapTd.Dimensions() == 1)
                 {
-                    double curVal = GetValue(mapPCM.buf, (uint)(mapTd.addrInt + mapTd.Offset + mapTd.extraoffset), mapTd, 0, mapPCM);
+                    double curVal = GetValue(mapPCM.buf, mapTd.StartAddress(), mapTd, 0, mapPCM);
                     UInt64 rawVal = (UInt64)GetRawValue(mapPCM.buf, mapTd.StartAddress(), mapTd, 0, mapPCM.platformConfig.MSB);
-                    string valTxt = curVal.ToString();
-                    string unitTxt = " " + mapTd.Units;
+                    string valTxt = (peekConv != null ? Math.Round(peekConv.ToDisplay(curVal), 6) : curVal).ToString();
+                    string unitTxt = " " + mapTd.DisplayUnitText();
                     string maskTxt = "";
                     TableValueType vt = mapTd.ValueType();
                     if (vt == TableValueType.bitmask)
@@ -2680,54 +2942,23 @@ namespace UniversalPatcher
                     StringBuilder tblData = new StringBuilder("Current values: " + minMax + Environment.NewLine);
                     uint addr = mapTd.StartAddress();
                     double firstVal = GetValue(mapPCM.buf, addr, mapTd, 0, mapPCM);
-                    uint step = (uint)mapTd.EffectiveElementStride();
-                    if (mapTd.RowMajor)
+                    for (int r = 0; r < mapTd.Rows; r++)
                     {
-                        for (int r = 0; r < mapTd.Rows; r++)
-                        {
-                            uint rowStart = addr;
-                            for (int c = 0; c < mapTd.Columns; c++)
-                            {
-                                double curVal = GetValue(mapPCM.buf, addr, mapTd, 0, mapPCM);
-                                addr += step;
-                                tblData.Append("[" + curVal.ToString("#0.0") + "]");
-                                if (!ShowMinMax)
-                                {
-                                    if (curVal > mapTd.Max || curVal < mapTd.Min)
-                                    {
-                                        Debug.WriteLine("Value out of range: " + curVal.ToString());
-                                        return;
-                                    }
-                                }
-                            }
-                            tblData.Append(Environment.NewLine);
-                            addr += mapTd.MajorStride;
-                        }
-                    }
-                    else
-                    {
-                        List<string> tblRows = new List<string>();
-                        for (int r = 0; r < mapTd.Rows; r++)
-                            tblRows.Add("");
                         for (int c = 0; c < mapTd.Columns; c++)
                         {
-                            for (int r = 0; r < mapTd.Rows; r++)
+                            double curVal = GetValue(mapPCM.buf, mapTd.CellAddress(r, c), mapTd, 0, mapPCM);
+                            double shownVal = peekConv != null ? peekConv.ToDisplay(curVal) : curVal;
+                            tblData.Append("[" + shownVal.ToString("#0.0") + "]");
+                            if (!ShowMinMax)
                             {
-                                double curVal = GetValue(mapPCM.buf, addr, mapTd, 0, mapPCM);
-                                addr += step;
-                                tblRows[r] += "[" + curVal.ToString("#0.0") + "]";
-                                if (!ShowMinMax)
+                                if (curVal > mapTd.Max || curVal < mapTd.Min)
                                 {
-                                    if (curVal > mapTd.Max || curVal < mapTd.Min)
-                                    {
-                                        Debug.WriteLine("Value out of range: " + curVal.ToString());
-                                        return;
-                                    }
+                                    Debug.WriteLine("Value out of range: " + curVal.ToString());
+                                    return;
                                 }
                             }
                         }
-                        for (int r = 0; r < mapTd.Rows; r++)
-                            tblData.Append(tblRows[r] + Environment.NewLine);
+                        tblData.Append(Environment.NewLine);
                     }
                     txtDescription2.AppendText(tblData.ToString());
                 }
@@ -2766,7 +2997,7 @@ namespace UniversalPatcher
         {
             try
             {
-                if (PCM.buf == null || PCM.buf.Length == 0)
+                if (PCM.buf == null || PCM.buf.Length == 0 || shTd == null)
                     return;
                 if (primary)
                 {
@@ -2794,7 +3025,6 @@ namespace UniversalPatcher
                 txtDescription.SelectionFont = new Font(txtDescription.Font, FontStyle.Regular);
                 if (primary)
                 {
-                    labelTableName.Text = shTd.TableName;
                     FillComboExtraOffsets(shTd);
                     if (DisplayMode == DispMode.List)
                     {
@@ -2855,6 +3085,7 @@ namespace UniversalPatcher
                 txtDescription.SuspendLayout();
                 PeekTableValuesWithCompare(shTd);
                 txtDescription.ResumeLayout();
+                SetOriginText();
             }
             catch (Exception ex)
             {
@@ -2884,15 +3115,18 @@ namespace UniversalPatcher
                     if (tv.SelectedNode.Parent != null && tv.SelectedNode.Parent.Name == "Patches")
                         return;
                 }
-                TableData selTd = (TableData)dataGridView1.CurrentRow.DataBoundItem;
-                ShowTableDescription(PCM, selTd);
-                numExtraOffset.Value = selTd.extraoffset;
-                ExtraOffsetFirstTry = true;
-                if (histogramTableSelectionEnabled)
+                if (dataGridView1.CurrentRow != null)
                 {
-                    hstForm.SetupTable(PCM, selTd);
+                    TableData selTd = (TableData)dataGridView1.CurrentRow.DataBoundItem;
+                    ShowTableDescription(PCM, selTd);
+                    numExtraOffset.Value = selTd.extraoffset;
+                    ExtraOffsetFirstTry = true;
+                    if (histogramTableSelectionEnabled)
+                    {
+                        hstForm.SetupTable(PCM, selTd);
+                    }
+                    PCM.LastListmodeTable = selTd.guid;
                 }
-                PCM.LastListmodeTable = selTd.guid;
             }
             catch (Exception ex)
             {
@@ -3011,7 +3245,7 @@ namespace UniversalPatcher
                             }
                         }
                     }
-                    fName = Path.Combine(Application.StartupPath, "Tuner", osList[o] + "-export.xml");
+                    fName = TunerPaths.Get(osList[o] + "-export" + TunerPaths.Ext, PCM);
                     Logger("Saving file " + fName + "...", false);
                     using (FileStream stream = new FileStream(fName, FileMode.Create))
                     {
@@ -3038,8 +3272,7 @@ namespace UniversalPatcher
         private void saveXMLAsToolStripMenuItem_Click(object sender, EventArgs e)
         {
             dataGridView1.EndEdit();
-            string defName = Path.Combine(Application.StartupPath, "Tuner", PCM.OS + ".xml");
-            //string defName = PCM.OS + ".xml";
+            string defName = TunerPaths.Get(PCM.OS + TunerPaths.Ext, PCM);
             string fName = SelectSaveFile(TablelistFilter, defName);
             if (string.IsNullOrEmpty(fName))
                 return;
@@ -3151,6 +3384,10 @@ namespace UniversalPatcher
             TableData tdCol = new TableData();
             foreach (var prop in tdCol.GetType().GetProperties())
             {
+                BrowsableAttribute browsable = (BrowsableAttribute)Attribute.GetCustomAttribute(prop, typeof(BrowsableAttribute));
+                if (browsable != null && !browsable.Browsable)
+                    continue;
+
                 ColumnOrder co = new ColumnOrder();
                 co.Column = prop.Name;
                 co.Width = prop.Name.Length * 9;
@@ -3173,6 +3410,7 @@ namespace UniversalPatcher
                     PcmFile newPCM = new PcmFile(newFile, true, PCM.configFileFullName);
                     AddtoCurrentFileMenu(newPCM, false);
                     LoadConfigforPCM(ref newPCM);
+                    OpenOtherTunImages(newFile, newPCM);
                     if (!asCompare)
                     {
                         PCM = newPCM;
@@ -3221,6 +3459,32 @@ namespace UniversalPatcher
             return retVal;
         }
 
+        /// <summary>File with several images (.tun LBZ/LMM: ECM + Allison TCM; plugin formats: memory regions or modules):
+        /// open the other images as their own files. firstPcm (image 1) stays the active PCM: caller selects it.</summary>
+        private void OpenOtherTunImages(string fileName, PcmFile firstPcm)
+        {
+            if (firstPcm == null || firstPcm.ImageCount < 2)
+                return;
+            for (int i = 1; i < firstPcm.ImageCount; i++)
+            {
+                Logger("Opening " + firstPcm.ImageName(i) + " image from " + Path.GetFileName(fileName));
+                PcmFile imgPcm = new PcmFile(fileName, true, "", i);
+                AddtoCurrentFileMenu(imgPcm, false);
+                LoadConfigforPCM(ref imgPcm);
+            }
+        }
+
+        private static ToolStripMenuItem FindTaggedMenuItem(ToolStripMenuItem parent, PcmFile pcm)
+        {
+            foreach (ToolStripItem ti in parent.DropDownItems)
+            {
+                ToolStripMenuItem mi = ti as ToolStripMenuItem;
+                if (mi != null && mi.Tag == pcm)
+                    return mi;
+            }
+            return null;
+        }
+
         public void AddtoCurrentFileMenu(PcmFile newPCM, bool setdefault = true)
         {
             try
@@ -3229,57 +3493,55 @@ namespace UniversalPatcher
                     foreach (ToolStripMenuItem mi in currentFileToolStripMenuItem.DropDownItems)
                         mi.Checked = false;
 
+                //Use first free letter: files may have been closed, so count of files is not unique
                 int lastFile = 0;
-                foreach (ToolStripMenuItem mi in currentFileToolStripMenuItem.DropDownItems)
+                while (FileLetters.Contains(Base26Encode(lastFile)))
                     lastFile++;
                 string fLetter = Base26Encode(lastFile);
+                AddRecentBinFile(newPCM.FileName);
                 LoadedPcms.Add(newPCM);
                 FileLetters.Add(fLetter);
                 if (LoadedPcms.Count > 1 && string.IsNullOrEmpty(selectedCompareBin) )
                 {
-                    selectedCompareBin = FileLetters[0];
+                    selectedCompareBin = FileLetters[1];
                 }
                 ToolStripMenuItem menuitem = new ToolStripMenuItem(newPCM.FileName);
-                menuitem.Text = fLetter + ": " + newPCM.FileName;
+                menuitem.Text = fLetter + ": " + newPCM.FileName + newPCM.ImageLabel;
                 menuitem.Name = newPCM.FileName;
                 menuitem.Tag = newPCM;
+                if (lastFile < 9)
+                    menuitem.ShortcutKeyDisplayString = "Ctrl+" + (lastFile + 1).ToString();
                 if (setdefault)
                     menuitem.Checked = true;
                 currentFileToolStripMenuItem.DropDownItems.Add(menuitem);
                 menuitem.Click += Menuitem_Click;
 
-                ToolStripMenuItem cmpMenuitem = new ToolStripMenuItem(menuitem.Name);
+                ToolStripMenuItem cmpMenuitem = new ToolStripMenuItem(menuitem.Name + newPCM.ImageLabel);
                 cmpMenuitem.Name = menuitem.Name;
                 cmpMenuitem.Tag = newPCM;
                 findDifferencesToolStripMenuItem.DropDownItems.Add(cmpMenuitem);
                 cmpMenuitem.Click += compareMenuitem_Click;
 
-                ToolStripMenuItem cmpHexMenuitem = new ToolStripMenuItem(menuitem.Name);
+                ToolStripMenuItem cmpHexMenuitem = new ToolStripMenuItem(menuitem.Name + newPCM.ImageLabel);
                 cmpHexMenuitem.Name = menuitem.Name;
                 cmpHexMenuitem.Tag = newPCM;
                 findDifferencesHEXToolStripMenuItem.DropDownItems.Add(cmpHexMenuitem);
                 cmpHexMenuitem.Click += CmpHexMenuitem_Click;
 
 
-                ToolStripMenuItem tdMenuItem = new ToolStripMenuItem(newPCM.FileName);
-                tdMenuItem.Name = newPCM.FileName;
-                tdMenuItem.Tag = newPCM.currentTableDatasList;
-                tableListToolStripMenuItem.DropDownItems.Add(tdMenuItem);
-                tdMenuItem.Click += tablelistSelect_Click;
-
-                ToolStripMenuItem offsetMenuItem = new ToolStripMenuItem(newPCM.FileName);
+                ToolStripMenuItem offsetMenuItem = new ToolStripMenuItem(newPCM.FileName + newPCM.ImageLabel);
                 offsetMenuItem.Name = newPCM.FileName;
                 offsetMenuItem.Tag = newPCM;
                 addSegmentOffsetNodeToolStripMenuItem.DropDownItems.Add(offsetMenuItem);
                 offsetMenuItem.Click += Fmi_Click;
 
-                ToolStripMenuItem mirrorMenuItem = new ToolStripMenuItem(newPCM.FileName);
+                ToolStripMenuItem mirrorMenuItem = new ToolStripMenuItem(newPCM.FileName + newPCM.ImageLabel);
                 mirrorMenuItem.Name = newPCM.FileName;
                 mirrorMenuItem.Tag = newPCM;
                 mirrorSegmentsFromCompareToolStripMenuItem.DropDownItems.Add(mirrorMenuItem);
                 mirrorMenuItem.Click += MirrorMenuItem_Click;
 
-                ToolStripMenuItem searchExtraMenuItem = new ToolStripMenuItem(newPCM.FileName);
+                ToolStripMenuItem searchExtraMenuItem = new ToolStripMenuItem(newPCM.FileName + newPCM.ImageLabel);
                 searchExtraMenuItem.Name = newPCM.FileName;
                 searchExtraMenuItem.Tag = newPCM;
                 searchTablesextraoffsetToolStripMenuItem.DropDownItems.Add(searchExtraMenuItem);
@@ -3393,6 +3655,84 @@ namespace UniversalPatcher
             ToolStripMenuItem menuitem = (ToolStripMenuItem)sender;
             PcmFile cmpWithPcm = (PcmFile)menuitem.Tag;
             FindTableDifferencesHEX(cmpWithPcm);
+        }
+
+        //Recent files: AppSettings.RecentBinFiles, newest first
+        private void AddRecentBinFile(string fileName)
+        {
+            try
+            {
+                if (string.IsNullOrEmpty(fileName) || !File.Exists(fileName))
+                    return;
+                if (AppSettings.RecentBinFiles == null)
+                    AppSettings.RecentBinFiles = new List<string>();
+                int max = AppSettings.RecentBinFilesMax > 0 ? AppSettings.RecentBinFilesMax : 5;
+                string full = Path.GetFullPath(fileName);
+                AppSettings.RecentBinFiles.RemoveAll(x => string.Equals(x, full, StringComparison.OrdinalIgnoreCase));
+                AppSettings.RecentBinFiles.Insert(0, full);
+                while (AppSettings.RecentBinFiles.Count > max)
+                    AppSettings.RecentBinFiles.RemoveAt(AppSettings.RecentBinFiles.Count - 1);
+                AppSettings.Save();
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine("AddRecentBinFile: " + ex.Message);
+            }
+        }
+
+        private void recentFilesToolStripMenuItem_DropDownOpening(object sender, EventArgs e)
+        {
+            recentFilesToolStripMenuItem.DropDownItems.Clear();
+            if (AppSettings.RecentBinFiles == null || AppSettings.RecentBinFiles.Count == 0)
+            {
+                recentFilesToolStripMenuItem.DropDownItems.Add(new ToolStripMenuItem("(empty)") { Enabled = false });
+                return;
+            }
+            for (int i = 0; i < AppSettings.RecentBinFiles.Count; i++)
+            {
+                string fName = AppSettings.RecentBinFiles[i];
+                ToolStripMenuItem mi = new ToolStripMenuItem((i + 1).ToString() + ": " + Path.GetFileName(fName));
+                mi.ToolTipText = fName;
+                mi.Tag = fName;
+                mi.Enabled = File.Exists(fName);
+                mi.Click += RecentFile_Click;
+                recentFilesToolStripMenuItem.DropDownItems.Add(mi);
+            }
+            recentFilesToolStripMenuItem.DropDownItems.Add(new ToolStripSeparator());
+            ToolStripMenuItem miClear = new ToolStripMenuItem("Clear list");
+            miClear.Click += (s, ev) =>
+            {
+                AppSettings.RecentBinFiles.Clear();
+                AppSettings.Save();
+            };
+            recentFilesToolStripMenuItem.DropDownItems.Add(miClear);
+        }
+
+        private void RecentFile_Click(object sender, EventArgs e)
+        {
+            string fName = (string)((ToolStripMenuItem)sender).Tag;
+            if (!File.Exists(fName))
+            {
+                LoggerBold("File not found: " + fName);
+                AppSettings.RecentBinFiles.Remove(fName);
+                AppSettings.Save();
+                return;
+            }
+            //Already open: just select it
+            foreach (ToolStripItem ti in currentFileToolStripMenuItem.DropDownItems)
+            {
+                ToolStripMenuItem mi = ti as ToolStripMenuItem;
+                PcmFile p = (mi == null) ? null : mi.Tag as PcmFile;
+                if (p != null && string.Equals(Path.GetFullPath(p.FileName), fName, StringComparison.OrdinalIgnoreCase))
+                {
+                    PCM = p;
+                    SelectPCM();
+                    AddRecentBinFile(fName);
+                    return;
+                }
+            }
+            OpenNewBinFile(false, new List<string> { fName });
+            RefreshTablelist(false);
         }
 
         private void Menuitem_Click(object sender, EventArgs e)
@@ -3533,8 +3873,8 @@ namespace UniversalPatcher
                     for (int t1 = 0; t1 < PCM.tableDatas.Count; t1++)
                     {
                         TableData tData = PCM.tableDatas[t1];
-                        uint start = tData.addrInt;
-                        uint end = (uint)(start + GetElementSize(tData.DataType) * tData.Rows * tData.Columns + tData.Offset + tData.extraoffset);
+                        uint start = tData.StartAddress();
+                        uint end = tData.EndAddress();
                         for (uint b = start; b < end; b++)
                             buf[b] = 1;
                     }
@@ -3618,17 +3958,33 @@ namespace UniversalPatcher
             }
         }
 
+        //Tablelist menu: static items (New/Rename/Clear/Delete + separator) have Tag == null,
+        //one item per tablelist after them, Tag = list index
+        private void RebuildTablelistMenu()
+        {
+            for (int m = tableListToolStripMenuItem.DropDownItems.Count - 1; m >= 0; m--)
+            {
+                if (tableListToolStripMenuItem.DropDownItems[m].Tag != null)
+                    tableListToolStripMenuItem.DropDownItems.RemoveAt(m);
+            }
+            for (int i = 0; i < PCM.altTableDatas.Count; i++)
+            {
+                ToolStripMenuItem miNew = new ToolStripMenuItem(PCM.GetTableListDisplayName(i));
+                miNew.Name = PCM.altTableDatas[i].Name;
+                miNew.ToolTipText = PCM.altTableDatas[i].Name;
+                miNew.Tag = i;
+                miNew.Checked = (i == PCM.currentTableDatasList);
+                tableListToolStripMenuItem.DropDownItems.Add(miNew);
+                miNew.Click += tablelistSelect_Click;
+            }
+            deleteTablelistToolStripMenuItem.Enabled = (PCM.altTableDatas.Count > 1);
+        }
+
         private void tablelistSelect_Click(object sender, EventArgs e)
         {
-            foreach (ToolStripMenuItem mi in tableListToolStripMenuItem.DropDownItems)
-            {
-                //Reset all to uncheck
-                mi.Checked = false;
-            }
-
             ToolStripMenuItem mItem = (ToolStripMenuItem)sender;
             PCM.SelectTableDatas((int)mItem.Tag, mItem.Name);
-            mItem.Checked = true;
+            RebuildTablelistMenu();
             //FilterTables(false);
             RefreshTablelist(false);
             Navigate(0);
@@ -3684,37 +4040,68 @@ namespace UniversalPatcher
             ImportXperimentalCsv2();
         }
 
+        //Dialog for new tablelist: name + optional copy from current list / load from file
+        private bool AskNewTableList(string defaultName, out string listName, out bool copyCurrent, out bool loadFile)
+        {
+            listName = defaultName;
+            copyCurrent = false;
+            loadFile = false;
+            using (Form frm = new Form())
+            {
+                frm.Text = "New tablelist";
+                frm.FormBorderStyle = FormBorderStyle.FixedDialog;
+                frm.StartPosition = FormStartPosition.CenterParent;
+                frm.MinimizeBox = false;
+                frm.MaximizeBox = false;
+                frm.ShowInTaskbar = false;
+                frm.ClientSize = new Size(380, 135);
+
+                Label lbl = new Label { Text = "Name:", Location = new Point(10, 15), AutoSize = true };
+                TextBox txt = new TextBox { Text = defaultName, Location = new Point(70, 12), Width = 300 };
+                CheckBox chkCopy = new CheckBox { Text = "Copy tables from current list (" + PCM.CurrentTableListDisplayName + ")", Location = new Point(70, 42), AutoSize = true };
+                CheckBox chkLoad = new CheckBox { Text = "Load tables from file...", Location = new Point(70, 66), AutoSize = true };
+                Button btnOk = new Button { Text = "OK", DialogResult = DialogResult.OK, Location = new Point(214, 100), Width = 75 };
+                Button btnCancel = new Button { Text = "Cancel", DialogResult = DialogResult.Cancel, Location = new Point(295, 100), Width = 75 };
+                frm.Controls.AddRange(new Control[] { lbl, txt, chkCopy, chkLoad, btnOk, btnCancel });
+                frm.AcceptButton = btnOk;
+                frm.CancelButton = btnCancel;
+                txt.SelectAll();
+
+                if (frm.ShowDialog(this) != DialogResult.OK)
+                    return false;
+                if (!string.IsNullOrWhiteSpace(txt.Text))
+                    listName = txt.Text.Trim();
+                copyCurrent = chkCopy.Checked;
+                loadFile = chkLoad.Checked;
+                return true;
+            }
+        }
+
         private void AddNewTableList(string ListName)
         {
-            int l = 0;
-            foreach (ToolStripMenuItem mi in tableListToolStripMenuItem.DropDownItems)
-            {
-                //Reset all to uncheck
-                mi.Checked = false;
-                l++;
-            }
-            string listName;
+            string listName = ListName;
+            bool copyCurrent = false;
+            bool loadFile = false;
             if (string.IsNullOrEmpty(ListName))
             {
-                listName = "List" + l.ToString();
-                frmData frmD = new frmData();
-                frmD.Text = "Tablelist name (optional)";
-                if (frmD.ShowDialog() == DialogResult.OK)
-                {
-                    listName = frmD.txtData.Text;
-                }
+                if (!AskNewTableList("List" + PCM.altTableDatas.Count.ToString(), out listName, out copyCurrent, out loadFile))
+                    return;
             }
-            else
+            int prevList = PCM.currentTableDatasList;
+            PCM.SelectTableDatas(PCM.altTableDatas.Count, listName);    //Creates and selects new list
+            if (copyCurrent)
+                PCM.CopyTableDatasFrom(prevList);
+            if (loadFile)
             {
-                listName = ListName;
+                PCM.LoadTableList("", copyCurrent);     //Skip tables already copied from previous list
+                FindTableLinks(PCM);
+                comboTableCategory.Text = "_All";
             }
-            ToolStripMenuItem mItem = new ToolStripMenuItem(listName);
-            mItem.Name = listName;
-            PCM.SelectTableDatas(PCM.altTableDatas.Count, mItem.Name);
-            mItem.Tag = PCM.altTableDatas.Count - 1;
-            mItem.Checked = true;
-            tableListToolStripMenuItem.DropDownItems.Add(mItem);
-            mItem.Click += tablelistSelect_Click;
+            else if (copyCurrent)
+            {
+                FindTableLinks(PCM);
+            }
+            RebuildTablelistMenu();
             //FilterTables(true);
             RefreshTablelist(true);
         }
@@ -3724,29 +4111,48 @@ namespace UniversalPatcher
             AddNewTableList("");
         }
 
+        private void deleteTablelistToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            if (PCM.altTableDatas.Count < 2)
+                return;
+            string name = PCM.CurrentTableListDisplayName;
+            if (MessageBox.Show(this, "Delete tablelist \"" + name + "\" (" + PCM.tableDatas.Count.ToString() + " tables)?\nUnsaved changes in this list are lost.",
+                "Delete tablelist", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
+            if (PCM.DeleteTableDatas(PCM.currentTableDatasList))
+            {
+                Logger("Tablelist deleted: " + name);
+                RebuildTablelistMenu();
+                RefreshTablelist(true);
+                Navigate(0);
+            }
+        }
+
         private void insertRowToolStripMenuItem_Click(object sender, EventArgs e)
         {
             try
             {
-                TableData newTd = CurrentTd.ShallowCopy(true);
-                newTd.OS = PCM.OS;
-                frmTdEditor fte = new frmTdEditor();
-                fte.td = newTd;
-                fte.LoadTd();
-                if (fte.ShowDialog() == DialogResult.OK)
+                if (CurrentTd != null)
                 {
-                    for (int id = 0; id < PCM.tableDatas.Count; id++)
+                    TableData newTd = CurrentTd.ShallowCopy(true);
+                    newTd.OS = PCM.OS;
+                    frmTdEditor fte = new frmTdEditor(newTd,PCM.tableDatas);
+                    fte.LoadTd();
+                    if (fte.ShowDialog() == DialogResult.OK)
                     {
-                        if (PCM.tableDatas[id].guid == CurrentTd.guid)
+                        for (int id = 0; id < PCM.tableDatas.Count; id++)
                         {
-                            PCM.tableDatas.Insert(id, fte.td);
-                            AddToRedoLog(fte.td, PCM.tableDatas, "TableData", fte.td.TableName, "", ReDo.RedoAction.Add, "", "", id);
-                            dataGridView1.Invalidate();
-                            break;
+                            if (PCM.tableDatas[id].guid == CurrentTd.guid)
+                            {
+                                PCM.tableDatas.Insert(id, newTd);
+                                AddToRedoLog(newTd, PCM.tableDatas, "TableData", newTd.TableName, "", ReDo.RedoAction.Add, "", "", id);
+                                dataGridView1.Invalidate();
+                                break;
+                            }
                         }
                     }
+                    fte.Dispose();
                 }
-                fte.Dispose();
             }
             catch (Exception ex)
             {
@@ -3763,8 +4169,8 @@ namespace UniversalPatcher
         {
             try
             {
-                frmTdEditor fte = new frmTdEditor();
-                fte.td = (TableData)dataGridView1.CurrentCell.OwningRow.DataBoundItem;
+                TableData td = CurrentTd;
+                frmTdEditor fte = new frmTdEditor(CurrentTd, PCM.tableDatas);
                 fte.LoadTd();
                 if (fte.ShowDialog() == DialogResult.OK)
                 {
@@ -3820,17 +4226,20 @@ namespace UniversalPatcher
         {
             try
             {
-                TableData newTd = CurrentTd.ShallowCopy(true);
-                int c = dataGridView1.CurrentCell.ColumnIndex;
-                int r = dataGridView1.CurrentCell.RowIndex;
-                for (int id = 0; id < PCM.tableDatas.Count; id++)
+                if (CurrentTd != null)
                 {
-                    if (PCM.tableDatas[id].guid == CurrentTd.guid)
+                    TableData newTd = CurrentTd.ShallowCopy(true);
+                    int c = dataGridView1.CurrentCell.ColumnIndex;
+                    int r = dataGridView1.CurrentCell.RowIndex;
+                    for (int id = 0; id < PCM.tableDatas.Count; id++)
                     {
-                        PCM.tableDatas.Insert(id, newTd);
-                        AddToRedoLog(newTd, PCM.tableDatas, "TableData", newTd.TableName, "", ReDo.RedoAction.Add, "", "", id);
-                        dataGridView1.Invalidate();
-                        break;
+                        if (PCM.tableDatas[id].guid == CurrentTd.guid)
+                        {
+                            PCM.tableDatas.Insert(id, newTd);
+                            AddToRedoLog(newTd, PCM.tableDatas, "TableData", newTd.TableName, "", ReDo.RedoAction.Add, "", "", id);
+                            dataGridView1.Invalidate();
+                            break;
+                        }
                     }
                 }
             }
@@ -3886,15 +4295,7 @@ namespace UniversalPatcher
             ImportTableSeek(ref PCM);
             FindTableLinks(PCM);
             comboTableCategory.Text = "_All";
-            RefreshTablelist(false);
-        }
-
-        private void loadTablelistnewToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-            AddNewTableList("");
-            PCM.LoadTableList();
-            FindTableLinks(PCM);
-            comboTableCategory.Text = "_All";
+            RebuildTablelistMenu();     //List may be renamed after loaded file
             RefreshTablelist(false);
         }
 
@@ -3916,6 +4317,7 @@ namespace UniversalPatcher
                         AddtoCurrentFileMenu(newPCM);
                         PCM = newPCM;
                         LoadConfigforPCM(ref PCM);
+                        OpenOtherTunImages(newFile, PCM);
                     }
                     SelectPCM();
                     RefreshTablelist(true);
@@ -3941,6 +4343,241 @@ namespace UniversalPatcher
             AppSettings.Save();
 
         }
+
+        #region BIN switching shortcuts
+
+        protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
+        {
+            try
+            {
+                Keys key = keyData & Keys.KeyCode;
+                Keys mods = keyData & Keys.Modifiers;
+                if (key == Keys.Tab && (mods == Keys.Control || mods == (Keys.Control | Keys.Shift)))
+                {
+                    //Ctrl+Tab = next BIN, Ctrl+Shift+Tab = previous BIN
+                    if (SwitchBinRelative(mods == Keys.Control ? 1 : -1))
+                        return true;
+                }
+                else if (mods == Keys.Control)
+                {
+                    int n = -1;
+                    if (key >= Keys.D1 && key <= Keys.D9)
+                        n = key - Keys.D1;
+                    else if (key >= Keys.NumPad1 && key <= Keys.NumPad9)
+                        n = key - Keys.NumPad1;
+                    if (n >= 0 && SwitchToBinLetter(Base26Encode(n)))
+                        return true;    //Ctrl+1 = A, Ctrl+2 = B ...
+                }
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine("ProcessCmdKey: " + ex.Message);
+            }
+            return base.ProcessCmdKey(ref msg, keyData);
+        }
+
+        private bool SwitchBinRelative(int step)
+        {
+            if (LoadedPcms.Count < 2)
+                return false;
+            int idx = LoadedPcms.IndexOf(PCM);
+            if (idx < 0)
+                idx = 0;
+            idx = (idx + step + LoadedPcms.Count) % LoadedPcms.Count;
+            SwitchToBin(LoadedPcms[idx]);
+            return true;
+        }
+
+        private bool SwitchToBinLetter(string letter)
+        {
+            int idx = FileLetters.IndexOf(letter);
+            if (idx < 0 || idx >= LoadedPcms.Count)
+                return false;
+            if (LoadedPcms[idx] != PCM)
+                SwitchToBin(LoadedPcms[idx]);
+            return true;
+        }
+
+        private void SwitchToBin(PcmFile newPcm)
+        {
+            if (newPcm == null || newPcm == PCM)
+                return;
+            if (dataGridView1.IsCurrentCellInEditMode)
+                dataGridView1.EndEdit();
+            PCM = newPcm;
+            SelectPCM();
+        }
+
+        #endregion
+
+        #region Close BIN
+
+        private void closeBINToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            if (PCM == null || !LoadedPcms.Contains(PCM))
+                return;
+            CloseBin(PCM);
+        }
+
+        private void closeAllBINsToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            List<PcmFile> toClose = new List<PcmFile>(LoadedPcms);
+            //Close others first, current last: avoids reselecting a file that will be closed anyway
+            if (PCM != null && toClose.Remove(PCM))
+                toClose.Add(PCM);
+            foreach (PcmFile p in toClose)
+            {
+                if (!CloseBin(p))
+                    break;  //User cancelled
+            }
+        }
+
+        private void closeLoadedBINToolStripMenuItem_DropDownOpening(object sender, EventArgs e)
+        {
+            closeLoadedBINToolStripMenuItem.DropDownItems.Clear();
+            for (int i = 0; i < LoadedPcms.Count; i++)
+            {
+                PcmFile p = LoadedPcms[i];
+                string txt = FileLetters[i] + ": " + p.FileName;
+                if (p.BufModified())
+                    txt += " *";
+                ToolStripMenuItem mi = new ToolStripMenuItem(txt);
+                mi.Tag = p;
+                mi.Checked = (p == PCM);
+                mi.Click += CloseLoadedBinItem_Click;
+                closeLoadedBINToolStripMenuItem.DropDownItems.Add(mi);
+            }
+            if (closeLoadedBINToolStripMenuItem.DropDownItems.Count == 0)
+                closeLoadedBINToolStripMenuItem.DropDownItems.Add(new ToolStripMenuItem("(empty)") { Enabled = false });
+            AddAiMenu();
+        }
+
+        private void CloseLoadedBinItem_Click(object sender, EventArgs e)
+        {
+            PcmFile p = ((ToolStripMenuItem)sender).Tag as PcmFile;
+            if (p != null)
+                CloseBin(p);
+        }
+
+        private static void RemoveTaggedMenuItem(ToolStripMenuItem parent, PcmFile pcm)
+        {
+            for (int i = parent.DropDownItems.Count - 1; i >= 0; i--)
+            {
+                if (parent.DropDownItems[i].Tag == pcm)
+                    parent.DropDownItems.RemoveAt(i);
+            }
+        }
+
+        /// <summary>
+        /// Close BIN file loaded in Tuner. Returns false if user cancelled.
+        /// </summary>
+        public bool CloseBin(PcmFile closePcm)
+        {
+            try
+            {
+                int idx = LoadedPcms.IndexOf(closePcm);
+                if (idx < 0)
+                    return true;
+                string fLetter = FileLetters[idx];
+
+                if (closePcm.BufModified())
+                {
+                    DialogResult res = MessageBox.Show("File modified:\n" + closePcm.FileName + "\n\nSave modifications before closing?",
+                        "Save changes?", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question);
+                    if (res == DialogResult.Cancel)
+                        return false;
+                    if (res == DialogResult.Yes)
+                    {
+                        Logger("Saving to file: " + closePcm.FileName);
+                        closePcm.SaveBin(closePcm.FileName);
+                        Logger("File saved");
+                    }
+                }
+
+                bool wasCurrent = (closePcm == PCM);
+                if (wasCurrent)
+                    ClearPanel2(true, true);
+
+                LoadedPcms.RemoveAt(idx);
+                FileLetters.RemoveAt(idx);
+
+                RemoveTaggedMenuItem(currentFileToolStripMenuItem, closePcm);
+                RemoveTaggedMenuItem(findDifferencesToolStripMenuItem, closePcm);
+                RemoveTaggedMenuItem(findDifferencesHEXToolStripMenuItem, closePcm);
+                RemoveTaggedMenuItem(addSegmentOffsetNodeToolStripMenuItem, closePcm);
+                RemoveTaggedMenuItem(mirrorSegmentsFromCompareToolStripMenuItem, closePcm);
+                RemoveTaggedMenuItem(searchTablesextraoffsetToolStripMenuItem, closePcm);
+
+                TabPage infoTab = tabControlFileInfo.TabPages["tab" + fLetter];
+                if (infoTab != null)
+                {
+                    tabControlFileInfo.TabPages.Remove(infoTab);
+                    infoTab.Dispose();
+                }
+
+                if (TreeParts.SegmentPCM == closePcm)
+                    TreeParts.SegmentPCM = null;
+                peekpcms.Clear();
+
+                if (selectedCompareBin == fLetter)
+                    selectedCompareBin = null;
+
+                Logger("Closed file: " + closePcm.FileName);
+
+                if (LoadedPcms.Count == 0)
+                {
+                    PCM = new PcmFile();
+                    currentBin = "A";
+                    selectedCompareBin = null;
+                    ClearTunerView();
+                }
+                else if (wasCurrent)
+                {
+                    currentBin = "";    //Closed letter must not be swapped to compare bin in SelectPCM
+                    PCM = LoadedPcms[Math.Min(idx, LoadedPcms.Count - 1)];
+                    SelectPCM();
+                    RefreshTablelist(false);
+                }
+
+                //Make sure compare bin points to a loaded file other than current
+                if (LoadedPcms.Count > 1 && (string.IsNullOrEmpty(selectedCompareBin) || !FileLetters.Contains(selectedCompareBin) || selectedCompareBin == currentBin))
+                    selectedCompareBin = FileLetters.FirstOrDefault(x => x != currentBin);
+                else if (LoadedPcms.Count < 2)
+                    selectedCompareBin = null;
+
+                return true;
+            }
+            catch (Exception ex)
+            {
+                var st = new StackTrace(ex, true);
+                var frame = st.GetFrame(st.FrameCount - 1);
+                var line = frame.GetFileLineNumber();
+                LoggerBold("Error, frmTuner , line " + line + ": " + ex.Message);
+                return true;
+            }
+        }
+
+        private void ClearTunerView()
+        {
+            this.Text = "Tuner";
+            if (TunerMain != null)
+                TunerMain.Text = this.Text;
+            filteredTableDatas.Clear();
+            dataGridView1.Invalidate();
+            treeView1.SelectedNodes.Clear();
+            treeView1.Nodes.Clear();
+            foreach (TreeViewMS tv in new TreeViewMS[] { treeDimensions, treeMulti, treeValueType, treeCategory, treeSegments })
+            {
+                if (tv != null)
+                {
+                    tv.SelectedNodes.Clear();
+                    tv.Nodes.Clear();
+                }
+            }
+            txtDescription.Text = "";
+        }
+
+        #endregion
 
         private void saveAllBINFilesToolStripMenuItem_Click(object sender, EventArgs e)
         {
@@ -4031,14 +4668,8 @@ namespace UniversalPatcher
         {
             try
             {
-                string folder = Path.Combine(Application.StartupPath, "Tuner"); ;
-                DirectoryInfo d = new DirectoryInfo(folder);
-                FileInfo[] Files = d.GetFiles("*.xml", SearchOption.AllDirectories);
-                List<string> tunerFiles = new List<string>();
-                foreach (FileInfo file in Files)
-                {
-                    tunerFiles.Add(file.FullName);
-                }
+                string folder = TunerPaths.Root;
+                List<string> tunerFiles = TunerPaths.GetTunerFiles(folder, SearchOption.AllDirectories);
                 frmMassModifyTableData fmm = new frmMassModifyTableData();
                 fmm.Show();
                 fmm.LoadData(tunerFiles);
@@ -4061,8 +4692,8 @@ namespace UniversalPatcher
             {
                 frmFileSelection frmF = new frmFileSelection();
                 frmF.btnOK.Text = "Open files";
-                frmF.filter = ".xml";
-                frmF.LoadFiles(Path.Combine(Application.StartupPath, "Tuner"));
+                frmF.filter = TunerPaths.Ext + ";" + TunerPaths.LegacyExt;
+                frmF.LoadFiles(TunerPaths.Root);
                 List<string> tunerFiles = new List<string>();
                 if (frmF.ShowDialog(this) == DialogResult.OK)
                 {
@@ -4251,31 +4882,9 @@ namespace UniversalPatcher
                     xpatch.XmlFile = PCM.configFile;
                     xpatch.Segment = PCM.GetSegmentName(pTd.addrInt);
                     xpatch.Description = Description;
-                    uint step = (uint)pTd.EffectiveElementStride();
-                    uint addr = pTd.StartAddress();
-                    if (pTd.RowMajor)
+                    for (int cell = 0; cell < pTd.Elements(); cell++)
                     {
-                        for (int r = 0; r < pTd.Rows; r++)
-                        {
-                            uint rowStart = addr;
-                            for (int c = 0; c < pTd.Columns; c++)
-                            {
-                                xpatch.Data += GetValue(PCM.buf, addr, pTd, 0, PCM).ToString().Replace(",", ".") + " ";
-                                addr += step;
-                            }
-                            addr += pTd.MajorStride;
-                        }
-                    }
-                    else
-                    {
-                        for (int c = 0; c < pTd.Columns; c++)
-                        {
-                            for (int r = 0; r < pTd.Rows; r++)
-                            {
-                                xpatch.Data += GetValue(PCM.buf, addr, pTd, 0, PCM).ToString().Replace(",", ".") + " ";
-                                addr += step;
-                            }
-                        }
+                        xpatch.Data += GetValue(PCM.buf, pTd.CellAddress(cell), pTd, 0, PCM).ToString().Replace(",", ".") + " ";
                     }
                     newPatch.Add(xpatch);
                 }
@@ -4323,32 +4932,10 @@ namespace UniversalPatcher
                     patchTd.AddCategory(srcTd.ExtraCategories);
                     patchTd.OS = srcTd.OS;
                     patchTd.CompatibleOS = "Table:" + srcTd.TableName + ",columns:" + srcTd.Columns.ToString() + ",rows:" + srcTd.Rows.ToString();
-                    uint step = (uint)srcTd.EffectiveElementStride();
-                    uint addr = srcTd.StartAddress();
                     patchTd.Values = "TablePatch: ";
-                    if (srcTd.RowMajor)
+                    for (int cell = 0; cell < srcTd.Elements(); cell++)
                     {
-                        for (int r = 0; r < srcTd.Rows; r++)
-                        {
-                            uint rowStart = addr;
-                            for (int c = 0; c < srcTd.Columns; c++)
-                            {
-                                patchTd.Values += GetValue(PCM.buf, addr, srcTd, 0, PCM).ToString().Replace(",", ".") + " ";
-                                addr += step;
-                            }
-                            addr += patchTd.MajorStride;
-                        }
-                    }
-                    else
-                    {
-                        for (int c = 0; c < srcTd.Columns; c++)
-                        {
-                            for (int r = 0; r < srcTd.Rows; r++)
-                            {
-                                patchTd.Values += GetValue(PCM.buf, addr, srcTd, 0, PCM).ToString().Replace(",", ".") + " ";
-                                addr += step;
-                            }
-                        }
+                        patchTd.Values += GetValue(PCM.buf, srcTd.CellAddress(cell), srcTd, 0, PCM).ToString().Replace(",", ".") + " ";
                     }
                     PCM.tableDatas.Add(patchTd);
                 }
@@ -4377,16 +4964,24 @@ namespace UniversalPatcher
             int workingMode = AppSettings.WorkingMode;
             string colsFile = null;
 
+            //Settings menu is always available (Mode is there, user must not get stuck in Tourist mode).
+            //Show all items first, cases below hide what they don't need
+            settingsToolStripMenuItem.Visible = true;
+            foreach (ToolStripItem ti in settingsToolStripMenuItem.DropDownItems)
+                ti.Visible = true;
+            toolStripSeparatorFileSession.Visible = (workingMode != 0);     //Session hidden in Tourist mode
+
             switch(workingMode)
             {
                 case 0: //Tourist
                     touristToolStripMenuItem.Checked = true;
                     advancedToolStripMenuItem.Checked = false;
                     basicToolStripMenuItem.Checked = false;
-                    settingsToolStripMenuItem.Visible = false;
+                    //Tourist: Settings shows only Mode and shortcuts
+                    foreach (ToolStripItem ti in settingsToolStripMenuItem.DropDownItems)
+                        ti.Visible = (ti == modeToolStripMenuItem || ti == createProgramShortcutsToolStripMenuItem);
                     utilitiesToolStripMenuItem.Visible = false;
 
-                    xmlToolStripMenuItem.Visible = false;
                     tableListToolStripMenuItem.Visible = false;
                     findDifferencesHEXToolStripMenuItem.Visible = false;
                     findDifferencesToolStripMenuItem.Visible = false;
@@ -4425,6 +5020,8 @@ namespace UniversalPatcher
                     btnFlash.Visible = false;
                     mapExtraOffsetButtonsToolStripMenuItem.Visible = false;
                     sessionToolStripMenuItem.Visible = false;
+                    btnOriginFilter.Visible = false;
+                    SelectedOrigin = "";        //No hidden filtering in tourist mode
                     if (string.IsNullOrEmpty(AppSettings.TunerColumnsTourist))
                     {
                         colsFile = Path.Combine(Application.StartupPath, "XML","TunerColumns", "Columns-Tourist.xml");
@@ -4441,7 +5038,6 @@ namespace UniversalPatcher
 
                     settingsToolStripMenuItem.Visible = true;
                     utilitiesToolStripMenuItem.Visible = true;
-                    xmlToolStripMenuItem.Visible = true;
                     tableListToolStripMenuItem.Visible = true;
                     findDifferencesHEXToolStripMenuItem.Visible = true;
                     findDifferencesToolStripMenuItem.Visible = true;
@@ -4481,6 +5077,7 @@ namespace UniversalPatcher
                     btnFlash.Visible = false;
                     sessionToolStripMenuItem.Visible = false;
                     mapExtraOffsetButtonsToolStripMenuItem.Visible = false;
+                    btnOriginFilter.Visible = true;
                     if (string.IsNullOrEmpty(AppSettings.TunerColumnsBasic))
                     {
                         colsFile = Path.Combine(Application.StartupPath, "XML", "TunerColumns", "Columns-Basic.xml");
@@ -4497,7 +5094,6 @@ namespace UniversalPatcher
                     settingsToolStripMenuItem.Visible = true;
 
                     utilitiesToolStripMenuItem.Visible = true;
-                    xmlToolStripMenuItem.Visible = true;
                     tableListToolStripMenuItem.Visible = true;
                     findDifferencesHEXToolStripMenuItem.Visible = true;
                     findDifferencesToolStripMenuItem.Visible = true;
@@ -4537,6 +5133,7 @@ namespace UniversalPatcher
                     btnFlash.Visible = true;
                     sessionToolStripMenuItem.Visible = true;
                     mapExtraOffsetButtonsToolStripMenuItem.Visible = true;
+                    btnOriginFilter.Visible = true;
                     if (string.IsNullOrEmpty(AppSettings.TunerColumnsAdvanced))
                     {
                         colsFile = Path.Combine(Application.StartupPath, "XML", "TunerColumns", "Columns-Advanced.xml");
@@ -4564,10 +5161,9 @@ namespace UniversalPatcher
                 TableData tdCol = new TableData();
                 foreach (var prop in tdCol.GetType().GetProperties())
                 {
-                    if (prop.Name == "extraoffset")
-                    {
+                    BrowsableAttribute browsable = (BrowsableAttribute)Attribute.GetCustomAttribute(prop, typeof(BrowsableAttribute));
+                    if (browsable != null && !browsable.Browsable)
                         continue;
-                    }
                     ColumnOrder co = columnorder.Where(X => X.Column == prop.Name).FirstOrDefault();
                     if (co == null)
                     {
@@ -4585,10 +5181,9 @@ namespace UniversalPatcher
                 TableData tdCol = new TableData();
                 foreach (var prop in tdCol.GetType().GetProperties())
                 {
-                    if (prop.Name == "extraoffset")
-                    {
+                    BrowsableAttribute browsable = (BrowsableAttribute)Attribute.GetCustomAttribute(prop, typeof(BrowsableAttribute));
+                    if (browsable != null && !browsable.Browsable)
                         continue;
-                    }
                     ColumnOrder co = new ColumnOrder();
                     co.Column = prop.Name;
                     co.Width = prop.Name.Length * 9;
@@ -4937,7 +5532,8 @@ namespace UniversalPatcher
         {
             try
             {
-                if (!treeView1.Nodes["All"].IsSelected && !treeView1.Nodes["Patches"].IsSelected && treeView1.SelectedNodes.Count > 0)
+                //if (!treeView1.Nodes["All"].IsSelected && !treeView1.Nodes["Patches"].IsSelected && treeView1.SelectedNodes.Count > 0)
+                if (!treeView1.Nodes["Patches"].IsSelected && treeView1.SelectedNodes.Count > 0)
                 {
                     Debug.WriteLine("Filtering by tree");
                     DrawingControl.SuspendDrawing(dataGridView1);
@@ -4950,7 +5546,7 @@ namespace UniversalPatcher
                     }
                     filteredTableDatas.Clear();
                     filteredTableDatas.AddRange(newTDList);
-                    //dataGridView1.DataSource = filteredTableDatas;
+                    dataGridView1.DataSource = filteredTableDatas;
                     dataGridView1.Invalidate();
                     this.dataGridView1.SelectionChanged += new System.EventHandler(this.DataGridView1_SelectionChanged);
                     DrawingControl.ResumeDrawing(dataGridView1);
@@ -4997,6 +5593,7 @@ namespace UniversalPatcher
                 {
                     FilterByTreeview1();
                 }
+                ShowTableDescription(PCM, tnode.Td);
                 if (e.Node.Name != "All" && e.Node.Parent != null)
                     TreeParts.AddChildNodes(e.Node, PCM);
             }
@@ -5282,6 +5879,8 @@ namespace UniversalPatcher
             {
                 //Logger(DateTime.Now.ToString() + " After Select");
                 Debug.WriteLine("Tree_AfterSelect");
+                if (e.Node == null || e.Node.Tag == null)
+                    return;
                 Tnode tnode1 = (Tnode)e.Node.Tag;
                 if (e.Node.Name == "Patches")
                 {
@@ -5326,6 +5925,10 @@ namespace UniversalPatcher
                 if (tableTds.Count > 0)
                 {
                     ShowTableDescription(PCM, tableTds[0]);
+                    if (AppSettings.TunerTreeUseMouseHover)
+                    {
+                        labelTreeTableTip.Text = tableTds[0].TableName.Trim() + " - " + tableTds[0].TableDescription.Trim();
+                    }
                 }
                 if (histogramTableSelectionEnabled)
                 {
@@ -5497,6 +6100,7 @@ namespace UniversalPatcher
                 treeView1.ItemHeight = iconSize + 2;
                 treeView1.Indent = iconSize + 4;
                 treeView1.Font = AppSettings.TableExplorerFont.ToFont();
+                ApplyTableListFont(AppSettings.TableExplorerFont.ToFont());
             }
             catch (Exception ex)
             {
@@ -5789,7 +6393,6 @@ namespace UniversalPatcher
                 }
                 if (clearDescription)
                 {
-                    labelTableName.Text = "";
                     txtDescription.Text = "";
                 }
             }
@@ -6136,9 +6739,8 @@ namespace UniversalPatcher
         {
             try
             {
-                TableData newTd = PCM.GetTdbyHeader(header).ShallowCopy(false);
-                frmTdEditor fte = new frmTdEditor();
-                fte.td = newTd;
+                TableData newTd = CurrentTd;
+                frmTdEditor fte = new frmTdEditor(newTd, PCM.tableDatas);
                 fte.LoadTd();
                 int c = dataGridView1.CurrentCell.ColumnIndex;
                 int r = dataGridView1.CurrentCell.RowIndex;
@@ -6148,7 +6750,7 @@ namespace UniversalPatcher
                     {
                         if (PCM.tableDatas[id].guid == CurrentTd.guid)
                         {
-                            PCM.tableDatas[id] = fte.td;
+                            PCM.tableDatas[id] = newTd;
                             FilterTables(true);
                             dataGridView1.ClearSelection();
                             dataGridView1.CurrentCell = dataGridView1.Rows[r].Cells[c];
@@ -6172,52 +6774,67 @@ namespace UniversalPatcher
 
         private void editXaxisTableToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            EditAxisTable(CurrentTd.ColumnHeaders);
+            if (CurrentTd != null)
+            {
+                EditAxisTable(CurrentTd.ColumnHeaders);
+            }
         }
 
         private void editYaxisTableToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            EditAxisTable(CurrentTd.RowHeaders);
+            if (CurrentTd != null)
+            {
+                EditAxisTable(CurrentTd.RowHeaders);
+            }
         }
 
         private void openXaxisTableToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            OpenAxisTable(CurrentTd.ColumnHeaders);
+            if (CurrentTd != null)
+            {
+                OpenAxisTable(CurrentTd.ColumnHeaders);
+            }
         }
 
         private void openYaxisTableToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            OpenAxisTable(CurrentTd.RowHeaders);
+            if (CurrentTd != null)
+            {
+                OpenAxisTable(CurrentTd.RowHeaders);
+            }
         }
 
         private void editMathtableToolStripMenuItem_Click(object sender, EventArgs e)
         {
             try
             {
-                TableData newTd = PCM.GetConversiotableByMath(CurrentTd.Math);
-                frmTdEditor fte = new frmTdEditor();
-                fte.td = newTd;
-                fte.LoadTd();
-                //int c = dataGridView1.CurrentCell.ColumnIndex;
-                //int r = dataGridView1.CurrentCell.RowIndex;
-                if (fte.ShowDialog() == DialogResult.OK)
+                if (CurrentTd != null)
                 {
-                    dataGridView1.Invalidate();
-                    /*
-                    for (int id = 0; id < PCM.tableDatas.Count; id++)
+
+                    TableData newTd = PCM.GetConversiotableByMath(CurrentTd.Math);
+                    frmTdEditor fte = new frmTdEditor(newTd, PCM.tableDatas);
+                    fte.LoadTd();
+                    //int c = dataGridView1.CurrentCell.ColumnIndex;
+                    //int r = dataGridView1.CurrentCell.RowIndex;
+                    if (fte.ShowDialog() == DialogResult.OK)
                     {
-                        if (PCM.tableDatas[id].guid == lastSelectTd.guid)
+                        dataGridView1.Invalidate();
+                        /*
+                        for (int id = 0; id < PCM.tableDatas.Count; id++)
                         {
-                            PCM.tableDatas[id] = fte.td;
-                            FilterTables(true);
-                            dataGridView1.ClearSelection();
-                            dataGridView1.CurrentCell = dataGridView1.Rows[r].Cells[c];
-                            break;
+                            if (PCM.tableDatas[id].guid == lastSelectTd.guid)
+                            {
+                                PCM.tableDatas[id] = fte.td;
+                                FilterTables(true);
+                                dataGridView1.ClearSelection();
+                                dataGridView1.CurrentCell = dataGridView1.Rows[r].Cells[c];
+                                break;
+                            }
                         }
+                        */
                     }
-                    */
+                    fte.Dispose();
                 }
-                fte.Dispose();
             }
             catch (Exception ex)
             {
@@ -6482,7 +7099,7 @@ namespace UniversalPatcher
                 }
                 else
                 {
-                    labelMatch.BackColor = labelTableName.BackColor;
+                    labelMatch.BackColor = this.BackColor;
                 }
                 labelMatch.Text = "Match: " + BestMatch.ToString("0.#") + " %";
                 labelMatch.Visible = true;
@@ -6571,16 +7188,16 @@ namespace UniversalPatcher
                 for (int eo = tdTmp.extraoffset; (tdTmp.addrInt + tdTmp.Offset + eo) < PCM.fsize && (tdTmp.addrInt + tdTmp.Offset + eo) > 0; eo += step)
                 {
                     int hits = 0;
-                    if ((tdTmp.addrInt + tdTmp.Offset + tdTmp.extraoffset + tdTmp.Size()) > PCM.fsize)
+                    if (tdTmp.EndAddress() > PCM.fsize)
                     {
                         hits = 0;
                         break;
                     }
                     tdTmp.extraoffset = eo;
-                    uint cmpAddr = (uint)(compTd.addrInt + compTd.Offset);
-                    uint addr = (uint)(tdTmp.addrInt + tdTmp.Offset + eo);
                     for (int r=0; r<tdTmp.Elements(); r++)
                     {
+                        uint cmpAddr = (uint)(compTd.addrInt + compTd.Offset + compTd.CellOffset(r));
+                        uint addr = (uint)(tdTmp.addrInt + tdTmp.Offset + eo + tdTmp.CellOffset(r));
                         if ((addr + tdTmp.ElementSize()) > PCM.fsize || addr <= 0)
                         {
                             hits=0;
@@ -6595,12 +7212,10 @@ namespace UniversalPatcher
                             hits = 0;
                             break;
                         }
-                        addr += (uint)tdTmp.ElementSize();
-                        cmpAddr += (uint)compTd.ElementSize();
                     }
                     if (hits == tdTmp.Elements())
                     {
-                        txtDescription.AppendText("Extra Offset: " + eo.ToString() + " [" + (tdTmp.addrInt + tdTmp.Offset + tdTmp.extraoffset).ToString("X") + "]" + Environment.NewLine);
+                        txtDescription.AppendText("Extra Offset: " + eo.ToString() + " [" + tdTmp.StartAddress().ToString("X") + "]" + Environment.NewLine);
                         ShowTableDescriptionSimple(tdTmp, PCM, false, Color.Red);
                         dataGridView1.CurrentRow.Cells["ExtraOffset"].Value = eo;
                         numExtraOffset.Value = eo;
@@ -6705,7 +7320,7 @@ namespace UniversalPatcher
                 {
                     if (peekPCM.FileName != PCM.FileName)
                     {
-                        int seg = peekPCM.GetSegmentNumber((uint)(selTd.addrInt + selTd.Offset));
+                        int seg = peekPCM.GetSegmentNumber(selTd.StartAddress());
                         int diff = (int)PCM.segmentAddressDatas[seg].SegmentBlocks[0].Start - (int)peekPCM.segmentAddressDatas[seg].SegmentBlocks[0].Start;
                         Logger("Segment address difference: " + diff.ToString());
                     }
@@ -6760,8 +7375,7 @@ namespace UniversalPatcher
                 int c = 0;
                 int r = 0;
                 TableData newTd = new TableData();
-                frmTdEditor fte = new frmTdEditor();
-                fte.td = newTd;
+                frmTdEditor fte = new frmTdEditor(newTd, PCM.tableDatas);
                 fte.LoadTd();
                 if (dataGridView1.Rows.Count > 0)
                 {
@@ -6770,7 +7384,7 @@ namespace UniversalPatcher
                 }
                 if (fte.ShowDialog() == DialogResult.OK)
                 {
-                    PCM.tableDatas.Add(fte.td);
+                    PCM.tableDatas.Add(newTd);
                     FilterTables(true);
                     dataGridView1.ClearSelection();
                     dataGridView1.CurrentCell = dataGridView1.Rows[r].Cells[c];
@@ -6847,21 +7461,54 @@ namespace UniversalPatcher
             RefreshTablelist(true);
         }
 
+        /// <summary>
+        /// Table list font (AppSettings.TableExplorerFont) for list mode: dataGridView1 cells and column headers.
+        /// Tree mode trees get the same font in SetIconSize().
+        /// </summary>
+        private void ApplyTableListFont(Font font)
+        {
+            if (font == null || dataGridView1 == null)
+                return;
+            dataGridView1.DefaultCellStyle.Font = font;
+            dataGridView1.ColumnHeadersDefaultCellStyle.Font = font;
+            int rowHeight = Math.Max(font.Height + 6, 18);
+            dataGridView1.RowTemplate.Height = rowHeight;
+            dataGridView1.SuspendLayout();
+            foreach (DataGridViewRow row in dataGridView1.Rows)
+                row.Height = rowHeight;
+            dataGridView1.ResumeLayout();
+            dataGridView1.AutoResizeColumnHeadersHeight();
+        }
+
+        /// <summary>Preview a font in the table list (trees and list mode) without saving it.</summary>
+        private void PreviewTableListFont(Font font)
+        {
+            treeView1.Font = font;
+            foreach (TreeView tv in new TreeView[] { treeDimensions, treeCategory, treeSegments, treeValueType, treeMulti })
+            {
+                if (tv != null)
+                    tv.Font = font;
+            }
+            ApplyTableListFont(font);
+        }
+
         private void SelectExplorerFont()
         {
-            FontDialog fontDlg = new FontDialog();
-            fontDlg.ShowColor = true;
-            fontDlg.ShowApply = true;
-            fontDlg.ShowEffects = true;
-            fontDlg.ShowHelp = true;
-            fontDlg.Font = AppSettings.TableExplorerFont.ToFont();
-            if (fontDlg.ShowDialog() != DialogResult.Cancel)
+            using (FontDialog fontDlg = new FontDialog())
             {
-                AppSettings.TableExplorerFont = SerializableFont.FromFont(fontDlg.Font);
-                AppSettings.Save();
-                SetIconSize();
+                fontDlg.ShowColor = false;      //Color is not stored in SerializableFont
+                fontDlg.ShowApply = true;
+                fontDlg.ShowEffects = true;
+                fontDlg.ShowHelp = false;
+                fontDlg.Font = AppSettings.TableExplorerFont.ToFont();
+                fontDlg.Apply += (s, ev) => PreviewTableListFont(fontDlg.Font);
+                if (fontDlg.ShowDialog() != DialogResult.Cancel)
+                {
+                    AppSettings.TableExplorerFont = SerializableFont.FromFont(fontDlg.Font);
+                    AppSettings.Save();
+                }
+                SetIconSize();      //Saved font, or back to the old one after a cancelled preview
             }
-            fontDlg.Dispose();
         }
 
         private void fontToolStripMenuItem_Click(object sender, EventArgs e)
@@ -7166,13 +7813,17 @@ namespace UniversalPatcher
         {
             try
             {
-                Navigating = true;
-                FindAxisTable(CurrentTd.ColumnHeaders);
-                Debug.WriteLine("Axis table, Navigator: " + (PCM.NaviCurrent + 1).ToString() + "/" + PCM.Navigator.Count.ToString());
-                Application.DoEvents();
-                TreeViewMS tv = (TreeViewMS)tabControl1.SelectedTab.Controls[0];
-                SaveCurrentPath(tv);
-                Navigating = false;
+                if (CurrentTd != null)
+                {
+
+                    Navigating = true;
+                    FindAxisTable(CurrentTd.ColumnHeaders);
+                    Debug.WriteLine("Axis table, Navigator: " + (PCM.NaviCurrent + 1).ToString() + "/" + PCM.Navigator.Count.ToString());
+                    Application.DoEvents();
+                    TreeViewMS tv = (TreeViewMS)tabControl1.SelectedTab.Controls[0];
+                    SaveCurrentPath(tv);
+                    Navigating = false;
+                }
             }
             catch (Exception ex)
             {
@@ -7188,17 +7839,27 @@ namespace UniversalPatcher
 
         private void xAxisToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            GotoAxisTable(CurrentTd.ColumnHeaders);
+            if (CurrentTd != null)
+            {
+                GotoAxisTable(CurrentTd.ColumnHeaders);
+            }
         }
 
         private void yAxisToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            GotoAxisTable(CurrentTd.RowHeaders);
+            if (CurrentTd != null)
+            {
+                GotoAxisTable(CurrentTd.RowHeaders);
+            }
         }
 
         private void mathToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            GotoAxisTable(CurrentTd.Math);
+            if (CurrentTd != null)
+            {
+
+                GotoAxisTable(CurrentTd.Math);
+            }
         }
 
         private void ShowNaviSelection()
@@ -7306,15 +7967,19 @@ namespace UniversalPatcher
         {
             try
             {
-                frmEditPairs fep = new frmEditPairs();
-                fep.pairStr = CurrentTd.OS_Address;
-                fep.OS = PCM.OS;
-                if (fep.ShowDialog() == DialogResult.OK)
+                if (CurrentTd != null)
                 {
-                    CurrentTd.OS_Address = fep.pairStr;
-                    this.Refresh();
+
+                    frmEditPairs fep = new frmEditPairs();
+                    fep.pairStr = CurrentTd.OS_Address;
+                    fep.OS = PCM.OS;
+                    if (fep.ShowDialog() == DialogResult.OK)
+                    {
+                        CurrentTd.OS_Address = fep.pairStr;
+                        this.Refresh();
+                    }
+                    fep.Dispose();
                 }
-                fep.Dispose();
             }
             catch (Exception ex)
             {
@@ -7350,7 +8015,7 @@ namespace UniversalPatcher
                 {
                     mapOS = Path.GetFileNameWithoutExtension(fms.txtMapPin.Text);
                 }
-                string newMapDefFile = Path.Combine(sesPath, mapOS + "-map.XML");
+                string newMapDefFile = Path.Combine(sesPath, mapOS + "-map" + TunerPaths.Ext);
                 string newRefDefFile;
 
                 AddtoCurrentFileMenu(mapPCM, false);
@@ -7363,7 +8028,7 @@ namespace UniversalPatcher
                 if (fms.chkUseAutoloadTables.Checked)
                 {
                     LoadConfigforPCM(ref refPCM);
-                    newRefDefFile = Path.Combine(sesPath, Path.GetFileNameWithoutExtension(refPCM.FileName) + ".XML");
+                    newRefDefFile = Path.Combine(sesPath, Path.GetFileNameWithoutExtension(refPCM.FileName) + TunerPaths.Ext);
                     refPCM.SaveTableList(newRefDefFile);
                 }
                 else
@@ -7458,6 +8123,11 @@ namespace UniversalPatcher
                     if (mapSession)
                     {
                         string newBinFile = Path.Combine(sesPath, Path.GetFileName(sPCM.FileName));
+                        if (sPCM.TunFile != null || sPCM.Foreign != null)   //buf is a plain image: do not save it with .tun or plugin format extension
+                        {
+                            string imgName = sPCM.TunFile != null || sPCM.ImageCount > 1 ? sPCM.ImageName(sPCM.TunImageIndex) : "";
+                            newBinFile = Path.Combine(sesPath, Path.GetFileNameWithoutExtension(sPCM.FileName) + (imgName.Length > 0 ? "-" + imgName : "") + ".bin");
+                        }
                         if (Verbose)
                             Logger("Saving " + newBinFile);
                         File.WriteAllBytes(newBinFile, sPCM.buf);
@@ -7466,6 +8136,7 @@ namespace UniversalPatcher
                     else
                     {
                         sessPcm.BinFile = sPCM.FileName;
+                        sessPcm.TunImage = sPCM.TunImageIndex;
                     }
                     sessPcm.NaviCurrent = sPCM.NaviCurrent;
                     sessPcm.CurrentTdList = sPCM.currentTableDatasList;
@@ -7490,7 +8161,7 @@ namespace UniversalPatcher
                             //string dFile = Path.Combine(sesPath, "tablelist-" + fNr.ToString() + "-" + d.ToString() + ".xml");
                             //if (mapSession && sPCM.altTableDatas[d].Name.StartsWith(sPCM.OS + "-map"))
                               //  dFile = Path.Combine(sesPath, sPCM.OS + "-map.xml");
-                            string dFile = Path.Combine(sesPath, ReplaceFileNameInvalidChars(Path.GetFileNameWithoutExtension(sPCM.altTableDatas[d].Name)) + ".XML");
+                            string dFile = Path.Combine(sesPath, ReplaceFileNameInvalidChars(Path.GetFileNameWithoutExtension(sPCM.altTableDatas[d].Name)) + TunerPaths.Ext);
                             if (Verbose)
                                 Logger("Saving file " + dFile);
                             using (FileStream stream = new FileStream(dFile, FileMode.Create))
@@ -7560,7 +8231,7 @@ namespace UniversalPatcher
                     {
                         binfile = Path.Combine(sesPath, sessPcm.BinFile);
                     }
-                    PcmFile newPCM = new PcmFile(Path.Combine(sesPath, sessPcm.BinFile), true, "");
+                    PcmFile newPCM = new PcmFile(Path.Combine(sesPath, sessPcm.BinFile), true, "", sessPcm.TunImage);
                     AddtoCurrentFileMenu(newPCM, true);
                     PCM = newPCM;
                     SelectPCM();
@@ -7640,28 +8311,14 @@ namespace UniversalPatcher
         private void renameTablelistToolStripMenuItem_Click(object sender, EventArgs e)
         {
             frmData frmD = new frmData();
-            frmD.Text = "New Tablelist name";
-            string listName = "";
-            if (frmD.ShowDialog() == DialogResult.OK)
+            frmD.Text = "New name for tablelist: " + PCM.CurrentTableListDisplayName;
+            frmD.txtData.Text = PCM.altTableDatas[PCM.currentTableDatasList].Name;
+            frmD.txtData.SelectAll();
+            if (frmD.ShowDialog() == DialogResult.OK && !string.IsNullOrWhiteSpace(frmD.txtData.Text))
             {
-                listName = frmD.txtData.Text;
-                PCM.RenameTableDatas(listName);
-                for (int m = tableListToolStripMenuItem.DropDownItems.Count - 1; m >= 0; m--)
-                {
-
-                    if (tableListToolStripMenuItem.DropDownItems[m].Tag != null)
-                        tableListToolStripMenuItem.DropDownItems.RemoveAt(m);
-                }
-                for (int i = 0; i < PCM.altTableDatas.Count; i++)
-                {
-                    ToolStripMenuItem miNew = new ToolStripMenuItem(PCM.altTableDatas[i].Name);
-                    miNew.Name = PCM.altTableDatas[i].Name;
-                    miNew.Tag = i;
-                    if (i == PCM.currentTableDatasList)
-                        miNew.Checked = true;
-                    tableListToolStripMenuItem.DropDownItems.Add(miNew);
-                    miNew.Click += tablelistSelect_Click;
-                }
+                PCM.RenameTableDatas(frmD.txtData.Text.Trim());
+                RebuildTablelistMenu();
+                RefreshTablelist(false);
             }
         }
 
@@ -7688,7 +8345,7 @@ namespace UniversalPatcher
                     }
                 }
                 dataGridView1.EndEdit();
-                string defName = Path.Combine(Application.StartupPath, "Tuner", PCM.OS + "-mapped.xml");
+                string defName = TunerPaths.Get(PCM.OS + "-mapped" + TunerPaths.Ext, PCM);
                 string fName = SelectSaveFile(TablelistFilter, defName);
                 if (string.IsNullOrEmpty(fName))
                     return;
@@ -7743,7 +8400,18 @@ namespace UniversalPatcher
             {
                 frmEditXML frmE = new frmEditXML();
                 string fName = PCM.TableSeekFile;
-                frmE.EditCurrentTableSeek(fName);
+                List<string> cands = PCM.FindTableSeekCandidates();
+                if (cands.Count > 1)
+                {
+                    //Several TableSeek files for this platform: edit the selected file (not the combined list in use)
+                    string sel = FileSelectDialog.ShowSingle("Edit TableSeek", "Several TableSeek files found for this platform. Select the file to edit:",
+                        cands, PCM.TableSeekFiles.Count > 0 ? PCM.TableSeekFiles[0] : fName);
+                    if (sel == null)
+                        return;
+                    frmE.LoadTableSeek(sel);
+                }
+                else
+                    frmE.EditCurrentTableSeek(fName);
                 frmE.Show();
             }
             catch (Exception ex)
@@ -7856,7 +8524,7 @@ namespace UniversalPatcher
             mi.Name = "SelectFile";
             mi.Click += SelectColumnsFile_Click;
             loadColumnsPresetToolStripMenuItem.DropDownItems.Add(mi);
-            string colFolder = Path.Combine(Application.StartupPath, "XML", "TunerColumns");
+            string colFolder = XmlPaths.TunerColumnsDir;
             DirectoryInfo d = new DirectoryInfo(colFolder);
             FileInfo[] Files = d.GetFiles("*.xml", SearchOption.AllDirectories);
             foreach (FileInfo file in Files)
@@ -8377,6 +9045,970 @@ namespace UniversalPatcher
         private void btnRestoreTableConfig_Click(object sender, EventArgs e)
         {
             RestoreTableConfig();
+        }
+
+        private void reverseBitOrderRowHeadersToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                TableData rTd = CurrentTd;
+                string[] hdrs = rTd.RowHeaders.Split(new char[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
+                string hdr = "";
+                for (int h = 0; h < hdrs.Length; h += 8)
+                {
+                    int len = Math.Min(8, hdrs.Length - h);
+                    string[] hdrByte = new string[len];
+                    Array.Copy(hdrs, h, hdrByte, 0, len);
+                    Array.Reverse(hdrByte);
+                    foreach (string str in hdrByte)
+                    {
+                        hdr += str + ",";
+                    }
+                }
+                rTd.RowHeaders = hdr.Trim(',');
+                Logger("RowHeaders reversed");
+            }
+            catch (Exception ex)
+            {
+                var st = new StackTrace(ex, true);
+                // Get the top stack frame
+                var frame = st.GetFrame(st.FrameCount - 1);
+                // Get the line number from the stack frame
+                var line = frame.GetFileLineNumber();
+                Debug.WriteLine("Error, frmTuner line " + line + ": " + ex.Message);
+            }
+        }
+
+
+        private void btnOriginFilter_Click(object sender, EventArgs e)
+        {
+            Control btn = (Control)sender;
+            var dd = originToolStripMenuItem.DropDown;
+            dd.OwnerItem = null;
+            dd.Closed -= OriginDropDown_Closed;
+            dd.Closed += OriginDropDown_Closed;
+            dd.Show(btn, new Point(btn.Width / 2, btn.Height));
+        }
+
+        private void OriginDropDown_Closed(object sender, ToolStripDropDownClosedEventArgs e)
+        {
+            originToolStripMenuItem.DropDown.OwnerItem = originToolStripMenuItem;
+        }
+
+        // Generate tableseek: the loaded bin and its tables are the template. Every template table gets a seek
+        // pattern that is tested on the selected test bins. 100 % matches are saved as such, matches of at least
+        // SeekGenOptions.MinMatchPct get " *xx%" in the name, the rest is listed in the log.
+        private void generateTableseekToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                if (PCM == null || PCM.buf == null || PCM.tableDatas == null || PCM.tableDatas.Count == 0)
+                {
+                    LoggerBold("Load a bin and its tables first, they are the template for the tableseek");
+                    return;
+                }
+                frmFileSelection frmF = new frmFileSelection();
+                frmF.Text = "Select test BIN files (template: " + Path.GetFileName(PCM.FileName) + ")";
+                frmF.btnOK.Text = "Select files";
+                frmF.LoadFiles(GetLastFolder(BinFilter));
+                if (frmF.ShowDialog(this) != DialogResult.OK)
+                    return;
+                SetLastFolder(BinFilter, frmF.txtFolder.Text);
+                if (frmF.listFiles.CheckedItems.Count == 0)
+                {
+                    Logger("No test bins selected");
+                    return;
+                }
+                DialogResult drTables = MessageBox.Show(this,
+                    "Load tuner config (known tables) for the test bins too?" + Environment.NewLine + Environment.NewLine +
+                    "Yes: tables that a test bin knows are checked against their real address" + Environment.NewLine +
+                    "No: test bins are used without tables (found address + data similarity check)",
+                    "Generate tableseek", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question);
+                if (drTables == DialogResult.Cancel)
+                    return;
+
+                Cursor.Current = Cursors.WaitCursor;
+                string cnf = PCM.configFile;
+                if (cnf.Contains(".")) cnf = cnf.Substring(0, cnf.IndexOf("."));
+                List<SeekExampleBin> testBins = new List<SeekExampleBin>();
+                //CPU of the template: test bins with another CPU are skipped
+                List<CpuGuess> tGuess = CpuDetector.Identify(PCM.buf);
+                string tCpu = tGuess.Count > 0 && tGuess[0].Confidence > 0.2 ? tGuess[0].Name : "";
+                Logger("Template: " + Path.GetFileName(PCM.FileName) + ", OS " + PCM.OS + ", CPU " + (tCpu.Length > 0 ? tCpu : "not identified"));
+                //Same OS = same code: the first bin of each OS tests the patterns, the others (and bins with the
+                //template's OS) are check bins: other calibration, the seek must give the same address there
+                HashSet<string> seenOs = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+                if (!string.IsNullOrEmpty(PCM.OS))
+                    seenOs.Add(PCM.OS.Trim());
+                int checkBins = 0, skippedCpu = 0;
+                for (int i = 0; i < frmF.listFiles.CheckedItems.Count; i++)
+                {
+                    string newFile = frmF.listFiles.CheckedItems[i].Tag.ToString();
+                    if (string.Equals(Path.GetFullPath(newFile), Path.GetFullPath(PCM.FileName), StringComparison.OrdinalIgnoreCase))
+                        continue;       //Template is not a test bin
+                    Application.DoEvents();     //Keep the window alive while bins are loaded
+                    PcmFile pcm1 = new PcmFile(newFile, true, "");
+                    string binOs = (pcm1.OS ?? "").Trim();
+                    bool isCheck = binOs.Length > 0 && !seenOs.Add(binOs);
+                    if (tCpu.Length > 0)
+                    {
+                        List<CpuGuess> g = CpuDetector.Identify(pcm1.buf);
+                        if (g.Count > 0 && g[0].Confidence > 0.2 && g[0].Name != tCpu)
+                        {
+                            Logger("Skipping " + Path.GetFileName(newFile) + ": CPU " + g[0].Name + ", template is " + tCpu);
+                            skippedCpu++;
+                            continue;
+                        }
+                    }
+                    if (isCheck)
+                    {
+                        checkBins++;
+                        Logger("Adding check bin: " + newFile + " (OS " + binOs + (string.Equals(binOs, (PCM.OS ?? "").Trim(), StringComparison.OrdinalIgnoreCase) ? ", same as template" : ", already tested") + ")");
+                    }
+                    else
+                        Logger("Adding test bin: " + newFile + (binOs.Length > 0 ? " (OS " + binOs + ")" : ""));
+                    if (pcm1.configFile != PCM.configFile)
+                        Logger("  Warning: platform " + pcm1.configFile + ", template is " + PCM.configFile);
+                    List<TableData> tds = null;
+                    if (drTables == DialogResult.Yes)
+                    {
+                        pcm1.AutoLoadTunerConfig(false);
+                        tds = pcm1.tableDatas;
+                        Logger("  Known tables: " + (tds == null ? 0 : tds.Count).ToString());
+                    }
+                    testBins.Add(new SeekExampleBin { Name = newFile, Buf = pcm1.buf, Tables = tds, ConfigFile = pcm1.configFile, MSB = pcm1.platformConfig.MSB, Os = binOs });
+                }
+                if (checkBins > 0)
+                    Logger(checkBins.ToString() + " check bins (OS already used): they are not counted in match %, but a seek that gives another address there is rejected");
+                if (skippedCpu > 0)
+                    Logger("Skipped " + skippedCpu.ToString() + " bins with another CPU");
+                if (testBins.Count == 0)
+                {
+                    Logger("No test bins (the template itself is skipped)");
+                    return;
+                }
+                SeekExampleBin template = new SeekExampleBin { Name = PCM.FileName, Buf = PCM.buf, Tables = PCM.tableDatas, ConfigFile = PCM.configFile, MSB = PCM.platformConfig.MSB, Os = (PCM.OS ?? "").Trim() };
+
+                Logger("Generating tableseek from " + PCM.tableDatas.Count.ToString() + " template tables, " + testBins.Count.ToString() + " test bins...");
+                SeekGenOptions opt = new SeekGenOptions();
+                List<TemplateSeekResult> results = null;
+                List<string> info = null;
+                List<TableSeek> seeks = null;
+                //Generation runs in a worker thread so the window stays responsive; progress is logged every 10 %
+                int pDone = 0, pTotal = 0;
+                string pName = "";
+                opt.Progress = (d, n, name) => { pDone = d; pTotal = n; pName = name ?? ""; };
+                Exception genEx = null;
+                System.Threading.Thread th = new System.Threading.Thread(() =>
+                {
+                    try
+                    {
+                        List<TemplateSeekResult> r1;
+                        List<string> i1;
+                        seeks = TableSeekGenerator.GenerateFromTemplate(template, testBins, opt, out r1, out i1);
+                        results = r1;
+                        info = i1;
+                    }
+                    catch (Exception ex) { genEx = ex; }
+                });
+                th.IsBackground = true;
+                generateTableseekToolStripMenuItem.Enabled = false;
+                //Progress window: step, exact %, current table, elapsed time, Cancel
+                Form pf = new Form();
+                pf.Text = "Generating tableseek";
+                pf.FormBorderStyle = FormBorderStyle.FixedDialog;
+                pf.MinimizeBox = false;
+                pf.MaximizeBox = false;
+                pf.ShowInTaskbar = false;
+                pf.StartPosition = FormStartPosition.CenterParent;
+                pf.ClientSize = new Size(460, 210);
+                Label lPhase = new Label { Left = 12, Top = 10, Width = 436, Height = 18 };
+                ProgressBar pBar = new ProgressBar { Left = 12, Top = 32, Width = 436, Height = 20, Minimum = 0, Maximum = 1000 };
+                Label lPct = new Label { Left = 12, Top = 58, Width = 436, Height = 18 };
+                Label lName = new Label { Left = 12, Top = 78, Width = 436, Height = 18, AutoEllipsis = true };
+                Button bCancel = new Button { Text = "Cancel", Left = 373, Top = 104, Width = 75 };
+                bool keepOpen = false, continueClicked = false;
+                bCancel.Click += (s2, e2) =>
+                {
+                    if (!th.IsAlive) { continueClicked = true; return; }
+                    opt.Cancel = true; bCancel.Enabled = false; lPhase.Text = "Cancelling...";
+                };
+                pf.FormClosing += (s2, e2) =>
+                {
+                    if (th.IsAlive) { opt.Cancel = true; e2.Cancel = true; }
+                    else continueClicked = true;
+                };
+                //Debug: search one table alone, with a detailed log of what was found and why it was discarded
+                GroupBox gTest = new GroupBox { Text = "Test one table (detailed log)", Left = 12, Top = 136, Width = 436, Height = 62 };
+                ComboBox cbTable = new ComboBox { Left = 10, Top = 24, Width = 330, DropDownStyle = ComboBoxStyle.DropDown, AutoCompleteMode = AutoCompleteMode.SuggestAppend, AutoCompleteSource = AutoCompleteSource.ListItems };
+                foreach (string tn in PCM.tableDatas.Where(x => !string.IsNullOrEmpty(x.TableName)).Select(x => x.TableName).Distinct().OrderBy(x => x))
+                    cbTable.Items.Add(tn);
+                Button bTest = new Button { Text = "Test", Left = 350, Top = 23, Width = 75 };
+                bTest.Click += (s2, e2) =>
+                {
+                    string tn = cbTable.Text.Trim();
+                    if (tn.Length == 0) return;
+                    keepOpen = true;
+                    ShowTableseekTrace(pf, template, testBins, tn);
+                };
+                gTest.Controls.AddRange(new Control[] { cbTable, bTest });
+                pf.Controls.AddRange(new Control[] { lPhase, pBar, lPct, lName, bCancel, gTest });
+                Stopwatch sw = Stopwatch.StartNew();
+                string lastPhase = "";
+                try
+                {
+                    pf.Show(this);
+                    th.Start();
+                    while (th.IsAlive)
+                    {
+                        Application.DoEvents();
+                        th.Join(100);
+                        string ph = opt.Phase ?? "";
+                        if (ph != lastPhase)
+                        {
+                            if (lastPhase.Length > 0) Logger("  " + lastPhase + " done (" + sw.Elapsed.ToString(@"hh\:mm\:ss") + ")");
+                            lastPhase = ph;
+                        }
+                        int d = pDone, n = pTotal;
+                        double pct = n > 0 ? 100.0 * d / n : 0;
+                        if (!opt.Cancel) lPhase.Text = ph;
+                        pBar.Value = Math.Max(0, Math.Min(1000, (int)(pct * 10)));
+                        lPct.Text = pct.ToString("0.0") + " %  (" + d.ToString() + " / " + n.ToString() + ")   elapsed " + sw.Elapsed.ToString(@"hh\:mm\:ss");
+                        lName.Text = pName;
+                    }
+                    if (keepOpen && !pf.IsDisposed && (opt.Cancel || genEx != null))
+                    {
+                        //Test windows were used: wait until the user continues
+                        lPhase.Text = "Cancelled. Continue when done with the tests.";
+                        bCancel.Text = "Continue";
+                        bCancel.Enabled = true;
+                        while (!continueClicked && !pf.IsDisposed)
+                        {
+                            Application.DoEvents();
+                            System.Threading.Thread.Sleep(30);
+                        }
+                    }
+                }
+                finally
+                {
+                    pf.Hide();
+                    pf.Dispose();
+                    generateTableseekToolStripMenuItem.Enabled = true;
+                }
+                if (genEx != null)
+                    throw genEx;
+                if (opt.Cancel)
+                {
+                    Logger("Tableseek generation cancelled");
+                    return;
+                }
+                //Results browser: filter by status, test single tables, then save or discard
+                if (!ShowTableseekResults(template, testBins, results, opt, sw.Elapsed))
+                {
+                    Logger("Generated tableseek discarded");
+                    return;
+                }
+                foreach (string s in info)
+                    Logger(s);
+
+                int full = results.Count(r => r.Seek != null && !r.Conflict && r.MatchPct == 100);
+                int partial = results.Count(r => r.Seek != null && !r.Conflict && r.MatchPct < 100 && r.MatchPct >= opt.MinMatchPct);
+                List<TemplateSeekResult> low = results.Where(r => r.Seek != null && r.MatchPct < opt.MinMatchPct).ToList();
+                List<TemplateSeekResult> none = results.Where(r => r.Seek == null).ToList();
+                foreach (TemplateSeekResult r in results.Where(r => r.Seek != null && !r.Conflict && r.MatchPct < 100 && r.MatchPct >= opt.MinMatchPct))
+                    Logger(r.Seek.Name + " [" + r.Kind + "]: " + r.Detail);
+                foreach (TemplateSeekResult r in results.Where(r => r.Seek != null && !r.Conflict && r.MatchPct >= opt.MinMatchPct && r.Kind != null && r.Kind.Contains("last resort")))
+                    Logger("  Last resort (hit count or + offset), check these first: " + r.Seek.Name + " [" + r.Kind + "]");
+                foreach (TemplateSeekResult r in results.Where(r => r.Seek != null && !r.Conflict && r.MatchPct >= opt.MinMatchPct && r.Kind != null && !r.Kind.Contains("last resort") && r.Kind.Contains("data differs")))
+                    Logger("  Data at the address differs from the template, check: " + r.Seek.Name + " [" + r.Kind + "]");
+                List<TemplateSeekResult> conflicts = results.Where(r => r.Conflict).ToList();
+                if (conflicts.Count > 0)
+                {
+                    Logger("Not saved, same address as another table's seek in a test bin:");
+                    foreach (TemplateSeekResult r in conflicts)
+                        Logger("  " + r.TableName + " [" + r.Kind + "]: " + r.Detail);
+                }
+                if (low.Count > 0)
+                {
+                    Logger("Below " + opt.MinMatchPct.ToString() + " %, not saved:");
+                    foreach (TemplateSeekResult r in low)
+                        Logger("  " + r.TableName + " " + r.MatchPct.ToString() + " % (" + r.Matched.ToString() + "/" + r.Tested.ToString() + "): " + r.Detail);
+                }
+                if (none.Count > 0)
+                {
+                    Logger("No pattern:");
+                    foreach (TemplateSeekResult r in none)
+                        Logger("  " + r.TableName + ": " + r.Detail);
+                }
+                LoggerBold("Tableseek: " + full.ToString() + " tables 100 %, " + partial.ToString() + " tables " + opt.MinMatchPct.ToString() + "-99 %, " + low.Count.ToString() + " below, " + none.Count.ToString() + " without pattern");
+                Cursor.Current = Cursors.Default;
+                if (seeks.Count == 0)
+                    return;
+
+                //Name suggestion: TableSeek-<platform>-<OS>.xml (found automatically for the platform), -v2, -v3... if taken
+                string dir = "";
+                try { dir = Path.GetDirectoryName(PCM.TableSeekFile); } catch { }
+                if (string.IsNullOrEmpty(dir))
+                    dir = Path.Combine(Application.StartupPath, "XML", "Platforms", cnf);
+                string os = (PCM.OS ?? "").Trim();
+                if (os.Contains(Environment.NewLine)) os = os.Substring(0, os.IndexOf(Environment.NewLine));
+                foreach (char c in Path.GetInvalidFileNameChars()) os = os.Replace(c.ToString(), "");
+                os = os.Replace(" ", "");
+                string baseName = "TableSeek-" + cnf + (os.Length > 0 ? "-" + os : "");
+                string suggest = Path.Combine(dir, baseName + (os.Length > 0 ? "" : "-v1") + ".xml");
+                for (int v = 2; File.Exists(suggest) && v < 1000; v++)
+                    suggest = Path.Combine(dir, baseName + "-v" + v.ToString() + ".xml");
+
+                string seekFile = SelectSaveFile(XmlFilter, suggest);
+                if (string.IsNullOrEmpty(seekFile))
+                    return;
+                if (File.Exists(seekFile))
+                {
+                    DialogResult dr = MessageBox.Show(this,
+                        "File exists: " + Path.GetFileName(seekFile) + Environment.NewLine + Environment.NewLine +
+                        "Yes: merge (seeks with the same table name are replaced)" + Environment.NewLine + "No: overwrite",
+                        "Save tableseek", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question);
+                    if (dr == DialogResult.Cancel)
+                        return;
+                    if (dr == DialogResult.Yes)
+                    {
+                        List<TableSeek> old;
+                        using (FileStream fs = new FileStream(seekFile, FileMode.Open, FileAccess.Read))
+                        {
+                            XmlSerializer reader = new XmlSerializer(typeof(List<TableSeek>));
+                            old = (List<TableSeek>)reader.Deserialize(fs);
+                        }
+                        HashSet<string> newNames = new HashSet<string>(seeks.Select(s => SeekBaseName(s.Name)), StringComparer.OrdinalIgnoreCase);
+                        int kept = 0;
+                        List<TableSeek> merged = new List<TableSeek>();
+                        foreach (TableSeek o in old)
+                        {
+                            if (newNames.Contains(SeekBaseName(o.Name))) continue;
+                            merged.Add(o);
+                            kept++;
+                        }
+                        merged.AddRange(seeks);
+                        Logger("Merging: " + kept.ToString() + " existing seeks kept, " + (old.Count - kept).ToString() + " replaced");
+                        seeks = merged;
+                    }
+                }
+                TableSeekGenerator.SaveTableSeekFile(seekFile, seeks);
+                LoggerBold("Saved " + seeks.Count.ToString() + " seeks to " + seekFile);
+            }
+            catch (Exception ex)
+            {
+                Cursor.Current = Cursors.Default;
+                var st = new StackTrace(ex, true);
+                // Get the top stack frame
+                var frame = st.GetFrame(st.FrameCount - 1);
+                // Get the line number from the stack frame
+                var line = frame.GetFileLineNumber();
+                LoggerBold("Error, frmTuner , line " + line + ": " + ex.Message);
+            }
+        }
+
+        //Seek name without the " *xx%" match tag of the generator
+        private static string SeekStatus(TemplateSeekResult r, SeekGenOptions opt)
+        {
+            if (r.Seek == null) return string.IsNullOrEmpty(r.Kind) && !string.IsNullOrEmpty(r.Detail) && r.Matched == 0 && r.Tested == 0 ? "Skipped" : "No seek";
+            if (r.Conflict) return "Conflict";
+            if (r.MatchPct < opt.MinMatchPct) return "Below " + opt.MinMatchPct.ToString() + " %";
+            string k = r.Kind ?? "";
+            if (k.Contains("last resort")) return "Last resort";
+            if (k.Contains("data differs")) return "Data differs";
+            if (r.MatchPct < 100) return "Partial";
+            if (r.AltSeek != null) return "Fallback";
+            if (k.Contains("not in ")) return "Not in all bins";
+            return "OK";
+        }
+
+        //Generation results: list filtered by status and name, test a table, save or discard. Returns true = save
+        private bool ShowTableseekResults(SeekExampleBin template, List<SeekExampleBin> testBins, List<TemplateSeekResult> results, SeekGenOptions opt, TimeSpan elapsed)
+        {
+            List<TemplateSeekResult> all = results.Where(r => r != null && !string.IsNullOrEmpty(r.TableName)).ToList();
+            Dictionary<TemplateSeekResult, string> status = all.ToDictionary(r => r, r => SeekStatus(r, opt));
+            string[] order = { "OK", "Fallback", "Not in all bins", "Partial", "Data differs", "Last resort", "Conflict", "Below " + opt.MinMatchPct.ToString() + " %", "No seek", "Skipped" };
+
+            using (Form f = new Form())
+            {
+                f.Text = "Tableseek results";
+                f.StartPosition = FormStartPosition.CenterParent;
+                f.ClientSize = new Size(1000, 600);
+                f.MinimumSize = new Size(700, 400);
+                f.ShowInTaskbar = false;
+                int saved = all.Count(r => r.Seek != null && !r.Conflict && r.MatchPct >= opt.MinMatchPct);
+                Label lSum = new Label { Dock = DockStyle.Top, Height = 22, Padding = new Padding(6, 4, 0, 0),
+                    Text = "Finished in " + elapsed.ToString(@"hh\:mm\:ss") + ": " + saved.ToString() + " of " + all.Count.ToString() + " tables will be saved. Double click a table to test it alone." };
+                Panel top = new Panel { Dock = DockStyle.Top, Height = 30 };
+                Label lShow = new Label { Text = "Show:", Left = 6, Top = 7, Width = 40 };
+                ComboBox cbStatus = new ComboBox { Left = 48, Top = 3, Width = 220, DropDownStyle = ComboBoxStyle.DropDownList };
+                cbStatus.Items.Add("All (" + all.Count.ToString() + ")");
+                cbStatus.Items.Add("Needs checking (" + all.Count(r => status[r] != "OK" && status[r] != "Skipped").ToString() + ")");
+                foreach (string s in order)
+                {
+                    int c = all.Count(r => status[r] == s);
+                    if (c > 0) cbStatus.Items.Add(s + " (" + c.ToString() + ")");
+                }
+                cbStatus.SelectedIndex = 1;
+                Label lName = new Label { Text = "Name:", Left = 280, Top = 7, Width = 42 };
+                TextBox tbName = new TextBox { Left = 324, Top = 4, Width = 220 };
+                Label lCount = new Label { Left = 556, Top = 7, Width = 300 };
+                top.Controls.AddRange(new Control[] { lShow, cbStatus, lName, tbName, lCount });
+
+                ListView lv = new ListView { Dock = DockStyle.Fill, View = View.Details, FullRowSelect = true, HideSelection = false, MultiSelect = false };
+                lv.Columns.Add("Table", 260);
+                lv.Columns.Add("Status", 100);
+                lv.Columns.Add("Match", 90);
+                lv.Columns.Add("How found", 330);
+                lv.Columns.Add("Search string / reason", 600);
+
+                Panel bottom = new Panel { Dock = DockStyle.Bottom, Height = 40 };
+                Button bTest = new Button { Text = "Test selected", Left = 8, Top = 8, Width = 110 };
+                Button bSave = new Button { Text = "Save tableseek...", Width = 130, Top = 8, Anchor = AnchorStyles.Top | AnchorStyles.Right, DialogResult = DialogResult.OK };
+                Button bDiscard = new Button { Text = "Discard", Width = 90, Top = 8, Anchor = AnchorStyles.Top | AnchorStyles.Right, DialogResult = DialogResult.Cancel };
+                bottom.Controls.AddRange(new Control[] { bTest, bSave, bDiscard });
+                bottom.Resize += (s, e) => { bDiscard.Left = bottom.Width - bDiscard.Width - 8; bSave.Left = bDiscard.Left - bSave.Width - 6; };
+
+                Action fill = () =>
+                {
+                    string sel = cbStatus.SelectedIndex <= 0 ? null : cbStatus.SelectedItem.ToString();
+                    if (sel != null) sel = sel.Substring(0, sel.LastIndexOf(" ("));
+                    string nf = tbName.Text.Trim();
+                    lv.BeginUpdate();
+                    lv.Items.Clear();
+                    foreach (TemplateSeekResult r in all)
+                    {
+                        string st = status[r];
+                        if (sel == "Needs checking") { if (st == "OK" || st == "Skipped") continue; }
+                        else if (sel != null && st != sel) continue;
+                        if (nf.Length > 0 && r.TableName.IndexOf(nf, StringComparison.OrdinalIgnoreCase) < 0) continue;
+                        ListViewItem it = new ListViewItem(r.TableName);
+                        it.SubItems.Add(st);
+                        it.SubItems.Add(r.Tested > 0 ? r.MatchPct.ToString() + " % (" + r.Matched.ToString() + "/" + r.Tested.ToString() + ")" : "");
+                        it.SubItems.Add(r.Kind ?? "");
+                        it.SubItems.Add(r.Seek != null ? r.Seek.SearchStr + (r.Conflict ? "   [" + r.Detail + "]" : "") : (r.Detail ?? ""));
+                        it.Tag = r;
+                        if (st == "Conflict" || st == "No seek" || st.StartsWith("Below")) it.ForeColor = Color.Firebrick;
+                        else if (st == "Last resort" || st == "Data differs" || st == "Partial") it.ForeColor = Color.DarkOrange;
+                        lv.Items.Add(it);
+                    }
+                    lv.EndUpdate();
+                    lCount.Text = lv.Items.Count.ToString() + " tables shown";
+                };
+                cbStatus.SelectedIndexChanged += (s, e) => fill();
+                tbName.TextChanged += (s, e) => fill();
+                Action test = () =>
+                {
+                    if (lv.SelectedItems.Count == 0) return;
+                    TemplateSeekResult r = (TemplateSeekResult)lv.SelectedItems[0].Tag;
+                    ShowTableseekTrace(f, template, testBins, r.TableName);
+                };
+                bTest.Click += (s, e) => test();
+                lv.DoubleClick += (s, e) => test();
+
+                f.Controls.Add(lv);
+                f.Controls.Add(bottom);
+                f.Controls.Add(top);
+                f.Controls.Add(lSum);
+                f.AcceptButton = null;
+                f.CancelButton = bDiscard;
+                fill();
+                DialogResult dr = f.ShowDialog(this);
+                if (dr == DialogResult.Cancel)
+                    return MessageBox.Show(this, "Discard the generated tableseek?", "Tableseek", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes;
+                return true;
+            }
+        }
+
+        //Search one table alone (all passes except block offsets) and show the generator's detailed log of it
+        private void ShowTableseekTrace(Form owner, SeekExampleBin template, List<SeekExampleBin> testBins, string tableName)
+        {
+            SeekGenOptions o2 = new SeekGenOptions();
+            o2.OnlyTables = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { tableName };
+            o2.TraceTable = tableName;
+            System.Collections.Concurrent.ConcurrentQueue<string> q = new System.Collections.Concurrent.ConcurrentQueue<string>();
+            o2.Trace = s => q.Enqueue(s);
+
+            Form lf = new Form();
+            lf.Text = "Tableseek test: " + tableName;
+            lf.StartPosition = FormStartPosition.CenterParent;
+            lf.Size = new Size(1100, 700);
+            TextBox tb = new TextBox { Multiline = true, ScrollBars = ScrollBars.Both, WordWrap = false, Dock = DockStyle.Fill, ReadOnly = true, Font = new Font("Consolas", 9F), MaxLength = 0 };
+            Panel bp = new Panel { Dock = DockStyle.Bottom, Height = 36 };
+            Label lStat = new Label { Left = 8, Top = 10, Width = 700, Text = "Running..." };
+            Button bSave = new Button { Text = "Save...", Width = 80, Top = 6, Anchor = AnchorStyles.Top | AnchorStyles.Right };
+            Button bCopy = new Button { Text = "Copy", Width = 80, Top = 6, Anchor = AnchorStyles.Top | AnchorStyles.Right };
+            Button bAi = new Button { Text = "Copy for AI", Width = 120, Top = 6, Anchor = AnchorStyles.Top | AnchorStyles.Right };
+            bp.Controls.AddRange(new Control[] { lStat, bAi, bCopy, bSave });
+            bp.Resize += (s, e) => { bSave.Left = bp.Width - bSave.Width - 8; bCopy.Left = bSave.Left - bCopy.Width - 6; bAi.Left = bCopy.Left - bAi.Width - 6; lStat.Width = Math.Max(100, bAi.Left - 16); };
+            bCopy.Click += (s, e) => { if (tb.TextLength > 0) Clipboard.SetText(tb.Text); };
+            bAi.Click += (s, e) =>
+            {
+                if (tb.TextLength == 0) return;
+                Clipboard.SetText(TableseekAiPrompt(tableName, tb.Text));
+                lStat.Text = "Copied: paste it into an AI chat. Paste a SEEK: line from the answer into the test box above.";
+            };
+
+            //Test a search string by hand (for example one the AI suggested) in the template and all test bins
+            Panel tp = new Panel { Dock = DockStyle.Top, Height = 34 };
+            Label lS = new Label { Text = "Test search string:", Left = 6, Top = 9, Width = 110 };
+            TextBox tbSeek = new TextBox { Left = 118, Top = 6, Width = 520, Font = new Font("Consolas", 9F), Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right };
+            Label lH = new Label { Text = "UseHit", Top = 9, Width = 42, Anchor = AnchorStyles.Top | AnchorStyles.Right };
+            TextBox tbHit = new TextBox { Text = "1", Top = 6, Width = 34, Anchor = AnchorStyles.Top | AnchorStyles.Right };
+            Label lO = new Label { Text = "Offset", Top = 9, Width = 40, Anchor = AnchorStyles.Top | AnchorStyles.Right };
+            TextBox tbOff = new TextBox { Text = "0", Top = 6, Width = 60, Anchor = AnchorStyles.Top | AnchorStyles.Right };
+            CheckBox cbAbsW = new CheckBox { Text = "AbsWord", Top = 7, Width = 72, Anchor = AnchorStyles.Top | AnchorStyles.Right };
+            CheckBox cbRam = new CheckBox { Text = "RAM", Top = 7, Width = 50, Anchor = AnchorStyles.Top | AnchorStyles.Right };
+            Button bTry = new Button { Text = "Test", Top = 5, Width = 60, Anchor = AnchorStyles.Top | AnchorStyles.Right };
+            tp.Controls.AddRange(new Control[] { lS, tbSeek, lH, tbHit, lO, tbOff, cbAbsW, cbRam, bTry });
+            tp.Resize += (s, e) =>
+            {
+                bTry.Left = tp.Width - bTry.Width - 8;
+                cbRam.Left = bTry.Left - cbRam.Width - 4;
+                cbAbsW.Left = cbRam.Left - cbAbsW.Width - 2;
+                tbOff.Left = cbAbsW.Left - tbOff.Width - 6;
+                lO.Left = tbOff.Left - lO.Width;
+                tbHit.Left = lO.Left - tbHit.Width - 6;
+                lH.Left = tbHit.Left - lH.Width;
+                tbSeek.Width = Math.Max(100, lH.Left - tbSeek.Left - 8);
+            };
+            tbSeek.TextChanged += (s, e) =>
+            {
+                //A pasted answer line: SEEK: <SearchStr> | UseHit=<n> | Offset=<n>
+                string x = tbSeek.Text.Trim();
+                if (!x.StartsWith("SEEK:", StringComparison.OrdinalIgnoreCase)) return;
+                string[] parts = x.Substring(5).Split('|');
+                foreach (string pp in parts.Skip(1))
+                {
+                    string[] kv = pp.Split('=');
+                    if (kv.Length != 2) continue;
+                    string k = kv[0].Trim().ToLowerInvariant(), v = kv[1].Trim();
+                    if (k == "usehit") tbHit.Text = v;
+                    else if (k == "offset") tbOff.Text = v;
+                    else if (k == "absword") cbAbsW.Checked = v.ToLowerInvariant() == "true";
+                }
+                tbSeek.Text = parts[0].Trim();
+            };
+            bTry.Click += (s, e) =>
+            {
+                try
+                {
+                    int hit;
+                    long off;
+                    if (!int.TryParse(tbHit.Text.Trim(), out hit)) hit = 1;
+                    string os = tbOff.Text.Trim();
+                    if (os.StartsWith("0x", StringComparison.OrdinalIgnoreCase)) off = Convert.ToInt64(os.Substring(2), 16);
+                    else if (!long.TryParse(os, out off)) off = 0;
+                    List<SeekExampleBin> all = new List<SeekExampleBin> { template };
+                    all.AddRange(testBins);
+                    List<string> r = TableSeekGenerator.TestSearchString(all, tbSeek.Text, hit, off, cbAbsW.Checked, template.MSB, cbRam.Checked);
+                    StringBuilder sb = new StringBuilder();
+                    sb.AppendLine().AppendLine("=== Test: " + tbSeek.Text.Trim() + "   UseHit " + hit.ToString() + ", Offset " + off.ToString() + (cbAbsW.Checked ? ", AbsWord" : "") + (cbRam.Checked ? ", RAM" : ""));
+                    for (int i = 0; i < r.Count; i++) sb.AppendLine((i == 0 ? "template " : "") + r[i]);
+                    tb.AppendText(sb.ToString());
+                }
+                catch (Exception ex) { tb.AppendText(Environment.NewLine + "Test failed: " + ex.Message + Environment.NewLine); }
+            };
+            bSave.Click += (s, e) =>
+            {
+                using (SaveFileDialog sfd = new SaveFileDialog())
+                {
+                    sfd.Filter = "Text files (*.txt)|*.txt|All files (*.*)|*.*";
+                    sfd.FileName = "TableSeekTest-" + string.Join("_", tableName.Split(Path.GetInvalidFileNameChars())) + ".txt";
+                    if (sfd.ShowDialog(lf) == DialogResult.OK) File.WriteAllText(sfd.FileName, tb.Text);
+                }
+            };
+            lf.Controls.Add(tb);
+            lf.Controls.Add(tp);
+            lf.Controls.Add(bp);
+
+            System.Windows.Forms.Timer tm = new System.Windows.Forms.Timer { Interval = 200 };
+            Stopwatch sw = Stopwatch.StartNew();
+            bool done = false;
+            tm.Tick += (s, e) =>
+            {
+                StringBuilder sb = new StringBuilder();
+                string line;
+                int n = 0;
+                while (n < 3000 && q.TryDequeue(out line)) { sb.Append(line).Append(Environment.NewLine); n++; }
+                if (sb.Length > 0) tb.AppendText(sb.ToString());
+                if (done && q.IsEmpty)
+                {
+                    tm.Stop();
+                    lStat.Text = "Finished in " + sw.Elapsed.TotalSeconds.ToString("0.0") + " s";
+                }
+                else
+                    lStat.Text = "Running... " + sw.Elapsed.TotalSeconds.ToString("0") + " s";
+            };
+            lf.FormClosed += (s, e) => { o2.Cancel = true; tm.Stop(); tm.Dispose(); };
+
+            System.Threading.Thread th = new System.Threading.Thread(() =>
+            {
+                try
+                {
+                    List<TemplateSeekResult> r;
+                    List<string> inf;
+                    TableSeekGenerator.GenerateFromTemplate(template, testBins, o2, out r, out inf);
+                    q.Enqueue("");
+                    q.Enqueue("=== Summary");
+                    foreach (TemplateSeekResult x in r.Where(x => string.Equals(x.TableName, tableName, StringComparison.OrdinalIgnoreCase)))
+                    {
+                        q.Enqueue("Kind:    " + (x.Kind ?? ""));
+                        q.Enqueue("Match:   " + x.MatchPct.ToString() + " % (" + x.Matched.ToString() + " / " + x.Tested.ToString() + " bins)" + (x.Conflict ? ", CONFLICT, not saved" : ""));
+                        if (x.Seek != null)
+                            q.Enqueue("Seek:    " + x.Seek.SearchStr + "   UseHit " + x.Seek.UseHit + ", Offset " + x.Seek.Offset.ToString());
+                        if (x.AltSeek != null)
+                            q.Enqueue("Fallback: " + x.AltSeek.SearchStr + "   UseHit " + x.AltSeek.UseHit + ", Offset " + x.AltSeek.Offset.ToString());
+                        if (!string.IsNullOrEmpty(x.Detail)) q.Enqueue("Detail:  " + x.Detail);
+                    }
+                    if (r.Count == 0) q.Enqueue("Table " + tableName + " not found in the template's table list");
+                    q.Enqueue("");
+                    q.Enqueue("Generator info:");
+                    foreach (string s in inf) q.Enqueue("  " + s);
+                }
+                catch (Exception ex) { q.Enqueue("ERROR: " + ex.ToString()); }
+                done = true;
+            });
+            th.IsBackground = true;
+            lf.Show(owner);
+            tm.Start();
+            th.Start();
+        }
+
+        //Text for an AI assistant: what a TableSeek is, the task, and the test log shortened to what matters
+        private static string TableseekAiPrompt(string tableName, string log)
+        {
+            StringBuilder sb = new StringBuilder();
+            sb.AppendLine("I am making a TableSeek entry for UniversalPatcher (an ECU calibration editor). A TableSeek finds a table's address in other bins of the same platform by searching for code bytes.");
+            sb.AppendLine("SearchStr format: hex bytes; * = any byte; VV/MM = a byte where (byte & MM) == VV; @ = address bytes (4 = 32 bit big endian address, 2 = 16 bit: sign extended abs.w on 68k, unsigned on 68HC11); +Dn after the bytes = read a 32 bit pointer at address + n (pointer tables, can repeat). UseHit = which match to use (1 = first). Offset = added to the final address.");
+            sb.AppendLine("The search must give the table's address in every test bin and should be unique (all matches give the same address).");
+            sb.AppendLine("Below is the seek generator's log for table \"" + tableName + "\": the test bins, the template table's data, the plans it tried, the code around each reference to the table (address, bytes, instruction, << marks the reference), the best candidate patterns with the address found in each bin, and why candidates failed.");
+            sb.AppendLine("Please 1) explain why no reliable seek was found (or whether the found one can be trusted), 2) suggest up to 3 search strings, each on its own line in this format:");
+            sb.AppendLine("SEEK: <SearchStr> | UseHit=<n> | Offset=<n>");
+            sb.AppendLine("I will test them in all bins and send you the results.");
+            sb.AppendLine();
+            sb.AppendLine("=== Generator log");
+            //Shorten: keep everything except candidates that were not the best so far (and their result lines) and discarded patterns
+            string[] lines = log.Replace("\r", "").Split('\n');
+            bool keepDetail = true;
+            int kept = 0, skipped = 0;
+            foreach (string l in lines)
+            {
+                if (l.StartsWith("  candidate ")) { keepDetail = false; skipped++; continue; }
+                if (l.StartsWith("  NEW BEST ")) keepDetail = true;
+                else if (l.StartsWith("      bins:") || l.StartsWith("      fail:")) { if (!keepDetail) { skipped++; continue; } }
+                else if (l.StartsWith("    discarded ")) { skipped++; continue; }
+                else keepDetail = true;
+                if (kept >= 900) { skipped++; continue; }
+                sb.AppendLine(l);
+                kept++;
+            }
+            if (skipped > 0) sb.AppendLine("(" + skipped.ToString() + " lines of other candidates left out)");
+            return sb.ToString();
+        }
+
+        //Utilities -> 68HC11: table axes from code (emulates the code from the table load to the lookup)
+        private void AddHc11AxisMenu()
+        {
+            if (utilitiesToolStripMenuItem == null)
+                return;
+            ToolStripMenuItem mi = new ToolStripMenuItem("68HC11: table axes from code...");
+            mi.ToolTipText = "Trace the selected tables (or all) in the code: axis breakpoints, RAM inputs, labels from learned scalings";
+            mi.Click += (s, e) => TraceHc11Axes();
+            utilitiesToolStripMenuItem.DropDownItems.Add(mi);
+        }
+
+        private void TraceHc11Axes()
+        {
+            try
+            {
+                if (PCM == null || PCM.buf == null)
+                {
+                    Logger("Open a bin first");
+                    return;
+                }
+                List<TableData> tds = GetSelectedTableTds();
+                if (tds == null || tds.Count < 2)
+                    tds = PCM.tableDatas.Where(x => x.Rows * x.Columns > 1).ToList();
+                if (tds.Count == 0)
+                {
+                    Logger("No tables with more than one cell");
+                    return;
+                }
+                byte[] buf = PCM.buf;
+                Form prog = new Form { Text = "68HC11 table axes", Width = 460, Height = 140, FormBorderStyle = FormBorderStyle.FixedDialog, StartPosition = FormStartPosition.CenterParent, MaximizeBox = false, MinimizeBox = false };
+                Label lbl = new Label { Left = 12, Top = 12, Width = 420, Text = "Tracing " + tds.Count + " tables..." };
+                ProgressBar bar = new ProgressBar { Left = 12, Top = 36, Width = 420, Maximum = tds.Count };
+                Button cancelBtn = new Button { Text = "Cancel", Left = 357, Top = 66, Width = 75 };
+                bool cancel = false;
+                cancelBtn.Click += (s, e) => { cancel = true; cancelBtn.Enabled = false; };
+                prog.Controls.AddRange(new Control[] { lbl, bar, cancelBtn });
+                List<Hc11AxisTool.Item> items = null;
+                string err = null;
+                System.Threading.Thread th = new System.Threading.Thread(() =>
+                {
+                    try
+                    {
+                        items = Hc11AxisTool.Trace(buf, tds, (d, n) =>
+                        {
+                            try { prog.BeginInvoke((Action)(() => { bar.Maximum = n; bar.Value = Math.Min(d, n); lbl.Text = "Tracing tables: " + d + " / " + n; })); } catch { }
+                        }, () => cancel, out err);
+                    }
+                    catch (Exception ex) { err = ex.Message; }
+                    try { prog.BeginInvoke((Action)(() => prog.Close())); } catch { }
+                });
+                th.IsBackground = true;
+                prog.Shown += (s, e) => th.Start();
+                prog.ShowDialog(this);
+                th.Join();
+                if (err != null)
+                {
+                    LoggerBold("68HC11 axes: " + err);
+                    return;
+                }
+                if (items == null || items.Count == 0)
+                    return;
+                // RAM input scalings: learned from the current axis labels and merged with the file
+                string scFile = Hc11AxisTool.ScalingFile(PCM);
+                List<Hc11RamInput> scaling = Hc11AxisTool.LoadScaling(scFile);
+                int learned = Hc11AxisTool.Learn(items, scaling);
+                if (learned > 0 || !File.Exists(scFile))
+                    Hc11AxisTool.SaveScaling(scFile, scaling);
+                Hc11AxisTool.MakeLabels(items, scaling);
+                ShowHc11AxisResults(items, scFile, scaling, learned);
+            }
+            catch (Exception ex)
+            {
+                LoggerBold("68HC11 axes: " + ex.Message);
+            }
+        }
+
+        private void ShowHc11AxisResults(List<Hc11AxisTool.Item> items, string scFile, List<Hc11RamInput> scaling, int learned)
+        {
+            int traced = items.Count(x => x.Res != null && x.Res.Error == null);
+            // Tables where the code gives labels that differ from the current ones (or there are none)
+            Func<string, string, bool> wanted = (now, code) => code != null && (string.IsNullOrWhiteSpace(now) ||
+                (!now.Trim().ToLower().StartsWith("table:") && !now.Trim().ToLower().StartsWith("guid:") && !Hc11AxisTool.Same(now, code)));
+            List<Hc11AxisTool.Item> changes = new List<Hc11AxisTool.Item>();
+            string head = learned > 0 ? learned + " RAM input scalings learned from the current axis labels and saved." + Environment.NewLine : "";
+            Form f = new Form { Text = "68HC11 table axes: " + traced + " of " + items.Count + " tables traced", Width = 1100, Height = 750, StartPosition = FormStartPosition.CenterParent };
+            TextBox txt = new TextBox { Multiline = true, ReadOnly = true, ScrollBars = ScrollBars.Both, WordWrap = false, Dock = DockStyle.Fill, Font = new System.Drawing.Font("Consolas", 9) };
+            FlowLayoutPanel pnl = new FlowLayoutPanel { Dock = DockStyle.Bottom, Height = 36, FlowDirection = FlowDirection.RightToLeft };
+            Button closeBtn = new Button { Text = "Close", Width = 90 };
+            Button applyBtn = new Button { Width = 180 };
+            Button saveBtn = new Button { Text = "Save report...", Width = 110 };
+            Button scBtn = new Button { Text = "Open scaling file", Width = 130 };
+            Button dsBtn = new Button { Text = "ALDL datastream...", Width = 150 };
+            Button adcBtn = new Button { Text = "A/D sources...", Width = 110 };
+            List<Hc11Aldl.Link> aldlLinks = null;
+            Action refresh = () =>
+            {
+                changes = items.Where(x => wanted(x.Td.RowHeaders, x.RowLabels) || wanted(x.Td.ColumnHeaders, x.ColLabels)).ToList();
+                applyBtn.Text = "Apply labels (" + changes.Count + " tables)";
+                applyBtn.Enabled = changes.Count > 0;
+                txt.Text = head + Hc11AxisTool.Report(items, scFile, scaling).Replace("\r\n", "\n").Replace("\n", Environment.NewLine);
+            };
+            refresh();
+            closeBtn.Click += (s, e) => f.Close();
+            saveBtn.Click += (s, e) =>
+            {
+                using (SaveFileDialog sfd = new SaveFileDialog { Filter = "Text|*.txt", FileName = "hc11_axes.txt" })
+                    if (sfd.ShowDialog(f) == DialogResult.OK) File.WriteAllText(sfd.FileName, txt.Text);
+            };
+            scBtn.Click += (s, e) => { try { System.Diagnostics.Process.Start(scFile); } catch (Exception ex) { LoggerBold(ex.Message); } };
+            // ALDL datastream definition: RAM names, units and scalings from the message lists in the bin
+            dsBtn.Click += (s, e) =>
+            {
+                try
+                {
+                    string dsFile = AldlLibrary.Select(f, PCM.buf, Path.GetFileName(PCM.FileName), true);
+                    if (dsFile != null)
+                    {
+                        Dictionary<int, Dictionary<int, AldlDsItem>> ds = AldlDs.Parse(dsFile);
+                        List<string> log = new List<string>();
+                        List<Hc11Aldl.Link> links = Hc11Aldl.Find(PCM.buf, ds, log);
+                        aldlLinks = links;
+                        int n = Hc11Aldl.Merge(links, scaling);
+                        Hc11AxisTool.SaveScaling(scFile, scaling);
+                        Hc11AxisTool.MakeLabels(items, scaling);
+                        head = "Datastream " + Path.GetFileName(dsFile) + ": " + string.Join("; ", log) + ". " + n + " RAM inputs named." + Environment.NewLine + head;
+                        refresh();
+                    }
+                }
+                catch (Exception ex) { LoggerBold("Datastream: " + ex.Message); }
+            };
+            // RAM variables traced back to the A/D converter inputs
+            adcBtn.Click += (s, e) =>
+            {
+                try
+                {
+                    Cursor.Current = Cursors.WaitCursor;
+                    List<string> log = new List<string>();
+                    string rep;
+                    Hc11AdcTrace tr = Hc11AdcTrace.ForPcm(PCM.buf, PCM.tableDatas, scaling, aldlLinks, log, out rep);
+                    Cursor.Current = Cursors.Default;
+                    if (aldlLinks == null)
+                        rep = "Tip: load the ALDL datastream first, it names the variables and links the two processors." + Environment.NewLine + rep;
+                    Form rf = new Form { Text = "68HC11: RAM variables back to the A/D inputs", Width = 1100, Height = 750, StartPosition = FormStartPosition.CenterParent };
+                    TextBox rt = new TextBox { Multiline = true, ReadOnly = true, ScrollBars = ScrollBars.Both, WordWrap = false, Dock = DockStyle.Fill, Font = new System.Drawing.Font("Consolas", 9), Text = rep.Replace("\r\n", "\n").Replace("\n", Environment.NewLine) };
+                    FlowLayoutPanel rp = new FlowLayoutPanel { Dock = DockStyle.Bottom, Height = 36, FlowDirection = FlowDirection.RightToLeft };
+                    Button rClose = new Button { Text = "Close", Width = 90 };
+                    Button rSave = new Button { Text = "Save report...", Width = 110 };
+                    Button rName = new Button { Text = "Name unnamed RAM inputs", Width = 180 };
+                    rClose.Click += (s2, e2) => rf.Close();
+                    rSave.Click += (s2, e2) =>
+                    {
+                        using (SaveFileDialog sfd = new SaveFileDialog { Filter = "Text|*.txt", FileName = "hc11_adc_sources.txt" })
+                            if (sfd.ShowDialog(rf) == DialogResult.OK) File.WriteAllText(sfd.FileName, rt.Text);
+                    };
+                    // RAM inputs of the axes without a name get their A/D origin as the name
+                    rName.Click += (s2, e2) =>
+                    {
+                        int n = 0;
+                        foreach (Hc11RamInput ri in scaling.Where(x => string.IsNullOrEmpty(x.Name)))
+                        {
+                            Hc11RamOrigin v;
+                            if (!tr.Vars.TryGetValue((long)ri.Space << 16 | (uint)ri.Addr, out v)) continue;
+                            ri.Name = tr.Describe(v);
+                            if (string.IsNullOrEmpty(ri.Source)) ri.Source = "A/D trace";
+                            n++;
+                        }
+                        Hc11AxisTool.SaveScaling(scFile, scaling);
+                        Hc11AxisTool.MakeLabels(items, scaling);
+                        refresh();
+                        MessageBox.Show(rf, n + " RAM inputs named from their A/D origin", "A/D sources");
+                    };
+                    rp.Controls.AddRange(new Control[] { rClose, rSave, rName });
+                    rf.Controls.Add(rt);
+                    rf.Controls.Add(rp);
+                    rf.Show(f);
+                }
+                catch (Exception ex) { Cursor.Current = Cursors.Default; LoggerBold("A/D sources: " + ex.Message); }
+            };
+            applyBtn.Click += (s, e) =>
+            {
+                if (MessageBox.Show(f, "Write the axis labels from the code to " + changes.Count + " tables?\r\nOnly empty or numeric labels are replaced, labels taken from other tables are kept.", "68HC11 table axes", MessageBoxButtons.YesNo) != DialogResult.Yes)
+                    return;
+                int n = 0;
+                foreach (Hc11AxisTool.Item it in changes)
+                {
+                    if (wanted(it.Td.RowHeaders, it.RowLabels)) { it.Td.RowHeaders = it.RowLabels; n++; }
+                    if (wanted(it.Td.ColumnHeaders, it.ColLabels)) { it.Td.ColumnHeaders = it.ColLabels; n++; }
+                }
+                Logger("68HC11 axes: " + n + " axis labels written. Save the table list to keep them.");
+                refresh();
+            };
+            pnl.Controls.AddRange(new Control[] { closeBtn, applyBtn, saveBtn, scBtn, dsBtn, adcBtn });
+            f.Controls.Add(txt);
+            f.Controls.Add(pnl);
+            f.Show(this);
+        }
+
+        //Table list right click menu: Copy for AI (explain / check / compare the selected tables)
+        private void AddAiMenu()
+        {
+            if (contextMenuStrip1 == null)
+                return;
+            ToolStripMenuItem ai = new ToolStripMenuItem("Copy for AI");
+            ToolStripMenuItem explain = new ToolStripMenuItem("Explain table");
+            ToolStripMenuItem check = new ToolStripMenuItem("Check table values");
+            ToolStripMenuItem compare = new ToolStripMenuItem("Compare with compare file");
+            explain.ToolTipText = "Copy the selected tables with a question to the clipboard, paste into an AI chat";
+            check.ToolTipText = explain.ToolTipText;
+            compare.ToolTipText = "Copy the selected tables and the same tables from the compare file. Tip: Find differences first, then select all tables in the list";
+            explain.Click += (s, e) => CopyTablesForAi(0);
+            check.Click += (s, e) => CopyTablesForAi(1);
+            compare.Click += (s, e) => CopyTablesForAi(2);
+            ai.DropDownItems.Add(explain);
+            ai.DropDownItems.Add(check);
+            ai.DropDownItems.Add(compare);
+            ai.DropDownOpening += (s, e) =>
+            {
+                PcmFile cmp = AiComparePcm();
+                compare.Enabled = cmp != null;
+                compare.Text = cmp == null ? "Compare with compare file (no compare file loaded)" : "Compare with " + Path.GetFileName(cmp.FileName);
+            };
+            int ind = contextMenuStrip1.Items.IndexOf(showHistogramToolStripMenuItem);
+            if (ind < 0)
+                contextMenuStrip1.Items.Add(ai);
+            else
+                contextMenuStrip1.Items.Insert(ind + 1, ai);
+            AddHc11AxisMenu();
+        }
+
+        //Selected compare file, or the first other loaded file
+        private PcmFile AiComparePcm()
+        {
+            int i = string.IsNullOrEmpty(selectedCompareBin) ? -1 : FileLetters.IndexOf(selectedCompareBin);
+            if (i >= 0 && i < LoadedPcms.Count && LoadedPcms[i] != PCM && LoadedPcms[i].FileName != PCM.FileName)
+                return LoadedPcms[i];
+            return LoadedPcms.FirstOrDefault(x => x != PCM && x.FileName != PCM.FileName);
+        }
+
+        //mode: 0 = explain, 1 = check, 2 = compare with compare file
+        private void CopyTablesForAi(int mode)
+        {
+            try
+            {
+                List<TableData> tds = GetSelectedTableTds();
+                if (tds == null || tds.Count == 0)
+                {
+                    Logger("Select a table");
+                    return;
+                }
+                string txt;
+                if (mode == 2)
+                {
+                    PcmFile cmp = AiComparePcm();
+                    if (cmp == null)
+                    {
+                        Logger("Open a compare file first");
+                        return;
+                    }
+                    Cursor.Current = Cursors.WaitCursor;
+                    txt = AiExport.ComparePrompt(tds, PCM, cmp);
+                    Cursor.Current = Cursors.Default;
+                }
+                else
+                    txt = AiExport.TablesPrompt(tds, PCM, mode == 1);
+                Clipboard.SetText(txt);
+                Logger("Copied " + tds.Count.ToString() + " table" + (tds.Count > 1 ? "s" : "") + " for AI (" + txt.Length.ToString() + " chars): paste into an AI chat");
+            }
+            catch (Exception ex)
+            {
+                Cursor.Current = Cursors.Default;
+                LoggerBold("Copy for AI: " + ex.Message);
+            }
+        }
+
+        private static string SeekBaseName(string name)
+        {
+            if (string.IsNullOrEmpty(name)) return "";
+            int p = name.LastIndexOf(" *");
+            if (p > 0 && name.EndsWith("%")) return name.Substring(0, p);
+            return name;
+        }
+
+        private void detectCPUToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                string fName = SelectFile();
+                if (string.IsNullOrEmpty(fName)) return;
+                Logger("Detecting CPU type...");
+                byte[] buf = File.ReadAllBytes(fName);
+                List<CpuGuess> cpu = CpuDetector.Identify(buf);
+                CpuIdentifyForm.ShowResult(this, cpu, buf, fName);
+            }
+            catch (Exception ex)
+            {
+                var st = new StackTrace(ex, true);
+                // Get the top stack frame
+                var frame = st.GetFrame(st.FrameCount - 1);
+                // Get the line number from the stack frame
+                var line = frame.GetFileLineNumber();
+                LoggerBold("Error, frmTuner , line " + line + ": " + ex.Message);
+            }
         }
     }
 }

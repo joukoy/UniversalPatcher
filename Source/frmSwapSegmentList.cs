@@ -455,6 +455,15 @@ namespace UniversalPatcher
                 else if (fsize == PCM.fsize)
                 { 
                     PcmFile tmpPCM = new PcmFile(FileName,true,PCM.configFileFullName);
+                    if (tmpPCM.OS != PCM.OS)
+                    {
+                        DialogResult dRes = MessageBox.Show("WARNING! Segment from different OS is not usually compatible!" + 
+                            Environment.NewLine + "Continue anyway?", "WARNING!", MessageBoxButtons.YesNo,MessageBoxIcon.Warning);
+                        if (dRes == DialogResult.No)
+                        {
+                            return;
+                        }
+                    }
                     SwapBuffer = new byte[TotalLength];
                     labelSelectedSegment.Text = "Selected P/N: " + tmpPCM.segmentinfos[Seg].PN + tmpPCM.segmentinfos[Seg].Ver;
                     labelSelectedSegment2.Text = "From file: " + Path.GetFileName(FileName) ;

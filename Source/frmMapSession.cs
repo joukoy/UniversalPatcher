@@ -59,7 +59,7 @@ namespace UniversalPatcher
 
         private void btnRefDef_Click(object sender, EventArgs e)
         {
-            string fName = SelectFile("Select Reference definition file", XmlFilter);
+            string fName = SelectFile("Select Reference definition file", TablelistFilter);
             if (!string.IsNullOrEmpty(fName))
             {
                 txtRefTableList.Text = fName;

@@ -57,6 +57,7 @@ namespace UniversalPatcher
             this.txtShowTo = new System.Windows.Forms.TextBox();
             this.tabControl1 = new System.Windows.Forms.TabControl();
             this.tabSettings = new System.Windows.Forms.TabPage();
+            this.chkBarAll = new System.Windows.Forms.CheckBox();
             this.chkSelectAll = new System.Windows.Forms.CheckBox();
             this.dataGridSettings = new System.Windows.Forms.DataGridView();
             this.comboBox1 = new System.Windows.Forms.ComboBox();
@@ -119,7 +120,6 @@ namespace UniversalPatcher
             this.labelDataValues = new System.Windows.Forms.Label();
             this.chkGetLiveData = new System.Windows.Forms.CheckBox();
             this.colorDialog1 = new System.Windows.Forms.ColorDialog();
-            this.chkBarAll = new System.Windows.Forms.CheckBox();
             ((System.ComponentModel.ISupportInitialize)(this.chart1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.splitContainer1)).BeginInit();
             this.splitContainer1.Panel1.SuspendLayout();
@@ -325,6 +325,18 @@ namespace UniversalPatcher
             this.tabSettings.TabIndex = 0;
             this.tabSettings.Text = "Settings";
             this.tabSettings.UseVisualStyleBackColor = true;
+            // 
+            // chkBarAll
+            // 
+            this.chkBarAll.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.chkBarAll.AutoSize = true;
+            this.chkBarAll.Location = new System.Drawing.Point(220, 335);
+            this.chkBarAll.Name = "chkBarAll";
+            this.chkBarAll.Size = new System.Drawing.Size(55, 17);
+            this.chkBarAll.TabIndex = 15;
+            this.chkBarAll.Text = "Bar all";
+            this.chkBarAll.UseVisualStyleBackColor = true;
+            this.chkBarAll.CheckedChanged += new System.EventHandler(this.chkBarAll_CheckedChanged);
             // 
             // chkSelectAll
             // 
@@ -1010,17 +1022,6 @@ namespace UniversalPatcher
             this.chkGetLiveData.Text = "Receive data from Logger";
             this.chkGetLiveData.UseVisualStyleBackColor = true;
             this.chkGetLiveData.CheckedChanged += new System.EventHandler(this.chkGetLiveData_CheckedChanged);
-            // 
-            // chkBarAll
-            // 
-            this.chkBarAll.AutoSize = true;
-            this.chkBarAll.Location = new System.Drawing.Point(220, 335);
-            this.chkBarAll.Name = "chkBarAll";
-            this.chkBarAll.Size = new System.Drawing.Size(55, 17);
-            this.chkBarAll.TabIndex = 15;
-            this.chkBarAll.Text = "Bar all";
-            this.chkBarAll.UseVisualStyleBackColor = true;
-            this.chkBarAll.CheckedChanged += new System.EventHandler(this.chkBarAll_CheckedChanged);
             // 
             // frmLoggerGraphics
             // 

@@ -612,7 +612,7 @@ public class Upatcher
     public static CvnDB cvnDB;
     //public static string[] dtcStatusCombined = { "MIL and reporting off", "Type A/no MIL", "Type B/no MIL", "Type C/no MIL", "Not reported/MIL", "Type A/MIL", "Type B/MIL", "Type C/MIL" };
     //public static string[] dtcStatus = { "1 Trip/immediately", "2 Trips", "Store only", "Disabled" };
-    public static string selectedCompareBin;
+    //public static string selectedCompareBin;
     public static string ColumnsFile;
 
     public static WideBand WB;
@@ -650,6 +650,7 @@ public class Upatcher
         INT64,            //SIGNED INTEGER - 64 BIT
         FLOAT32,       //SINGLE PRECISION FLOAT - 32 BIT
         FLOAT64,        //DOUBLE PRECISION FLOAT - 64 BIT
+        //BIT,
         //THREEBYTES,
         UNKNOWN
     }
@@ -677,6 +678,7 @@ public class Upatcher
         BadChkFileList = new List<StaticSegmentInfo>();
         parser = new MathParser();
         savingMath = new SavingMath();
+        PhzFile.SelectControllerHandler = frmSelectPhzController.Select;
         LoadAppSettings();
 
         ClipBrd = new List<object>();
@@ -729,12 +731,14 @@ public class Upatcher
         tableSeeks = new List<TableSeek>();
         segmentSeeks = new List<SegmentSeek>();
         RedoLog = new List<ReDo>();
-        if (!Directory.Exists(Path.Combine(Application.StartupPath, "XML")))
+        if (!Directory.Exists(XmlPaths.Root))
         {
             MessageBox.Show("Incomplete installation, Universalpatcher files missing" + Environment.NewLine +
                 "Please extract all files from ZIP package", "Incomplete installation", MessageBoxButtons.OK, MessageBoxIcon.Error);
             return;
         }
+        XmlPaths.Rebuild();   //Index XML folder tree (XML\Platforms, XML\Common...)
+        XmlPaths.CleanupRootDuplicates(AppSettings.XmlRootCleanup, m => { AppSettings.XmlRootCleanup = m; AppSettings.Save(); });
         string[] SubFolders = new string[] { "Patches","Segments","Log","Tuner","Histogram","Logger",
             "Logger\\Log","Logger\\Profiles","Logger\\DisplayProfiles","Logger\\J2534Profiles",
             "Logger\\ospids", "Logger\\Dashboard", "Logger\\LogConverter","ChecksumSearch",
@@ -892,10 +896,10 @@ public class Upatcher
             LoadPidDescriptions();
             Application.DoEvents();
 
-            string FileTypeListFile = Path.Combine(Application.StartupPath, "XML", "filetypes.xml");
+            string FileTypeListFile = XmlPaths.Get("filetypes.xml");
             if (File.Exists(FileTypeListFile))
             {
-                Debug.WriteLine("Loading filetypes.xml");
+                Debug.WriteLine("Loading " + FileTypeListFile);
                 System.Xml.Serialization.XmlSerializer reader = new System.Xml.Serialization.XmlSerializer(typeof(List<FileType>));
                 System.IO.StreamReader file = new System.IO.StreamReader(FileTypeListFile);
                 fileTypeList = (List<FileType>)reader.Deserialize(file);
@@ -906,10 +910,10 @@ public class Upatcher
             Logger(",Function names", false);
             ShowSplash("Function names");
             Application.DoEvents();
-            string funcNameFile = Path.Combine(Application.StartupPath, "XML", "functionnames.xml");
+            string funcNameFile = XmlPaths.Get("functionnames.xml");
             if (File.Exists(funcNameFile))
             {
-                Debug.WriteLine("Loading functionnames.xml");
+                Debug.WriteLine("Loading " + funcNameFile);
                 System.Xml.Serialization.XmlSerializer reader = new System.Xml.Serialization.XmlSerializer(typeof(List<Analyzer.IdName>));
                 System.IO.StreamReader file = new System.IO.StreamReader(funcNameFile);
                 FuncNames = (List<Analyzer.IdName>)reader.Deserialize(file);
@@ -919,7 +923,7 @@ public class Upatcher
             Logger(",CANmodules", false);
             ShowSplash("CANmodules");
             Application.DoEvents();
-            string canmodulefile = Path.Combine(Application.StartupPath, "XML", "CANModules.xml");
+            string canmodulefile = XmlPaths.Get("CANModules.xml");
             if (File.Exists(canmodulefile))
             {
                 Debug.WriteLine("Loading " + canmodulefile);
@@ -932,10 +936,10 @@ public class Upatcher
             Logger(",Devicenames", false);
             ShowSplash("Devicenames");
             Application.DoEvents();
-            string deviceNameFile = Path.Combine(Application.StartupPath, "XML", "devicenames.xml");
+            string deviceNameFile = XmlPaths.Get("devicenames.xml");
             if (File.Exists(deviceNameFile))
             {
-                Debug.WriteLine("Loading devicenames.xml");
+                Debug.WriteLine("Loading " + deviceNameFile);
                 System.Xml.Serialization.XmlSerializer reader = new System.Xml.Serialization.XmlSerializer(typeof(List<Analyzer.IdName>));
                 System.IO.StreamReader file = new System.IO.StreamReader(deviceNameFile);
                 DeviceNames = (List<Analyzer.IdName>)reader.Deserialize(file);
@@ -945,10 +949,10 @@ public class Upatcher
             Logger(",dtcsearch", false);
             ShowSplash("dtcsearch");
             Application.DoEvents();
-            string CtsSearchFile = Path.Combine(Application.StartupPath, "XML", "DtcSearch.xml");
+            string CtsSearchFile = XmlPaths.Get("DtcSearch.xml");
             if (File.Exists(CtsSearchFile))
             {
-                Debug.WriteLine("Loading DtcSearch.xml");
+                Debug.WriteLine("Loading " + CtsSearchFile);
                 System.Xml.Serialization.XmlSerializer reader = new System.Xml.Serialization.XmlSerializer(typeof(List<DtcSearchConfig>));
                 System.IO.StreamReader file = new System.IO.StreamReader(CtsSearchFile);
                 dtcSearchConfigs = (List<DtcSearchConfig>)reader.Deserialize(file);
@@ -960,10 +964,10 @@ public class Upatcher
             ShowSplash("pidsearch");
             Application.DoEvents();
 
-            string pidSearchFile = Path.Combine(Application.StartupPath, "XML", "PidSearch.xml");
+            string pidSearchFile = XmlPaths.Get("PidSearch.xml");
             if (File.Exists(pidSearchFile))
             {
-                Debug.WriteLine("Loading PidSearch.xml");
+                Debug.WriteLine("Loading " + pidSearchFile);
                 System.Xml.Serialization.XmlSerializer reader = new System.Xml.Serialization.XmlSerializer(typeof(List<PidSearchConfig>));
                 System.IO.StreamReader file = new System.IO.StreamReader(pidSearchFile);
                 pidSearchConfigs = (List<PidSearchConfig>)reader.Deserialize(file);
@@ -975,10 +979,10 @@ public class Upatcher
             ShowSplash("autodetect");
             Application.DoEvents();
 
-            string AutoDetectFile = Path.Combine(Application.StartupPath, "XML", "autodetect.xml");
+            string AutoDetectFile = XmlPaths.Get("autodetect.xml");
             if (File.Exists(AutoDetectFile))
             {
-                Debug.WriteLine("Loading autodetect.xml");
+                Debug.WriteLine("Loading " + AutoDetectFile);
                 System.Xml.Serialization.XmlSerializer reader = new System.Xml.Serialization.XmlSerializer(typeof(List<DetectRule>));
                 System.IO.StreamReader file = new System.IO.StreamReader(AutoDetectFile);
                 DetectRules = (List<DetectRule>)reader.Deserialize(file);
@@ -992,7 +996,7 @@ public class Upatcher
             string SwapSegmentListFile = Path.Combine(Application.StartupPath, "Segments", "extractedsegments.xml");
             if (File.Exists(SwapSegmentListFile))
             {
-                Debug.WriteLine("Loading extractedsegments.xml");
+                Debug.WriteLine("Loading " + SwapSegmentListFile);
                 System.Xml.Serialization.XmlSerializer reader = new System.Xml.Serialization.XmlSerializer(typeof(List<SwapSegment>));
                 System.IO.StreamReader file = new System.IO.StreamReader(SwapSegmentListFile);
                 SwapSegments = (List<SwapSegment>)reader.Deserialize(file);
@@ -1004,25 +1008,37 @@ public class Upatcher
             ShowSplash("units");
             Application.DoEvents();
 
-            string unitsFile = Path.Combine(Application.StartupPath, "Tuner", "units.xml");
+            //Unit abbreviation glossary: XML\Common\units.xml (older versions: Tuner\units.xml)
+            string unitsFile = XmlPaths.Get("units.xml");
+            if (!File.Exists(unitsFile))
+                unitsFile = Path.Combine(Application.StartupPath, "Tuner", "units.xml");
             if (File.Exists(unitsFile))
             {
-                Debug.WriteLine("Loading units.xml");
+                Debug.WriteLine("Loading " + unitsFile);
                 System.Xml.Serialization.XmlSerializer reader = new System.Xml.Serialization.XmlSerializer(typeof(List<Units>));
                 System.IO.StreamReader file = new System.IO.StreamReader(unitsFile);
                 unitList = (List<Units>)reader.Deserialize(file);
                 file.Close();
 
             }
+            //Metric/imperial display conversion catalogue: XML\Common\UnitSystems.xml
+            try
+            {
+                UnitConverter.Load(XmlPaths.Get(UnitConverter.CatalogFileName));
+            }
+            catch (Exception ex)
+            {
+                LoggerBold("Error loading " + UnitConverter.CatalogFileName + ": " + ex.Message);
+            }
 
             Logger(",lastFolders", false);
             ShowSplash("lastfolders");
             Application.DoEvents();
 
-            string lastFoldersFile = Path.Combine(Application.StartupPath, "XML", "lastfolders.xml");
+            string lastFoldersFile = XmlPaths.Get("lastfolders.xml");
             if (File.Exists(lastFoldersFile))
             {
-                Debug.WriteLine("Loading lastfolders.xml");
+                Debug.WriteLine("Loading " + lastFoldersFile);
                 System.Xml.Serialization.XmlSerializer reader = new System.Xml.Serialization.XmlSerializer(typeof(List<FiletypeFolder>));
                 System.IO.StreamReader file = new System.IO.StreamReader(lastFoldersFile);
                 LastFolders = (List<FiletypeFolder>)reader.Deserialize(file);
@@ -1033,10 +1049,10 @@ public class Upatcher
             ShowSplash("extraoffsetbuttons");
             Application.DoEvents();
 
-            string extraoffsetmapfile = Path.Combine(Application.StartupPath, "XML", "ExtraOffsetButtons.xml");
+            string extraoffsetmapfile = XmlPaths.Get("ExtraOffsetButtons.xml");
             if (File.Exists(extraoffsetmapfile))
             {
-                Debug.WriteLine("Loading ExtraOffsetButtons.xml");
+                Debug.WriteLine("Loading " + extraoffsetmapfile);
                 System.Xml.Serialization.XmlSerializer reader = new System.Xml.Serialization.XmlSerializer(typeof(List<ExtraOffsetKeymap>));
                 System.IO.StreamReader file = new System.IO.StreamReader(extraoffsetmapfile);
                 ExtraOffsetKeymaps = (List<ExtraOffsetKeymap>)reader.Deserialize(file);
@@ -1265,7 +1281,7 @@ public class Upatcher
         TableData conversionTd = FindTableData(tmpTd, PCM.tableDatas);
         if (conversionTd != null)
         {
-            double conversionVal = GetValue(PCM.buf, (uint)(conversionTd.addrInt + conversionTd.Offset + conversionTd.extraoffset), conversionTd, 0, PCM);
+            double conversionVal = GetValue(PCM.buf, conversionTd.StartAddress(), conversionTd, 0, PCM);
             retVal = mathStr.Replace("table:" + conversionTable, conversionVal.ToString());
             Debug.WriteLine("Using conversion table: " + conversionTd.TableName);
         }
@@ -1299,27 +1315,31 @@ public class Upatcher
         return retVal;
     }
 
-    public static string[] LoadHeaderFromTable(TableData headerTd, int count, PcmFile pcm)
+    /// <param name="displayUnits">true: metric/imperial display conversion (Tuner). false: units of the definition.</param>
+    public static string[] LoadHeaderFromTable(TableData headerTd, int count, PcmFile pcm, bool displayUnits = true)
     {
         try
         {
             if (headerTd == null)
                 return new string[0];
 
-            uint step = (uint)(GetBits(headerTd.DataType) / 8);
-            uint addr = headerTd.StartAddress();
+            DisplayConversion dc = displayUnits ? UnitConverter.For(headerTd) : null;
+            string unitTxt = dc != null ? dc.DisplayText : headerTd.Units;
             string[] retVal = new string[count];
             for (int a = 0; a < count; a++)
             {
+                uint addr = headerTd.CellAddress(a);
                 string formatStr = "0.####";
-                if (headerTd.Units.Contains("%"))
+                if (headerTd.Units != null && headerTd.Units.Contains("%"))
                     formatStr = "0";
                 string header = "";
-                if (!string.IsNullOrEmpty(headerTd.Units))
-                    header = headerTd.Units.Trim() + " ";
-                header += GetValue(pcm.buf, addr, headerTd, 0, pcm).ToString(formatStr).Replace(",", ".");
+                if (!string.IsNullOrEmpty(unitTxt))
+                    header = unitTxt.Trim() + " ";
+                double hVal = GetValue(pcm.buf, addr, headerTd, 0, pcm);
+                if (dc != null)
+                    hVal = dc.ToDisplay(hVal);
+                header += hVal.ToString(formatStr).Replace(",", ".");
                 retVal[a] = header;
-                addr += step;
             }
             return retVal;
         }
@@ -1340,14 +1360,11 @@ public class Upatcher
         if (headerTd == null)
             return null;
 
-        uint step = (uint)(GetBits(headerTd.DataType) / 8);
-        uint addr = headerTd.StartAddress();
         double[] retVal = new double[count];
         for (int a = 0; a < count; a++)
         {
-            double val = GetValue(pcm.buf, addr, headerTd, 0, pcm);
+            double val = GetValue(pcm.buf, headerTd.CellAddress(a), headerTd, 0, pcm);
             retVal[a] = val;
-            addr += step;
         }
         return retVal;
     }
@@ -1391,6 +1408,7 @@ public class Upatcher
                         throw new Exception("Unknown Math: " + mathTd.Math);
                 }
             }
+
 
             UInt32 bufAddr = (UInt32)(addr - offset);
 
@@ -1641,12 +1659,12 @@ public class Upatcher
         string[] Parts = xpatch.XmlFile.Split(',');
         foreach (string Part in Parts)
         {
-            if (Part.ToLower().Replace(".xml","") == basefile.configFile)
+            if (Part.ToUpper().Replace(".xml","") == basefile.configFile.ToUpper())
                 isCompatible = true;
         }
         if (!isCompatible)
         {
-            LoggerBold("Incompatible patch, current configfile: " + basefile.configFile + ", patch configile: " + xpatch.XmlFile.Replace(".xml", ""));
+            Debug.WriteLine("Incompatible patch, current configfile: " + basefile.configFile + ", patch configile: " + xpatch.XmlFile.Replace(".xml", ""));
             return retVal;
         }
 
@@ -1687,7 +1705,6 @@ public class Upatcher
             if (basefile.tableDatas.Count < 3)
                 basefile.AutoLoadTunerConfig();
             basefile.ImportDTC();
-            basefile.ImportSeekTables();
             string[] tableParts = xpatch.CompatibleOS.Split(',');
             if (tableParts.Length < 3)
             {
@@ -1775,8 +1792,7 @@ public class Upatcher
 
         TableInfo tInfo = new TableInfo(basefile, pTd);
         tInfo.ParseTable(true,false,false);
-        uint addr = pTd.StartAddress();
-        uint step = (uint)pTd.EffectiveElementStride();
+        uint step = (uint)pTd.ElementSize();
         try
         {
             string[] dataParts = xpatch.Data.Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
@@ -1829,7 +1845,7 @@ public class Upatcher
                 LoggerBold("Incompatible patch");
                 return;
             }
-            Logger("Applying patch: " + td.TableName, false);
+            LoggerBold("Applying patch: " + td.TableName, false);
             string data = td.Values.Substring(7); //Remove "Patch: "
             string[] parts = data.Split(new char[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
             int byteCount = 0;
@@ -1876,7 +1892,7 @@ public class Upatcher
         xpatch.Description = patchTd.TableDescription;
         xpatch.Name = patchTd.TableName;
         xpatch.XmlFile = PCM.configFile;
-        Logger("Applying patch...");
+        LoggerBold("Applying patch...");
 
         uint ind = CheckPatchCompatibility(xpatch, PCM, false);
         if (ind < uint.MaxValue)
@@ -1895,7 +1911,7 @@ public class Upatcher
             string[] Parts;
             string prevDescr = "";
 
-            Logger("Applying patch:");
+            LoggerBold("Applying patch:");
             foreach (XmlPatch xpatch in PatchList)
             {
                 if (xpatch.Description != null && xpatch.Description != "" && xpatch.Description != prevDescr)
@@ -2028,73 +2044,13 @@ public class Upatcher
 
         if ((td1.Rows * td1.Columns) != (td2.Rows * td2.Columns))
             return false;
-        List<double> tableValues = new List<double>();
-        uint addr = td1.StartAddress();
-        uint step = (uint)td1.EffectiveElementStride();
-        if (td1.RowMajor)
+        int count = td1.Rows * td1.Columns;
+        for (int i = 0; i < count && match; i++)
         {
-            for (int r = 0; r < td1.Rows; r++)
-            {
-                uint rowStart = addr;
-                for (int c = 0; c < td1.Columns; c++)
-                {
-                    double val = GetValue(pcm1.buf,addr,td1,0,pcm1);
-                    tableValues.Add(val);
-                    addr += step;
-                }
-                addr += td1.MajorStride;
-            }
-        }
-        else
-        {
-            for (int c = 0; c < td1.Columns; c++)
-            {
-                for (int r = 0; r < td1.Rows; r++)
-                {
-                    double val = GetValue(pcm1.buf, addr, td1, 0, pcm1);
-                    tableValues.Add(val);
-                    addr += step;
-                }
-            }
-        }
-
-        addr = td2.StartAddress();
-        uint step2 = (uint)td2.EffectiveElementStride();
-        int i = 0;
-        if (td2.RowMajor)
-        {
-            for (int r = 0; r < td2.Rows && match; r++)
-            {
-                for (int c = 0; c < td2.Columns; c++)
-                {
-                    double val = GetValue(pcm2.buf, addr, td2, 0,pcm2);
-                    if (val != tableValues[i])
-                    {
-                        match = false;
-                        break;
-                    }
-                    addr += step2;
-                    i++;
-                }
-                addr += td2.MajorStride;
-            }
-        }
-        else
-        {
-            for (int c = 0; c < td2.Columns && match; c++)
-            {
-                for (int r = 0; r < td2.Rows; r++)
-                {
-                    double val = GetValue(pcm2.buf, addr, td2, 0, pcm2);
-                    if (val != tableValues[i])
-                    {
-                        match = false;
-                        break;
-                    }
-                    addr += step2;
-                    i++;
-                }
-            }
+            double val1 = GetValue(pcm1.buf, td1.CellAddress(i), td1, 0, pcm1);
+            double val2 = GetValue(pcm2.buf, td2.CellAddress(i), td2, 0, pcm2);
+            if (val1 != val2)
+                match = false;
         }
         return match;
     }
@@ -2102,7 +2058,7 @@ public class Upatcher
     public static void SaveOBD2Codes(string fName)
     {
         if (string.IsNullOrEmpty(fName))
-            fName = Path.Combine(Application.StartupPath, "XML", "OBD2Codes.xml");
+            fName = XmlPaths.Get("OBD2Codes.xml");
         Logger("Saving file " + fName + "...", false);
         using (FileStream stream = new FileStream(fName, FileMode.Create))
         {
@@ -2135,7 +2091,7 @@ public class Upatcher
     }
     public static void LoadOBD2Codes()
     {
-        string OBD2CodeFile = Path.Combine(Application.StartupPath, "XML", "OBD2Codes.xml");
+        string OBD2CodeFile = XmlPaths.Get("OBD2Codes.xml");
         if (File.Exists(OBD2CodeFile))
         {
             Debug.WriteLine("Loading OBD2Codes.xml");
@@ -2905,9 +2861,9 @@ public class Upatcher
     {
         try
         {
-            string FileName = Path.Combine(Application.StartupPath, "XML", "PidDescriptions.xml");
+            string FileName = XmlPaths.Get("PidDescriptions.xml");
             if (!File.Exists(FileName))
-                FileName = Path.Combine(Application.StartupPath, "XML", "pidlist.xml");
+                FileName = XmlPaths.Get("pidlist.xml");
             if (!File.Exists(FileName))
                 return;
             PidDescriptions = new List<PidInfo>();
@@ -3033,7 +2989,7 @@ public class Upatcher
     {
         if (dtc.P10)
         {
-            if (dtc.Status == 0) //Inverted
+            if (dtc.Status == 1) //Inverted
             {
                 buffer[dtc.statusAddrInt - bufferOffset] = (byte)(buffer[dtc.statusAddrInt - bufferOffset] | dtc.StatusMask);
                 dtc.StatusTxt = "Enabled";
@@ -3043,18 +2999,25 @@ public class Upatcher
                 buffer[dtc.statusAddrInt - bufferOffset] = (byte)(buffer[dtc.statusAddrInt - bufferOffset] & ~dtc.StatusMask);
                 dtc.StatusTxt = "Disabled";
             }
+            if (dtc.TypeX == 1) //Inverted
+            {
+                buffer[dtc.TypeXAddrInt - bufferOffset] = (byte)(buffer[dtc.TypeXAddrInt - bufferOffset] | dtc.StatusMask);
+            }
+            else
+            {
+                buffer[dtc.TypeXAddrInt - bufferOffset] = (byte)(buffer[dtc.TypeXAddrInt - bufferOffset] & ~dtc.StatusMask);
+            }
 
             if (dtc.MilStatus > 0)
             {
                 buffer[dtc.milAddrInt - bufferOffset] = (byte)(buffer[dtc.milAddrInt - bufferOffset] | dtc.StatusMask);
-                buffer[dtc.milAddrInt2 - bufferOffset] = (byte)(buffer[dtc.milAddrInt2 - bufferOffset] | dtc.StatusMask);
+                //buffer[dtc.milAddrInt2 - bufferOffset] = (byte)(buffer[dtc.milAddrInt2 - bufferOffset] | dtc.StatusMask);
             }
             else
             {
                 buffer[dtc.milAddrInt - bufferOffset] = (byte)(buffer[dtc.milAddrInt - bufferOffset] & ~dtc.StatusMask);
-                buffer[dtc.milAddrInt2 - bufferOffset] = (byte)(buffer[dtc.milAddrInt2 - bufferOffset] & ~dtc.StatusMask);
+                //buffer[dtc.milAddrInt2 - bufferOffset] = (byte)(buffer[dtc.milAddrInt2 - bufferOffset] & ~dtc.StatusMask);
             }
-
 
             if (dtc.TypeTxt == "TypeB")
                 buffer[dtc.TypeAddrInt - bufferOffset] = (byte)(buffer[dtc.TypeAddrInt - bufferOffset] | dtc.StatusMask);

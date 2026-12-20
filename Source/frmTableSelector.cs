@@ -28,7 +28,7 @@ namespace UniversalPatcher
         SortOrder strSortOrder = SortOrder.Ascending;
         private string sortBy = "TableName";
         private int sortIndex = 1;
-
+        public ushort RequiredRows = 0;
         private void frmTableSelector_Load(object sender, EventArgs e)
         {
             dataGridView1.CellMouseDoubleClick += DataGridView1_CellMouseDoubleClick;
@@ -36,6 +36,14 @@ namespace UniversalPatcher
             dataGridView1.DataBindingComplete += DataGridView1_DataBindingComplete;
         }
 
+        public void LoadList(List<TableData> tdlist)
+        {
+            tableList = tdlist;
+            sortedList = tdlist;
+            AddDataSource();
+            btnLoadBin.Enabled = false;
+            btnLoadXML.Enabled = false;
+        }
         private void DataGridView1_DataBindingComplete(object sender, DataGridViewBindingCompleteEventArgs e)
         {
             dataGridView1.Columns[sortIndex].HeaderCell.SortGlyphDirection = strSortOrder;
@@ -147,7 +155,7 @@ namespace UniversalPatcher
             AddDataSource();
         }
 
-        private void txtFilter_TextChanged(object sender, EventArgs e)
+        private void FilterTables()
         {
             if (string.IsNullOrEmpty(txtFilter.Text))
             {
@@ -157,10 +165,19 @@ namespace UniversalPatcher
             {
                 sortedList = tableList.Where(X => X.TableName.ToLower().Contains(txtFilter.Text.ToLower()));
             }
+            if (chkOnlyCompatible.Checked)
+            {
+                sortedList = sortedList.Where(X => X.Rows == RequiredRows);
+            }
             bindingSource.DataSource = sortedList;
             bindingSource.ResetBindings(false);
             dataGridView1.Update();
             this.Refresh();
+
+        }
+        private void txtFilter_TextChanged(object sender, EventArgs e)
+        {
+            FilterTables();
         }
         private SortOrder GetSortOrder(int columnIndex)
         {
@@ -190,5 +207,15 @@ namespace UniversalPatcher
             return SortOrder.Ascending;
         }
 
+        public void SetRequiredRows(ushort rows)
+        {
+            RequiredRows = rows;
+            chkOnlyCompatible.Text = "Show only tables where Rows = " + rows.ToString();
+            chkOnlyCompatible.Visible = true;
+        }
+        private void chkOnlyCompatible_CheckedChanged(object sender, EventArgs e)
+        {
+            FilterTables();
+        }
     }
 }

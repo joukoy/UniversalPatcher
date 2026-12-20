@@ -8,17 +8,28 @@ using System.Linq;
 using System.Text;
 using System.Windows.Forms;
 using static Upatcher;
+using static Helpers;
 
 namespace UniversalPatcher
 {
     public partial class frmTdEditor : Form
     {
-        public frmTdEditor()
+        public frmTdEditor(TableData td, List<TableData> tdList)
         {
+            this.td = td;
+            this.tablelist = tdList;
             InitializeComponent();
         }
 
-        public TableData td;
+        private TableData td;
+        private List<TableData> tablelist;
+        private decimal colMin;
+        private decimal colMax;
+        private decimal colStep;
+        private decimal rowMin;
+        private decimal rowMax;
+        private decimal rowStep;
+
         private void frmTdEditor_Load(object sender, EventArgs e)
         {
             if (AppSettings.MainWindowPersistence)
@@ -127,5 +138,50 @@ namespace UniversalPatcher
             dataGridView1.Columns[0].Width = this.Width - 200;
         }
 
+        private void reverseColumnHeadersToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                string[] hdrs = td.RowHeaders.Split(new char[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
+                string hdr = "";
+                for (int h = 0; h < hdrs.Length; h += 8)
+                {
+                    int len = Math.Min(8, hdrs.Length - h);
+                    string[] hdrByte = new string[len];
+                    Array.Copy(hdrs, h, hdrByte, 0, len);
+                    Array.Reverse(hdrByte);
+                    foreach (string str in hdrByte)
+                    {
+                        hdr += str + ",";
+                    }
+                }
+                td.RowHeaders = hdr.Trim(',');
+                LoadTd();
+                Logger("ColumnHeaders reversed");
+            }
+            catch (Exception ex)
+            {
+                var st = new StackTrace(ex, true);
+                // Get the top stack frame
+                var frame = st.GetFrame(st.FrameCount - 1);
+                // Get the line number from the stack frame
+                var line = frame.GetFileLineNumber();
+                Debug.WriteLine("Error, frmTdEditorr line " + line + ": " + ex.Message);
+            }
+        }
+
+        private void btnHeaders_Click(object sender, EventArgs e)
+        {
+            frmHeaderSetup fhs = new frmHeaderSetup();
+            fhs.LoadHeaders(td, tablelist);
+            if (fhs.ShowDialog() == DialogResult.OK)
+            {
+                td.ColumnHeaders = fhs.ColHeaders;
+                td.RowHeaders = fhs.RowHeaders;
+                LoadTd();
+            }
+            fhs.Dispose();
+
+        }
     }
 }

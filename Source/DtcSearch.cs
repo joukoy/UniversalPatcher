@@ -221,7 +221,7 @@ namespace UniversalPatcher
                     }
                     else
                     {
-                        dtc.Status = 1;
+                        dtc.TypeX = 1;
                     }
 
                     if ((PCM.buf[dtc.milAddrInt] & dtc.StatusMask) == 0)
@@ -272,7 +272,7 @@ namespace UniversalPatcher
                 bool linear = true;
                 int codePerStatus = 1;
 
-                string cnfFile = PCM.configFile;
+                string cnfFile = PCM.configFile.ToUpper();
                 if (primary)
                     PCM.dtcCombined = false;
                 else
@@ -286,7 +286,7 @@ namespace UniversalPatcher
                     if (dConfig.CodesPerStatus > 0)
                         codePerStatus = dConfig.CodesPerStatus;
 
-                    if (dConfig.XMLFile != null && cnfFile == dConfig.XMLFile.ToLower())
+                    if (dConfig.XMLFile != null && cnfFile == dConfig.XMLFile.ToUpper())
                     {
                         searchStr = dConfig.CodeSearch;
                         startAddr = 0;
@@ -369,7 +369,7 @@ namespace UniversalPatcher
 
                 if (codeAddr == uint.MaxValue || codeAddr == 0)
                 {
-                    if (PCM.configFile == "e38" || PCM.configFile == "e67")
+                    if (PCM.configFile.ToUpper() == "E38" || PCM.configFile.ToUpper() == "E67")
                     {
                         PCM.dtcCombined = true;
                         string vals = "Enum: 0:MIL and reporting off,1:Type A/no MIL,2:Type B/no MIL,3:Type C/no MIL,4:Not reported/MIL,5:Type A/MIL,6:Type B/MIL,7:Type C/MIL";
@@ -493,7 +493,7 @@ namespace UniversalPatcher
                 if (dtcSearchConfigs[configIndex].MilTable == "afterstatus")
                 {
                     milAddr = (uint)(statusAddr + retVal.Count + (uint)dtcSearchConfigs[configIndex].MilOffset);
-                    if (PCM.configFile == "p01-p59" && PCM.buf[milAddr - 1] == 0xFF) milAddr++; //P59 hack: If there is FF before first byte, skip first byte 
+                    if (PCM.configFile.ToString() == "P01-P59" && PCM.buf[milAddr - 1] == 0xFF) milAddr++; //P59 hack: If there is FF before first byte, skip first byte 
                     milAddrList.Add(milAddr);
                 }
                 else if (dtcSearchConfigs[configIndex].MilTable == "combined")

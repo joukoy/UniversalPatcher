@@ -67,19 +67,19 @@
     <addrInt>32780</addrInt>
     <TableName>Backup VE (RPM x MAP)</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Airflow / Base Running Airflow - General / Maximum Torque</Category>
+    <Category>Engine - Airflow</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000800C</Address>
     <Offset>0</Offset>
     <ExtraOffset>0</ExtraOffset>
     <DataType>UWORD</DataType>
-    <Math>X / 5.12</Math>
-    <Units>%</Units>
+    <Math>X / 5120</Math>
+    <Units>g*K/kPa</Units>
     <OutputType>Float</OutputType>
-    <Min>0.00</Min>
-    <Max>12799.80</Max>
-    <Decimals>2</Decimals>
+    <Min>0.0000</Min>
+    <Max>12.7998</Max>
+    <Decimals>4</Decimals>
     <Columns>13</Columns>
     <Rows>9</Rows>
     <ByteOrder>PlatformOrder</ByteOrder>
@@ -98,19 +98,19 @@
     <addrInt>33014</addrInt>
     <TableName>Main VE (RPM x MAP)</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Airflow / Base Running Airflow - General / Maximum Torque</Category>
+    <Category>Engine - Airflow</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>000080F6</Address>
     <Offset>0</Offset>
     <ExtraOffset>0</ExtraOffset>
     <DataType>UWORD</DataType>
-    <Math>X / 5.12</Math>
-    <Units>%</Units>
+    <Math>X / 5120</Math>
+    <Units>g*K/kPa</Units>
     <OutputType>Float</OutputType>
-    <Min>0.00</Min>
-    <Max>12799.80</Max>
-    <Decimals>2</Decimals>
+    <Min>0.0000</Min>
+    <Max>12.7998</Max>
+    <Decimals>4</Decimals>
     <Columns>13</Columns>
     <Rows>19</Rows>
     <ByteOrder>PlatformOrder</ByteOrder>
@@ -129,7 +129,7 @@
     <addrInt>33876</addrInt>
     <TableName>Dynamic Airflow Zone - RPM Boundaries</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Airflow / Base Running Airflow - Dynamic / Steady State</Category>
+    <Category>Engine - Airflow</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>00008454</Address>
@@ -160,7 +160,7 @@
     <addrInt>33884</addrInt>
     <TableName>Dynamic Airflow Zone - MAP Boundaries</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Airflow / Base Running Airflow - Dynamic / Steady State</Category>
+    <Category>Engine - Airflow</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000845C</Address>
@@ -191,7 +191,7 @@
     <addrInt>33946</addrInt>
     <TableName>VE Correction Factor Initial (ECT Zone)</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Airflow / Base Running Airflow - Engine</Category>
+    <Category>Engine - Airflow</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000849A</Address>
@@ -203,7 +203,7 @@
     <OutputType>Float</OutputType>
     <Min>0</Min>
     <Max>32</Max>
-    <Decimals>0</Decimals>
+    <Decimals>3</Decimals>
     <Columns>7</Columns>
     <Rows>5</Rows>
     <ByteOrder>PlatformOrder</ByteOrder>
@@ -222,7 +222,7 @@
     <addrInt>34672</addrInt>
     <TableName>BTM Idle Limit</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Torque Model - Hardware</Category>
+    <Category>Torque Management - Torque Limits</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>00008770</Address>
@@ -234,7 +234,7 @@
     <OutputType>Float</OutputType>
     <Min>0</Min>
     <Max>16384</Max>
-    <Decimals>0</Decimals>
+    <Decimals>1</Decimals>
     <Columns>15</Columns>
     <Rows>1</Rows>
     <ByteOrder>PlatformOrder</ByteOrder>
@@ -253,7 +253,7 @@
     <addrInt>34702</addrInt>
     <TableName>BTM No Idle Condition Max</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Torque Model - Hardware</Category>
+    <Category>Torque Management - Torque Limits</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000878E</Address>
@@ -265,7 +265,7 @@
     <OutputType>Float</OutputType>
     <Min>0</Min>
     <Max>16384</Max>
-    <Decimals>0</Decimals>
+    <Decimals>1</Decimals>
     <Columns>15</Columns>
     <Rows>1</Rows>
     <ByteOrder>PlatformOrder</ByteOrder>
@@ -284,19 +284,19 @@
     <addrInt>34770</addrInt>
     <TableName>Catalytic Converter Low Protection Temp</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Fuel System - Temperature Control / Component Protection</Category>
+    <Category>Engine - Fuel - Catalyst Protection</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>000087D2</Address>
     <Offset>0</Offset>
     <ExtraOffset>0</ExtraOffset>
-    <DataType>UWORD</DataType>
+    <DataType>SWORD</DataType>
     <Math>X / 1.333330035</Math>
     <Units>degC</Units>
     <OutputType>Float</OutputType>
-    <Min>0</Min>
-    <Max>49151</Max>
-    <Decimals>0</Decimals>
+    <Min>-24576.1</Min>
+    <Max>24575.3</Max>
+    <Decimals>1</Decimals>
     <Columns>1</Columns>
     <Rows>4</Rows>
     <ByteOrder>PlatformOrder</ByteOrder>
@@ -315,7 +315,7 @@
     <addrInt>35624</addrInt>
     <TableName>Maximum Delta Airflow - P0101 Error</TableName>
     <ExtraTableName />
-    <Category>Exhaust - Airflow / Base Running Airflow - Max Line Pressure DTC</Category>
+    <Category>Diagnostics - Sensors</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>00008B28</Address>
@@ -346,7 +346,7 @@
     <addrInt>35646</addrInt>
     <TableName>P0106 Error MAP Calculated Max</TableName>
     <ExtraTableName />
-    <Category>Exhaust - Airflow / Base Running Airflow - Mass Airflow Sensor</Category>
+    <Category>Diagnostics - Sensors</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>00008B3E</Address>
@@ -377,7 +377,7 @@
     <addrInt>35756</addrInt>
     <TableName>P0106 Error MAP Calculated Min</TableName>
     <ExtraTableName />
-    <Category>Exhaust - Airflow / Base Running Airflow - Mass Airflow Sensor</Category>
+    <Category>Diagnostics - Sensors</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>00008BAC</Address>
@@ -408,7 +408,7 @@
     <addrInt>39502</addrInt>
     <TableName>Misfire Cylinder Mode Event Time - Low RPM</TableName>
     <ExtraTableName />
-    <Category>Exhaust - Open Loop / Base / Cold/Warmup - Detection</Category>
+    <Category>Diagnostics - Misfire</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>00009A4E</Address>
@@ -439,7 +439,7 @@
     <addrInt>39808</addrInt>
     <TableName>Misfire Cylinder Mode Event Time - Medium RPM</TableName>
     <ExtraTableName />
-    <Category>Exhaust - Open Loop / Base / Cold/Warmup - Detection</Category>
+    <Category>Diagnostics - Misfire</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>00009B80</Address>
@@ -470,7 +470,7 @@
     <addrInt>40148</addrInt>
     <TableName>Misfire Cylinder Mode Event Time - High RPM</TableName>
     <ExtraTableName />
-    <Category>Exhaust - Open Loop / Base / Cold/Warmup - Detection</Category>
+    <Category>Diagnostics - Misfire</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>00009CD4</Address>
@@ -501,7 +501,7 @@
     <addrInt>40742</addrInt>
     <TableName>Misfire Revolution Mode Event Time - Low RPM</TableName>
     <ExtraTableName />
-    <Category>Exhaust - Open Loop / Base / Cold/Warmup - RPM / Adaptive Idle</Category>
+    <Category>Diagnostics - Misfire</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>00009F26</Address>
@@ -532,7 +532,7 @@
     <addrInt>41048</addrInt>
     <TableName>Misfire Revolution Mode Event Time - Medium RPM</TableName>
     <ExtraTableName />
-    <Category>Exhaust - Open Loop / Base / Cold/Warmup - RPM / Adaptive Idle</Category>
+    <Category>Diagnostics - Misfire</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000A058</Address>
@@ -563,7 +563,7 @@
     <addrInt>41388</addrInt>
     <TableName>Misfire Revolution Mode Event Time - High RPM</TableName>
     <ExtraTableName />
-    <Category>Exhaust - Open Loop / Base / Cold/Warmup - RPM / Adaptive Idle</Category>
+    <Category>Diagnostics - Misfire</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000A1AC</Address>
@@ -594,7 +594,7 @@
     <addrInt>43518</addrInt>
     <TableName>Fuel Cutoff RPM</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Fuel System - Cylinder Mode</Category>
+    <Category>Engine - Fuel - Fuel Cut</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000A9FE</Address>
@@ -625,7 +625,7 @@
     <addrInt>43676</addrInt>
     <TableName>Long Term Fuel Trim RPM Boundaries</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Fuel System - Oxygen Sensors / Rich/Lean vs. Airflow</Category>
+    <Category>Engine - Fuel - Closed Loop</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000AA9C</Address>
@@ -656,7 +656,7 @@
     <addrInt>43682</addrInt>
     <TableName>Long Term Fuel Trim MAP Boundaries</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Fuel System - Oxygen Sensors / Rich/Lean vs. Airflow</Category>
+    <Category>Engine - Fuel - Closed Loop</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000AAA2</Address>
@@ -687,7 +687,7 @@
     <addrInt>43718</addrInt>
     <TableName>Closed Loop Mode (Airflow)</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Fuel System - Oxygen Sensors / Rich/Lean vs. Airflow</Category>
+    <Category>Engine - Fuel - Closed Loop</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000AAC6</Address>
@@ -699,7 +699,7 @@
     <OutputType>Float</OutputType>
     <Min>0</Min>
     <Max>256</Max>
-    <Decimals>0</Decimals>
+    <Decimals>2</Decimals>
     <Columns>81</Columns>
     <Rows>1</Rows>
     <ByteOrder>PlatformOrder</ByteOrder>
@@ -718,7 +718,7 @@
     <addrInt>43890</addrInt>
     <TableName>Closed Loop Integrator Delay (Airflow Mode)</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Fuel System - Oxygen Sensors / Rich/Lean vs. Airflow</Category>
+    <Category>Engine - Fuel - Closed Loop</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000AB72</Address>
@@ -730,7 +730,7 @@
     <OutputType>Float</OutputType>
     <Min>0</Min>
     <Max>410</Max>
-    <Decimals>0</Decimals>
+    <Decimals>3</Decimals>
     <Columns>9</Columns>
     <Rows>1</Rows>
     <ByteOrder>PlatformOrder</ByteOrder>
@@ -749,7 +749,7 @@
     <addrInt>43908</addrInt>
     <TableName>Closed Loop Integrator Delay Mult (O2 Error)</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Fuel System - Oxygen Sensors / Rich/Lean vs. Airflow</Category>
+    <Category>Engine - Fuel - Closed Loop</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000AB84</Address>
@@ -761,7 +761,7 @@
     <OutputType>Float</OutputType>
     <Min>0</Min>
     <Max>32</Max>
-    <Decimals>0</Decimals>
+    <Decimals>3</Decimals>
     <Columns>13</Columns>
     <Rows>1</Rows>
     <ByteOrder>PlatformOrder</ByteOrder>
@@ -780,7 +780,7 @@
     <addrInt>43952</addrInt>
     <TableName>O2 Sensor B1 R/L (Airflow Mode)</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Fuel System - P1870 Trans Component Slip</Category>
+    <Category>Engine - Fuel - Closed Loop</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000ABB0</Address>
@@ -811,7 +811,7 @@
     <addrInt>43970</addrInt>
     <TableName>O2 Sensor B2 R/L (Airflow Mode)</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Fuel System - P1870 Trans Component Slip</Category>
+    <Category>Engine - Fuel - Closed Loop</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000ABC2</Address>
@@ -842,7 +842,7 @@
     <addrInt>43990</addrInt>
     <TableName>Closed Loop Proportional Idle Base (Airflow (g/sec))</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Fuel System - Oxygen Sensors / Rich/Lean vs. Airflow</Category>
+    <Category>Engine - Fuel - Closed Loop</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000ABD6</Address>
@@ -854,7 +854,7 @@
     <OutputType>Float</OutputType>
     <Min>0</Min>
     <Max>32</Max>
-    <Decimals>0</Decimals>
+    <Decimals>4</Decimals>
     <Columns>9</Columns>
     <Rows>1</Rows>
     <ByteOrder>PlatformOrder</ByteOrder>
@@ -873,7 +873,7 @@
     <addrInt>44008</addrInt>
     <TableName>Closed Loop Proportional Idle Gain (O2 Error)</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Fuel System - Oxygen Sensors / Rich/Lean vs. Airflow</Category>
+    <Category>Engine - Fuel - Closed Loop</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000ABE8</Address>
@@ -885,7 +885,7 @@
     <OutputType>Float</OutputType>
     <Min>0</Min>
     <Max>32</Max>
-    <Decimals>0</Decimals>
+    <Decimals>3</Decimals>
     <Columns>13</Columns>
     <Rows>1</Rows>
     <ByteOrder>PlatformOrder</ByteOrder>
@@ -904,7 +904,7 @@
     <addrInt>44044</addrInt>
     <TableName>Closed Loop Proportional Base (Airflow Mode)</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Fuel System - Oxygen Sensors / Rich/Lean vs. Airflow</Category>
+    <Category>Engine - Fuel - Closed Loop</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000AC0C</Address>
@@ -916,7 +916,7 @@
     <OutputType>Float</OutputType>
     <Min>0</Min>
     <Max>32</Max>
-    <Decimals>0</Decimals>
+    <Decimals>3</Decimals>
     <Columns>9</Columns>
     <Rows>1</Rows>
     <ByteOrder>PlatformOrder</ByteOrder>
@@ -935,7 +935,7 @@
     <addrInt>44062</addrInt>
     <TableName>Closed Loop Proportional Gain (O2 Error)</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Fuel System - Oxygen Sensors / Rich/Lean vs. Airflow</Category>
+    <Category>Engine - Fuel - Closed Loop</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000AC1E</Address>
@@ -947,7 +947,7 @@
     <OutputType>Float</OutputType>
     <Min>0</Min>
     <Max>32</Max>
-    <Decimals>0</Decimals>
+    <Decimals>3</Decimals>
     <Columns>13</Columns>
     <Rows>1</Rows>
     <ByteOrder>PlatformOrder</ByteOrder>
@@ -966,7 +966,7 @@
     <addrInt>44340</addrInt>
     <TableName>Fuel Crank - Baro Gain</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Fuel System - General / Desired Shift Time</Category>
+    <Category>Engine - Fuel - Cranking &amp; Prime</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000AD34</Address>
@@ -978,7 +978,7 @@
     <OutputType>Float</OutputType>
     <Min>0</Min>
     <Max>32</Max>
-    <Decimals>0</Decimals>
+    <Decimals>2</Decimals>
     <Columns>5</Columns>
     <Rows>1</Rows>
     <ByteOrder>PlatformOrder</ByteOrder>
@@ -997,7 +997,7 @@
     <addrInt>44360</addrInt>
     <TableName>Initial Fuel Prime</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Fuel System - General / Desired Shift Time</Category>
+    <Category>Engine - Fuel - Cranking &amp; Prime</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000AD48</Address>
@@ -1009,7 +1009,7 @@
     <OutputType>Float</OutputType>
     <Min>0.00</Min>
     <Max>4.00</Max>
-    <Decimals>2</Decimals>
+    <Decimals>4</Decimals>
     <Columns>17</Columns>
     <Rows>1</Rows>
     <ByteOrder>PlatformOrder</ByteOrder>
@@ -1028,7 +1028,7 @@
     <addrInt>44394</addrInt>
     <TableName>Stall Fuel Pulse</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Fuel System - General / Desired Shift Time</Category>
+    <Category>Engine - Fuel - Cranking &amp; Prime</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000AD6A</Address>
@@ -1040,7 +1040,7 @@
     <OutputType>Float</OutputType>
     <Min>0.00</Min>
     <Max>4.00</Max>
-    <Decimals>2</Decimals>
+    <Decimals>3</Decimals>
     <Columns>17</Columns>
     <Rows>1</Rows>
     <ByteOrder>PlatformOrder</ByteOrder>
@@ -1059,7 +1059,7 @@
     <addrInt>44438</addrInt>
     <TableName>Fuel Crank - Prime Runtime</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Fuel System - General / Desired Shift Time</Category>
+    <Category>Engine - Fuel - Cranking &amp; Prime</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000AD96</Address>
@@ -1090,7 +1090,7 @@
     <addrInt>44504</addrInt>
     <TableName>Fuel Crank - Key - on Soaktimer Modifier</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Fuel System - General / Desired Shift Time</Category>
+    <Category>Engine - Fuel - Cranking &amp; Prime</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000ADD8</Address>
@@ -1102,7 +1102,7 @@
     <OutputType>Float</OutputType>
     <Min>0</Min>
     <Max>32</Max>
-    <Decimals>0</Decimals>
+    <Decimals>2</Decimals>
     <Columns>10</Columns>
     <Rows>2</Rows>
     <ByteOrder>PlatformOrder</ByteOrder>
@@ -1121,7 +1121,7 @@
     <addrInt>44792</addrInt>
     <TableName>DFCO Enable TPS (RPM)</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Fuel System - Cutoff, DFCO / RPM Limits</Category>
+    <Category>Engine - Fuel - Fuel Cut</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000AEF8</Address>
@@ -1152,7 +1152,7 @@
     <addrInt>44806</addrInt>
     <TableName>DFCO Disable TPS (RPM)</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Fuel System - Cutoff, DFCO / RPM Limits</Category>
+    <Category>Engine - Fuel - Fuel Cut</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000AF06</Address>
@@ -1183,18 +1183,18 @@
     <addrInt>44862</addrInt>
     <TableName>Small Pulse Adjust</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Fuel System - General / MAF Calibration</Category>
+    <Category>Engine - Fuel - Injectors</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000AF3E</Address>
     <Offset>0</Offset>
     <ExtraOffset>0</ExtraOffset>
-    <DataType>UWORD</DataType>
+    <DataType>SWORD</DataType>
     <Math>X / 84.99199677</Math>
     <Units>ms</Units>
     <OutputType>Float</OutputType>
-    <Min>0.00</Min>
-    <Max>771.07</Max>
+    <Min>-385.54</Min>
+    <Max>385.53</Max>
     <Decimals>2</Decimals>
     <Columns>16</Columns>
     <Rows>1</Rows>
@@ -1214,7 +1214,7 @@
     <addrInt>44896</addrInt>
     <TableName>Injector Voltage Correction (Battery V)</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Fuel System - General / MAF Calibration</Category>
+    <Category>Engine - Fuel - Injectors</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000AF60</Address>
@@ -1226,7 +1226,7 @@
     <OutputType>Float</OutputType>
     <Min>0</Min>
     <Max>32</Max>
-    <Decimals>0</Decimals>
+    <Decimals>3</Decimals>
     <Columns>14</Columns>
     <Rows>1</Rows>
     <ByteOrder>PlatformOrder</ByteOrder>
@@ -1245,7 +1245,7 @@
     <addrInt>44926</addrInt>
     <TableName>Injector Offset Mult (IGNV)</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Fuel System - General / MAF Calibration</Category>
+    <Category>Engine - Fuel - Injectors</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000AF7E</Address>
@@ -1257,7 +1257,7 @@
     <OutputType>Float</OutputType>
     <Min>0</Min>
     <Max>32</Max>
-    <Decimals>0</Decimals>
+    <Decimals>3</Decimals>
     <Columns>14</Columns>
     <Rows>1</Rows>
     <ByteOrder>PlatformOrder</ByteOrder>
@@ -1276,7 +1276,7 @@
     <addrInt>44960</addrInt>
     <TableName>Normal Injection Target (ECT)</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Fuel System - General / MAF Calibration</Category>
+    <Category>Engine - Fuel - Injectors</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000AFA0</Address>
@@ -1288,7 +1288,7 @@
     <OutputType>Float</OutputType>
     <Min>0</Min>
     <Max>256</Max>
-    <Decimals>0</Decimals>
+    <Decimals>3</Decimals>
     <Columns>17</Columns>
     <Rows>1</Rows>
     <ByteOrder>PlatformOrder</ByteOrder>
@@ -1307,7 +1307,7 @@
     <addrInt>45052</addrInt>
     <TableName>Closed Loop Enable Delay</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Fuel System - Oxygen Sensors / Rich/Lean vs. Airflow</Category>
+    <Category>Engine - Fuel - Closed Loop</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000AFFC</Address>
@@ -1338,7 +1338,7 @@
     <addrInt>45354</addrInt>
     <TableName>Afterstart Enrichment Decay Step (ECT)</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Fuel System - Open Loop / Base / Misc</Category>
+    <Category>Engine - Fuel - Open Loop &amp; Warmup</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000B12A</Address>
@@ -1369,7 +1369,7 @@
     <addrInt>45416</addrInt>
     <TableName>Afterstart Enrichment Decay Delay (ECT)</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Fuel System - Open Loop / Base / Misc</Category>
+    <Category>Engine - Fuel - Open Loop &amp; Warmup</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000B168</Address>
@@ -1400,7 +1400,7 @@
     <addrInt>45450</addrInt>
     <TableName>Afterstart Enrichment Decay Multiplier (ECT)</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Fuel System - Open Loop / Base / Misc</Category>
+    <Category>Engine - Fuel - Open Loop &amp; Warmup</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000B18A</Address>
@@ -1412,7 +1412,7 @@
     <OutputType>Float</OutputType>
     <Min>0</Min>
     <Max>32</Max>
-    <Decimals>0</Decimals>
+    <Decimals>3</Decimals>
     <Columns>17</Columns>
     <Rows>1</Rows>
     <ByteOrder>PlatformOrder</ByteOrder>
@@ -1431,7 +1431,7 @@
     <addrInt>45484</addrInt>
     <TableName>Afterstart Enrichment Initial Adder (ECT)</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Fuel System - Open Loop / Base / Misc</Category>
+    <Category>Engine - Fuel - Open Loop &amp; Warmup</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000B1AC</Address>
@@ -1439,11 +1439,11 @@
     <ExtraOffset>0</ExtraOffset>
     <DataType>UWORD</DataType>
     <Math>X / 4096</Math>
-    <Units></Units>
+    <Units>fuel mult</Units>
     <OutputType>Float</OutputType>
     <Min>0</Min>
     <Max>16</Max>
-    <Decimals>0</Decimals>
+    <Decimals>4</Decimals>
     <Columns>17</Columns>
     <Rows>1</Rows>
     <ByteOrder>PlatformOrder</ByteOrder>
@@ -1452,9 +1452,9 @@
     <Origin>xml</Origin>
     <Values />
     <ColumnHeaders>-40,-28,-16,-4,8,20,32,44,56,68,80,92,104,116,128,140,152</ColumnHeaders>
-    <RowHeaders>EQ Ratio Adder</RowHeaders>
+    <RowHeaders>Fuel Multiplier Adder</RowHeaders>
     <ExtraCategories />
-    <TableDescription />
+    <TableDescription>Fuel multiplier change: +0.10 = 10% more fuel. Not an AFR value.</TableDescription>
     <ExtraDescription />
     <CompatibleOS />
   </TableData>
@@ -1462,7 +1462,7 @@
     <addrInt>45586</addrInt>
     <TableName>Park/Drive Enrichment Initial Adder (ECT)</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Fuel System - Open Loop / Base / Open Loop</Category>
+    <Category>Engine - Fuel - Open Loop &amp; Warmup</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000B212</Address>
@@ -1470,11 +1470,11 @@
     <ExtraOffset>0</ExtraOffset>
     <DataType>UWORD</DataType>
     <Math>X / 4096</Math>
-    <Units></Units>
+    <Units>fuel mult</Units>
     <OutputType>Float</OutputType>
     <Min>0</Min>
     <Max>16</Max>
-    <Decimals>0</Decimals>
+    <Decimals>3</Decimals>
     <Columns>17</Columns>
     <Rows>1</Rows>
     <ByteOrder>PlatformOrder</ByteOrder>
@@ -1483,29 +1483,29 @@
     <Origin>xml</Origin>
     <Values />
     <ColumnHeaders>-40,-28,-16,-4,8,20,32,44,56,68,80,92,104,116,128,140,152</ColumnHeaders>
-    <RowHeaders>EQ Ratio Adder</RowHeaders>
+    <RowHeaders>Fuel Multiplier Adder</RowHeaders>
     <ExtraCategories />
-    <TableDescription />
+    <TableDescription>Fuel multiplier change: +0.10 = 10% more fuel. Not an AFR value.</TableDescription>
     <ExtraDescription />
     <CompatibleOS />
   </TableData>
   <TableData>
     <addrInt>45660</addrInt>
-    <TableName>Open Loop F/A (ECT x MAP)</TableName>
+    <TableName>Open Loop AFR (ECT x MAP)</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Fuel System - Oxygen Sensors / Feedback</Category>
+    <Category>Engine - Fuel - Open Loop &amp; Warmup</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000B25C</Address>
     <Offset>0</Offset>
     <ExtraOffset>0</ExtraOffset>
     <DataType>UWORD</DataType>
-    <Math>X / 4096</Math>
-    <Units></Units>
+    <Math>14.7 * 4096 / X</Math>
+    <Units>AFR</Units>
     <OutputType>Float</OutputType>
-    <Min>0</Min>
-    <Max>16</Max>
-    <Decimals>0</Decimals>
+    <Min>8.00</Min>
+    <Max>20.00</Max>
+    <Decimals>2</Decimals>
     <Columns>9</Columns>
     <Rows>17</Rows>
     <ByteOrder>PlatformOrder</ByteOrder>
@@ -1524,19 +1524,19 @@
     <addrInt>45966</addrInt>
     <TableName>COT Air Fuel Ratio</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Fuel System - Temperature Control / Component Protection</Category>
+    <Category>Engine - Fuel - Catalyst Protection</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000B38E</Address>
     <Offset>0</Offset>
     <ExtraOffset>0</ExtraOffset>
     <DataType>UWORD</DataType>
-    <Math>X / 4096</Math>
-    <Units></Units>
+    <Math>14.7 * 4096 / X</Math>
+    <Units>AFR</Units>
     <OutputType>Float</OutputType>
-    <Min>0</Min>
-    <Max>16</Max>
-    <Decimals>0</Decimals>
+    <Min>8.00</Min>
+    <Max>20.00</Max>
+    <Decimals>2</Decimals>
     <Columns>21</Columns>
     <Rows>1</Rows>
     <ByteOrder>PlatformOrder</ByteOrder>
@@ -1545,7 +1545,7 @@
     <Origin>xml</Origin>
     <Values />
     <ColumnHeaders>0,16,32,48,64,80,96,112,128,144,160,176,192,208,224,240,256,272,288,304,320</ColumnHeaders>
-    <RowHeaders>EQ Ratio</RowHeaders>
+    <RowHeaders>AFR</RowHeaders>
     <ExtraCategories />
     <TableDescription />
     <ExtraDescription />
@@ -1555,7 +1555,7 @@
     <addrInt>46220</addrInt>
     <TableName>Initial Time Decay Mult (ECT)</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Fuel System - Transmission</Category>
+    <Category>Engine - Fuel - Transient</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000B48C</Address>
@@ -1567,7 +1567,7 @@
     <OutputType>Float</OutputType>
     <Min>0</Min>
     <Max>32</Max>
-    <Decimals>0</Decimals>
+    <Decimals>3</Decimals>
     <Columns>17</Columns>
     <Rows>1</Rows>
     <ByteOrder>PlatformOrder</ByteOrder>
@@ -1586,7 +1586,7 @@
     <addrInt>46254</addrInt>
     <TableName>Previous Correction Reduction (ECT)</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Fuel System - Transmission</Category>
+    <Category>Engine - Fuel - Transient</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000B4AE</Address>
@@ -1598,7 +1598,7 @@
     <OutputType>Float</OutputType>
     <Min>0</Min>
     <Max>32</Max>
-    <Decimals>0</Decimals>
+    <Decimals>1</Decimals>
     <Columns>17</Columns>
     <Rows>1</Rows>
     <ByteOrder>PlatformOrder</ByteOrder>
@@ -1617,7 +1617,7 @@
     <addrInt>46288</addrInt>
     <TableName>Time Decay Mult (ECT)</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Fuel System - Transmission</Category>
+    <Category>Engine - Fuel - Transient</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000B4D0</Address>
@@ -1629,7 +1629,7 @@
     <OutputType>Float</OutputType>
     <Min>0</Min>
     <Max>32</Max>
-    <Decimals>0</Decimals>
+    <Decimals>4</Decimals>
     <Columns>17</Columns>
     <Rows>1</Rows>
     <ByteOrder>PlatformOrder</ByteOrder>
@@ -1648,7 +1648,7 @@
     <addrInt>46328</addrInt>
     <TableName>Fuel To Wall Impact Factor (Cool Temp x MAP)</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Fuel System - Transient / Warmup Transient Fuel Correction</Category>
+    <Category>Engine - Fuel - Transient</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000B4F8</Address>
@@ -1660,7 +1660,7 @@
     <OutputType>Float</OutputType>
     <Min>0</Min>
     <Max>32</Max>
-    <Decimals>0</Decimals>
+    <Decimals>2</Decimals>
     <Columns>9</Columns>
     <Rows>17</Rows>
     <ByteOrder>PlatformOrder</ByteOrder>
@@ -1679,7 +1679,7 @@
     <addrInt>46634</addrInt>
     <TableName>Fuel Boiling Time (Coolant x MAP)</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Fuel System - Transient / Transient Fuel Mass Gain</Category>
+    <Category>Engine - Fuel - Transient</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000B62A</Address>
@@ -1691,10 +1691,11 @@
     <OutputType>Float</OutputType>
     <Min>0</Min>
     <Max>3</Max>
-    <Decimals>0</Decimals>
+    <Decimals>2</Decimals>
     <Columns>9</Columns>
     <Rows>17</Rows>
-    <RowStride>10</RowStride>
+    <MajorStride>0</MajorStride>
+    <MinorStride>2</MinorStride>
     <ByteOrder>PlatformOrder</ByteOrder>
     <BitMask />
     <RowMajor>true</RowMajor>
@@ -1711,7 +1712,7 @@
     <addrInt>46806</addrInt>
     <TableName>Impact Factor Gain (Airflow)</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Fuel System - Transient / Warmup Transient Fuel Correction</Category>
+    <Category>Engine - Fuel - Transient</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000B6D6</Address>
@@ -1723,7 +1724,7 @@
     <OutputType>Float</OutputType>
     <Min>0</Min>
     <Max>32</Max>
-    <Decimals>0</Decimals>
+    <Decimals>3</Decimals>
     <Columns>26</Columns>
     <Rows>1</Rows>
     <ByteOrder>PlatformOrder</ByteOrder>
@@ -1742,7 +1743,7 @@
     <addrInt>47592</addrInt>
     <TableName>A/C Startup Delay (ECT)</TableName>
     <ExtraTableName />
-    <Category>Temperature Control / Catalyst Protection - Abuse / Drivetrain Abuse - System</Category>
+    <Category>Vehicle - A/C</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000B9E8</Address>
@@ -1754,7 +1755,7 @@
     <OutputType>Float</OutputType>
     <Min>0</Min>
     <Max>819</Max>
-    <Decimals>0</Decimals>
+    <Decimals>1</Decimals>
     <Columns>12</Columns>
     <Rows>1</Rows>
     <ByteOrder>PlatformOrder</ByteOrder>
@@ -1773,7 +1774,7 @@
     <addrInt>47672</addrInt>
     <TableName>IAC Park Position</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Ignition Off - Airflow / Startup</Category>
+    <Category>Engine - Idle - Airflow</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000BA38</Address>
@@ -1804,7 +1805,7 @@
     <addrInt>47692</addrInt>
     <TableName>Idle - IAC Motor Steps (IAC Flow Percent)</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Ignition Off - Airflow / Startup</Category>
+    <Category>Engine - Idle - Airflow</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000BA4C</Address>
@@ -1835,7 +1836,7 @@
     <addrInt>47830</addrInt>
     <TableName>Idle Startup % Airflow Initial (ECT)</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Ignition Off - Airflow / Throttle Follower</Category>
+    <Category>Engine - Idle - Startup</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000BAD6</Address>
@@ -1866,7 +1867,7 @@
     <addrInt>47868</addrInt>
     <TableName>Idle Startup Airflow Delay (ECT)</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Ignition Off - Airflow / Throttle Follower</Category>
+    <Category>Engine - Idle - Startup</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000BAFC</Address>
@@ -1878,7 +1879,7 @@
     <OutputType>Float</OutputType>
     <Min>0</Min>
     <Max>26</Max>
-    <Decimals>0</Decimals>
+    <Decimals>1</Decimals>
     <Columns>19</Columns>
     <Rows>1</Rows>
     <ByteOrder>PlatformOrder</ByteOrder>
@@ -1897,7 +1898,7 @@
     <addrInt>47888</addrInt>
     <TableName>Idle Startup Airflow Decay (ECT)</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Ignition Off - Airflow / Throttle Follower</Category>
+    <Category>Engine - Idle - Startup</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000BB10</Address>
@@ -1928,7 +1929,7 @@
     <addrInt>47944</addrInt>
     <TableName>Idle % Airflow (ECT x (Gear &amp; PN))</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Ignition Off - Airflow / Cooling Fan Airflow</Category>
+    <Category>Engine - Idle - Airflow</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000BB48</Address>
@@ -1959,7 +1960,7 @@
     <addrInt>48308</addrInt>
     <TableName>Idle - IAC Correction P/N Too Low (RPM Error - Low/PN)</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Ignition Off - RPM / Base Setpoint</Category>
+    <Category>Engine - Idle - RPM Control</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000BCB4</Address>
@@ -1971,7 +1972,7 @@
     <OutputType>Float</OutputType>
     <Min>0.00</Min>
     <Max>200.00</Max>
-    <Decimals>2</Decimals>
+    <Decimals>3</Decimals>
     <Columns>11</Columns>
     <Rows>1</Rows>
     <ByteOrder>PlatformOrder</ByteOrder>
@@ -1990,7 +1991,7 @@
     <addrInt>48330</addrInt>
     <TableName>Idle - IAC Correction P/N Too High (RPM Error - High/PN)</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Ignition Off - RPM / Base Setpoint</Category>
+    <Category>Engine - Idle - RPM Control</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000BCCA</Address>
@@ -2002,7 +2003,7 @@
     <OutputType>Float</OutputType>
     <Min>0.00</Min>
     <Max>200.00</Max>
-    <Decimals>2</Decimals>
+    <Decimals>3</Decimals>
     <Columns>11</Columns>
     <Rows>1</Rows>
     <ByteOrder>PlatformOrder</ByteOrder>
@@ -2021,7 +2022,7 @@
     <addrInt>48352</addrInt>
     <TableName>Idle - IAC Correction Drive Too Low (RPM Error - Low/InGear)</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Ignition Off - RPM / Base Setpoint</Category>
+    <Category>Engine - Idle - RPM Control</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000BCE0</Address>
@@ -2033,7 +2034,7 @@
     <OutputType>Float</OutputType>
     <Min>0.00</Min>
     <Max>200.00</Max>
-    <Decimals>2</Decimals>
+    <Decimals>3</Decimals>
     <Columns>11</Columns>
     <Rows>1</Rows>
     <ByteOrder>PlatformOrder</ByteOrder>
@@ -2052,7 +2053,7 @@
     <addrInt>48374</addrInt>
     <TableName>Idle - IAC Correction Drive Too High (RPM Error - High/InGear)</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Ignition Off - RPM / Base Setpoint</Category>
+    <Category>Engine - Idle - RPM Control</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000BCF6</Address>
@@ -2064,7 +2065,7 @@
     <OutputType>Float</OutputType>
     <Min>0.00</Min>
     <Max>200.00</Max>
-    <Decimals>2</Decimals>
+    <Decimals>3</Decimals>
     <Columns>11</Columns>
     <Rows>1</Rows>
     <ByteOrder>PlatformOrder</ByteOrder>
@@ -2083,7 +2084,7 @@
     <addrInt>48498</addrInt>
     <TableName>Idle Proportional % Airflow (RPM Error - Low/PN)</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Ignition Off - RPM / Base Setpoint</Category>
+    <Category>Engine - Idle - RPM Control</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000BD72</Address>
@@ -2095,7 +2096,7 @@
     <OutputType>Float</OutputType>
     <Min>0.00</Min>
     <Max>200.00</Max>
-    <Decimals>2</Decimals>
+    <Decimals>3</Decimals>
     <Columns>11</Columns>
     <Rows>1</Rows>
     <ByteOrder>PlatformOrder</ByteOrder>
@@ -2114,7 +2115,7 @@
     <addrInt>48520</addrInt>
     <TableName>Idle Proportional % Airflow (RPM Error - High/PN)</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Ignition Off - RPM / Base Setpoint</Category>
+    <Category>Engine - Idle - RPM Control</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000BD88</Address>
@@ -2126,7 +2127,7 @@
     <OutputType>Float</OutputType>
     <Min>0.00</Min>
     <Max>200.00</Max>
-    <Decimals>2</Decimals>
+    <Decimals>3</Decimals>
     <Columns>11</Columns>
     <Rows>1</Rows>
     <ByteOrder>PlatformOrder</ByteOrder>
@@ -2145,7 +2146,7 @@
     <addrInt>48586</addrInt>
     <TableName>Idle Proportional % Airflow (RPM Error - Low/InGear/ACoff)</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Ignition Off - RPM / Base Setpoint</Category>
+    <Category>Engine - Idle - RPM Control</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000BDCA</Address>
@@ -2176,7 +2177,7 @@
     <addrInt>48608</addrInt>
     <TableName>Idle Proportional % Airflow (RPM Error - High/InGear/ACoff)</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Ignition Off - RPM / Base Setpoint</Category>
+    <Category>Engine - Idle - RPM Control</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000BDE0</Address>
@@ -2207,7 +2208,7 @@
     <addrInt>48630</addrInt>
     <TableName>Idle Proportional % Airflow (RPM Error - Low/InGear/ACon)</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Ignition Off - RPM / Base Setpoint</Category>
+    <Category>Engine - Idle - RPM Control</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000BDF6</Address>
@@ -2238,7 +2239,7 @@
     <addrInt>49320</addrInt>
     <TableName>Throttle Follower Airflow (In Gear)</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Ignition Off - Apply/Release / Speed</Category>
+    <Category>Engine - Idle - Throttle Follower</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000C0A8</Address>
@@ -2269,7 +2270,7 @@
     <addrInt>49354</addrInt>
     <TableName>Throttle Follower Airflow (P/N)</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Ignition Off - Apply/Release / Speed</Category>
+    <Category>Engine - Idle - Throttle Follower</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000C0CA</Address>
@@ -2300,7 +2301,7 @@
     <addrInt>49388</addrInt>
     <TableName>Throttle Follower Delay Time (Speed (In Gear))</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Ignition Off - Apply/Release / Speed</Category>
+    <Category>Engine - Idle - Throttle Follower</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000C0EC</Address>
@@ -2312,7 +2313,7 @@
     <OutputType>Float</OutputType>
     <Min>0</Min>
     <Max>410</Max>
-    <Decimals>0</Decimals>
+    <Decimals>2</Decimals>
     <Columns>17</Columns>
     <Rows>1</Rows>
     <ByteOrder>PlatformOrder</ByteOrder>
@@ -2331,7 +2332,7 @@
     <addrInt>49422</addrInt>
     <TableName>Throttle Follower Delay Time (Speed (In Neutral))</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Ignition Off - Apply/Release / Speed</Category>
+    <Category>Engine - Idle - Throttle Follower</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000C10E</Address>
@@ -2343,7 +2344,7 @@
     <OutputType>Float</OutputType>
     <Min>0</Min>
     <Max>410</Max>
-    <Decimals>0</Decimals>
+    <Decimals>2</Decimals>
     <Columns>17</Columns>
     <Rows>1</Rows>
     <ByteOrder>PlatformOrder</ByteOrder>
@@ -2362,7 +2363,7 @@
     <addrInt>49456</addrInt>
     <TableName>Throttle Follower % Airflow Decay (Speed (In Gear))</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Ignition Off - Apply/Release / Speed</Category>
+    <Category>Engine - Idle - Throttle Follower</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000C130</Address>
@@ -2393,7 +2394,7 @@
     <addrInt>49490</addrInt>
     <TableName>Throttle Follower % Airflow Decay (Speed (In Neutral))</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Ignition Off - Apply/Release / Speed</Category>
+    <Category>Engine - Idle - Throttle Follower</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000C152</Address>
@@ -2424,7 +2425,7 @@
     <addrInt>49618</addrInt>
     <TableName>Target Idle Speed (ECT x (Drive &amp; Park, A/C On &amp; Off))</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Ignition Off - Security</Category>
+    <Category>Engine - Idle - Target RPM</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000C1D2</Address>
@@ -2455,7 +2456,7 @@
     <addrInt>50246</addrInt>
     <TableName>MAF Calibration (Frequency)</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Airflow / Base Running Airflow - General / Main VE</Category>
+    <Category>Engine - Airflow</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000C446</Address>
@@ -2486,7 +2487,7 @@
     <addrInt>50480</addrInt>
     <TableName>PE RPM Threshold</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Fuel System - Power Enrich / Power Enrichment</Category>
+    <Category>Engine - Fuel - Power Enrichment</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000C530</Address>
@@ -2517,7 +2518,7 @@
     <addrInt>50490</addrInt>
     <TableName>PE Throttle TPS Threshold (RPM)</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Fuel System - Retard / Burst Knock Retard</Category>
+    <Category>Engine - Fuel - Power Enrichment</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000C53A</Address>
@@ -2546,21 +2547,21 @@
   </TableData>
   <TableData>
     <addrInt>50854</addrInt>
-    <TableName>PE Modifier Based on RPM</TableName>
+    <TableName>PE AFR Based on RPM</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Fuel System - Power Enrich / Throttle</Category>
+    <Category>Engine - Fuel - Power Enrichment</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000C6A6</Address>
     <Offset>0</Offset>
     <ExtraOffset>0</ExtraOffset>
     <DataType>UWORD</DataType>
-    <Math>X / 4096</Math>
-    <Units></Units>
+    <Math>14.7 * 4096 / X</Math>
+    <Units>AFR</Units>
     <OutputType>Float</OutputType>
-    <Min>0</Min>
-    <Max>16</Max>
-    <Decimals>0</Decimals>
+    <Min>8.00</Min>
+    <Max>20.00</Max>
+    <Decimals>2</Decimals>
     <Columns>17</Columns>
     <Rows>1</Rows>
     <ByteOrder>PlatformOrder</ByteOrder>
@@ -2569,7 +2570,7 @@
     <Origin>xml</Origin>
     <Values />
     <ColumnHeaders>0,400,800,1200,1600,2000,2400,2800,3200,3600,4000,4400,4800,5200,5600,6000,6400</ColumnHeaders>
-    <RowHeaders>EQ Ratio</RowHeaders>
+    <RowHeaders>AFR</RowHeaders>
     <ExtraCategories />
     <TableDescription />
     <ExtraDescription />
@@ -2579,7 +2580,7 @@
     <addrInt>50888</addrInt>
     <TableName>Power Enrich Fuel Adder (TPS)</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Fuel System - Power Enrich / Throttle</Category>
+    <Category>Engine - Fuel - Power Enrichment</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000C6C8</Address>
@@ -2587,7 +2588,7 @@
     <ExtraOffset>0</ExtraOffset>
     <DataType>UWORD</DataType>
     <Math>X / 2048</Math>
-    <Units></Units>
+    <Units>fuel mult</Units>
     <OutputType>Float</OutputType>
     <Min>0</Min>
     <Max>32</Max>
@@ -2600,9 +2601,9 @@
     <Origin>xml</Origin>
     <Values />
     <ColumnHeaders>0,10,20,30,40,50,60,70,80,90,100</ColumnHeaders>
-    <RowHeaders>EQ Ratio Subtractor</RowHeaders>
+    <RowHeaders>Fuel Multiplier Subtractor</RowHeaders>
     <ExtraCategories />
-    <TableDescription />
+    <TableDescription>Fuel multiplier change: +0.10 = 10% more fuel. Not an AFR value.</TableDescription>
     <ExtraDescription />
     <CompatibleOS />
   </TableData>
@@ -2610,7 +2611,7 @@
     <addrInt>50918</addrInt>
     <TableName>Power Enrichment Rate</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Fuel System - Power Enrich / Throttle</Category>
+    <Category>Engine - Fuel - Power Enrichment</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000C6E6</Address>
@@ -2618,11 +2619,11 @@
     <ExtraOffset>0</ExtraOffset>
     <DataType>UWORD</DataType>
     <Math>X / 2048</Math>
-    <Units></Units>
+    <Units>fuel mult</Units>
     <OutputType>Float</OutputType>
     <Min>0</Min>
     <Max>32</Max>
-    <Decimals>0</Decimals>
+    <Decimals>4</Decimals>
     <Columns>11</Columns>
     <Rows>1</Rows>
     <ByteOrder>PlatformOrder</ByteOrder>
@@ -2631,9 +2632,9 @@
     <Origin>xml</Origin>
     <Values />
     <ColumnHeaders>0,10,20,30,40,50,60,70,80,90,100</ColumnHeaders>
-    <RowHeaders>EQ Ratio Adder</RowHeaders>
+    <RowHeaders>Fuel Multiplier Step</RowHeaders>
     <ExtraCategories />
-    <TableDescription />
+    <TableDescription>Fuel multiplier change: +0.10 = 10% more fuel. Not an AFR value.</TableDescription>
     <ExtraDescription />
     <CompatibleOS />
   </TableData>
@@ -2641,7 +2642,7 @@
     <addrInt>51154</addrInt>
     <TableName>Shift Light Minimum MAP (Gear)</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - General / Abuse Mode - Shift Pressures</Category>
+    <Category>Vehicle - Shift Light</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000C7D2</Address>
@@ -2672,7 +2673,7 @@
     <addrInt>51164</addrInt>
     <TableName>Shift Light RPM (Gear)</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - General / Abuse Mode - Shift Pressures</Category>
+    <Category>Vehicle - Shift Light</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000C7DC</Address>
@@ -2703,7 +2704,7 @@
     <addrInt>51172</addrInt>
     <TableName>Shift Light Minimum TPS (Gear)</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - General / Abuse Mode - Shift Pressures</Category>
+    <Category>Vehicle - Shift Light</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000C7E4</Address>
@@ -2734,7 +2735,7 @@
     <addrInt>51176</addrInt>
     <TableName>Shift Light Maximum TPS (RPM x Gear)</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - General / Abuse Mode - Shift Pressures</Category>
+    <Category>Vehicle - Shift Light</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000C7E8</Address>
@@ -2749,7 +2750,8 @@
     <Decimals>2</Decimals>
     <Columns>11</Columns>
     <Rows>4</Rows>
-    <RowStride>12</RowStride>
+    <MajorStride>0</MajorStride>
+    <MinorStride>2</MinorStride>
     <ByteOrder>PlatformOrder</ByteOrder>
     <BitMask />
     <RowMajor>true</RowMajor>
@@ -2766,7 +2768,7 @@
     <addrInt>51224</addrInt>
     <TableName>Shift Light Maximum TPS Hysteresis (Gear)</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - General / Abuse Mode - Shift Pressures</Category>
+    <Category>Vehicle - Shift Light</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000C818</Address>
@@ -2797,7 +2799,7 @@
     <addrInt>51228</addrInt>
     <TableName>Shift Light Maximum TPS Multiplier (Baro)</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - General / Abuse Mode - Shift Pressures</Category>
+    <Category>Vehicle - Shift Light</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000C81C</Address>
@@ -2809,7 +2811,7 @@
     <OutputType>Float</OutputType>
     <Min>0</Min>
     <Max>32</Max>
-    <Decimals>0</Decimals>
+    <Decimals>3</Decimals>
     <Columns>5</Columns>
     <Rows>1</Rows>
     <ByteOrder>PlatformOrder</ByteOrder>
@@ -2828,7 +2830,7 @@
     <addrInt>51240</addrInt>
     <TableName>Shift Light Gear Ratios</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - General / Abuse Mode - Shift Pressures</Category>
+    <Category>Vehicle - Shift Light</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000C828</Address>
@@ -2840,7 +2842,7 @@
     <OutputType>Float</OutputType>
     <Min>0</Min>
     <Max>256</Max>
-    <Decimals>0</Decimals>
+    <Decimals>1</Decimals>
     <Columns>1</Columns>
     <Rows>4</Rows>
     <ByteOrder>PlatformOrder</ByteOrder>
@@ -2859,7 +2861,7 @@
     <addrInt>51248</addrInt>
     <TableName>Shift Light RPM (Gear - Low ECT)</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - General / Abuse Mode - Shift Pressures</Category>
+    <Category>Vehicle - Shift Light</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000C830</Address>
@@ -2890,7 +2892,7 @@
     <addrInt>51258</addrInt>
     <TableName>Shift Light Delay Time (RPM Slew)</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - General / Abuse Mode - Shift Pressures</Category>
+    <Category>Vehicle - Shift Light</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000C83A</Address>
@@ -2902,7 +2904,7 @@
     <OutputType>Float</OutputType>
     <Min>0</Min>
     <Max>26</Max>
-    <Decimals>0</Decimals>
+    <Decimals>1</Decimals>
     <Columns>11</Columns>
     <Rows>1</Rows>
     <ByteOrder>PlatformOrder</ByteOrder>
@@ -2921,7 +2923,7 @@
     <addrInt>51600</addrInt>
     <TableName>Spark - RPM Cutoff for Spark Learning</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Speedometer - Advance / Base Corrections</Category>
+    <Category>Engine - Spark - Base Advance</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000C990</Address>
@@ -2952,7 +2954,7 @@
     <addrInt>51612</addrInt>
     <TableName>Spark - High Octane Spark Adder</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Speedometer - Advance / Base Corrections</Category>
+    <Category>Engine - Spark - Base Advance</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000C99C</Address>
@@ -2983,7 +2985,7 @@
     <addrInt>51648</addrInt>
     <TableName>Spark - Minimum Dwell Allowed (RPM)</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Speedometer - Dynamic / Dynamic Airflow</Category>
+    <Category>Engine - Spark - Dwell</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000C9C0</Address>
@@ -3014,7 +3016,7 @@
     <addrInt>51744</addrInt>
     <TableName>Spark - Main Spark Advance (MAP x RPM)</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Speedometer - Advance / Base Corrections</Category>
+    <Category>Engine - Spark - Base Advance</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000CA20</Address>
@@ -3029,7 +3031,8 @@
     <Decimals>2</Decimals>
     <Columns>19</Columns>
     <Rows>16</Rows>
-    <RowStride>20</RowStride>
+    <MajorStride>0</MajorStride>
+    <MinorStride>2</MinorStride>
     <ByteOrder>PlatformOrder</ByteOrder>
     <BitMask />
     <RowMajor>true</RowMajor>
@@ -3046,7 +3049,7 @@
     <addrInt>52064</addrInt>
     <TableName>Spark - Main Spark Advance, Closed Throttle (MAP x RPM (Closed Throttle))</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Speedometer - Advance / MBT</Category>
+    <Category>Engine - Spark - Base Advance</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000CB60</Address>
@@ -3061,7 +3064,8 @@
     <Decimals>2</Decimals>
     <Columns>19</Columns>
     <Rows>16</Rows>
-    <RowStride>20</RowStride>
+    <MajorStride>0</MajorStride>
+    <MinorStride>2</MinorStride>
     <ByteOrder>PlatformOrder</ByteOrder>
     <BitMask />
     <RowMajor>true</RowMajor>
@@ -3078,7 +3082,7 @@
     <addrInt>52384</addrInt>
     <TableName>Spark ECT (ECT x MAP)</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Speedometer - Advance / General</Category>
+    <Category>Engine - Spark - Corrections</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000CCA0</Address>
@@ -3109,7 +3113,7 @@
     <addrInt>52758</addrInt>
     <TableName>Spark ECT, Closed Throttle</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Speedometer - Advance / General</Category>
+    <Category>Engine - Spark - Corrections</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000CE16</Address>
@@ -3140,7 +3144,7 @@
     <addrInt>53132</addrInt>
     <TableName>EGR Spark Advance Correction - Add</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Speedometer - Advance / General</Category>
+    <Category>Engine - Spark - Corrections</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000CF8C</Address>
@@ -3169,9 +3173,9 @@
   </TableData>
   <TableData>
     <addrInt>53282</addrInt>
-    <TableName>Spark - Fuel Mixture Spark Correction (RPM x EQ Ratio)</TableName>
+    <TableName>Spark - Fuel Mixture Spark Correction (RPM x AFR)</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Speedometer - Advance / General</Category>
+    <Category>Engine - Spark - Corrections</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000D022</Address>
@@ -3191,7 +3195,7 @@
     <RowMajor>true</RowMajor>
     <Origin>xml</Origin>
     <Values />
-    <ColumnHeaders>0.8,0.85,0.9,0.95,1,1.05,1.1,1.15,1.2,1.25,1.3,1.35,1.4,1.45,1.5,1.55</ColumnHeaders>
+    <ColumnHeaders>18.37,17.29,16.33,15.47,14.70,14.00,13.36,12.78,12.25,11.76,11.31,10.89,10.50,10.14,9.80,9.48</ColumnHeaders>
     <RowHeaders>400,800,1200,1600,2000,2400,2800,3200,3600,4000,4400,4800,5200,5600,6000</RowHeaders>
     <ExtraCategories />
     <TableDescription />
@@ -3202,7 +3206,7 @@
     <addrInt>53522</addrInt>
     <TableName>Piston Protect Spark</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Speedometer - Advance / General</Category>
+    <Category>Engine - Spark - Corrections</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000D112</Address>
@@ -3233,7 +3237,7 @@
     <addrInt>53538</addrInt>
     <TableName>Spark - Piston Protection Correction</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Speedometer - Advance / General</Category>
+    <Category>Engine - Spark - Corrections</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000D122</Address>
@@ -3264,7 +3268,7 @@
     <addrInt>53562</addrInt>
     <TableName>Burst Knock Retard Low</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Speedometer - Retard / Knock Retard</Category>
+    <Category>Engine - Spark - Knock</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000D13A</Address>
@@ -3295,7 +3299,7 @@
     <addrInt>53596</addrInt>
     <TableName>Burst Knock Retard High</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Speedometer - Retard / Knock Retard</Category>
+    <Category>Engine - Spark - Knock</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000D15C</Address>
@@ -3326,7 +3330,7 @@
     <addrInt>53630</addrInt>
     <TableName>Spark IAT</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Speedometer - Advance / General</Category>
+    <Category>Engine - Spark - Corrections</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000D17E</Address>
@@ -3357,19 +3361,19 @@
     <addrInt>54036</addrInt>
     <TableName>Spark IAT Load Multiplier</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Speedometer - Advance / General</Category>
+    <Category>Engine - Spark - Corrections</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000D314</Address>
     <Offset>0</Offset>
     <ExtraOffset>0</ExtraOffset>
-    <DataType>UWORD</DataType>
+    <DataType>SWORD</DataType>
     <Math>X / 2048</Math>
     <Units></Units>
     <OutputType>Float</OutputType>
-    <Min>0</Min>
-    <Max>32</Max>
-    <Decimals>0</Decimals>
+    <Min>-16.000</Min>
+    <Max>16.000</Max>
+    <Decimals>3</Decimals>
     <Columns>14</Columns>
     <Rows>21</Rows>
     <ByteOrder>PlatformOrder</ByteOrder>
@@ -3388,7 +3392,7 @@
     <addrInt>54868</addrInt>
     <TableName>Knock Retard Amount</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Speedometer - Retard / Maximum Knock Retard</Category>
+    <Category>Engine - Spark - Knock</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000D654</Address>
@@ -3400,7 +3404,7 @@
     <OutputType>Float</OutputType>
     <Min>0.00</Min>
     <Max>1.99</Max>
-    <Decimals>2</Decimals>
+    <Decimals>3</Decimals>
     <Columns>16</Columns>
     <Rows>1</Rows>
     <ByteOrder>PlatformOrder</ByteOrder>
@@ -3419,7 +3423,7 @@
     <addrInt>54884</addrInt>
     <TableName>Maximum Knock Retard (RPM x MAP)</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Speedometer - Revolution Mode</Category>
+    <Category>Engine - Spark - Knock</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000D664</Address>
@@ -3434,7 +3438,8 @@
     <Decimals>2</Decimals>
     <Columns>21</Columns>
     <Rows>15</Rows>
-    <RowStride>22</RowStride>
+    <MajorStride>0</MajorStride>
+    <MinorStride>2</MinorStride>
     <ByteOrder>PlatformOrder</ByteOrder>
     <BitMask />
     <RowMajor>true</RowMajor>
@@ -3451,7 +3456,7 @@
     <addrInt>55458</addrInt>
     <TableName>Knock Retard Recovery Rate</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Speedometer - Retard / Maximum Knock Retard</Category>
+    <Category>Engine - Spark - Knock</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000D8A2</Address>
@@ -3463,7 +3468,7 @@
     <OutputType>Float</OutputType>
     <Min>0</Min>
     <Max>3</Max>
-    <Decimals>0</Decimals>
+    <Decimals>2</Decimals>
     <Columns>15</Columns>
     <Rows>1</Rows>
     <ByteOrder>PlatformOrder</ByteOrder>
@@ -3482,18 +3487,18 @@
     <addrInt>55548</addrInt>
     <TableName>Spark - Low Idle Spark Correction (RPM Error)</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Speedometer - Advance / Idle Spark Advance</Category>
+    <Category>Engine - Spark - Idle</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000D8FC</Address>
     <Offset>0</Offset>
     <ExtraOffset>0</ExtraOffset>
-    <DataType>UWORD</DataType>
+    <DataType>SWORD</DataType>
     <Math>X / 16</Math>
     <Units>deg</Units>
     <OutputType>Float</OutputType>
-    <Min>0.00</Min>
-    <Max>4095.94</Max>
+    <Min>-2048.00</Min>
+    <Max>2047.94</Max>
     <Decimals>2</Decimals>
     <Columns>11</Columns>
     <Rows>1</Rows>
@@ -3513,18 +3518,18 @@
     <addrInt>55570</addrInt>
     <TableName>Spark - Fine Tune Idle Spark Correction</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Speedometer - Advance / Idle Spark Advance</Category>
+    <Category>Engine - Spark - Idle</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000D912</Address>
     <Offset>0</Offset>
     <ExtraOffset>0</ExtraOffset>
-    <DataType>UWORD</DataType>
+    <DataType>SWORD</DataType>
     <Math>X / 16</Math>
     <Units>deg</Units>
     <OutputType>Float</OutputType>
-    <Min>0.00</Min>
-    <Max>4095.94</Max>
+    <Min>-2048.00</Min>
+    <Max>2047.94</Max>
     <Decimals>2</Decimals>
     <Columns>11</Columns>
     <Rows>1</Rows>
@@ -3544,18 +3549,18 @@
     <addrInt>55592</addrInt>
     <TableName>Spark - High Idle Spark Correction (RPM Error)</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Speedometer - Advance / Idle Spark Advance</Category>
+    <Category>Engine - Spark - Idle</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000D928</Address>
     <Offset>0</Offset>
     <ExtraOffset>0</ExtraOffset>
-    <DataType>UWORD</DataType>
+    <DataType>SWORD</DataType>
     <Math>X / 16</Math>
     <Units>deg</Units>
     <OutputType>Float</OutputType>
-    <Min>0.00</Min>
-    <Max>4095.94</Max>
+    <Min>-2048.00</Min>
+    <Max>2047.94</Max>
     <Decimals>2</Decimals>
     <Columns>11</Columns>
     <Rows>1</Rows>
@@ -3575,18 +3580,18 @@
     <addrInt>55614</addrInt>
     <TableName>Spark Timing when Cranking</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Speedometer - AIR Pump</Category>
+    <Category>Engine - Spark - Cranking</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000D93E</Address>
     <Offset>0</Offset>
     <ExtraOffset>0</ExtraOffset>
-    <DataType>UWORD</DataType>
+    <DataType>SWORD</DataType>
     <Math>X / 16</Math>
     <Units>deg</Units>
     <OutputType>Float</OutputType>
-    <Min>0.00</Min>
-    <Max>4095.94</Max>
+    <Min>-2048.00</Min>
+    <Max>2047.94</Max>
     <Decimals>2</Decimals>
     <Columns>17</Columns>
     <Rows>1</Rows>
@@ -3606,7 +3611,7 @@
     <addrInt>55840</addrInt>
     <TableName>Spark - Minimum Spark Advance (RPM)</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Speedometer - Advance / Startup</Category>
+    <Category>Engine - Spark - Base Advance</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000DA20</Address>
@@ -3621,7 +3626,8 @@
     <Decimals>2</Decimals>
     <Columns>7</Columns>
     <Rows>15</Rows>
-    <RowStride>8</RowStride>
+    <MajorStride>0</MajorStride>
+    <MinorStride>2</MinorStride>
     <ByteOrder>PlatformOrder</ByteOrder>
     <BitMask />
     <RowMajor>true</RowMajor>
@@ -3638,7 +3644,7 @@
     <addrInt>55962</addrInt>
     <TableName>Spark - Main Dwell</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Speedometer - Dynamic / Dynamic Airflow</Category>
+    <Category>Engine - Spark - Dwell</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000DA9A</Address>
@@ -3669,18 +3675,18 @@
     <addrInt>56558</addrInt>
     <TableName>Spark - Catalytic Converter Light-off</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Speedometer - Advance / General</Category>
+    <Category>Engine - Spark - Corrections</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000DCEE</Address>
     <Offset>0</Offset>
     <ExtraOffset>0</ExtraOffset>
-    <DataType>UWORD</DataType>
+    <DataType>SWORD</DataType>
     <Math>X / 16</Math>
     <Units>deg</Units>
     <OutputType>Float</OutputType>
-    <Min>0.00</Min>
-    <Max>4095.94</Max>
+    <Min>-2048.00</Min>
+    <Max>2047.94</Max>
     <Decimals>2</Decimals>
     <Columns>17</Columns>
     <Rows>2</Rows>
@@ -3700,7 +3706,7 @@
     <addrInt>56776</addrInt>
     <TableName>Spark - Fuel Mixture Spark Correction Multiplier (MAP)</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Speedometer - Advance / General</Category>
+    <Category>Engine - Spark - Corrections</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000DDC8</Address>
@@ -3712,7 +3718,7 @@
     <OutputType>Float</OutputType>
     <Min>0</Min>
     <Max>32</Max>
-    <Decimals>0</Decimals>
+    <Decimals>2</Decimals>
     <Columns>19</Columns>
     <Rows>1</Rows>
     <ByteOrder>PlatformOrder</ByteOrder>
@@ -3731,7 +3737,7 @@
     <addrInt>57062</addrInt>
     <TableName>AC Compressor Torque (IAT)</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Trans Overtemperature - Loss / Friction</Category>
+    <Category>Engine - Torque Model</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000DEE6</Address>
@@ -3762,7 +3768,7 @@
     <addrInt>57146</addrInt>
     <TableName>Friction Torque</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Trans Overtemperature - Manifold Absolute Pressure Sensor</Category>
+    <Category>Engine - Torque Model</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000DF3A</Address>
@@ -3774,7 +3780,7 @@
     <OutputType>Float</OutputType>
     <Min>0</Min>
     <Max>1024</Max>
-    <Decimals>0</Decimals>
+    <Decimals>2</Decimals>
     <Columns>6</Columns>
     <Rows>15</Rows>
     <ByteOrder>PlatformOrder</ByteOrder>
@@ -3793,7 +3799,7 @@
     <addrInt>57326</addrInt>
     <TableName>Friction Torque Modifier (Oil Temp)</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Trans Overtemperature - Manifold Absolute Pressure Sensor</Category>
+    <Category>Engine - Torque Model</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000DFEE</Address>
@@ -3805,7 +3811,7 @@
     <OutputType>Float</OutputType>
     <Min>0</Min>
     <Max>32</Max>
-    <Decimals>0</Decimals>
+    <Decimals>3</Decimals>
     <Columns>15</Columns>
     <Rows>4</Rows>
     <ByteOrder>PlatformOrder</ByteOrder>
@@ -3824,7 +3830,7 @@
     <addrInt>57732</addrInt>
     <TableName>Spark Reduction Torque Loss</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Torque Model - General / Steady State Adapt Counters</Category>
+    <Category>Torque Management - Spark Retard</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000E184</Address>
@@ -3855,7 +3861,7 @@
     <addrInt>57768</addrInt>
     <TableName>Spark - Optimal Timing (RPM x Cyl Air)</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Speedometer - Advance / Minimum Spark</Category>
+    <Category>Engine - Spark - Base Advance</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000E1A8</Address>
@@ -3886,7 +3892,7 @@
     <addrInt>57922</addrInt>
     <TableName>Accessory Drive Torque</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Trans Overtemperature - Loss / Friction</Category>
+    <Category>Engine - Torque Model</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000E242</Address>
@@ -3898,7 +3904,7 @@
     <OutputType>Float</OutputType>
     <Min>0</Min>
     <Max>1024</Max>
-    <Decimals>0</Decimals>
+    <Decimals>2</Decimals>
     <Columns>15</Columns>
     <Rows>1</Rows>
     <ByteOrder>PlatformOrder</ByteOrder>
@@ -3917,7 +3923,7 @@
     <addrInt>57954</addrInt>
     <TableName>Retard (% Torque Reduction)</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Torque Model - General / Steady State Adapt Counters</Category>
+    <Category>Torque Management - Spark Retard</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000E262</Address>
@@ -3948,7 +3954,7 @@
     <addrInt>59172</addrInt>
     <TableName>Fuel Gauge Output (Level)</TableName>
     <ExtraTableName />
-    <Category>Fuel Tank/Gauge - Full Throttle Shift RPM</Category>
+    <Category>Vehicle - Fuel Gauge</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000E724</Address>
@@ -3979,7 +3985,7 @@
     <addrInt>59210</addrInt>
     <TableName>Fuel Primary Gauge Volume % (Level)</TableName>
     <ExtraTableName />
-    <Category>Fuel Tank/Gauge - Full Throttle Shift RPM</Category>
+    <Category>Vehicle - Fuel Gauge</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000E74A</Address>
@@ -4010,7 +4016,7 @@
     <addrInt>59262</addrInt>
     <TableName>Fuel Primary Volume % (Level)</TableName>
     <ExtraTableName />
-    <Category>Fuel Tank/Gauge - Full Throttle Shift RPM</Category>
+    <Category>Vehicle - Fuel Gauge</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000E77E</Address>
@@ -4041,7 +4047,7 @@
     <addrInt>61826</addrInt>
     <TableName>Maximum Vehicle Speed</TableName>
     <ExtraTableName />
-    <Category>Startup - Limits - Loss / Accessory</Category>
+    <Category>Vehicle - Speed Limiter</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000F182</Address>
@@ -4072,7 +4078,7 @@
     <addrInt>62832</addrInt>
     <TableName>Force Motor Current (Commanded Line Pressure x Temp - Positive)</TableName>
     <ExtraTableName />
-    <Category>Transmission Diagnostics - Shift Light - Fuel</Category>
+    <Category>Transmission - Shift Pressure - Force Motor</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000F570</Address>
@@ -4103,7 +4109,7 @@
     <addrInt>63138</addrInt>
     <TableName>Force Motor Current (Commanded Line Pressure x Temp - Negative)</TableName>
     <ExtraTableName />
-    <Category>Transmission Diagnostics - Shift Light - Fuel</Category>
+    <Category>Transmission - Shift Pressure - Force Motor</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0000F6A2</Address>
@@ -4134,7 +4140,7 @@
     <addrInt>65902</addrInt>
     <TableName>Steady State Adapt Down</TableName>
     <ExtraTableName />
-    <Category>Transmission Diagnostics - Shift Scheduling - General / Stoichiometry</Category>
+    <Category>Transmission - Adaptive Pressure</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0001016E</Address>
@@ -4165,7 +4171,7 @@
     <addrInt>65918</addrInt>
     <TableName>Steady State Adapt Up</TableName>
     <ExtraTableName />
-    <Category>Transmission Diagnostics - Shift Scheduling - General / Stoichiometry</Category>
+    <Category>Transmission - Adaptive Pressure</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0001017E</Address>
@@ -4196,7 +4202,7 @@
     <addrInt>65934</addrInt>
     <TableName>Steady State Line Clutch Gain</TableName>
     <ExtraTableName />
-    <Category>Transmission Diagnostics - Shift Scheduling - General / Stoichiometry</Category>
+    <Category>Transmission - Adaptive Pressure</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0001018E</Address>
@@ -4208,7 +4214,7 @@
     <OutputType>Float</OutputType>
     <Min>0</Min>
     <Max>1</Max>
-    <Decimals>0</Decimals>
+    <Decimals>3</Decimals>
     <Columns>1</Columns>
     <Rows>8</Rows>
     <ByteOrder>PlatformOrder</ByteOrder>
@@ -4227,7 +4233,7 @@
     <addrInt>65942</addrInt>
     <TableName>Steady State Line Temperature Compensation</TableName>
     <ExtraTableName />
-    <Category>Transmission Diagnostics - Shift Scheduling - General / Stoichiometry</Category>
+    <Category>Transmission - Adaptive Pressure</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>00010196</Address>
@@ -4239,7 +4245,7 @@
     <OutputType>Float</OutputType>
     <Min>0</Min>
     <Max>2</Max>
-    <Decimals>0</Decimals>
+    <Decimals>3</Decimals>
     <Columns>17</Columns>
     <Rows>1</Rows>
     <ByteOrder>PlatformOrder</ByteOrder>
@@ -4258,7 +4264,7 @@
     <addrInt>65960</addrInt>
     <TableName>Steady State Line Clutch Offset</TableName>
     <ExtraTableName />
-    <Category>Transmission Diagnostics - Shift Scheduling - General / Stoichiometry</Category>
+    <Category>Transmission - Adaptive Pressure</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>000101A8</Address>
@@ -4289,7 +4295,7 @@
     <addrInt>65976</addrInt>
     <TableName>Steady State Pressure Offset</TableName>
     <ExtraTableName />
-    <Category>Transmission Diagnostics - Shift Scheduling - General / Stoichiometry</Category>
+    <Category>Transmission - Adaptive Pressure</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>000101B8</Address>
@@ -4320,7 +4326,7 @@
     <addrInt>65990</addrInt>
     <TableName>Steady State Pressure Gain</TableName>
     <ExtraTableName />
-    <Category>Transmission Diagnostics - Shift Scheduling - General / Stoichiometry</Category>
+    <Category>Transmission - Adaptive Pressure</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>000101C6</Address>
@@ -4332,7 +4338,7 @@
     <OutputType>Float</OutputType>
     <Min>0</Min>
     <Max>4</Max>
-    <Decimals>0</Decimals>
+    <Decimals>3</Decimals>
     <Columns>1</Columns>
     <Rows>7</Rows>
     <ByteOrder>PlatformOrder</ByteOrder>
@@ -4351,7 +4357,7 @@
     <addrInt>66012</addrInt>
     <TableName>Steady State Clutch Adapt Up Counter</TableName>
     <ExtraTableName />
-    <Category>Transmission Diagnostics - Shift Scheduling - General / Steady State General</Category>
+    <Category>Transmission - Adaptive Pressure</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>000101DC</Address>
@@ -4382,7 +4388,7 @@
     <addrInt>66046</addrInt>
     <TableName>Steady State TCC Adapt Up Counter</TableName>
     <ExtraTableName />
-    <Category>Transmission Diagnostics - Shift Scheduling - General / Steady State General</Category>
+    <Category>Transmission - Adaptive Pressure</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>000101FE</Address>
@@ -4413,7 +4419,7 @@
     <addrInt>66080</addrInt>
     <TableName>Steady State Adapt Down Counter</TableName>
     <ExtraTableName />
-    <Category>Transmission Diagnostics - Shift Scheduling - General / Steady State General</Category>
+    <Category>Transmission - Adaptive Pressure</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>00010220</Address>
@@ -4444,7 +4450,7 @@
     <addrInt>70134</addrInt>
     <TableName>TCC DC Minimum (Line Pressure x Trans Temp)</TableName>
     <ExtraTableName />
-    <Category>Transmission Diagnostics - Torque Management - General / Torque Reduction</Category>
+    <Category>Transmission - Torque Converter</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>000111F6</Address>
@@ -4475,7 +4481,7 @@
     <addrInt>71770</addrInt>
     <TableName>Abuse Mode Torque Reduction (RPM)</TableName>
     <ExtraTableName />
-    <Category>Transmission Diagnostics - Torque Model - General / Cranking Fuel</Category>
+    <Category>Torque Management - Abuse Mode</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0001185A</Address>
@@ -4506,7 +4512,7 @@
     <addrInt>73142</addrInt>
     <TableName>2wd Torque Limit 1st Gear (Gear)</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Torque Model - General / Spark Retard</Category>
+    <Category>Torque Management - Torque Limits</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>00011DB6</Address>
@@ -4518,7 +4524,7 @@
     <OutputType>Float</OutputType>
     <Min>0</Min>
     <Max>16384</Max>
-    <Decimals>0</Decimals>
+    <Decimals>1</Decimals>
     <Columns>1</Columns>
     <Rows>5</Rows>
     <ByteOrder>PlatformOrder</ByteOrder>
@@ -4537,7 +4543,7 @@
     <addrInt>73152</addrInt>
     <TableName>4wd Low Torque Limit 1st Gear (Gear (4WD-L))</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Torque Model - General / Spark Retard</Category>
+    <Category>Torque Management - Torque Limits</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>00011DC0</Address>
@@ -4549,7 +4555,7 @@
     <OutputType>Float</OutputType>
     <Min>0</Min>
     <Max>16384</Max>
-    <Decimals>0</Decimals>
+    <Decimals>1</Decimals>
     <Columns>1</Columns>
     <Rows>5</Rows>
     <ByteOrder>PlatformOrder</ByteOrder>
@@ -4568,7 +4574,7 @@
     <addrInt>73162</addrInt>
     <TableName>4wd High Torque Limit 1st Gear (Gear (4WD-H))</TableName>
     <ExtraTableName />
-    <Category>Engine / AC Torque - Torque Model - General / Spark Retard</Category>
+    <Category>Torque Management - Torque Limits</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>00011DCA</Address>
@@ -4580,7 +4586,7 @@
     <OutputType>Float</OutputType>
     <Min>0</Min>
     <Max>16384</Max>
-    <Decimals>0</Decimals>
+    <Decimals>1</Decimals>
     <Columns>1</Columns>
     <Rows>5</Rows>
     <ByteOrder>PlatformOrder</ByteOrder>
@@ -4599,7 +4605,7 @@
     <addrInt>73178</addrInt>
     <TableName>Shift Speed (TPS x Shift - Normal)</TableName>
     <ExtraTableName />
-    <Category>Transmission Diagnostics - Shift Timing - PCM Output Calibration</Category>
+    <Category>Transmission - Shift Points - Part Throttle</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>00011DDA</Address>
@@ -4630,7 +4636,7 @@
     <addrInt>73382</addrInt>
     <TableName>Shift Speed (TPS x Shift - Hot Transmission)</TableName>
     <ExtraTableName />
-    <Category>Transmission Diagnostics - Shift Timing - PCM Output Calibration</Category>
+    <Category>Transmission - Shift Points - Part Throttle</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>00011EA6</Address>
@@ -4661,7 +4667,7 @@
     <addrInt>73586</addrInt>
     <TableName>WOT 1-&gt;2 Shift Speeds, Normal (Shift - Normal)</TableName>
     <ExtraTableName />
-    <Category>Transmission Diagnostics - Shift Timing - Gas Recirculation / General</Category>
+    <Category>Transmission - Shift Points - WOT Speed</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>00011F72</Address>
@@ -4692,7 +4698,7 @@
     <addrInt>73598</addrInt>
     <TableName>WOT 2-&gt;1 Shift Speeds, 4WD Low (Shift - 4WD Low)</TableName>
     <ExtraTableName />
-    <Category>Transmission Diagnostics - Shift Timing - Gas Recirculation / General</Category>
+    <Category>Transmission - Shift Points - WOT Speed</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>00011F7E</Address>
@@ -4723,7 +4729,7 @@
     <addrInt>73604</addrInt>
     <TableName>WOT 1-&gt;2 Shift Speeds, Hot Trans (Shift - Hot)</TableName>
     <ExtraTableName />
-    <Category>Transmission Diagnostics - Shift Timing - Gas Recirculation / General</Category>
+    <Category>Transmission - Shift Points - WOT Speed</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>00011F84</Address>
@@ -4754,7 +4760,7 @@
     <addrInt>73616</addrInt>
     <TableName>WOT 1-&gt;2 Shift Speeds, Hot Engine (Shift - Hot Engine)</TableName>
     <ExtraTableName />
-    <Category>Transmission Diagnostics - Shift Timing - Gas Recirculation / General</Category>
+    <Category>Transmission - Shift Points - WOT Speed</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>00011F90</Address>
@@ -4785,7 +4791,7 @@
     <addrInt>73628</addrInt>
     <TableName>Shift Speed (TPS x Shift - Cruise)</TableName>
     <ExtraTableName />
-    <Category>Transmission Diagnostics - Shift Timing - PCM Output Calibration</Category>
+    <Category>Transmission - Shift Points - Part Throttle</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>00011F9C</Address>
@@ -4816,7 +4822,7 @@
     <addrInt>73832</addrInt>
     <TableName>Shift Speed (%TPS x Shift - Normal D2)</TableName>
     <ExtraTableName />
-    <Category>Transmission Diagnostics - Shift Timing - PCM Output Calibration</Category>
+    <Category>Transmission - Shift Points - Part Throttle</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>00012068</Address>
@@ -4847,7 +4853,7 @@
     <addrInt>73968</addrInt>
     <TableName>Shift Speed (%TPS x Shift - Normal D1)</TableName>
     <ExtraTableName />
-    <Category>Transmission Diagnostics - Shift Timing - PCM Output Calibration</Category>
+    <Category>Transmission - Shift Points - Part Throttle</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>000120F0</Address>
@@ -4878,7 +4884,7 @@
     <addrInt>74104</addrInt>
     <TableName>Shift Speed (TPS x Shift - Economy)</TableName>
     <ExtraTableName />
-    <Category>Transmission Diagnostics - Shift Timing - PCM Output Calibration</Category>
+    <Category>Transmission - Shift Points - Part Throttle</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>00012178</Address>
@@ -4909,7 +4915,7 @@
     <addrInt>74898</addrInt>
     <TableName>WOT 1-&gt;2 Shift RPM, Normal (Shift - Normal)</TableName>
     <ExtraTableName />
-    <Category>Transmission Diagnostics - Shift Timing - Full Throttle Shift Speed</Category>
+    <Category>Transmission - Shift Points - WOT RPM</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>00012492</Address>
@@ -4940,7 +4946,7 @@
     <addrInt>74904</addrInt>
     <TableName>WOT Shift RPM (Shift - Hot)</TableName>
     <ExtraTableName />
-    <Category>Transmission Diagnostics - Shift Timing - Full Throttle Shift Speed</Category>
+    <Category>Transmission - Shift Points - WOT RPM</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>00012498</Address>
@@ -4971,7 +4977,7 @@
     <addrInt>74910</addrInt>
     <TableName>WOT Shift RPM (Shift - Hot Engine)</TableName>
     <ExtraTableName />
-    <Category>Transmission Diagnostics - Shift Timing - Full Throttle Shift Speed</Category>
+    <Category>Transmission - Shift Points - WOT RPM</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0001249E</Address>
@@ -5002,7 +5008,7 @@
     <addrInt>75394</addrInt>
     <TableName>TCC Apply/Release Speed (TPS x Gear - Normal)</TableName>
     <ExtraTableName />
-    <Category>Transmission Diagnostics - Torque Management - Calibration</Category>
+    <Category>Transmission - Torque Converter</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>00012682</Address>
@@ -5033,7 +5039,7 @@
     <addrInt>75598</addrInt>
     <TableName>TCC Apply/Release Speed (TPS x Gear - Cruise)</TableName>
     <ExtraTableName />
-    <Category>Transmission Diagnostics - Torque Management - Calibration</Category>
+    <Category>Transmission - Torque Converter</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0001274E</Address>
@@ -5064,7 +5070,7 @@
     <addrInt>75802</addrInt>
     <TableName>TCC Apply/Release Speed (TPS x Gear - Economy)</TableName>
     <ExtraTableName />
-    <Category>Transmission Diagnostics - Torque Management - Calibration</Category>
+    <Category>Transmission - Torque Converter</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0001281A</Address>
@@ -5095,7 +5101,7 @@
     <addrInt>76544</addrInt>
     <TableName>TCC Apply/Release Speed (TPS x Gear - Hot Transmission)</TableName>
     <ExtraTableName />
-    <Category>Transmission Diagnostics - Torque Management - Calibration</Category>
+    <Category>Transmission - Torque Converter</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>00012B00</Address>
@@ -5126,7 +5132,7 @@
     <addrInt>76748</addrInt>
     <TableName>TCC Release TPS (Speed - Economy)</TableName>
     <ExtraTableName />
-    <Category>Transmission Diagnostics - Torque Management - Calibration</Category>
+    <Category>Transmission - Torque Converter</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>00012BCC</Address>
@@ -5157,7 +5163,7 @@
     <addrInt>76850</addrInt>
     <TableName>TCC Release TPS (Speed - Normal)</TableName>
     <ExtraTableName />
-    <Category>Transmission Diagnostics - Torque Management - Calibration</Category>
+    <Category>Transmission - Torque Converter</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>00012C32</Address>
@@ -5188,7 +5194,7 @@
     <addrInt>76952</addrInt>
     <TableName>TCC Release TPS (Speed - Cruise)</TableName>
     <ExtraTableName />
-    <Category>Transmission Diagnostics - Torque Management - Calibration</Category>
+    <Category>Transmission - Torque Converter</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>00012C98</Address>
@@ -5219,7 +5225,7 @@
     <addrInt>77258</addrInt>
     <TableName>Desired Shift Time (Torque - Normal)</TableName>
     <ExtraTableName />
-    <Category>Transmission Diagnostics - Spark - General / Injector Control</Category>
+    <Category>Transmission - Shift Time</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>00012DCA</Address>
@@ -5231,7 +5237,7 @@
     <OutputType>Float</OutputType>
     <Min>0</Min>
     <Max>410</Max>
-    <Decimals>0</Decimals>
+    <Decimals>3</Decimals>
     <Columns>17</Columns>
     <Rows>3</Rows>
     <ByteOrder>PlatformOrder</ByteOrder>
@@ -5250,7 +5256,7 @@
     <addrInt>77360</addrInt>
     <TableName>Desired Shift Time (Torque - Economy)</TableName>
     <ExtraTableName />
-    <Category>Transmission Diagnostics - Spark - General / Injector Control</Category>
+    <Category>Transmission - Shift Time</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>00012E30</Address>
@@ -5262,7 +5268,7 @@
     <OutputType>Float</OutputType>
     <Min>0</Min>
     <Max>410</Max>
-    <Decimals>0</Decimals>
+    <Decimals>3</Decimals>
     <Columns>17</Columns>
     <Rows>3</Rows>
     <ByteOrder>PlatformOrder</ByteOrder>
@@ -5281,7 +5287,7 @@
     <addrInt>77870</addrInt>
     <TableName>Base Shift Pressure (Torque x Gear - Normal)</TableName>
     <ExtraTableName />
-    <Category>Transmission Diagnostics - Shift Scheduling - Upshift / Pressure Modifiers</Category>
+    <Category>Transmission - Shift Pressure - Base</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0001302E</Address>
@@ -5312,7 +5318,7 @@
     <addrInt>78068</addrInt>
     <TableName>Base Shift Pressure (Torque x Gear - Economy)</TableName>
     <ExtraTableName />
-    <Category>Transmission Diagnostics - Shift Scheduling - Upshift / Pressure Modifiers</Category>
+    <Category>Transmission - Shift Pressure - Base</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>000130F4</Address>
@@ -5324,7 +5330,7 @@
     <OutputType>Float</OutputType>
     <Min>0</Min>
     <Max>1024</Max>
-    <Decimals>0</Decimals>
+    <Decimals>1</Decimals>
     <Columns>33</Columns>
     <Rows>3</Rows>
     <ByteOrder>PlatformOrder</ByteOrder>
@@ -5343,7 +5349,7 @@
     <addrInt>78266</addrInt>
     <TableName>1 - &gt;2 Upshift Pressure Modifier (Trans Temp x Torque)</TableName>
     <ExtraTableName />
-    <Category>Transmission Diagnostics - Shift Scheduling</Category>
+    <Category>Transmission - Shift Pressure - Upshift Modifiers</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>000131BA</Address>
@@ -5374,7 +5380,7 @@
     <addrInt>78436</addrInt>
     <TableName>2 - &gt;3 Upshift Pressure Modifier (Trans Temp x Torque)</TableName>
     <ExtraTableName />
-    <Category>Transmission Diagnostics - Shift Scheduling</Category>
+    <Category>Transmission - Shift Pressure - Upshift Modifiers</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>00013264</Address>
@@ -5405,7 +5411,7 @@
     <addrInt>78606</addrInt>
     <TableName>3 - &gt;4 Upshift Pressure Modifier (Trans Temp x Torque)</TableName>
     <ExtraTableName />
-    <Category>Transmission Diagnostics - Shift Scheduling</Category>
+    <Category>Transmission - Shift Pressure - Upshift Modifiers</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0001330E</Address>
@@ -5436,7 +5442,7 @@
     <addrInt>78776</addrInt>
     <TableName>2 - 1 Downshift Pressure Modifier (Trans Temp x Torque)</TableName>
     <ExtraTableName />
-    <Category>Transmission Diagnostics - Shift Scheduling - Dwell / Spark Dwell</Category>
+    <Category>Transmission - Shift Pressure - Downshift Modifiers</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>000133B8</Address>
@@ -5467,7 +5473,7 @@
     <addrInt>78946</addrInt>
     <TableName>3 - 2 Downshift Pressure Modifier (Trans Temp x Torque)</TableName>
     <ExtraTableName />
-    <Category>Transmission Diagnostics - Shift Scheduling - Dwell / Spark Dwell</Category>
+    <Category>Transmission - Shift Pressure - Downshift Modifiers</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>00013462</Address>
@@ -5498,7 +5504,7 @@
     <addrInt>79116</addrInt>
     <TableName>4 - 3 Downshift Pressure Modifier (Trans Temp x Torque)</TableName>
     <ExtraTableName />
-    <Category>Transmission Diagnostics - Shift Scheduling - Dwell / Spark Dwell</Category>
+    <Category>Transmission - Shift Pressure - Downshift Modifiers</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>0001350C</Address>
@@ -5529,7 +5535,7 @@
     <addrInt>79286</addrInt>
     <TableName>Brake Shift Pressure (Torque x Gear)</TableName>
     <ExtraTableName />
-    <Category>Transmission Diagnostics - Shift Scheduling - General / Abuse Mode</Category>
+    <Category>Transmission - Shift Pressure - Base</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>000135B6</Address>
@@ -5560,7 +5566,7 @@
     <addrInt>80476</addrInt>
     <TableName>Torque Reduction (Torque x Shift - Normal)</TableName>
     <ExtraTableName />
-    <Category>Transmission Diagnostics - Torque Model - General / Transmission Torque Mng.</Category>
+    <Category>Torque Management - Shift Torque Reduction</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>00013A5C</Address>
@@ -5591,7 +5597,7 @@
     <addrInt>80578</addrInt>
     <TableName>Torque Reduction (Torque x Shift - Economy)</TableName>
     <ExtraTableName />
-    <Category>Transmission Diagnostics - Torque Model - General / Transmission Torque Mng.</Category>
+    <Category>Torque Management - Shift Torque Reduction</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>00013AC2</Address>
@@ -5622,7 +5628,7 @@
     <addrInt>80680</addrInt>
     <TableName>Torque Reduction 2-&gt;1 Shift (Torque x DownShift)</TableName>
     <ExtraTableName />
-    <Category>Transmission Diagnostics - Torque Model - General / Transmission Torque Mng.</Category>
+    <Category>Torque Management - Shift Torque Reduction</Category>
     <OS>16265175</OS>
     <DispUnits>Undefined</DispUnits>
     <Address>00013B28</Address>

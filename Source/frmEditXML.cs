@@ -47,7 +47,8 @@ namespace UniversalPatcher
             XdfPlugins,
             OldPidProfile,
             RedoLog,
-            ExtraOffsetButtons
+            ExtraOffsetButtons,
+            UnitSystems
         }
 
         private XMLTYPE xmlType = XMLTYPE.Autodetect;
@@ -77,6 +78,12 @@ namespace UniversalPatcher
         private List<XDF.XdfPlugin> xdfplugins;
         private List<ReDo> redoLog = new List<ReDo>();
         private List<ExtraOffsetKeymap> extraoffsetmap;
+        //UnitSystems.xml: two lists in one file, shown one at a time (View menu)
+        private UnitCatalog unitCatalogEdit;
+        private bool unitViewConversions = false;
+        private ToolStripMenuItem unitViewMenu;
+        private ToolStripMenuItem unitViewUnitsItem;
+        private ToolStripMenuItem unitViewConversionsItem;
         private object currentObj;
         private object currentList;
         private Type currentType;
@@ -141,24 +148,33 @@ namespace UniversalPatcher
             Debug.WriteLine(e.Exception);
         }
 
+        /// <summary>Columns for the "Filter by" combo. Only selects the filtered column; sorting is done by clicking column headers.</summary>
         private void FillFilterBy()
         {
+            comboFilterBy.SelectedIndexChanged -= ComboFilterBy_SelectedIndexChanged;
+            string prev = comboFilterBy.Text;
+            comboFilterBy.Items.Clear();
             foreach (var prop in currentObj.GetType().GetProperties())
             {
-                if (string.IsNullOrEmpty(sortBy))
-                {
-                    sortBy = prop.Name;
-                    comboFilterBy.Text = sortBy;
-                }
-                //Add to filter by-combo
+                if (prop.GetIndexParameters().Length > 0)
+                    continue;
+                BrowsableAttribute ba = (BrowsableAttribute)Attribute.GetCustomAttribute(prop, typeof(BrowsableAttribute));
+                if (ba != null && !ba.Browsable)
+                    continue;
                 comboFilterBy.Items.Add(prop.Name);
             }
+            int idx = comboFilterBy.Items.IndexOf(prev);
+            if (idx < 0 && comboFilterBy.Items.Count > 0)
+                idx = 0;
+            comboFilterBy.SelectedIndex = idx;
             comboFilterBy.SelectedIndexChanged += ComboFilterBy_SelectedIndexChanged;
         }
 
         private void ComboFilterBy_SelectedIndexChanged(object sender, EventArgs e)
         {
-            FilterTables();
+            //Filter column changed: only matters when there is something to search
+            if (txtSearch.Text.Trim().Length > 0)
+                FilterTables();
         }
 
         public void LoadRules()
@@ -430,7 +446,7 @@ namespace UniversalPatcher
             }
             else
             {
-                fileName = Path.Combine(Application.StartupPath, "XML", "realtimecontrol.xml");
+                fileName = XmlPaths.Get("realtimecontrol.xml");
 
             }
             this.Text = "Edit Realtime Control Commands";
@@ -510,7 +526,7 @@ namespace UniversalPatcher
             xdfplugins = new List<XDF.XdfPlugin>();
             currentObj = new XDF.XdfPlugin();
             currentType = typeof(XDF.XdfPlugin);
-            string pluginXml = Path.Combine(Application.StartupPath, "XML", "XdfPlugins.xml");
+            string pluginXml = XmlPaths.Get("XdfPlugins.xml");
             if (File.Exists(pluginXml))
             {
                 System.Xml.Serialization.XmlSerializer reader = new System.Xml.Serialization.XmlSerializer(typeof(List<XDF.XdfPlugin>));
@@ -580,6 +596,153 @@ namespace UniversalPatcher
             dataGridView1.DataSource = null;
             dataGridView1.DataSource = bindingSource;
             FillFilterBy();
+        }
+
+        /// <summary>Edit XML\Common\UnitSystems.xml (metric/imperial display conversion)</summary>
+        public void LoadUnitSystems(bool showConversions = false)
+        {
+            xmlType = XMLTYPE.UnitSystems;
+            fileName = XmlPaths.Get(UnitConverter.CatalogFileName);
+            unitCatalogEdit = new UnitCatalog();
+            try
+            {
+                if (File.Exists(fileName))
+                {
+                    System.Xml.Serialization.XmlSerializer reader = new System.Xml.Serialization.XmlSerializer(typeof(UnitCatalog));
+                    using (StreamReader sr = new StreamReader(fileName))
+                        unitCatalogEdit = (UnitCatalog)reader.Deserialize(sr);
+                }
+            }
+            catch (Exception ex)
+            {
+                LoggerBold("Error reading " + fileName + ": " + ex.Message);
+            }
+            if (unitViewMenu == null)
+            {
+                unitViewMenu = new ToolStripMenuItem("View");
+                unitViewUnitsItem = new ToolStripMenuItem("Units", null, (s, e) => ShowUnitCatalogView(false));
+                unitViewConversionsItem = new ToolStripMenuItem("Conversions", null, (s, e) => ShowUnitCatalogView(true));
+                unitViewMenu.DropDownItems.Add(unitViewUnitsItem);
+                unitViewMenu.DropDownItems.Add(unitViewConversionsItem);
+                menuStrip1.Items.Add(unitViewMenu);
+            }
+            ShowUnitCatalogView(showConversions);
+        }
+
+        private void ShowUnitCatalogView(bool conversions)
+        {
+            try
+            {
+                dataGridView1.EndEdit();
+                unitViewConversions = conversions;
+                unitViewUnitsItem.Checked = !conversions;
+                unitViewConversionsItem.Checked = conversions;
+                comboFilterBy.SelectedIndexChanged -= ComboFilterBy_SelectedIndexChanged;
+                comboFilterBy.Items.Clear();
+                sortBy = "";
+                txtSearch.Text = "";
+                dataGridView1.DataSource = null;       //Detach first: the list type changes
+                bindingSource.DataSource = null;
+                if (conversions)
+                {
+                    this.Text = "Unit conversions - " + UnitConverter.CatalogFileName;
+                    currentList = unitCatalogEdit.Conversions;
+                    currentObj = new UnitConversionRule();
+                    currentType = typeof(UnitConversionRule);
+                    bindingSource.DataSource = unitCatalogEdit.Conversions;
+                    labelHelp.Text = "display = native * Factor + Offset (From -> To, reverse is calculated). From/To = unit Id. Enabled = false: not converted.";
+                }
+                else
+                {
+                    this.Text = "Units - " + UnitConverter.CatalogFileName;
+                    currentList = unitCatalogEdit.Units;
+                    currentObj = new UnitDef();
+                    currentType = typeof(UnitDef);
+                    bindingSource.DataSource = unitCatalogEdit.Units;
+                    labelHelp.Text = "System: Metric, Imperial or None. Aliases: spellings in definitions, separated with ';'. Name: text shown after conversion. View menu: Conversions";
+                }
+                dataGridView1.DataSource = bindingSource;
+                FillFilterBy();
+            }
+            catch (Exception ex)
+            {
+                LoggerBold("Unit catalog: " + ex.Message);
+            }
+        }
+
+        private void SaveUnitSystems(string fName)
+        {
+            if (fName.Length == 0)
+                fName = XmlPaths.Get(UnitConverter.CatalogFileName);
+            unitCatalogEdit.Units.RemoveAll(u => u == null || string.IsNullOrWhiteSpace(u.Id));
+            unitCatalogEdit.Conversions.RemoveAll(c => c == null || string.IsNullOrWhiteSpace(c.From) || string.IsNullOrWhiteSpace(c.To));
+
+            //Warnings only, saving continues
+            HashSet<string> ids = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            Dictionary<string, string> aliasOwner = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+            foreach (UnitDef u in unitCatalogEdit.Units)
+            {
+                if (!ids.Add(u.Id))
+                    LoggerBold("Unit catalog: duplicate Id " + u.Id);
+                if (!string.IsNullOrEmpty(u.Aliases))
+                {
+                    foreach (string a in u.Aliases.Split(';'))
+                    {
+                        string key = a.Trim();
+                        if (key.Length == 0)
+                            continue;
+                        string owner;
+                        if (aliasOwner.TryGetValue(key, out owner) && owner != u.Id)
+                            LoggerBold("Unit catalog: alias '" + key + "' in " + owner + " and " + u.Id + ", first one is used");
+                        else
+                            aliasOwner[key] = u.Id;
+                    }
+                }
+            }
+            foreach (UnitConversionRule c in unitCatalogEdit.Conversions)
+            {
+                if (!ids.Contains(c.From) || !ids.Contains(c.To))
+                    LoggerBold("Unit catalog: conversion " + c.From + " -> " + c.To + " uses an unknown unit Id");
+                if (c.Factor == 0)
+                    LoggerBold("Unit catalog: conversion " + c.From + " -> " + c.To + " has Factor 0 (ignored)");
+            }
+
+            //Keep the explanation comment at the top of the existing file
+            string header = "";
+            try
+            {
+                if (File.Exists(fName))
+                {
+                    string old = File.ReadAllText(fName);
+                    int cs = old.IndexOf("<!--");
+                    int root = old.IndexOf("<UnitCatalog");
+                    if (cs >= 0 && root > cs)
+                    {
+                        int ce = old.IndexOf("-->", cs);
+                        if (ce > cs && ce < root)
+                            header = old.Substring(cs, ce + 3 - cs);
+                    }
+                }
+            }
+            catch { }
+
+            Logger("Saving file " + fName, false);
+            System.Xml.Serialization.XmlSerializer writer = new System.Xml.Serialization.XmlSerializer(typeof(UnitCatalog));
+            System.Xml.Serialization.XmlSerializerNamespaces ns = new System.Xml.Serialization.XmlSerializerNamespaces();
+            ns.Add("", "");
+            System.Xml.XmlWriterSettings ws = new System.Xml.XmlWriterSettings();
+            ws.Indent = true;
+            ws.Encoding = new UTF8Encoding(false);
+            using (StreamWriter sw = new StreamWriter(fName, false, new UTF8Encoding(false)))
+            using (System.Xml.XmlWriter xw = System.Xml.XmlWriter.Create(sw, ws))
+            {
+                xw.WriteStartDocument();
+                if (header.Length > 7)
+                    xw.WriteComment(header.Substring(4, header.Length - 7));
+                writer.Serialize(xw, unitCatalogEdit, ns);
+            }
+            UnitConverter.Load(fName);      //Tables opened from now on use the new rules
+            Logger(" [OK]");
         }
 
         public void LoadCANModules()
@@ -792,7 +955,7 @@ namespace UniversalPatcher
                     case XMLTYPE.Cvn:
                         Logger("Saving file stockcvn.xml", false);
                         if (fName.Length == 0)
-                            fName = Path.Combine(Application.StartupPath, "XML", "stockcvn.xml");
+                            fName = XmlPaths.Get("stockcvn.xml");
                         using (FileStream stream = new FileStream(fName, FileMode.Create))
                         {
                             System.Xml.Serialization.XmlSerializer writer = new System.Xml.Serialization.XmlSerializer(typeof(List<CVN>));
@@ -805,7 +968,7 @@ namespace UniversalPatcher
                     case XMLTYPE.FileTypes:
                         Logger("Saving file filetypes.xml", false);
                         if (fName.Length == 0)
-                            fName = Path.Combine(Application.StartupPath, "XML", "filetypes.xml");
+                            fName = XmlPaths.Get("filetypes.xml");
                         using (FileStream stream = new FileStream(fName, FileMode.Create))
                         {
                             System.Xml.Serialization.XmlSerializer writer = new System.Xml.Serialization.XmlSerializer(typeof(List<FileType>));
@@ -818,7 +981,7 @@ namespace UniversalPatcher
                     case XMLTYPE.DtcSearchConfig:
                         Logger("Saving file DtcSearch.xml", false);
                         if (fName.Length == 0)
-                            fName = Path.Combine(Application.StartupPath, "XML", "DtcSearch.xml");
+                            fName = XmlPaths.Get("DtcSearch.xml");
                         using (FileStream stream = new FileStream(fName, FileMode.Create))
                         {
                             System.Xml.Serialization.XmlSerializer writer = new System.Xml.Serialization.XmlSerializer(typeof(List<DtcSearchConfig>));
@@ -831,7 +994,7 @@ namespace UniversalPatcher
                     case XMLTYPE.PidSearchConfig:
                         Logger("Saving file PidSearch.xml", false);
                         if (fName.Length == 0)
-                            fName = Path.Combine(Application.StartupPath, "XML", "PidSearch.xml");
+                            fName = XmlPaths.Get("PidSearch.xml");
                         using (FileStream stream = new FileStream(fName, FileMode.Create))
                         {
                             System.Xml.Serialization.XmlSerializer writer = new System.Xml.Serialization.XmlSerializer(typeof(List<PidSearchConfig>));
@@ -844,7 +1007,7 @@ namespace UniversalPatcher
                     case XMLTYPE.PidDescriptions:
                         Logger("Saving file PidDescriptions.xml", false);
                         if (fName.Length == 0)
-                            fName = Path.Combine(Application.StartupPath, "XML", "PidDescriptions.xml");
+                            fName = XmlPaths.Get("PidDescriptions.xml");
                         using (FileStream stream = new FileStream(fName, FileMode.Create))
                         {
                             System.Xml.Serialization.XmlSerializer writer = new System.Xml.Serialization.XmlSerializer(typeof(List<PidInfo>));
@@ -901,7 +1064,7 @@ namespace UniversalPatcher
                         break;
                     case XMLTYPE.Units:
                         if (fName.Length == 0)
-                            fName = Path.Combine(Application.StartupPath, "Tuner", "units.xml");
+                            fName = XmlPaths.Get("units.xml");
                         Logger("Saving file " + fName, false);
                         using (FileStream stream = new FileStream(fName, FileMode.Create))
                         {
@@ -914,7 +1077,7 @@ namespace UniversalPatcher
                         break;
                     case XMLTYPE.FunctionNames:
                         if (fName.Length == 0)
-                            fName = Path.Combine(Application.StartupPath, "XML", "functionnames.xml");
+                            fName = XmlPaths.Get("functionnames.xml");
                         Logger("Saving file " + fName, false);
                         using (FileStream stream = new FileStream(fName, FileMode.Create))
                         {
@@ -927,7 +1090,7 @@ namespace UniversalPatcher
                         break;
                     case XMLTYPE.DeviceNames:
                         if (fName.Length == 0)
-                            fName = Path.Combine(Application.StartupPath, "XML", "devicenames.xml");
+                            fName = XmlPaths.Get("devicenames.xml");
                         Logger("Saving file " + fName, false);
                         using (FileStream stream = new FileStream(fName, FileMode.Create))
                         {
@@ -940,7 +1103,7 @@ namespace UniversalPatcher
                         break;
                     case XMLTYPE.RealtimeControl:
                         if (fName.Length == 0)
-                            fName = Path.Combine(Application.StartupPath, "XML", "realtimecontrol.xml");
+                            fName = XmlPaths.Get("realtimecontrol.xml");
                         Logger("Saving file " + fName, false);
                         using (FileStream stream = new FileStream(fName, FileMode.Create))
                         {
@@ -955,7 +1118,7 @@ namespace UniversalPatcher
                         break;
                     case XMLTYPE.CANmodules:
                         if (fName.Length == 0)
-                            fName = Path.Combine(Application.StartupPath, "XML", "CANModules.xml");
+                            fName = XmlPaths.Get("CANModules.xml");
                         Logger("Saving file " + fName, false);
                         using (FileStream stream = new FileStream(fName, FileMode.Create))
                         {
@@ -967,7 +1130,7 @@ namespace UniversalPatcher
                         Logger(" [OK]");
                         break;
                     case XMLTYPE.XdfPlugins:
-                        fName = Path.Combine(Application.StartupPath, "XML", "XdfPlugins.xml");
+                        fName = XmlPaths.Get("XdfPlugins.xml");
                         Logger("Saving file " + fName, false);
                         using (FileStream stream = new FileStream(fName, FileMode.Create))
                         {
@@ -993,9 +1156,12 @@ namespace UniversalPatcher
                     case XMLTYPE.RedoLog:
                         Logger("Saving not implemented for RedoLog");
                         break;
+                    case XMLTYPE.UnitSystems:
+                        SaveUnitSystems(fName);
+                        break;
                     case XMLTYPE.ExtraOffsetButtons:
                         if (fName.Length == 0)
-                            fName = Path.Combine(Application.StartupPath, "XML", "ExtraOffsetButtons.xml");
+                            fName = XmlPaths.Get("ExtraOffsetButtons.xml");
                         Logger("Saving file " + fName, false);
                         using (FileStream stream = new FileStream(fName, FileMode.Create))
                         {
@@ -1009,7 +1175,7 @@ namespace UniversalPatcher
                     default:
                         Logger("Saving file autodetect.xml", false);
                         if (fName.Length == 0)
-                            fName = Path.Combine(Application.StartupPath, "XML", "autodetect.xml");
+                            fName = XmlPaths.Get("autodetect.xml");
                         using (FileStream stream = new FileStream(fName, FileMode.Create))
                         {
                             System.Xml.Serialization.XmlSerializer writer = new System.Xml.Serialization.XmlSerializer(typeof(List<DetectRule>));
@@ -1256,143 +1422,106 @@ namespace UniversalPatcher
             Debug.WriteLine(e.Exception);
         }
 
+        /// <summary>
+        /// Filter (Filter by column + search text) and sort (clicked column header).
+        /// Without search text and sorting, the list itself is shown, so new rows go to the edited list.
+        /// </summary>
+        private object FilterSort<T>(List<T> source)
+        {
+            if (source == null)
+                return null;
+            string search = txtSearch.Text.Trim().ToLower();
+            System.Reflection.PropertyInfo fp = string.IsNullOrEmpty(comboFilterBy.Text) ? null : typeof(T).GetProperty(comboFilterBy.Text);
+            System.Reflection.PropertyInfo sp = string.IsNullOrEmpty(sortBy) ? null : typeof(T).GetProperty(sortBy);
+            bool filter = fp != null && search.Length > 0;
+            if (!filter && sp == null)
+                return source;
+            IEnumerable<T> res = source;
+            if (filter)
+                res = res.Where(t => { object v = fp.GetValue(t, null); return v != null && v.ToString().ToLower().Contains(search); });
+            if (sp != null)
+            {
+                if (strSortOrder == SortOrder.Descending)
+                    res = res.OrderByDescending(x => sp.GetValue(x, null));
+                else
+                    res = res.OrderBy(x => sp.GetValue(x, null));
+            }
+            return res.ToList();
+        }
+
         public void FilterTables()
         {
             try
             {
-
                 switch (xmlType)
                 {
                     case XMLTYPE.Autodetect:
-                        List<DetectRule> compareList = detectrules.Where(t => typeof(DetectRule).GetProperty(comboFilterBy.Text).GetValue(t, null).ToString().ToLower().Contains(txtSearch.Text.Trim())).ToList();
-                        if (strSortOrder == SortOrder.Ascending)
-                            compareList = compareList.OrderBy(x => typeof(DetectRule).GetProperty(sortBy).GetValue(x, null)).ToList();
-                        else
-                            compareList = compareList.OrderByDescending(x => typeof(TableData).GetProperty(sortBy).GetValue(x, null)).ToList();
-                        bindingSource.DataSource = compareList;
+                        bindingSource.DataSource = FilterSort(detectrules);
                         break;
                     case XMLTYPE.Cvn:
-                        List<CVN> compareCvnList = sCVN.Where(t => typeof(CVN).GetProperty(comboFilterBy.Text).GetValue(t, null).ToString().ToLower().Contains(txtSearch.Text.Trim())).ToList();
-                        if (strSortOrder == SortOrder.Ascending)
-                            compareCvnList = compareCvnList.OrderBy(x => typeof(CVN).GetProperty(sortBy).GetValue(x, null)).ToList();
-                        else
-                            compareCvnList = compareCvnList.OrderByDescending(x => typeof(CVN).GetProperty(sortBy).GetValue(x, null)).ToList();
-                        bindingSource.DataSource = compareCvnList;
+                        bindingSource.DataSource = FilterSort(sCVN);
                         break;
                     case XMLTYPE.DeviceNames:
-                        List<IdName> compareDevNames = devicenames.Where(t => typeof(IdName).GetProperty(comboFilterBy.Text).GetValue(t, null).ToString().ToLower().Contains(txtSearch.Text.Trim())).ToList();
-                        if (strSortOrder == SortOrder.Ascending)
-                            compareDevNames = compareDevNames.OrderBy(x => typeof(CVN).GetProperty(sortBy).GetValue(x, null)).ToList();
-                        else
-                            compareDevNames = compareDevNames.OrderByDescending(x => typeof(CVN).GetProperty(sortBy).GetValue(x, null)).ToList();
-                        bindingSource.DataSource = compareDevNames;
+                        bindingSource.DataSource = FilterSort(devicenames);
                         break;
                     case XMLTYPE.DtcSearchConfig:
-                        List<DtcSearchConfig> compareDTCSearchList = dtcSC.Where(t => typeof(DtcSearchConfig).GetProperty(comboFilterBy.Text).GetValue(t, null).ToString().ToLower().Contains(txtSearch.Text.Trim())).ToList();
-                        if (strSortOrder == SortOrder.Ascending)
-                            compareDTCSearchList = compareDTCSearchList.OrderBy(x => typeof(DtcSearchConfig).GetProperty(sortBy).GetValue(x, null)).ToList();
-                        else
-                            compareDTCSearchList = compareDTCSearchList.OrderByDescending(x => typeof(DtcSearchConfig).GetProperty(sortBy).GetValue(x, null)).ToList();
-                        bindingSource.DataSource = compareDTCSearchList;
+                        bindingSource.DataSource = FilterSort(dtcSC);
                         break;
                     case XMLTYPE.FileTypes:
-                        List<FileType> compareFileTypes = fileTypes.Where(t => typeof(FileType).GetProperty(comboFilterBy.Text).GetValue(t, null).ToString().ToLower().Contains(txtSearch.Text.Trim())).ToList();
-                        if (strSortOrder == SortOrder.Ascending)
-                            compareFileTypes = compareFileTypes.OrderBy(x => typeof(FileType).GetProperty(sortBy).GetValue(x, null)).ToList();
-                        else
-                            compareFileTypes = compareFileTypes.OrderByDescending(x => typeof(FileType).GetProperty(sortBy).GetValue(x, null)).ToList();
-                        bindingSource.DataSource = compareFileTypes;
+                        bindingSource.DataSource = FilterSort(fileTypes);
                         break;
                     case XMLTYPE.FunctionNames:
-                        List<IdName> compareFuncNames = funcnames.Where(t => typeof(IdName).GetProperty(comboFilterBy.Text).GetValue(t, null).ToString().ToLower().Contains(txtSearch.Text.Trim())).ToList();
-                        if (strSortOrder == SortOrder.Ascending)
-                            compareFuncNames = compareFuncNames.OrderBy(x => typeof(IdName).GetProperty(sortBy).GetValue(x, null)).ToList();
-                        else
-                            compareFuncNames = compareFuncNames.OrderByDescending(x => typeof(IdName).GetProperty(sortBy).GetValue(x, null)).ToList();
-                        bindingSource.DataSource = compareFuncNames;
+                        bindingSource.DataSource = FilterSort(funcnames);
                         break;
                     case XMLTYPE.OBD2Codes:
-                        List<OBD2Code> compareOBD2List = OBD2Codes.Where(t => typeof(OBD2Code).GetProperty(comboFilterBy.Text).GetValue(t, null).ToString().ToLower().Contains(txtSearch.Text.Trim())).ToList();
-                        if (strSortOrder == SortOrder.Ascending)
-                            compareOBD2List = compareOBD2List.OrderBy(x => typeof(OBD2Code).GetProperty(sortBy).GetValue(x, null)).ToList();
-                        else
-                            compareOBD2List = compareOBD2List.OrderByDescending(x => typeof(OBD2Code).GetProperty(sortBy).GetValue(x, null)).ToList();
-                        bindingSource.DataSource = compareOBD2List;
+                        bindingSource.DataSource = FilterSort(OBD2Codes);
                         break;
                     case XMLTYPE.TableSeek:
-                        List<TableSeek> compareTSeekList = tSeeks.Where(t => typeof(TableSeek).GetProperty(comboFilterBy.Text).GetValue(t, null).ToString().ToLower().Contains(txtSearch.Text.Trim())).ToList();
-                        if (strSortOrder == SortOrder.Ascending)
-                            compareTSeekList = compareTSeekList.OrderBy(x => typeof(TableSeek).GetProperty(sortBy).GetValue(x, null)).ToList();
-                        else
-                            compareTSeekList = compareTSeekList.OrderByDescending(x => typeof(TableSeek).GetProperty(sortBy).GetValue(x, null)).ToList();
-                        bindingSource.DataSource = compareTSeekList;
+                        bindingSource.DataSource = FilterSort(tSeeks);
                         break;
                     case XMLTYPE.TableData:
-                        List<TableData> compareTableDatas = PCM.tableDatas.Where(t => typeof(TableData).GetProperty(comboFilterBy.Text).GetValue(t, null).ToString().ToLower().Contains(txtSearch.Text.ToLower().Trim())).ToList();
-                        if (strSortOrder == SortOrder.Ascending)
-                            compareTableDatas = compareTableDatas.OrderBy(x => typeof(TableData).GetProperty(sortBy).GetValue(x, null)).ToList();
-                        else
-                            compareTableDatas = compareTableDatas.OrderByDescending(x => typeof(TableData).GetProperty(sortBy).GetValue(x, null)).ToList();
-                        bindingSource.DataSource = compareTableDatas;
+                        bindingSource.DataSource = FilterSort(PCM.tableDatas);
                         break;
                     case XMLTYPE.SegmentSeek:
-                        List<SegmentSeek> compareSegmentSeeks = segmentSeeks.Where(t => typeof(SegmentSeek).GetProperty(comboFilterBy.Text).GetValue(t, null).ToString().ToLower().Contains(txtSearch.Text.ToLower().Trim())).ToList();
-                        if (strSortOrder == SortOrder.Ascending)
-                            compareSegmentSeeks = compareSegmentSeeks.OrderBy(x => typeof(SegmentSeek).GetProperty(sortBy).GetValue(x, null)).ToList();
-                        else
-                            compareSegmentSeeks = compareSegmentSeeks.OrderByDescending(x => typeof(SegmentSeek).GetProperty(sortBy).GetValue(x, null)).ToList();
-                        bindingSource.DataSource = compareSegmentSeeks;
+                        bindingSource.DataSource = FilterSort(sSeeks);
                         break;
                     case XMLTYPE.PidSearchConfig:
-                        List<PidSearchConfig> comparePidSearchConfigs = pidSearchConfigs.Where(t => typeof(PidSearchConfig).GetProperty(comboFilterBy.Text).GetValue(t, null).ToString().ToLower().Contains(txtSearch.Text.ToLower().Trim())).ToList();
-                        if (strSortOrder == SortOrder.Ascending)
-                            comparePidSearchConfigs = comparePidSearchConfigs.OrderBy(x => typeof(PidSearchConfig).GetProperty(sortBy).GetValue(x, null)).ToList();
-                        else
-                            comparePidSearchConfigs = comparePidSearchConfigs.OrderByDescending(x => typeof(PidSearchConfig).GetProperty(sortBy).GetValue(x, null)).ToList();
-                        bindingSource.DataSource = comparePidSearchConfigs;
+                        bindingSource.DataSource = FilterSort(pidSC);
                         break;
                     case XMLTYPE.PidDescriptions:
-                        List<PidInfo> comparePidDescrList = piddescriptions.Where(t => typeof(PidInfo).GetProperty(comboFilterBy.Text).GetValue(t, null).ToString().ToLower().Contains(txtSearch.Text.ToLower().Trim())).ToList();
-                        if (strSortOrder == SortOrder.Ascending)
-                            comparePidDescrList = comparePidDescrList.OrderBy(x => typeof(PidInfo).GetProperty(sortBy).GetValue(x, null)).ToList();
-                        else
-                            comparePidDescrList = comparePidDescrList.OrderByDescending(x => typeof(PidInfo).GetProperty(sortBy).GetValue(x, null)).ToList();
-                        bindingSource.DataSource = comparePidDescrList;
+                        bindingSource.DataSource = FilterSort(piddescriptions);
                         break;
                     case XMLTYPE.SegmentConfig:
-                        List<SegmentConfig> compareSegmentConfigs = segmentconfigs.Where(t => typeof(SegmentConfig).GetProperty(comboFilterBy.Text).GetValue(t, null).ToString().ToLower().Contains(txtSearch.Text.ToLower().Trim())).ToList();
-                        if (strSortOrder == SortOrder.Ascending)
-                            compareSegmentConfigs = compareSegmentConfigs.OrderBy(x => typeof(SegmentConfig).GetProperty(sortBy).GetValue(x, null)).ToList();
-                        else
-                            compareSegmentConfigs = compareSegmentConfigs.OrderByDescending(x => typeof(SegmentConfig).GetProperty(sortBy).GetValue(x, null)).ToList();
-                        bindingSource.DataSource = compareSegmentConfigs;
+                        bindingSource.DataSource = FilterSort(segmentconfigs);
                         break;
                     case XMLTYPE.RealtimeControl:
-                        List<RealTimeControl> compareRtcs = rtControls.Where(t => typeof(RealTimeControl).GetProperty(comboFilterBy.Text).GetValue(t, null).ToString().ToLower().Contains(txtSearch.Text.ToLower().Trim())).ToList();
-                        if (strSortOrder == SortOrder.Ascending)
-                            compareRtcs = compareRtcs.OrderBy(x => typeof(RealTimeControl).GetProperty(sortBy).GetValue(x, null)).ToList();
-                        else
-                            compareRtcs = compareRtcs.OrderByDescending(x => typeof(RealTimeControl).GetProperty(sortBy).GetValue(x, null)).ToList();
-                        bindingSource.DataSource = compareRtcs;
+                        bindingSource.DataSource = FilterSort(rtControls);
                         break;
                     case XMLTYPE.Units:
-                        List<Units> compareUnitList = unitList.Where(t => typeof(Units).GetProperty(comboFilterBy.Text).GetValue(t, null).ToString().ToLower().Contains(txtSearch.Text.ToLower().Trim())).ToList();
-                        if (strSortOrder == SortOrder.Ascending)
-                            compareUnitList = compareUnitList.OrderBy(x => typeof(Units).GetProperty(sortBy).GetValue(x, null)).ToList();
-                        else
-                            compareUnitList = compareUnitList.OrderByDescending(x => typeof(Units).GetProperty(sortBy).GetValue(x, null)).ToList();
-                        bindingSource.DataSource = compareUnitList;
+                        bindingSource.DataSource = FilterSort(units);
                         break;
                     case XMLTYPE.CANmodules:
-                        List<CANDevice> compareCanList = canmods.Where(t => typeof(CANDevice).GetProperty(comboFilterBy.Text).GetValue(t, null).ToString().ToLower().Contains(txtSearch.Text.ToLower().Trim())).ToList();
-                        if (strSortOrder == SortOrder.Ascending)
-                            compareCanList = compareCanList.OrderBy(x => typeof(CANDevice).GetProperty(sortBy).GetValue(x, null)).ToList();
+                        bindingSource.DataSource = FilterSort(canmods);
+                        break;
+                    case XMLTYPE.UnitSystems:
+                        if (unitViewConversions)
+                            bindingSource.DataSource = FilterSort(unitCatalogEdit.Conversions);
                         else
-                            compareCanList = compareCanList.OrderByDescending(x => typeof(CANDevice).GetProperty(sortBy).GetValue(x, null)).ToList();
-                        bindingSource.DataSource = compareCanList;
+                            bindingSource.DataSource = FilterSort(unitCatalogEdit.Units);
+                        break;
+                    default:
+                        //Other list types: currentList is a List<currentType>
+                        if (currentList != null && currentType != null)
+                        {
+                            System.Reflection.MethodInfo mi = typeof(frmEditXML).GetMethod("FilterSort", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+                            bindingSource.DataSource = mi.MakeGenericMethod(currentType).Invoke(this, new object[] { currentList });
+                        }
                         break;
                 }
-                dataGridView1.Columns[sortIndex].HeaderCell.SortGlyphDirection = strSortOrder;
+                foreach (DataGridViewColumn col in dataGridView1.Columns)
+                    col.HeaderCell.SortGlyphDirection = SortOrder.None;
+                if (!string.IsNullOrEmpty(sortBy) && sortIndex >= 0 && sortIndex < dataGridView1.Columns.Count)
+                    dataGridView1.Columns[sortIndex].HeaderCell.SortGlyphDirection = strSortOrder;
             }
             catch (Exception ex)
             {
@@ -1404,7 +1533,8 @@ namespace UniversalPatcher
         {
             if (e.Button == MouseButtons.Left)
             {
-                sortBy = dataGridView1.Columns[e.ColumnIndex].HeaderText;
+                DataGridViewColumn col = dataGridView1.Columns[e.ColumnIndex];
+                sortBy = string.IsNullOrEmpty(col.DataPropertyName) ? col.HeaderText : col.DataPropertyName;
                 sortIndex = e.ColumnIndex;
                 strSortOrder = GetSortOrder(sortIndex);
                 FilterTables();

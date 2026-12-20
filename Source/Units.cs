@@ -9,6 +9,7 @@ namespace UniversalPatcher
     {
         public string Abbreviation { get; set; }
         public string Unit { get; set; }
+        public string Description { get; set; }
 
         public Units ShallowCopy()
         {

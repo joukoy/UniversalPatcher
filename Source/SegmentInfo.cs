@@ -20,7 +20,7 @@ namespace UniversalPatcher
 
         public string Name { get { return PCM.Segments[seg].Name; } }
         public string FileName { get { return PCM.FileName; } }
-        public string XmlFile { get { return PCM.configFile + ".xml"; } }
+        public string XmlFile { get { return PCM.configFile + ".XML"; } }
         public string Address
         {
             get
@@ -113,7 +113,7 @@ namespace UniversalPatcher
             {
                 if (PCM.Segments[seg].CVN == 0)
                     return "";
-                return CheckStockCVN(PN, Ver, SegNr, GetCvn(), true, PCM.configFile + ".xml");
+                return CheckStockCVN(PN, Ver, SegNr, GetCvn(), true, PCM.configFile + ".XML");
             }
         }
 

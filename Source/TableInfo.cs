@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
@@ -14,15 +14,17 @@ namespace UniversalPatcher
         {
 
         }
-        public TableCell(TableData td, TableInfo tinfo, uint addr, int column, int row, string rowheader, string colheader)
+        public TableCell(TableData td, TableInfo tinfo, uint addr, int column, int row, string rowheader, string colheader, byte BitNr)
         {
             this.td = td;
             this.tableInfo = tinfo;
             this.addr = addr;
+            dispConv = UnitConverter.For(td);      //Fixed while the table is open
             this.Column = column;
             this.Row = row;
             this.RowhHeader = rowheader;
             this.ColHeader = colheader;
+            this.BitNr = BitNr;
             lastRawBytes = new byte[td.ElementSize()];
             origRawBytes = new byte[td.ElementSize()];
             Match = false;
@@ -34,17 +36,49 @@ namespace UniversalPatcher
             }
             Array.Copy(tableInfo.pcm.buf, addr, origRawBytes, 0, td.ElementSize());
             Array.Copy(tableInfo.pcm.buf, addr, lastRawBytes, 0, td.ElementSize());
-            lastValue = GetValue(tableInfo.pcm.buf, addr, td, 0, tableInfo.pcm);
+            if (td.OutputType == OutDataType.Bitmap)
+            {
+                byte mask = (byte)(0x01 << BitNr);
+                //byte mask = (byte)(0x80 >> BitNr); //Wrong!
+                if ((tableInfo.pcm.buf[addr] & mask) == mask)
+                    lastValue = 1;
+                else
+                    lastValue = 0;
+            }
+            else
+            {
+                lastValue = ToDisplay(GetValue(tableInfo.pcm.buf, addr, td, 0, tableInfo.pcm));
+            }
 
         }
         public int Column { get; set; }
         public int Row { get; set; }
+        public byte BitNr { get; set; }
         public string RowhHeader { get; set; }
         public string ColHeader { get; set; }
         public uint addr { get; set; }
         //public uint tableId { get; set; }
         public TableData td { get; set; }
         public object lastValue { get; internal set; }
+
+        public  bool DtcModified = false;
+
+        //Metric/imperial display conversion. lastValue, origValue, CalculatedValue() and SetValue() use display units.
+        private DisplayConversion dispConv;
+        public DisplayConversion DispConversion { get { return dispConv; } }
+        private double ToDisplay(double nativeValue)
+        {
+            if (dispConv == null || double.IsNaN(nativeValue))
+                return nativeValue;
+            return dispConv.ToDisplay(nativeValue);
+        }
+        private double ToNative(double displayValue)
+        {
+            if (dispConv == null || double.IsNaN(displayValue))
+                return displayValue;
+            return dispConv.ToNative(displayValue);
+        }
+
         public UInt64 origRawValue 
         { 
             get 
@@ -104,13 +138,13 @@ namespace UniversalPatcher
             { 
                 if (td.OutputType == OutDataType.Bitmap)
                 {
-                    byte mask = (byte)(0x01 << (Row % 8));
+                    byte mask = (byte)(0x01 << BitNr);
                     if ((tableInfo.pcm.buf[addr] & mask) == mask)
                         return 1;
                     else
                         return 0;
                 }
-                return GetValue(tableInfo.pcm.buf, addr, td, 0, tableInfo.compareFile.pcm); 
+                return ToDisplay(GetValue(tableInfo.pcm.buf, addr, td, 0, tableInfo.compareFile.pcm)); 
             } 
         }
         public bool MSB 
@@ -135,6 +169,37 @@ namespace UniversalPatcher
         {
             try
             {
+                /*
+                if (td.Math.StartsWith("DTC"))
+                {
+                    int codeIndex = (int)(addr - td.addrInt);
+                    switch (td.Math.Substring(4))
+                    {
+                        case "DTC_Enable":
+                            return tableInfo.pcm.dtcCodes[codeIndex].Status;
+                            break;
+                        case "MIL_Enable":
+                            return tableInfo.pcm.dtcCodes[codeIndex].MilStatus;
+                            break;
+                        case "Type":
+                            return tableInfo.pcm.dtcCodes[codeIndex].Type;
+                            break;
+                        case "TypeX":
+                            return tableInfo.pcm.dtcCodes[codeIndex].TypeX;
+                            break;
+                        default:
+                            throw new Exception("Unknown Math: " + td.Math);
+                    }
+
+                }
+                */
+                if (td.OutputType == OutDataType.Bitmap)
+                {
+                    byte mask = (byte)(0x01 << BitNr);
+                    if ((lastRawBytes[0] & mask) == mask) return 1;
+                    return 0;
+
+                }
                 string mathStr = td.Math.ToLower();
                 //Debug.WriteLine("Last raw value: " + lastRawValue + ", Last value: " + (double)lastRawValue);
 
@@ -147,7 +212,7 @@ namespace UniversalPatcher
                     mathStr = ReadConversionRaw(mathStr, tableInfo.pcm);
                 }
 
-                return parser.Parse(mathStr.Replace("x", rawValue.ToString()));
+                return ToDisplay(parser.Parse(mathStr.Replace("x", rawValue.ToString())));
             }
             catch (Exception ex)
             {
@@ -161,8 +226,10 @@ namespace UniversalPatcher
             bool retVal = false;    //Return true if value modified
             try
             {
+                /*
                 if (td.Math.StartsWith("DTC"))
                 {
+                    DtcModified = true;
                     int codeIndex = (int)(addr - td.addrInt);
                     switch (td.Math.Substring(4))
                     {
@@ -175,6 +242,9 @@ namespace UniversalPatcher
                         case "Type":
                             tableInfo.pcm.dtcCodes[codeIndex].Type = (byte)val;
                             break;
+                        case "TypeX":
+                            tableInfo.pcm.dtcCodes[codeIndex].TypeX = (byte)val;
+                            break;
                         default:
                             throw new Exception("Unknown Math: " + td.Math);
                     }
@@ -182,6 +252,7 @@ namespace UniversalPatcher
                     lastValue = val;
                     return true;
                 }
+                */
                 if (td.OutputType == OutDataType.Flag && !string.IsNullOrEmpty(td.BitMask))
                 {
                     bool flag = Convert.ToBoolean(val);
@@ -201,6 +272,7 @@ namespace UniversalPatcher
                 }
                 else
                 {
+                    val = ToNative(val);    //Display units (metric/imperial) -> units of the definition
                     string mathStr = td.Math.ToLower();
                     if (mathStr.Contains("table:"))
                     {
@@ -260,6 +332,8 @@ namespace UniversalPatcher
                     newRawValue = maxRawVal;
                     Debug.WriteLine("Too big value entered");
                 }
+                if (newRawValue != lastRawValue)
+                    retVal = true;
                 if (td.DataType == InDataType.UBYTE || td.DataType == InDataType.SBYTE)
                     lastRawBytes[0] = (byte)newRawValue;
                 if (td.DataType == InDataType.SWORD)
@@ -278,8 +352,6 @@ namespace UniversalPatcher
                     SaveInt64(lastRawBytes, 0, (Int64)newRawValue, MSB);
                 if (td.DataType == InDataType.UINT64)
                     SaveUint64(lastRawBytes, 0, (UInt64)newRawValue, MSB);
-                if (newRawValue != lastRawValue)
-                    retVal = true;
                 lastValue = CalculatedValue(newRawValue);
             }
             catch(Exception ex)
@@ -366,20 +438,18 @@ namespace UniversalPatcher
         }
         private void SetBitmap(bool flag)
         {
-            byte bit = (byte)(Row % 8);
-            byte mask = (byte)(0x01 << bit );
-            byte newVal;
+            //byte bit = (byte)(Row % 8);
+            byte mask = (byte)(0x01 << BitNr );
+            //byte mask = (byte)(0x80 >> BitNr); //WRONG!
             if (flag)
             {
-                newVal = (byte)(lastRawBytes[0] | mask);
-                lastRawBytes[0] = newVal;
+                lastRawBytes[0] = (byte)(lastRawBytes[0] | mask);
                 lastValue = 1;
             }
             else
             {
                 mask = (byte)~mask;
-                newVal = (byte)(lastRawBytes[0] & mask);
-                lastRawBytes[0] = newVal;
+                lastRawBytes[0] = (byte)(lastRawBytes[0] & mask);
                 lastValue = 0;
             }
         }
@@ -407,11 +477,14 @@ namespace UniversalPatcher
         public double MaxVal { get; set; }
         public int Rows { get; internal set; }
         public int Columns { get; internal set; }
-
         public bool isModified()
         {
             foreach (TableCell tCell in tableCells)
             {
+                if (tCell.DtcModified)
+                {
+                    return true;
+                }
                 if (!tCell.origRawBytes.SequenceEqual(tCell.lastRawBytes))
                 {
                     return true;
@@ -421,16 +494,36 @@ namespace UniversalPatcher
         }
         public void SaveCellsToPcmBuffer()
         {
+            //int codeIndex = 0; //For DTC codes
             foreach(TableCell tCell in tableCells)
             {
+                /*
                 if (td.Math.StartsWith("DTC"))
                 {
-                    int codeIndex = (int)(tCell.addr - td.addrInt);
+                    tCell.DtcModified = false;
+                    //int codeIndex = (int)(tCell.addr - td.addrInt);
                     SetDtcCode(ref pcm.buf, 0, codeIndex, pcm.dtcCodes[codeIndex], pcm);
+                    codeIndex++;
                 }
                 else
+                */
                 {
-                    Array.Copy(tCell.lastRawBytes, 0, pcm.buf, tCell.addr, tCell.lastRawBytes.Length);
+                    if (tCell.td.OutputType == OutDataType.Bitmap)
+                    {
+                        byte mask = (byte)(0x01 << tCell.BitNr);
+                        if ((tCell.lastRawBytes[0] & mask) == mask)
+                        {
+                            pcm.buf[tCell.addr] = (byte)(pcm.buf[tCell.addr] | mask);
+                        }
+                        else
+                        {
+                            pcm.buf[tCell.addr] = (byte)(pcm.buf[tCell.addr] & ~mask);
+                        }
+                    }
+                    else
+                    {
+                        Array.Copy(tCell.lastRawBytes, 0, pcm.buf, tCell.addr, tCell.lastRawBytes.Length);
+                    }
                 }
             }
         }
@@ -458,12 +551,22 @@ namespace UniversalPatcher
                         TableData headerTd = pcm.GetTdbyHeader(td.ColumnHeaders);
                         cHeaders = LoadHeaderFromTable(headerTd, td.Columns, pcm);
                     }
+                    else if (UnitConverter.Active)
+                    {
+                        for (int h = 0; h < cHeaders.Length; h++)
+                            cHeaders[h] = UnitConverter.ConvertHeaderLabel(cHeaders[h]);
+                    }
 
                     string[] rHeaders = td.RowHeaders.Split(',');
                     if (td.RowHeaders.ToLower().StartsWith("table:") || td.RowHeaders.ToLower().StartsWith("guid:"))
                     {
                         TableData headerTd = pcm.GetTdbyHeader(td.RowHeaders);
                         rHeaders = LoadHeaderFromTable(headerTd, td.Rows, pcm);
+                    }
+                    else if (UnitConverter.Active)
+                    {
+                        for (int h = 0; h < rHeaders.Length; h++)
+                            rHeaders[h] = UnitConverter.ConvertHeaderLabel(rHeaders[h]);
                     }
                     this.tableCellArray = new TableCell[Rows, Columns];
                     string RowPrefix = "";
@@ -501,7 +604,7 @@ namespace UniversalPatcher
                         if (cHeaders.Length >= c + 1 && cHeaders[c].Length > 0)
                             cHdr = cHeaders[c];
                         else
-                            cHdr = td.Units + " " + c.ToString();
+                            cHdr = td.DisplayUnitText() + " " + c.ToString();
                         if (duplicateTableName)
                             cHdr += " [" + td.guid.ToString().Substring(0, 4) + "]";
                         if (colHeaders.Contains(colPrefix + cHdr))
@@ -536,11 +639,11 @@ namespace UniversalPatcher
 
                 if (td.OutputType == OutDataType.Bitmap)
                 {
-                    td.DataType = InDataType.UBYTE;
+                //    td.DataType = InDataType.UBYTE;
                 }
-                uint addr = td.StartAddress();
-                uint step = (uint)td.EffectiveElementStride();
-                int minorbytes = td.EffectiveMinorStride();
+                bool isBitmap = td.OutputType == OutDataType.Bitmap;
+                uint bitmapAddr = td.StartAddress();
+                byte bitNr = 0;
 
                 if (td.RowMajor)
                 {
@@ -548,12 +651,20 @@ namespace UniversalPatcher
                     {
                         for (int c = 0; c < td.Columns; c++)
                         {
-                            TableCell tc = new TableCell(td, this, addr, c, r, rowHeaders[r], colHeaders[c]);
+                            uint cellAddr = isBitmap ? bitmapAddr : td.CellAddress(r, c);
+                            TableCell tc = new TableCell(td, this, cellAddr, c, r, rowHeaders[r], colHeaders[c], bitNr);
                             tableCells.Add(tc);
                             tableCellArray[r, c] = tc;
-                            addr += step;
+                            if (isBitmap)
+                            {
+                                bitNr++;
+                                if (bitNr > 7)
+                                {
+                                    bitmapAddr++;
+                                    bitNr = 0;
+                                }
+                            }
                         }
-                        addr += (uint)minorbytes;
                     }
                 }
                 else
@@ -563,12 +674,20 @@ namespace UniversalPatcher
                     {
                         for (int r = 0; r < td.Rows; r++)
                         {
-                            TableCell tc = new TableCell(td, this, addr, c, r, rowHeaders[r], colHeaders[c]);
-                            addr += step;
+                            uint cellAddr = isBitmap ? bitmapAddr : td.CellAddress(r, c);
+                            TableCell tc = new TableCell(td, this, cellAddr, c, r, rowHeaders[r], colHeaders[c], bitNr);
                             this.tableCells.Add(tc);
                             tableCellArray[r, c] = tc;
+                            if (isBitmap)
+                            {
+                                bitNr++;
+                                if (bitNr > 7)
+                                {
+                                    bitmapAddr++;
+                                    bitNr = 0;
+                                }
+                            }
                         }
-                        addr += (uint)minorbytes;
                     }
                 }
             }
@@ -586,9 +705,9 @@ namespace UniversalPatcher
         {
             string minMax = " [";
             if (td.Min > double.MinValue)
-                minMax += " Min: " + td.Min.ToString();
+                minMax += " Min: " + td.DisplayMin().ToString();
             if (td.Max < double.MaxValue)
-                minMax += " Max: " + td.Max.ToString();
+                minMax += " Max: " + td.DisplayMax().ToString();
             if (minMax == " [")
                 minMax = "";
             else
@@ -602,18 +721,18 @@ namespace UniversalPatcher
                 Rows = 1;
                 Columns = 1;
                 tableCellArray = new TableCell[1, 1];
-                TableCell tc = new TableCell(td, this, td.StartAddress(), 0, 0, td.RowHeaders, td.ColumnHeaders);
+                TableCell tc = new TableCell(td, this, td.StartAddress(), 0, 0, td.RowHeaders, td.ColumnHeaders,0);
                 //double curVal = GetValue(pcm.buf, (uint)td.StartAddress(), td, 0, pcm);
                 double curVal = (double)tc.lastValue;
                 UInt64 rawVal = tc.origRawValue;
                 string valTxt = curVal.ToString();
-                string unitTxt = " " + td.Units;
+                string unitTxt = " " + td.DisplayUnitText();
                 string maskTxt = "";
                 string minMax = " [";
                 if (td.Min > double.MinValue)
-                    minMax += " Min: " + td.Min.ToString();
+                    minMax += " Min: " + td.DisplayMin().ToString();
                 if (td.Max < double.MaxValue)
-                    minMax += " Max: " + td.Max.ToString();
+                    minMax += " Max: " + td.DisplayMax().ToString();
                 if (minMax == " [")
                     minMax = "";
                 else

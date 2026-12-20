@@ -84,25 +84,37 @@ namespace UniversalPatcher
 
         private void frmMassModifyTableData_Load(object sender, EventArgs e)
         {
-            if (AppSettings.MainWindowPersistence)
+            try
             {
-                if (AppSettings.MassModifyTableDataWindowSize.Width > 0 || AppSettings.MassModifyTableDataWindowSize.Height > 0)
+                if (AppSettings.MainWindowPersistence)
                 {
-                    this.WindowState = AppSettings.MassModifyTableDataWindowState;
-                    if (this.WindowState == FormWindowState.Minimized)
+                    if (AppSettings.MassModifyTableDataWindowSize.Width > 0 || AppSettings.MassModifyTableDataWindowSize.Height > 0)
                     {
-                        this.WindowState = FormWindowState.Normal;
+                        this.WindowState = AppSettings.MassModifyTableDataWindowState;
+                        if (this.WindowState == FormWindowState.Minimized)
+                        {
+                            this.WindowState = FormWindowState.Normal;
+                        }
+                        this.Location = AppSettings.MassModifyTableDataWindowLocation;
+                        this.Size = AppSettings.MassModifyTableDataWindowSize;
                     }
-                    this.Location = AppSettings.MassModifyTableDataWindowLocation;
-                    this.Size = AppSettings.MassModifyTableDataWindowSize;
+                    if (AppSettings.MassModifyTableDataWindowSplitterDistance > 0)
+                        splitContainer1.SplitterDistance = AppSettings.MassModifyTableDataWindowSplitterDistance;
                 }
-                if (AppSettings.MassModifyTableDataWindowSplitterDistance > 0)
-                    splitContainer1.SplitterDistance = AppSettings.MassModifyTableDataWindowSplitterDistance;
+                this.FormClosing += FrmMassModifyTableData_FormClosing;
+                dataGridView1.CellMouseClick += DataGridView1_CellMouseClick;
+                dataGridView1.DataBindingComplete += DataGridView1_DataBindingComplete;
+                dataGridView1.DataError += DataGridView1_DataError;
             }
-            this.FormClosing += FrmMassModifyTableData_FormClosing;
-            dataGridView1.CellMouseClick += DataGridView1_CellMouseClick;
-            dataGridView1.DataBindingComplete += DataGridView1_DataBindingComplete;
-            dataGridView1.DataError += DataGridView1_DataError;
+            catch (Exception ex)
+            {
+                var st = new StackTrace(ex, true);
+                // Get the top stack frame
+                var frame = st.GetFrame(st.FrameCount - 1);
+                // Get the line number from the stack frame
+                var line = frame.GetFileLineNumber();
+                Debug.WriteLine("Error, frmMassModifyTableData line " + line + ": " + ex.Message);
+            }
         }
 
         private void DataGridView1_CellBeginEdit(object sender, DataGridViewCellCancelEventArgs e)
@@ -258,7 +270,12 @@ namespace UniversalPatcher
             }
             catch (Exception ex)
             {
-                LoggerBold(ex.Message);
+                var st = new StackTrace(ex, true);
+                // Get the top stack frame
+                var frame = st.GetFrame(st.FrameCount - 1);
+                // Get the line number from the stack frame
+                var line = frame.GetFileLineNumber();
+                LoggerBold("Error, frmMassModifyTableData line " + line + ": " + ex.Message);
             }
         }
 
@@ -309,44 +326,56 @@ namespace UniversalPatcher
 
         private void AddTableListTodgrid(List<TableData> tdList)
         {
-            for (int t = 0; t < tdList.Count; t++)
+            try
             {
-                MassModProperties mmp = new MassModProperties();
-                mmp.td = tdList[t];
-                //string ser = upatcher.SerializeObject<MassModProperties>(mmp);
-                string ser = "";
-                TableData td = tdList[t];
-                foreach (var prop in td.GetType().GetProperties())
+                for (int t = 0; t < tdList.Count; t++)
                 {
-                    if (prop.Name != "guid" && prop.Name != "Address" && prop.Name != "CompatibleOS" && prop.Name != "OS")
-                        ser += prop.GetValue(td, null);
+                    MassModProperties mmp = new MassModProperties();
+                    mmp.td = tdList[t];
+                    //string ser = upatcher.SerializeObject<MassModProperties>(mmp);
+                    string ser = "";
+                    TableData td = tdList[t];
+                    foreach (var prop in td.GetType().GetProperties())
+                    {
+                        if (prop.Name != "guid" && prop.Name != "Address" && prop.Name != "CompatibleOS" && prop.Name != "OS")
+                            ser += prop.GetValue(td, null);
 
-                    Type type = mmp.GetType();
-                    PropertyInfo mmpProp = type.GetProperty(prop.Name);
-                    mmpProp.SetValue(mmp, prop.GetValue(td, null), null);
-                }
+                        Type type = mmp.GetType();
+                        PropertyInfo mmpProp = type.GetProperty(prop.Name);
+                        mmpProp.SetValue(mmp, prop.GetValue(td, null), null);
+                    }
 
-                int ind = tableRows.IndexOf(ser);
-                if (ind < 0)
-                {
-                    tableRows.Add(ser);
-                    mmp.UsedInOS = tdList[t].OS;
-                    //mmp.UsingTunerFiles.Add(tunerFiles.Count - 1);
-                    TableDataPointer tdp = new TableDataPointer();
-                    tdp.tableData = t;
-                    tdp.tunerFile = tunerFiles.Count - 1;
-                    mmp.UsingTableDatas.Add(tdp);
-                    displayDatas.Add(mmp);
+                    int ind = tableRows.IndexOf(ser);
+                    if (ind < 0)
+                    {
+                        tableRows.Add(ser);
+                        mmp.UsedInOS = tdList[t].OS;
+                        //mmp.UsingTunerFiles.Add(tunerFiles.Count - 1);
+                        TableDataPointer tdp = new TableDataPointer();
+                        tdp.tableData = t;
+                        tdp.tunerFile = tunerFiles.Count - 1;
+                        mmp.UsingTableDatas.Add(tdp);
+                        displayDatas.Add(mmp);
+                    }
+                    else
+                    {
+                        displayDatas[ind].UsedInOS += "," + tdList[t].OS;
+                        //displayDatas[ind].UsingTunerFiles.Add(tunerFiles.Count - 1);
+                        TableDataPointer tdp = new TableDataPointer();
+                        tdp.tableData = t;
+                        tdp.tunerFile = tunerFiles.Count - 1;
+                        displayDatas[ind].UsingTableDatas.Add(tdp);
+                    }
                 }
-                else
-                {
-                    displayDatas[ind].UsedInOS += "," + tdList[t].OS;
-                    //displayDatas[ind].UsingTunerFiles.Add(tunerFiles.Count - 1);
-                    TableDataPointer tdp = new TableDataPointer();
-                    tdp.tableData = t;
-                    tdp.tunerFile = tunerFiles.Count - 1;
-                    displayDatas[ind].UsingTableDatas.Add(tdp);
-                }
+            }
+            catch (Exception ex)
+            {
+                var st = new StackTrace(ex, true);
+                // Get the top stack frame
+                var frame = st.GetFrame(st.FrameCount - 1);
+                // Get the line number from the stack frame
+                var line = frame.GetFileLineNumber();
+                Debug.WriteLine("Error, frmMassModifyTableData line " + line + ": " + ex.Message);
             }
         }
 

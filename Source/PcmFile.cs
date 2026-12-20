@@ -9,6 +9,7 @@ using System.Windows.Forms;
 using System.Text.RegularExpressions;
 using System.Globalization;
 using static Helpers;
+using OlsFormat;
 
 namespace UniversalPatcher
 {
@@ -18,22 +19,99 @@ namespace UniversalPatcher
         {
             SetDefaultValues();
         }
-        public PcmFile(string Fname, bool autodetect, string cnfFile)
+        public PcmFile(string Fname, bool autodetect, string cnfFile) : this(Fname, autodetect, cnfFile, 0)
+        {
+        }
+
+        /// <param name="tunImageIndex">For a .tun with several images (ECM + TCM): image to open, 0 = first</param>
+        public PcmFile(string Fname, bool autodetect, string cnfFile, int tunImageIndex)
         {
             try
             {
                 SetDefaultValues();
                 FileName = Fname;
+                TunImageIndex = tunImageIndex;
                 altTableDatas[0].Name = Fname;
-                fsize = (uint)new FileInfo(FileName).Length;
-                buf = File.ReadAllBytes(FileName);
+                if (PhzFile.IsPhz(FileName))
+                {
+                    Phz = PhzFile.Load(FileName);
+                    PhzControllerId = Phz.ChooseController();
+                    if (PhzControllerId < 0)
+                        throw new Exception("No controller selected from " + Path.GetFileName(FileName));
+                    buf = Phz.ReadMainImage(PhzControllerId);
+                    Logger("PHZ: " + Path.GetFileName(FileName) + ", controller " + PhzControllerId + ", main image " + buf.Length.ToString("N0") + " bytes");
+                }
+                else if (CalImageFile.IsCalFile(FileName))
+                {
+                    TcCal = CalImageFile.Load(FileName, out buf);
+                    Logger(".cal: " + Path.GetFileName(FileName) + ", " + TcCal.ToString() + ", image " + buf.Length.ToString("N0") + " bytes");
+                }
+                else if (TunImageFile.IsTunFile(FileName))
+                {
+                    TunFile = TunImageFile.Load(FileName, out buf, TunImageIndex);
+                    if (TunImageIndex == 0)
+                    {
+                        Logger(".tun: " + Path.GetFileName(FileName) + ", " + TunFile.ToString());
+                        LoggerBold("Warning: .tun support is experimental. Check the data before use. " +
+                            "Areas outside the tune (for example the end of LB7 flash) are 0x00 in a .tun file, not as in a real read.");
+                    }
+                    if (TunFile.Images.Count > 1)
+                        Logger(".tun: opened " + TunFile.ImageName(TunImageIndex) + " (image " + (TunImageIndex + 1).ToString() + " of " +
+                            TunFile.Images.Count.ToString() + ", 0x" + buf.Length.ToString("X") + " bytes)");
+                }
+                else if (OlsFile.IsKpFile(FileName))
+                {
+                    //Map pack: definitions only, no binary data
+                    throw new Exception(Path.GetFileName(FileName) + " is a map pack (definitions only, no binary data). " +
+                        "Open the .bin and load the .kp as a tablelist (Load tablelist), or name it like the .bin to have it offered automatically.");
+                }
+                else if (OlsFile.IsOlsFile(FileName))
+                {
+                    Ols = OlsFile.Load(FileName);
+                    if (Ols.Versions.Count == 0)
+                        throw new Exception(Path.GetFileName(FileName) + ": no binary data found");
+                    if (TunImageIndex < 0 || TunImageIndex >= Ols.Versions.Count)
+                        throw new Exception(Path.GetFileName(FileName) + " has no image " + (TunImageIndex + 1).ToString());
+                    buf = (byte[])Ols.Versions[TunImageIndex].Data.Clone();
+                    if (TunImageIndex == 0)
+                    {
+                        Logger(".ols: " + Path.GetFileName(FileName) + ", " + Ols.ToString());
+                        foreach (string warning in Ols.Warnings)
+                            LoggerBold("Warning: " + warning);
+                    }
+                    if (Ols.Versions.Count > 1)
+                        Logger(".ols: opened " + Ols.ImageName(TunImageIndex) + " (image " + (TunImageIndex + 1).ToString() + " of " +
+                            Ols.Versions.Count.ToString() + ", 0x" + buf.Length.ToString("X") + " bytes)");
+                }
+                else if (ForeignFormatPlugin.Detect(FileName) != null)
+                {
+                    //Other formats from the optional ForeignFormats.dll
+                    Foreign = ForeignFormatPlugin.Open(FileName);
+                    if (TunImageIndex < 0 || TunImageIndex >= Foreign.ImageCount)
+                        throw new Exception(Path.GetFileName(FileName) + " has no image " + (TunImageIndex + 1).ToString());
+                    buf = Foreign.GetImage(TunImageIndex);
+                    if (TunImageIndex == 0)
+                    {
+                        Logger(Foreign.Format.Description + ": " + Path.GetFileName(FileName) + ", " + Foreign.Info);
+                        foreach (string warning in Foreign.Warnings)
+                            LoggerBold("Warning: " + warning);
+                    }
+                    if (Foreign.ImageCount > 1)
+                        Logger(Foreign.Format.Description + ": opened " + Foreign.ImageName(TunImageIndex) + " (image " + (TunImageIndex + 1).ToString() + " of " +
+                            Foreign.ImageCount.ToString() + ", 0x" + buf.Length.ToString("X") + " bytes)");
+                }
+                else
+                {
+                    buf = File.ReadAllBytes(FileName);
+                }
+                fsize = (uint)buf.Length;
                 osStoreAddress = uint.MaxValue;
                 if (autodetect)
                 {
                     string cfgFile = AutoDetect(this);
                     if (cfgFile.Length > 0)
                     {
-                        _configFileFullName = Path.Combine(Application.StartupPath, "XML", cfgFile);
+                        _configFileFullName = XmlPaths.Get(cfgFile);
                     }
                 }
                 else
@@ -92,6 +170,51 @@ namespace UniversalPatcher
         }
         public byte[] buf;
         public string FileName;
+        public PhzFile Phz;                 //Set when FileName is a PcmHammer package (.phz)
+        public int PhzControllerId = -1;    //Controller in Phz whose main image is in buf
+        public CalImageFile TcCal;       //Set when FileName is a .cal (header kept for saving)
+        public TunImageFile TunFile;      //Set when FileName is a .tun (metadata kept for saving)
+        public int TunImageIndex = 0;       //Image of TunFile/Foreign in buf (0 = ECM, 1 = TCM in LBZ/LMM files; plugin formats: region/module)
+        public ForeignImageFile Foreign;    //Set when FileName was opened with ForeignFormats.dll
+        public OlsFile Ols;                 //Set when FileName is an .ols (read only, images = versions)
+
+        /// <summary>Suffix for menus and window title when this is one of several images of the same file, e.g. " [TCM]".</summary>
+        public string ImageLabel
+        {
+            get
+            {
+                if (ImageCount > 1)
+                    return " [" + ImageName(TunImageIndex) + "]";
+                return "";
+            }
+        }
+
+        /// <summary>Number of images in FileName: .tun ECM + TCM, images of a plugin format; 1 for other files.</summary>
+        public int ImageCount
+        {
+            get
+            {
+                if (TunFile != null && TunFile.Images != null)
+                    return TunFile.Images.Count;
+                if (Foreign != null)
+                    return Foreign.ImageCount;
+                if (Ols != null)
+                    return Ols.Versions.Count;
+                return 1;
+            }
+        }
+
+        /// <summary>Name of image <paramref name="index"/> of FileName ("" for plain files).</summary>
+        public string ImageName(int index)
+        {
+            if (TunFile != null)
+                return TunFile.ImageName(index);
+            if (Foreign != null)
+                return Foreign.ImageName(index);
+            if (Ols != null)
+                return Ols.ImageName(index);
+            return "";
+        }
         public SegmentAddressData[] segmentAddressDatas;
         public SegmentInfo[] segmentinfos;
         public uint fsize;
@@ -120,7 +243,8 @@ namespace UniversalPatcher
         public List<TreeParts.Navi> Navigator = new List<TreeParts.Navi>();
         public int NaviCurrent;
         private string os;
-
+        public List<string> TableSeekFiles = new List<string>();   //Files selected by user
+        private bool tableSeekFilesChosen = false;
         public List<string> tableCategories
         {
             get 
@@ -157,7 +281,7 @@ namespace UniversalPatcher
         public string configFile { get { return Path.GetFileNameWithoutExtension(configFileFullName); } }
         public string tunerFile { get; set; }
         public string compXml = "";
-        public bool seekTablesImported;
+        //public bool seekTablesImported;
         public PcmPlatform platformConfig = new PcmPlatform();
 
         public string segmentFile
@@ -165,9 +289,9 @@ namespace UniversalPatcher
             get
             {
                 if (!string.IsNullOrEmpty(platformConfig.SegmentFile))
-                    return Path.Combine(Application.StartupPath, "XML", platformConfig.SegmentFile);
-                else if (configFile.Length > 0)
-                    return Path.Combine(Application.StartupPath, "XML", configFile + ".xml");
+                    return XmlPaths.Get(platformConfig.SegmentFile);
+                else if (!string.IsNullOrEmpty(configFile))
+                    return XmlPaths.Get(configFile + ".xml");
                 else
                     return "";
             }
@@ -234,9 +358,9 @@ namespace UniversalPatcher
                     cnfFile = cnfFile.Substring(0, pos);
                 }
 
-                string tSeekFile = Path.Combine(Application.StartupPath, "XML", "TableSeek-" + cnfFile + ".xml");
+                string tSeekFile = XmlPaths.Get("TableSeek-" + cnfFile + ".xml", segmentFile);
                 if (!string.IsNullOrEmpty(platformConfig.TableSeekFile))
-                    tSeekFile = Path.Combine(Application.StartupPath, "XML", platformConfig.TableSeekFile);
+                    tSeekFile = XmlPaths.Get(platformConfig.TableSeekFile, segmentFile);
 
                 if (File.Exists(tSeekFile))
                 {
@@ -244,7 +368,7 @@ namespace UniversalPatcher
                     if (conFileSize < 255)
                     {
                         string compXml = File.ReadAllText(tSeekFile).Split(new[] { '\r', '\n' }).FirstOrDefault();
-                        compXml = Path.Combine(Application.StartupPath, "XML", compXml);
+                        compXml = XmlPaths.Get(compXml);
                         if (File.Exists(compXml))
                         {
                             tSeekFile = compXml;
@@ -269,9 +393,9 @@ namespace UniversalPatcher
                     cnfFile = cnfFile.Substring(0, pos);
                 }
 
-                string ssFile = Path.Combine(Application.StartupPath, "XML", "SegmentSeek-" + cnfFile + ".xml");
+                string ssFile = XmlPaths.Get("SegmentSeek-" + cnfFile + ".xml", segmentFile);
                 if (!string.IsNullOrEmpty(platformConfig.SegmentSeekFile))
-                    ssFile = Path.Combine(Application.StartupPath, "XML", platformConfig.SegmentSeekFile);
+                    ssFile = XmlPaths.Get(platformConfig.SegmentSeekFile, segmentFile);
 
                 if (File.Exists(ssFile))
                 {
@@ -279,7 +403,7 @@ namespace UniversalPatcher
                     if (conFileSize < 255)
                     {
                         string compXml = File.ReadAllText(ssFile).Split(new[] { '\r', '\n' }).FirstOrDefault();
-                        compXml = Path.Combine(Application.StartupPath, "XML", compXml);
+                        compXml = XmlPaths.Get(compXml);
                         if (File.Exists(compXml))
                         {
                             ssFile = compXml;
@@ -293,7 +417,17 @@ namespace UniversalPatcher
             }
         }
 
-        public string PlatformConfigFile { get {return Path.Combine(Application.StartupPath, "XML", configFile + "-platform.xml"); } }
+        //New platform file is created next to the segment config (XML\Platforms\<family>\)
+        public string PlatformConfigFile
+        {
+            get
+            {
+                string near = configFileFullName;
+                if (string.IsNullOrEmpty(near) || !Path.IsPathRooted(near) || !File.Exists(near))
+                    near = XmlPaths.Get(configFile + ".xml");
+                return XmlPaths.Get(configFile + "-platform.xml", near);
+            }
+        }
 
         public void SetDefaultValues()
         {            
@@ -311,7 +445,7 @@ namespace UniversalPatcher
             currentTableDatasList = 0;
             SelectTableDatas(0, "");
             altTableDatas[0].tableDatas = tableDatas;
-            seekTablesImported = false;
+            //seekTablesImported = false;
         }
         public PcmFile ShallowCopy()
         {
@@ -341,7 +475,7 @@ namespace UniversalPatcher
                 platformConfig.TableSeekFile = Path.GetFileName(TableSeekFile);
                 for (int i=0; i< pidSearchConfigs.Count; i++)
                 {
-                    if (pidSearchConfigs[i].XMLFile == configFile)
+                    if (pidSearchConfigs[i].XMLFile.ToUpper() == configFile.ToUpper())
                     {
                         platformConfig.PidSearchString = pidSearchConfigs[i].SearchString;
                         platformConfig.PidSearchStep = (uint)pidSearchConfigs[i].Step;
@@ -371,7 +505,31 @@ namespace UniversalPatcher
 
         public void ReloadBinFile()
         {
-            buf = File.ReadAllBytes(FileName);
+            buf = ReadImageFromFile();
+        }
+
+        /// <summary>The image as stored on disk: the raw file, or for a .phz the selected controller's main image.</summary>
+        private byte[] ReadImageFromFile()
+        {
+            if (Phz != null && PhzFile.IsPhz(FileName))
+                return PhzFile.Load(FileName).ReadMainImage(PhzControllerId);
+            if (TcCal != null && CalImageFile.IsCalFile(FileName))
+            {
+                byte[] img;
+                CalImageFile.Load(FileName, out img);
+                return img;
+            }
+            if (TunFile != null && TunImageFile.IsTunFile(FileName))
+            {
+                byte[] img;
+                TunImageFile.Load(FileName, out img, TunImageIndex);
+                return img;
+            }
+            if (Foreign != null && ForeignFormatPlugin.Detect(FileName) != null)
+                return ForeignFormatPlugin.Open(FileName).GetImage(TunImageIndex);
+            if (Ols != null && OlsFile.IsOlsFile(FileName))
+                return OlsFile.Load(FileName).Versions[TunImageIndex].Data;
+            return File.ReadAllBytes(FileName);
         }
 
         /// <summary>
@@ -382,19 +540,21 @@ namespace UniversalPatcher
         {
             if (FileName == null || buf == null ||  buf.Length == 0)
                 return false;
-            byte[] compareBuf = File.ReadAllBytes(FileName);
+            if (!File.Exists(FileName))
+                return true;
+            byte[] compareBuf = ReadImageFromFile();   //.cal/.phz: the image, not the raw file
             if (buf.SequenceEqual(compareBuf))
                 return false;
             else
                 return true;
         }
 
-        public void ImportSeekTables()
+        public void ImportSeekTables(bool skipDuplicates = false)
         {
             try
             {
-                if (seekTablesImported)
-                    return;
+                //if (seekTablesImported && tableDatas.Count > 0)
+                    //return;
                 if (foundTables.Count == 0)
                 {
                     TableSeek TS = new TableSeek();
@@ -402,15 +562,17 @@ namespace UniversalPatcher
                     Logger(TS.SeekTables(this));
                 }
                 Logger("Importing TableSeek tables... ", false);
+                List<TableData> seekTableDatas = tableDatas.Where(X => X.Origin == "seek").ToList();
+                HashSet<string> names = new HashSet<string>(
+                    (skipDuplicates ? tableDatas : seekTableDatas).Select(t => t.TableName ?? ""),
+                    StringComparer.OrdinalIgnoreCase);
                 for (int i = 0; i < foundTables.Count; i++)
                 {
                     TableData tableData = new TableData();
                     tableData.ImportFoundTable(i, this);
-                    tableDatas.Add(tableData);
+                    if (!names.Contains(tableData.TableName ?? ""))
+                        tableDatas.Add(tableData);
                 }
-                //if (!tableCategories.Contains("DTC"))
-                  //  tableCategories.Add("DTC");
-                seekTablesImported = true;
             }
             catch (Exception ex)
             {
@@ -423,7 +585,7 @@ namespace UniversalPatcher
             bool haveDTC = false;
             for (int t = 0; t < tableDatas.Count; t++)
             {
-                if (tableDatas[t].TableName == "DTC" || tableDatas[t].TableName == "DTC.Codes")
+                if (tableDatas[t].TableName == "DTC" || tableDatas[t].TableName.StartsWith("DTC."))
                 {
                     haveDTC = true;
                     break;
@@ -466,80 +628,281 @@ namespace UniversalPatcher
             }
             Logger(" [Done]");
         }
-        public void AutoLoadTunerConfig()
+        /// <param name="interactive">false = batch use (mass compare/copy): no "move to Tuner\\family" question</param>
+        public void AutoLoadTunerConfig(bool interactive = true)
         {
-            if (!AppSettings.disableTunerAutoloadSettings)
+            bool skipDup = false;
+            if (AppSettings.disableTunerAutoloadSettings)
+                return;
+
+            //Tuner\<family>\ (family = XML\Platforms\<family> of the segment config). Offer to move root files there.
+            if (interactive)
+                TunerPaths.OfferMoveToFamily(this, AppSettings.TunerMoveToFamily, m => { AppSettings.TunerMoveToFamily = m; AppSettings.Save(); });
+
+            //---- Find default tuner file (as before) ----
+            //Order: Tuner\<family>, Tuner root, other subfolders (_archive, .xx, ~xx skipped)
+            List<FileInfo> filterdFiles = TunerPaths.AllFiles(this);
+
+            //Tuner files: OS.upx (default) or OS.xml (older). TunerPaths.FindIn prefers .upx
+            string defaultTunerFile = null;
+            if (!string.IsNullOrEmpty(OS))
+                defaultTunerFile = OS;
+            else if (!string.IsNullOrEmpty(configFile))
+                defaultTunerFile = configFile + "-def";
+
+            FileInfo tFile = null;
+            compXml = "";
+            if (!string.IsNullOrEmpty(defaultTunerFile))
             {
-                DirectoryInfo d = new DirectoryInfo(Path.Combine(Application.StartupPath, "Tuner"));
-               // FileInfo[] Files = d.GetFiles("*.*", SearchOption.AllDirectories);
-
-                List<FileInfo> filterdFiles = new List<FileInfo>();
-                FileInfo[] Files = d.GetFiles("*.*");
-                filterdFiles.AddRange(Files);
-                DirectoryInfo[] dirs = d.GetDirectories();
-                for (int di=0; di< dirs.Length;di++)
+                tFile = TunerPaths.FindIn(filterdFiles, defaultTunerFile);
+                if (tFile == null && !string.IsNullOrEmpty(OS))
+                    tFile = TunerPaths.FindIn(filterdFiles, OS);
+                if (tFile == null && !string.IsNullOrEmpty(OS))
+                    tFile = filterdFiles.Where(x => TunerPaths.IsTunerFile(x.Name) && x.Name.Contains(OS)).FirstOrDefault();
+                if (tFile != null && tFile.Length < 255)
                 {
-                    string fldr = Path.GetFileName(dirs[di].Name);
-                    if (!fldr.StartsWith(".") && !fldr.StartsWith("..") && !fldr.StartsWith("~"))
-                        filterdFiles.AddRange(dirs[di].GetFiles("*.*", SearchOption.AllDirectories));
-                }
-
-                string defaultTunerFile = null;
-                
-                if (!string.IsNullOrEmpty(OS)) 
-                {
-                    defaultTunerFile = OS + ".xml";
-                }
-                else if (!string.IsNullOrEmpty(configFile))
-                {
-                    defaultTunerFile = configFile + "-def.xml";
-                }
-                else if (segmentinfos != null && OSSegment < segmentinfos.Length)
-                {
-                    defaultTunerFile = OS + "-" + segmentinfos[OSSegment].Ver + ".xml";
-                }
-                if (string.IsNullOrEmpty(defaultTunerFile))
-                {
-                    return;
-                }
-                FileInfo tFile = null;
-                tFile = filterdFiles.Where(x => x.Name == defaultTunerFile).FirstOrDefault();
-                if (tFile == null)
-                {
-                    defaultTunerFile = OS + ".xml";
-                    tFile = filterdFiles.Where(x => x.Name == defaultTunerFile).FirstOrDefault();
-                }
-                if (tFile == null)
-                {
-                    tFile = filterdFiles.Where(x => x.Name.Contains(OS)).FirstOrDefault();
-                }
-                compXml = "";
-                if (tFile != null)
-                {
-
-                    if (tFile.Length < 255)
+                    //Redirect file: first line = name of compatible tuner file (anywhere in Tuner tree)
+                    string tmpXml = File.ReadAllText(tFile.FullName).Split(new[] { '\r', '\n' }).FirstOrDefault();
+                    tmpXml = (tmpXml ?? "").Trim();
+                    //Only a plain file name is a redirect. A small real XML file (empty table list) starts with "<?xml",
+                    //and Path.GetFileName would throw "Illegal characters in path" on it, on every load of this OS
+                    if (tmpXml.StartsWith("<") || tmpXml.IndexOfAny(Path.GetInvalidPathChars()) >= 0)
+                        tmpXml = "";
+                    //Redirect may still point to OLD.xml after renaming to OLD.upx => FindIn accepts both
+                    FileInfo compFile = tmpXml.Length == 0 ? null : TunerPaths.FindIn(filterdFiles, Path.GetFileName(tmpXml));
+                    if (compFile != null)
                     {
-                        string tmpXml= File.ReadAllText(tFile.FullName).Split(new[] { '\r', '\n' }).FirstOrDefault(); ;
-                        if (File.Exists(tmpXml))
-                        {
-                            compXml = tmpXml;
-                            tFile = filterdFiles.Where(x => x.Name == compXml).FirstOrDefault();
-                            Logger("Using compatible file: " + compXml);
-                        }
+                        compXml = compFile.Name;
+                        tFile = compFile;
+                        Logger("Using compatible file: " + compXml);
                     }
                 }
-                if (tFile == null)
+                if (tFile == null && !string.IsNullOrEmpty(configFile))
+                    tFile = TunerPaths.FindIn(filterdFiles, configFile + "-def");
+            }
+
+            //---- Collect all tuner candidates ----
+            List<string> tunerCands = new List<string>();
+            Action<FileInfo> addCand = fi =>
+            {
+                if (fi != null && !tunerCands.Exists(c => string.Equals(c, fi.FullName, StringComparison.OrdinalIgnoreCase)))
+                    tunerCands.Add(fi.FullName);
+            };
+            addCand(tFile);     //Default first
+            if (!string.IsNullOrEmpty(OS))
+            {
+                foreach (FileInfo fi in filterdFiles)
                 {
-                    defaultTunerFile = configFile + "-def.xml";
-                    tFile = filterdFiles.Where(x => x.Name == defaultTunerFile).FirstOrDefault();
-                }
-                if (tFile != null)
-                {
-                    LoadTableList(tFile.FullName);
-                    tunerFile = tFile.FullName;
+                    if (!TunerPaths.IsTunerFile(fi.Name))
+                        continue;
+                    string n = Path.GetFileNameWithoutExtension(fi.Name);
+                    if (n.Equals(OS, StringComparison.OrdinalIgnoreCase) ||
+                        n.StartsWith(OS + "-", StringComparison.OrdinalIgnoreCase) ||
+                        n.StartsWith(OS + "_", StringComparison.OrdinalIgnoreCase) ||
+                        n.Equals(configFile + "-def", StringComparison.OrdinalIgnoreCase))
+                        addCand(fi);
                 }
             }
 
+            //---- Definitions from the optional ForeignFormats.dll ----
+            //Files opened with the plugin: always asked. Other files: only when no tablelist was found
+            pluginDefinitions.Clear();
+            if (ForeignFormatPlugin.DefinitionsAvailable && (Foreign != null || tunerCands.Count == 0))
+            {
+                try
+                {
+                    string info;
+                    foreach (string def in ForeignFormatPlugin.FindDefinitions(this, out info))
+                    {
+                        pluginDefinitions.Add(def);
+                        addCand(new FileInfo(def));
+                    }
+                    if (Foreign != null && !string.IsNullOrEmpty(info))
+                        Logger("Definitions: " + info);
+                }
+                catch (Exception ex)
+                {
+                    LoggerBold("Definitions: " + ex.Message);
+                }
+            }
+
+            //---- Map definitions of .ols/.kp files ----
+            //The opened .ols itself, and .kp/.ols files with the same name next to the file
+            olsDefinitions.Clear();
+            try
+            {
+                foreach (string def in FindOlsDefinitions())
+                {
+                    olsDefinitions.Add(def);
+                    addCand(new FileInfo(def));
+                }
+            }
+            catch (Exception ex)
+            {
+                LoggerBold("Map definitions: " + ex.Message);
+            }
+
+            //---- Collect TableSeek candidates ----
+            List<string> seekCands = FindTableSeekCandidates();
+
+            //---- Decide: ask or load directly ----
+            List<string> tunerToLoad = new List<string>();
+            List<string> seekToLoad = new List<string>();
+
+            //Hold Shift while opening bin => always show the dialog (to add own definition files)
+            bool forceAsk = (Control.ModifierKeys & Keys.Shift) == Keys.Shift;
+            bool needAsk = forceAsk || tunerCands.Count > 1 || seekCands.Count > 1;
+            if (needAsk)
+            {
+                List<string> tunerPre = new List<string>();
+                if (tFile != null) tunerPre.Add(tFile.FullName);
+                List<string> seekPre = new List<string>();
+                if (File.Exists(TableSeekFile)) seekPre.Add(TableSeekFile);
+
+                if (!ConfigSelectDialog.Show("Select config files", Path.GetFileName(FileName),
+                        tunerCands, tunerPre, seekCands, seekPre,
+                        out tunerToLoad, out seekToLoad, out skipDup))
+                {
+                    return;
+                }
+            }
+            else
+            {
+                //Zero or one of each => no questions
+                tunerToLoad.AddRange(tunerCands);
+                seekToLoad.AddRange(seekCands);
+            }
+
+            //---- Load ----
+            foreach (string tf in tunerToLoad)
+            {
+                if (olsDefinitions.Contains(tf))
+                {
+                    LoadOlsDefinition(tf, skipDup);         //tunerFile not set: saving the tablelist must not overwrite the .ols/.kp
+                    continue;
+                }
+                if (pluginDefinitions.Contains(tf))
+                {
+                    LoadPluginDefinition(tf, skipDup);      //tunerFile not set: saving the tablelist must not overwrite the definition
+                    continue;
+                }
+                LoadTableList(tf, skipDup);
+                tunerFile = tf;
+            }
+
+            if (seekToLoad.Count > 0)
+            {
+                TableSeekFiles = seekToLoad;
+                tableSeekFilesChosen = true;
+                foundTables.Clear();            //Re-seek with the chosen files
+                ImportSeekTables(skipDup);
+            }
+        }
+        //Definitions offered by ForeignFormats.dll in the last AutoLoadTunerConfig
+        readonly HashSet<string> pluginDefinitions = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+        /// <summary>Load the tables of a definition offered by ForeignFormats.dll, like a tablelist.</summary>
+        public void LoadPluginDefinition(string definition, bool skipDuplicates = false)
+        {
+            try
+            {
+                Logger("Loading definition: " + Path.GetFileName(definition), false);
+                string info;
+                List<TableData> tds = ForeignFormatPlugin.LoadDefinition(definition, this, out info);
+                HashSet<string> existing = null;
+                if (skipDuplicates && tableDatas.Count > 0)
+                    existing = new HashSet<string>(tableDatas.Select(t => t.TableName ?? ""), StringComparer.OrdinalIgnoreCase);
+                int skipped = 0;
+                foreach (TableData td in tds)
+                {
+                    if (existing != null && existing.Contains(td.TableName ?? ""))
+                    {
+                        skipped++;
+                        continue;
+                    }
+                    tableDatas.Add(td);
+                }
+                Logger(skipped > 0 ? " (" + skipped + " duplicates skipped) [OK]" : " [OK]");
+                if (!string.IsNullOrEmpty(info))
+                    Logger(info);
+                if (tds.Count > 0 && altTableDatas[currentTableDatasList].Name == FileName)
+                    RenameTableDatas(definition);
+                if (tds.Count > 0)
+                    LoggerBold("Note: this definition was converted by ForeignFormats.dll. Check the tables before changing values.");
+            }
+            catch (Exception ex)
+            {
+                LoggerBold(Environment.NewLine + "Definition " + Path.GetFileName(definition) + ": " + ex.Message);
+            }
+        }
+
+        //.ols/.kp definitions offered in the last AutoLoadTunerConfig
+        readonly HashSet<string> olsDefinitions = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+        /// <summary>The opened .ols, then .kp/.ols files named like FileName in its folder.</summary>
+        private List<string> FindOlsDefinitions()
+        {
+            List<string> defs = new List<string>();
+            if (string.IsNullOrEmpty(FileName) || !File.Exists(FileName))
+                return defs;
+            if (Ols != null)
+                defs.Add(Path.GetFullPath(FileName));
+            string dir = Path.GetDirectoryName(Path.GetFullPath(FileName));
+            string baseName = Path.GetFileNameWithoutExtension(FileName);
+            foreach (string ext in new string[] { OlsFile.KpExtension, OlsFile.Extension })
+            {
+                string f = Path.Combine(dir, baseName + ext);
+                if (File.Exists(f) && !defs.Exists(d => string.Equals(d, f, StringComparison.OrdinalIgnoreCase)) &&
+                    (ext == OlsFile.KpExtension ? OlsFile.IsKpFile(f) : OlsFile.IsOlsFile(f)))
+                    defs.Add(f);
+            }
+            return defs;
+        }
+
+        /// <summary>Load the maps of an .ols or .kp file as tables. Read only: the tables are not saved to the file.</summary>
+        public void LoadOlsDefinition(string fName, bool skipDuplicates = false)
+        {
+            try
+            {
+                Logger("Loading map definitions: " + Path.GetFileName(fName), false);
+                OlsFile ols;
+                bool own = Ols != null && string.Equals(Path.GetFullPath(fName), Path.GetFullPath(FileName), StringComparison.OrdinalIgnoreCase);
+                if (own)
+                    ols = Ols;
+                else if (OlsFile.IsKpFile(fName) || OlsFile.IsOlsFile(fName))
+                    ols = OlsFile.Load(fName);
+                else
+                    throw new Exception("not an .ols or .kp file");
+                if (!own && !ols.IsMapPack && ols.Versions.Count > 0 && ols.Versions[0].Data.Length != buf.Length)
+                    LoggerBold(Environment.NewLine + "Warning: image size of " + Path.GetFileName(fName) + " is 0x" + ols.Versions[0].Data.Length.ToString("X") +
+                        ", this file 0x" + buf.Length.ToString("X") + ". Addresses may not match.");
+                int outside;
+                List<TableData> tds = ols.ToTableDatas(OS, buf.Length, out outside);
+                HashSet<string> existing = null;
+                if (skipDuplicates && tableDatas.Count > 0)
+                    existing = new HashSet<string>(tableDatas.Select(t => t.TableName ?? ""), StringComparer.OrdinalIgnoreCase);
+                int skipped = 0;
+                foreach (TableData td in tds)
+                {
+                    if (existing != null && existing.Contains(td.TableName ?? ""))
+                    {
+                        skipped++;
+                        continue;
+                    }
+                    tableDatas.Add(td);
+                }
+                Logger(skipped > 0 ? " (" + skipped + " duplicates skipped) [OK]" : " [OK]");
+                Logger(Path.GetFileName(fName) + ": " + ols.ToString() + ", " + tds.Count.ToString() + " tables" +
+                    (outside > 0 ? ", " + outside.ToString() + " maps outside the image skipped" : ""));
+                foreach (string warning in ols.Warnings)
+                    LoggerBold("Warning: " + warning);
+                if (tds.Count > 0 && altTableDatas[currentTableDatasList].Name == FileName)
+                    RenameTableDatas(fName);
+            }
+            catch (Exception ex)
+            {
+                LoggerBold(Environment.NewLine + "Map definitions " + Path.GetFileName(fName) + ": " + ex.Message);
+            }
         }
 
         public void ClearTableList()
@@ -549,29 +912,37 @@ namespace UniversalPatcher
             NaviCurrent = 0;
         }
 
-        public void LoadTableList(string fName = "")
+        public void LoadTableList(string fName = "", bool skipDuplicates = false)   //NEW: skipDuplicates
         {
             try
             {
-                string defName = Path.Combine(Application.StartupPath, "Tuner", OS + ".xml");
-                //string defName = PCM.OS + ".xml";
+                string defName = TunerPaths.Get(OS + TunerPaths.Ext, this);
                 if (fName == "")
-                    fName = SelectFile("Select XML File", TablelistFilter, defName);
+                    fName = SelectFile("Select tablelist file", TablelistOpenFilter, defName);
                 if (fName.Length == 0)
-                    return ;
+                    return;
+                if (OlsFile.HasKpExtension(fName) || OlsFile.HasOlsExtension(fName))
+                {
+                    LoadOlsDefinition(fName, skipDuplicates);
+                    return;
+                }
                 List<TableData> tmpTableDatas = new List<TableData>();
                 long conFileSize = new FileInfo(fName).Length;
                 if (conFileSize < 255)
                 {
-                    string compXml = File.ReadAllText(fName).Split(new[] { '\r', '\n' }).FirstOrDefault();
-                    compXml = Path.Combine(Path.GetDirectoryName(fName),compXml);
-                    if (File.Exists(compXml))
+                    string compXml = (File.ReadAllText(fName).Split(new[] { '\r', '\n' }).FirstOrDefault() ?? "").Trim();
+                    //Only a plain file name is a redirect (small real XML file starts with "<")
+                    if (compXml.Length > 0 && !compXml.StartsWith("<") && compXml.IndexOfAny(Path.GetInvalidPathChars()) < 0)
+                        compXml = TunerPaths.ExistingAlt(Path.Combine(Path.GetDirectoryName(fName), compXml));     //.xml <=> .upx
+                    else
+                        compXml = null;
+                    if (compXml != null)
                     {
                         Logger(Path.GetFileName(fName) + " => " + Path.GetFileName(compXml));
                         fName = compXml;
                     }
                 }
-                Logger( "Loading tuner file: " + Path.GetFileName(fName), false);
+                Logger("Loading tuner file: " + Path.GetFileName(fName), false);
                 if (File.Exists(fName))
                 {
                     Debug.WriteLine("Loading " + fName + "...");
@@ -581,20 +952,35 @@ namespace UniversalPatcher
                     tmpTableDatas = (List<TableData>)reader.Deserialize(file);
                     file.Close();
                 }
+
+                //NEW: names of already loaded tables. Built before the loop, so duplicates
+                //inside the same file are kept (only duplicates against earlier loads are skipped)
+                HashSet<string> existing = null;
+                if (skipDuplicates && tableDatas.Count > 0)
+                {
+                    existing = new HashSet<string>(
+                        tableDatas.Select(t => t.TableName ?? ""),
+                        StringComparer.OrdinalIgnoreCase);
+                }
+                int skipped = 0;
+
                 for (int t = 0; t < tmpTableDatas.Count; t++)
                 {
-                    tmpTableDatas[t].Origin = "xml";
-                    tableDatas.Add(tmpTableDatas[t]);
-/*                    for (int c = 0; c < tableDatas[t].Categories.Count; c++)
+                    //NEW
+                    if (existing != null && existing.Contains(tmpTableDatas[t].TableName ?? ""))
                     {
-                        string category = tableDatas[t].Categories[c];
-                        if (!tableCategories.Contains(category))
-                            tableCategories.Add(category);
+                        skipped++;
+                        continue;
                     }
-*/
+                    tmpTableDatas[t].Origin = "xml";
+                    tmpTableDatas[t].originfile = fName;
+                    tableDatas.Add(tmpTableDatas[t]);
                 }
-                //if (!tableCategories.Contains("DTC"))
-                //  tableCategories.Add("DTC");
+
+                //NEW
+                if (skipped > 0)
+                    Logger(" (" + skipped + " duplicates skipped)", false);
+
                 if (altTableDatas[currentTableDatasList].Name == FileName)
                 {
                     Debug.WriteLine("Renaming tablelist " + FileName + " => " + fName);
@@ -604,7 +990,6 @@ namespace UniversalPatcher
                 Logger(" [OK]");
                 UpdateAddressesByOS();
                 Application.DoEvents();
-                //dataGridView1.AutoResizeColumns(DataGridViewAutoSizeColumnsMode.DisplayedCells);
             }
             catch (Exception ex)
             {
@@ -616,15 +1001,14 @@ namespace UniversalPatcher
                 LoggerBold(" Error, pcmfile line " + line + ": " + ex.Message);
             }
         }
-
         public void SaveTableList(string fName)
         {
             try
             {
-                if (fName.Length == 0)
+                if (string.IsNullOrEmpty(tunerFile))
+                    tunerFile = TunerPaths.Get(OS + TunerPaths.Ext, this);     //Tuner\<family>\OS.upx (or existing OS.xml)
+                if (string.IsNullOrEmpty(fName))
                     fName = tunerFile;
-                if (tunerFile.Length == 0)
-                    tunerFile = Path.Combine(Application.StartupPath, "Tuner", OS + ".xml");
                 Logger("Saving file " + tunerFile + "...", false);
 
                 using (FileStream stream = new FileStream(fName, FileMode.Create))
@@ -653,7 +1037,7 @@ namespace UniversalPatcher
             AltTableData tdl = new AltTableData();
             tdl.Name = name;
             altTableDatas.Add(tdl);
-            tunerFile = "";
+            //tunerFile = "";   //Removed: cleared current list's tunerFile before it was stored. New list has empty tunerFile anyway
         }
 
         public void RenameTableDatas(string newName)
@@ -661,6 +1045,66 @@ namespace UniversalPatcher
             //Logger("Renaming tablelist " + altTableDatas[currentTableDatasList].Name + " => " + newName, false);
             altTableDatas[currentTableDatasList].Name = newName;
             Logger(" [OK]");
+        }
+
+        //Display name for a tablelist: first list (named after bin) => "Default (file)", paths => filename only
+        public string GetTableListDisplayName(int listNumber)
+        {
+            if (listNumber < 0 || listNumber >= altTableDatas.Count)
+                return "";
+            string name = altTableDatas[listNumber].Name ?? "";
+            string shortName = name;
+            try
+            {
+                if (name.IndexOfAny(new char[] { '\\', '/' }) > -1)
+                    shortName = Path.GetFileName(name);
+            }
+            catch { }
+            if (listNumber == 0)
+            {
+                if (string.IsNullOrEmpty(shortName) || name == FileName)
+                    return "Default";
+                return "Default (" + shortName + ")";
+            }
+            if (string.IsNullOrEmpty(shortName))
+                return "List" + listNumber.ToString();
+            return shortName;
+        }
+
+        public string CurrentTableListDisplayName
+        {
+            get { return GetTableListDisplayName(currentTableDatasList); }
+        }
+
+        //Copy tables from another list to current list. Copies keep their guid, so guid: links work inside the new list
+        public void CopyTableDatasFrom(int sourceList)
+        {
+            if (sourceList < 0 || sourceList >= altTableDatas.Count || sourceList == currentTableDatasList)
+                return;
+            foreach (TableData td in altTableDatas[sourceList].tableDatas)
+            {
+                TableData newTd = td.ShallowCopy(false);
+                if (td.LinkTables != null)
+                    newTd.LinkTables = new List<string>(td.LinkTables);    //Don't share link list between tablelists
+                tableDatas.Add(newTd);
+            }
+        }
+
+        //Delete tablelist. Last remaining list can't be deleted. Returns false if not deleted
+        public bool DeleteTableDatas(int listNumber)
+        {
+            if (altTableDatas.Count < 2 || listNumber < 0 || listNumber >= altTableDatas.Count)
+                return false;
+            if (listNumber == currentTableDatasList)
+            {
+                //Switch to neighbour list first, current list is stored by SelectTableDatas
+                int next = listNumber > 0 ? listNumber - 1 : 1;
+                SelectTableDatas(next, "");
+            }
+            altTableDatas.RemoveAt(listNumber);
+            if (currentTableDatasList > listNumber)
+                currentTableDatasList--;
+            return true;
         }
 
         public void SelectTableDatas(int listNumber, string name)
@@ -701,11 +1145,14 @@ namespace UniversalPatcher
                 if (conFileSize < 255)
                 {
                     string compXml = File.ReadAllText(fileName).Split(new[] { '\r', '\n' }).FirstOrDefault();
-                    compXml = Path.Combine(Path.GetDirectoryName(fileName), compXml);
-                    if (File.Exists(compXml))
+                    if (!compXml.ToLower().StartsWith("<?xml"))
                     {
-                        fileName = compXml;
-                        Logger(", Using compatible file: " + Path.GetFileName(compXml));
+                        compXml = XmlPaths.Get(compXml, fileName);
+                        if (File.Exists(compXml))
+                        {
+                            fileName = compXml;
+                            Logger(", Using compatible file: " + Path.GetFileName(compXml));
+                        }
                     }
                 }
 
@@ -756,7 +1203,115 @@ namespace UniversalPatcher
                     LoggerBold("Warning! Automatic checksum fix is disabled");
                 else
                     FixCheckSums();
-                File.WriteAllBytes(fName, buf);
+                if (PhzFile.IsPhz(fName))
+                {
+                    if (Phz != null)
+                    {
+                        //Same slot in the original package; all other controllers/images are kept
+                        Phz.SaveMainImage(fName, PhzControllerId, buf, OS);
+                    }
+                    else
+                    {
+                        //From a plain bin: new one-controller package
+                        PhzFile.CreateNew(fName, buf, OS);
+                        PhzControllerId = 1;
+                    }
+                    Phz = PhzFile.Load(fName);
+                }
+                else if (CalImageFile.HasCalExtension(fName))
+                {
+                    if (TcCal == null)
+                    {
+                        //From a plain bin: new header, VIN searched from the image, PCM hardware number unknown
+                        List<string> pns = new List<string>();
+                        if (!string.IsNullOrEmpty(OS))
+                            pns.Add(OS);
+                        if (segmentinfos != null)
+                        {
+                            for (int s = 0; s < segmentinfos.Length && s < Segments.Count; s++)
+                            {
+                                string sName = Segments[s].Name.ToLower();
+                                if (sName == "os" || sName.Contains("boot") || sName.Contains("eeprom"))
+                                    continue;
+                                pns.Add(segmentinfos[s].PN);
+                            }
+                        }
+                        CalImageFile.ImageLayout layout = CalImageFile.ImageLayout.FromPlatform(configFile, buf.Length);
+                        TcCal = CalImageFile.CreateNew(buf, layout, pns);
+                        Logger("New .cal header: " + TcCal.ToString());
+                        if (layout.Type == CalImageFile.LayoutType.Full && buf.Length > 0x80000)
+                            LoggerBold("Warning: .cal image layout for config '" + configFile + "' is unknown, complete flash written");
+                    }
+                    TcCal.Save(fName, buf, OS);
+                }
+                else if (TunImageFile.HasTunExtension(fName))
+                {
+                    if (TunFile == null)
+                        throw new Exception("Saving as .tun is possible only for a file opened from a .tun. Save as .bin instead.");
+                    TunImageFile target = TunFile;
+                    if (File.Exists(fName) && !string.IsNullOrEmpty(FileName) &&
+                        string.Equals(Path.GetFullPath(fName), Path.GetFullPath(FileName), StringComparison.OrdinalIgnoreCase) &&
+                        TunImageFile.IsTunFile(fName))
+                    {
+                        //Same file: reload so that images saved from another open PcmFile (ECM/TCM) are not overwritten
+                        byte[] tmp;
+                        TunImageFile current = TunImageFile.Load(fName, out tmp, TunImageIndex);
+                        if (current.Images.Count == TunFile.Images.Count && tmp.Length == buf.Length)
+                            target = current;
+                    }
+                    target.Save(fName, buf, TunImageIndex);
+                    TunFile = target;
+                    LoggerBold("Warning: .tun support is experimental. The program that made the file may not accept a modified .tun file.");
+                }
+                else if (OlsFile.HasOlsExtension(fName) || OlsFile.HasKpExtension(fName))
+                {
+                    throw new Exception("Saving as " + Path.GetExtension(fName).ToLowerInvariant() + " is not supported. Save as .bin instead.");
+                }
+                else if (ForeignFormatPlugin.ImageFormatForFile(fName) != null)
+                {
+                    ForeignFormatInfo fmt = ForeignFormatPlugin.ImageFormatForFile(fName);
+                    if (Foreign == null || Foreign.Format.Id != fmt.Id)
+                        throw new Exception("Saving as " + fmt.Description + " is possible only for a file opened from one. Save as .bin instead.");
+                    if (!fmt.CanSave)
+                        throw new Exception("Saving as " + fmt.Description + " is not supported. Save as .bin instead.");
+                    Foreign.Save(fName, TunImageIndex, buf);
+                    LoggerBold("Warning: " + fmt.Description + " support is experimental. The original tool may not accept a modified file.");
+                }
+                else
+                {
+                    File.WriteAllBytes(fName, buf);
+                    if (TcCal != null && TcCal.Layout != null && TcCal.Layout.Type != CalImageFile.LayoutType.Full)
+                        LoggerBold("Note: " + Path.GetFileName(TcCal.FileName) + " does not contain the whole flash (" + TcCal.Layout.ToString() +
+                            "). That area is 0xFF in " + Path.GetFileName(fName) + ": do not use it for a full flash write.");
+                    TcCal = null;
+                    if (TunFile != null)
+                        Logger("Note: areas outside the tune are 0x00 in " + Path.GetFileName(TunFile.FileName) +
+                            ": do not use " + Path.GetFileName(fName) + " for a full flash write.");
+                    TunFile = null;
+                    if (Foreign != null)
+                    {
+                        if (Foreign.ImageCount > 1)
+                            LoggerBold("Saved image " + Foreign.ImageName(TunImageIndex) + " only. Other images of " +
+                                Path.GetFileName(Foreign.FileName) + " are not included in " + Path.GetFileName(fName));
+                        Foreign = null;
+                    }
+                    if (Ols != null)
+                    {
+                        if (Ols.Versions.Count > 1)
+                            LoggerBold("Saved image " + Ols.ImageName(TunImageIndex) + " only. Other versions of " +
+                                Path.GetFileName(Ols.FileName) + " are not included in " + Path.GetFileName(fName));
+                        Ols = null;
+                    }
+                    TunImageIndex = 0;
+                    if (Phz != null)
+                    {
+                        if (Phz.ImageCount > 1)
+                            LoggerBold("Saved the image of controller " + PhzControllerId + " only. Other controllers/images of " +
+                                Path.GetFileName(Phz.FileName) + " are not included in " + Path.GetFileName(fName));
+                        Phz = null;
+                        PhzControllerId = -1;
+                    }
+                }
                 FileName = fName;
             }
             catch (Exception ex)
@@ -898,7 +1453,7 @@ namespace UniversalPatcher
 
         public void LoadAddresses()
         {
-            string FileName = Path.Combine(Application.StartupPath, "XML", "addresses-" + OS + ".xml");
+            string FileName = XmlPaths.Get("addresses-" + OS + ".xml");
             if (!File.Exists(FileName))
                 return;
             System.Xml.Serialization.XmlSerializer reader = new System.Xml.Serialization.XmlSerializer(typeof(List<osAddresses>));
@@ -1566,7 +2121,7 @@ namespace UniversalPatcher
 
             Debug.WriteLine("Checksum address not found, using old file-method");
 
-            string FileName = Path.Combine(Application.StartupPath, "XML", Line);
+            string FileName = XmlPaths.Get(Line);
             StreamReader sr = new StreamReader(FileName);
             string OsLine;
             string LastLine = "";
@@ -2454,6 +3009,61 @@ namespace UniversalPatcher
                 Array.Reverse(tmp);
             Array.Copy(tmp, 0, buf, offset, 2);
         }
+        /// <summary>All TableSeek files that match this config: TableSeek-P01-v1.xml, TableSeek-P01-v1_3.xml ...</summary>
+        public List<string> FindTableSeekCandidates()
+        {
+            List<string> result = new List<string>();
+            if (!Directory.Exists(XmlPaths.Root))
+                return result;
 
+            string cnfFile = configFile;
+            if (cnfFile.Contains("."))
+                cnfFile = cnfFile.Substring(0, cnfFile.IndexOf("."));
+            string prefix = "TableSeek-" + cnfFile;
+
+            //Platform config's file first (default)
+            string defFile = TableSeekFile;
+            if (File.Exists(defFile))
+                result.Add(defFile);
+
+            foreach (string f in XmlPaths.FindFiles("TableSeek-*.xml"))
+            {
+                string name = Path.GetFileNameWithoutExtension(f);
+                /*
+                bool match = name.Equals(prefix, StringComparison.OrdinalIgnoreCase)
+                          || name.StartsWith(prefix + "_", StringComparison.OrdinalIgnoreCase)
+                          || name.StartsWith(prefix + "-", StringComparison.OrdinalIgnoreCase)
+                          || name.StartsWith(prefix + ".", StringComparison.OrdinalIgnoreCase);*/
+                bool match = name.StartsWith(prefix, StringComparison.OrdinalIgnoreCase);
+                if (match && !result.Exists(r => string.Equals(r, f, StringComparison.OrdinalIgnoreCase)))
+                    result.Add(f);
+            }
+            return result;
+        }
+
+        /// <summary>Asks the user which TableSeek files to use, if there are several. Asked only once per file.</summary>
+        public List<string> GetTableSeekFiles()
+        {
+            if (tableSeekFilesChosen)
+                return TableSeekFiles;
+
+            List<string> candidates = FindTableSeekCandidates();
+            if (candidates.Count > 1)
+            {
+                List<string> def = new List<string> { TableSeekFile };
+                List<string> selected = FileSelectDialog.Show("Select TableSeek files",
+                    "Multiple TableSeek files found for " + Path.GetFileName(FileName) + ". Select files to use:",
+                    candidates, def);
+                if (selected == null)           //Cancel => use default only
+                    selected = def;
+                TableSeekFiles = selected;
+            }
+            else
+            {
+                TableSeekFiles = new List<string> { TableSeekFile };
+            }
+            tableSeekFilesChosen = true;
+            return TableSeekFiles;
+        }
     }
 }

@@ -9,6 +9,7 @@ using System.Windows.Forms;
 using System.IO;
 using static Upatcher;
 using static Helpers;
+using System.Diagnostics;
 
 namespace UniversalPatcher
 {
@@ -66,7 +67,7 @@ namespace UniversalPatcher
         {
             try
             {
-                Logger("Loading file: " + fileName);
+                Debug.WriteLine("Loading file: " + fileName);
                 System.Xml.Serialization.XmlSerializer reader =
                     new System.Xml.Serialization.XmlSerializer(typeof(List<XmlPatch>));
                 System.IO.StreamReader file = new System.IO.StreamReader(fileName);
@@ -75,7 +76,6 @@ namespace UniversalPatcher
                 string CompOS = "";
                 if (newPatchList.Count > 0)
                 {
-                    Logger("Description: " + newPatchList[0].Description);
                     string[] OsList = newPatchList[0].CompatibleOS.Split(',');
                     foreach (string OS in OsList)
                     {
@@ -84,8 +84,6 @@ namespace UniversalPatcher
                         string[] Parts = OS.Split(':');
                         CompOS += Parts[0];
                     }
-                    if (!newPatchList[0].CompatibleOS.ToLower().StartsWith("table:") && !newPatchList[0].CompatibleOS.ToLower().StartsWith("search:"))
-                        Logger("For OS: " + CompOS);
                 }
                 bool isCompatible = false;
                 for (int x = 0; x < newPatchList.Count; x++)
@@ -93,12 +91,16 @@ namespace UniversalPatcher
                     if (CheckPatchCompatibility(newPatchList[x], basefile) < uint.MaxValue)
                     {
                         isCompatible = true;
+                        LoggerBold("File: " + fileName);
+                        Logger("Description: " + newPatchList[0].Description);
+                        //Logger("Patch is compatible");
+                        if (!newPatchList[0].CompatibleOS.ToLower().StartsWith("table:") && !newPatchList[0].CompatibleOS.ToLower().StartsWith("search:"))
+                            Logger("For OS: " + CompOS);
                         break;
                     }
                 }
                 if (isCompatible || chkShowAll.Checked)
                 {
-                    Logger("Patch is compatible");
                     PatchFile pFile = new PatchFile();
                     pFile.CompatibleOS = CompOS;
                     pFile.Description = newPatchList[0].Description;

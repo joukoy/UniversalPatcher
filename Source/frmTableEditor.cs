@@ -24,7 +24,11 @@ namespace UniversalPatcher
         public frmTableEditor(FrmTuner tuner)
         {
             InitializeComponent();
-            DrawingControl.SetDoubleBuffered(dataGridView1);
+            hexpanel = new HexPanel();
+            // Double buffering also in RDP sessions: modern RDP sends bitmaps anyway,
+            // one blit per paint is faster than many small GDI fills/texts
+            DrawingControl.SetDoubleBuffered(dataGridView1, true);
+            dataGridView1.CellFormatting += DataGridView1_CellFormatting;
             this.tuner = tuner;
         }
 
@@ -97,6 +101,8 @@ namespace UniversalPatcher
 
         public FrmTuner tuner;
         private string lastTable = "";
+        private int LastCellAddr = -1;
+        private byte LastCellBit = 99;
         List<CheckBox> fileCheckBoxes;
 
         int multiplierDecimals = 3;
@@ -107,6 +113,35 @@ namespace UniversalPatcher
 
         private Dictionary<string, int> dgColumnHeaders;
         private Dictionary<string, int> dgRowHeaders;
+
+        // Grid build performance helpers:
+        // While LoadTable collects cells, new rows/columns are only reserved (indexes assigned)
+        // and created in one bulk operation afterwards, instead of one Rows.Add()/Columns.Add() per header.
+        private bool deferGridBuild = false;
+        private List<string> pendingColHeaders = new List<string>();
+        private List<string> pendingRowHeaders = new List<string>();
+        private struct PendingGridCell
+        {
+            public int Row;
+            public int Col;
+            public TableData Td;
+            public TableCell Cell;
+            public TableCell CmpCell;
+        }
+        private List<PendingGridCell> pendingGridCells = new List<PendingGridCell>();
+
+        // Per-cell back colors and font styles are kept here and applied in CellFormatting,
+        // instead of creating a DataGridViewCellStyle object for every cell (cell.Style.xxx = ...).
+        private Dictionary<DataGridViewCell, Color> cellBackColors = new Dictionary<DataGridViewCell, Color>();
+        private Dictionary<DataGridViewCell, FontStyle> cellFontStyles = new Dictionary<DataGridViewCell, FontStyle>();
+        private Font cachedFontBase;
+        private Font cachedFontItalic;
+        private Font cachedFontRegular;
+        private bool loadingGrid = false;
+        // One shared style for all checkbox cells (NullValue = false)
+        private DataGridViewCellStyle checkBoxCellStyle = new DataGridViewCellStyle { NullValue = false };
+        // Parsed enum values for selection (combobox) cells, cached per LoadTable
+        private Dictionary<string, object> enumValueCache = new Dictionary<string, object>();
 
         private ShowMode showMode = ShowMode.normal;
         private bool showRawHex = false;
@@ -138,7 +173,7 @@ namespace UniversalPatcher
                     dataFont = new Font("Consolas", 9);
                 else
                     dataFont = AppSettings.TableEditorFont.ToFont();
-                hexpanel = new HexPanel();
+                //hexpanel = new HexPanel();
                 hexpanel.BytesPerRow = AppSettings.TunerHexWindowColumns;
                 hexpanel.ShowHeaders = AppSettings.TunerHexWindowHeaders;
                 hexpanel.ShowOffsets = AppSettings.TunerHexWindowOffsets;
@@ -639,6 +674,12 @@ namespace UniversalPatcher
                     lastTable = thisTable;
                     tuner.ShowTableDescription(tCell.tableInfo.compareFile.pcm, tCell.td);
                 }
+                if (LastCellAddr == tCell.addr && LastCellBit == tCell.BitNr)
+                {
+                    return;
+                }
+                LastCellAddr = (int)tCell.addr;
+                LastCellBit = tCell.BitNr;
                 string minMaxTxt = "";
                 TableData tData = tCell.td;
                 double minRaw = GetMinValue(tData.DataType);
@@ -669,9 +710,9 @@ namespace UniversalPatcher
                     min = tmp;
                 }
 
-                if (min < tData.Min || max > tData.Max)
+                if (min < tData.DisplayMin() || max > tData.DisplayMax())
                 {
-                    minMaxTxt = " Soft limits: Min " + tData.Min.ToString(formatStr) + " Max " + tData.Max.ToString(formatStr) +
+                    minMaxTxt = " Soft limits: Min " + tData.DisplayMin().ToString(formatStr) + " Max " + tData.DisplayMax().ToString(formatStr) +
                         " Hard limits: Min " + min.ToString(formatStr) + " Max " + max.ToString(formatStr);
 
                 }
@@ -687,7 +728,8 @@ namespace UniversalPatcher
                 }
                 if (tData.OutputType == OutDataType.Bitmap)
                 {
-                    labelInfo.Text += " Bit: " + (tCell.Row % 8).ToString();
+                    //labelInfo.Text += " Bit: " + (tCell.Row % 8).ToString();
+                    labelInfo.Text += " Bit: " + tCell.BitNr.ToString();
                 }
                 if (!InfoOnly)
                 {
@@ -725,8 +767,8 @@ namespace UniversalPatcher
         {
             if (AppSettings.TunerColorsMode == ConditionalColors.Settings)
             {
-                tInfo.MinVal = tInfo.td.Min;
-                tInfo.MaxVal = tInfo.td.Max;
+                tInfo.MinVal = tInfo.td.DisplayMin();
+                tInfo.MaxVal = tInfo.td.DisplayMax();
             }
             else
             {
@@ -757,6 +799,19 @@ namespace UniversalPatcher
                 int totalCols = 0;
                 foreach(TableData tData in cmpFile.filteredTables)
                 {
+                    if (tData.addrInt < 0x10)
+                    {
+                        string str = "WARNING!!" + Environment.NewLine +
+                            "Table: " + tData.TableName + ":" + Environment.NewLine +
+                            "Address is 0x" + tData.Address + Environment.NewLine + 
+                            "It is dangerous to edit any data in first 0x10 bytes!" + Environment.NewLine +
+                            "Continue?";
+                        DialogResult dr = MessageBox.Show(str, "Warning!", MessageBoxButtons.YesNo,MessageBoxIcon.Warning);
+                        if (dr != DialogResult.Yes)
+                        {
+                            this.Dispose();
+                        }
+                    }
                     totalRows += tData.Rows;
                     totalCols += tData.Columns;
                     TableInfo tInfo = new TableInfo(pcm, tData);
@@ -1052,12 +1107,13 @@ namespace UniversalPatcher
         {
             foreach (ToolStripMenuItem mi in compareToolStripMenuItem.DropDownItems)
                 mi.Checked = false;
+            groupSelectCompare.Enabled = true;
             ToolStripMenuItem menuitem = (ToolStripMenuItem)sender;
             ModifyRadioText(menuitem.Text);
             menuitem.Checked = true;
             CompareFile cmpFile = (CompareFile)menuitem.Tag;
             currentCmpFile = FindFile(cmpFile.fileLetter);
-            selectedCompareBin = cmpFile.fileLetter;
+            tuner.selectedCompareBin = cmpFile.fileLetter;
             if (radioCompareFile.Checked)
                 SelectFile(cmpFile.fileLetter);
             //prepareCompareTable(cmpFile); //Not again
@@ -1070,8 +1126,7 @@ namespace UniversalPatcher
             try
             {
                 CompareFile cmpFile = new CompareFile(pcm);
-                if (!pcm.seekTablesImported)
-                    pcm.ImportSeekTables();
+                pcm.ImportSeekTables();
                 TableSeek tSeek = tableSeeks[pcm.foundTables[tId].configId];
                 this.Text = "Table Editor: " + pcm.foundTables[tId].Name;
 
@@ -1180,9 +1235,9 @@ namespace UniversalPatcher
                     dataGridView1.Rows[row].Cells[col].Value = curTxt + " [" + cmpTxt + "]";
                     dataGridView1.Rows[row].Cells[col].Tag = tCell;
                     if (curVal == cmpVal)
-                        dataGridView1.Rows[row].Cells[col].Style.BackColor = Color.LightBlue;
+                        SetCellBackColor(row, col, Color.LightBlue);
                     else
-                        dataGridView1.Rows[row].Cells[col].Style.BackColor = Color.LightPink;
+                        SetCellBackColor(row, col, Color.LightPink);
                     return;
                 }
 
@@ -1376,19 +1431,8 @@ namespace UniversalPatcher
             );
         }
 
-        private void SetCellColor(int row, int col, TableCell tCell)
-        {
-            try
-            {
-                if (row < 0 || row >= dataGridView1.Rows.Count || col < 0 || col >= dataGridView1.Columns.Count)
-                {
-                    Debug.WriteLine("Error, position " + row.ToString() + "," + col.ToString() + " out of grid");
-                    return;
-                }
-                TableData mathTd = tCell.td;
-                double curVal = Convert.ToDouble(tCell.lastValue);
-                double origVal = Convert.ToDouble(tCell.origValue);
-                Color[] colors =
+        // Colors for compare files, allocated once (was created on every SetCellColor call)
+        private static readonly Color[] compareColors =
                      {
                         //Color.FromArgb(255, 255, 192, 192), //Pink?
                         Color.FromArgb(255, 255, 224, 192),
@@ -1439,6 +1483,61 @@ namespace UniversalPatcher
                         Color.FromArgb(255, 64, 0, 64),
                     };
 
+        private void SetCellBackColor(int row, int col, Color color)
+        {
+            DataGridViewCell cell = dataGridView1.Rows[row].Cells[col];
+            cellBackColors[cell] = color;
+            if (!loadingGrid)
+                dataGridView1.InvalidateCell(cell);
+        }
+
+        private void SetCellFontStyle(DataGridViewCell cell, FontStyle style)
+        {
+            cellFontStyles[cell] = style;
+            if (!loadingGrid)
+                dataGridView1.InvalidateCell(cell);
+        }
+
+        private Font GetCellFont(FontStyle style)
+        {
+            if (cachedFontBase != dataGridView1.Font)
+            {
+                cachedFontBase = dataGridView1.Font;
+                cachedFontItalic = new Font(cachedFontBase, FontStyle.Italic);
+                cachedFontRegular = new Font(cachedFontBase, FontStyle.Regular);
+            }
+            return (style == FontStyle.Italic) ? cachedFontItalic : cachedFontRegular;
+        }
+
+        private void DataGridView1_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
+        {
+            if (e.RowIndex < 0 || e.ColumnIndex < 0)
+                return;
+            if (cellBackColors.Count == 0 && cellFontStyles.Count == 0)
+                return;
+            DataGridViewCell cell = dataGridView1.Rows[e.RowIndex].Cells[e.ColumnIndex];
+            Color c;
+            if (cellBackColors.TryGetValue(cell, out c))
+                e.CellStyle.BackColor = c;
+            FontStyle fs;
+            if (cellFontStyles.TryGetValue(cell, out fs))
+                e.CellStyle.Font = GetCellFont(fs);
+        }
+
+        private void SetCellColor(int row, int col, TableCell tCell)
+        {
+            try
+            {
+                if (row < 0 || row >= dataGridView1.Rows.Count || col < 0 || col >= dataGridView1.Columns.Count)
+                {
+                    Debug.WriteLine("Error, position " + row.ToString() + "," + col.ToString() + " out of grid");
+                    return;
+                }
+                TableData mathTd = tCell.td;
+                double curVal = Convert.ToDouble(tCell.lastValue);
+                double origVal = Convert.ToDouble(tCell.origValue);
+                Color[] colors = compareColors;
+
                 if (showMode == ShowMode.sideBySide || showMode == ShowMode.compareAll)
                 {
                     if (tCell.tableInfo.compareFile.pcm.FileName != compareFiles[0].pcm.FileName)
@@ -1453,7 +1552,7 @@ namespace UniversalPatcher
                             TableCell tOrigCell = (TableCell)dataGridView1.Rows[orgRow].Cells[orgCol].Tag;
                             if (Convert.ToDouble(tOrigCell.lastValue) != Convert.ToDouble(tCell.lastValue))
                             {
-                                dataGridView1.Rows[row].Cells[col].Style.BackColor = Color.LightPink;
+                                SetCellBackColor(row, col, Color.LightPink);
                             }
                             else
                             {
@@ -1462,7 +1561,7 @@ namespace UniversalPatcher
                                 int nr = fl - 'A';
                                 if (nr > colors.Length - 1)
                                     nr = colors.Length - 1;
-                                dataGridView1.Rows[row].Cells[col].Style.BackColor = colors[nr];
+                                SetCellBackColor(row, col, colors[nr]);
                             }
                         }
                         return;
@@ -1474,11 +1573,11 @@ namespace UniversalPatcher
                     //Debug.WriteLine("Setting color for " + row.ToString() + ", " + col.ToString() +", Current value: " + curVal.ToString() +", origVal: " + origVal.ToString());
                     if (dataGridView1.Rows[row].Cells[col].ReadOnly)
                     {
-                        dataGridView1.Rows[row].Cells[col].Style.BackColor = Color.LightGray;
+                        SetCellBackColor(row, col, Color.LightGray);
                     }
                     else if (curVal != origVal)
                     {
-                        dataGridView1.Rows[row].Cells[col].Style.BackColor = Color.Yellow;
+                        SetCellBackColor(row, col, Color.Yellow);
                         if (!disableTooltips)
                         {
                             dataGridView1.Rows[row].Cells[col].ToolTipText = "Original value: " + origVal.ToString();
@@ -1488,8 +1587,7 @@ namespace UniversalPatcher
                     {
                         if (AppSettings.TunerColorsMode != ConditionalColors.Off)
                         {
-                            dataGridView1.Rows[row].Cells[col].Style.BackColor =
-                                                           GetGradientColor(curVal, tCell.tableInfo.MinVal, tCell.tableInfo.MaxVal);
+                            SetCellBackColor(row, col, GetGradientColor(curVal, tCell.tableInfo.MinVal, tCell.tableInfo.MaxVal));
                         }
                         if (!disableTooltips)
                             dataGridView1.Rows[row].Cells[col].ToolTipText = mathTd.TableDescription;
@@ -1500,13 +1598,13 @@ namespace UniversalPatcher
                     DataGridViewComboBoxCell cell = (DataGridViewComboBoxCell)dataGridView1.Rows[row].Cells[col];
                     if (curVal != origVal)
                     {
-                        cell.Style.Font = new Font(dataGridView1.Font, FontStyle.Italic);
+                        SetCellFontStyle(cell, FontStyle.Italic);
                         if (!disableTooltips)
                             cell.ToolTipText = "Original value: " + origVal.ToString();
                     }
                     else
                     {
-                        cell.Style.Font = new Font(dataGridView1.Font, FontStyle.Regular);
+                        SetCellFontStyle(cell, FontStyle.Regular);
                         if (!disableTooltips)
                             cell.ToolTipText = mathTd.TableDescription;
                     }
@@ -1527,13 +1625,18 @@ namespace UniversalPatcher
         {
             int ind;
             hdrTxt = hdrTxt.Trim();
-            if (dgColumnHeaders.ContainsKey(hdrTxt))
+            if (!dgColumnHeaders.TryGetValue(hdrTxt, out ind))
             {
-                ind = dgColumnHeaders[hdrTxt];
-            }
-            else
-            {
-                ind = dataGridView1.Columns.Add(hdrTxt, hdrTxt);
+                if (deferGridBuild)
+                {
+                    // Reserve index, column is created later in FlushPendingGridHeaders
+                    ind = dataGridView1.Columns.Count + pendingColHeaders.Count;
+                    pendingColHeaders.Add(hdrTxt);
+                }
+                else
+                {
+                    ind = dataGridView1.Columns.Add(hdrTxt, hdrTxt);
+                }
                 dgColumnHeaders.Add(hdrTxt, ind);
             }
             return ind;
@@ -1543,17 +1646,166 @@ namespace UniversalPatcher
         {
             int ind;
             hdrTxt = hdrTxt.Trim();
-            if (dgRowHeaders.ContainsKey(hdrTxt))
+            if (!dgRowHeaders.TryGetValue(hdrTxt, out ind))
             {
-                ind = dgRowHeaders[hdrTxt];
-            }
-            else
-            {
-                ind = dataGridView1.Rows.Add();
-                dataGridView1.Rows[ind].HeaderCell.Value = hdrTxt;
+                if (deferGridBuild)
+                {
+                    // Reserve index, row is created later in FlushPendingGridHeaders
+                    ind = dataGridView1.Rows.Count + pendingRowHeaders.Count;
+                    pendingRowHeaders.Add(hdrTxt);
+                }
+                else
+                {
+                    ind = dataGridView1.Rows.Add();
+                    dataGridView1.Rows[ind].HeaderCell.Value = hdrTxt;
+                }
                 dgRowHeaders.Add(hdrTxt, ind);
             }
             return ind;
+        }
+
+        /// <summary>
+        /// Create all reserved columns and rows with one AddRange / Rows.Add(count) call.
+        /// </summary>
+        private void FlushPendingGridHeaders()
+        {
+            if (pendingColHeaders.Count > 0)
+            {
+                DataGridViewColumn[] cols = new DataGridViewColumn[pendingColHeaders.Count];
+                for (int i = 0; i < pendingColHeaders.Count; i++)
+                {
+                    DataGridViewTextBoxColumn col = new DataGridViewTextBoxColumn();
+                    col.Name = pendingColHeaders[i];
+                    col.HeaderText = pendingColHeaders[i];
+                    cols[i] = col;
+                }
+                dataGridView1.Columns.AddRange(cols);
+                pendingColHeaders.Clear();
+            }
+            if (pendingRowHeaders.Count > 0 && dataGridView1.Columns.Count > 0)
+            {
+                int first = dataGridView1.Rows.Count;
+                dataGridView1.Rows.Add(pendingRowHeaders.Count);
+                for (int i = 0; i < pendingRowHeaders.Count; i++)
+                {
+                    dataGridView1.Rows[first + i].HeaderCell.Value = pendingRowHeaders[i];
+                }
+                pendingRowHeaders.Clear();
+            }
+        }
+
+        private void QueueGridCell(int row, int col, TableData td, TableCell cell, TableCell cmpCell)
+        {
+            PendingGridCell p = new PendingGridCell();
+            p.Row = row;
+            p.Col = col;
+            p.Td = td;
+            p.Cell = cell;
+            p.CmpCell = cmpCell;
+            pendingGridCells.Add(p);
+        }
+
+        /// <summary>
+        /// Find matching cell (by row & column header) using dictionary, built once per TableInfo.
+        /// Replaces linear Where(...).FirstOrDefault() search for every cell (O(n^2)).
+        /// </summary>
+        private TableInfo cmpLookupTinfo;
+        private Dictionary<string, TableCell> cmpLookup;
+        private TableCell FindCmpCellByHeaders(TableInfo cmpTinfo, TableCell tcell)
+        {
+            if (cmpTinfo != cmpLookupTinfo || cmpLookup == null)
+            {
+                cmpLookup = new Dictionary<string, TableCell>();
+                foreach (TableCell tc in cmpTinfo.tableCells)
+                {
+                    string k = (tc.RowhHeader ?? "\u0002") + "\u0001" + (tc.ColHeader ?? "\u0002");
+                    if (!cmpLookup.ContainsKey(k))
+                        cmpLookup.Add(k, tc);   //Keep first, same as FirstOrDefault
+                }
+                cmpLookupTinfo = cmpTinfo;
+            }
+            TableCell result;
+            string key = (tcell.RowhHeader ?? "\u0002") + "\u0001" + (tcell.ColHeader ?? "\u0002");
+            cmpLookup.TryGetValue(key, out result);
+            return result;
+        }
+
+        /// <summary>
+        /// Fast replacement for AutoResizeColumns(): AutoResizeColumns measures every cell with GDI.
+        /// Here only the longest formatted text of each column (and the header) is measured.
+        /// </summary>
+        private void FastAutoResizeColumns()
+        {
+            int rowCount = dataGridView1.Rows.Count;
+            Font headerFont = dataGridView1.ColumnHeadersDefaultCellStyle.Font ?? dataGridView1.Font;
+            foreach (DataGridViewColumn col in dataGridView1.Columns)
+            {
+                if (!col.Visible)
+                    continue;
+                Font font = col.DefaultCellStyle.Font ?? dataGridView1.DefaultCellStyle.Font ?? dataGridView1.Font;
+                string format = col.DefaultCellStyle.Format;
+                bool useFormat = !string.IsNullOrEmpty(format);
+                string longest = "";
+                bool hasCombo = false;
+                bool hasCheckBox = false;
+                for (int r = 0; r < rowCount; r++)
+                {
+                    DataGridViewCell cell = dataGridView1.Rows[r].Cells[col.Index];
+                    string txt;
+                    if (cell is DataGridViewCheckBoxCell)
+                    {
+                        hasCheckBox = true;
+                        continue;
+                    }
+                    else if (cell is DataGridViewComboBoxCell)
+                    {
+                        hasCombo = true;
+                        try
+                        {
+                            object fv = cell.FormattedValue;
+                            txt = (fv == null) ? "" : fv.ToString();
+                        }
+                        catch
+                        {
+                            txt = "";
+                        }
+                    }
+                    else
+                    {
+                        object v = cell.Value;
+                        if (v == null)
+                            continue;
+                        txt = null;
+                        if (useFormat && v is IFormattable)
+                        {
+                            try
+                            {
+                                txt = ((IFormattable)v).ToString(format, System.Globalization.CultureInfo.CurrentCulture);
+                            }
+                            catch
+                            {
+                                useFormat = false;  //Format not valid for this value type, don't try again
+                            }
+                        }
+                        if (txt == null)
+                            txt = v.ToString();
+                    }
+                    if (txt.Length > longest.Length)
+                        longest = txt;
+                }
+                int w = 0;
+                if (longest.Length > 0)
+                    w = TextRenderer.MeasureText(longest, font).Width + 8;
+                if (hasCombo)
+                    w += SystemInformation.VerticalScrollBarWidth + 4;
+                if (hasCheckBox)
+                    w = Math.Max(w, 24);
+                int hw = TextRenderer.MeasureText(col.HeaderText ?? "", headerFont).Width + 14;
+                w = Math.Max(w, hw);
+                w = Math.Max(w, col.MinimumWidth);
+                w = Math.Min(w, 65535);
+                col.Width = w;
+            }
         }
 
         private void AddCellByType(TableData ft, int gridRow, int gridCol)
@@ -1566,7 +1818,7 @@ namespace UniversalPatcher
                 if (vt == TableValueType.boolean || vt == TableValueType.bitmask || vt == TableValueType.bitmap)
                 {
                     DataGridViewCheckBoxCell dgc = new DataGridViewCheckBoxCell();
-                    dgc.Style.NullValue = false;
+                    dgc.Style = checkBoxCellStyle;  // shared style, NullValue = false
                     dataGridView1.Rows[gridRow].Cells[gridCol] = dgc;
                     if (vt == TableValueType.bitmap && dataGridView1.Rows[gridRow].HeaderCell.Value.ToString().ToLower().StartsWith("not defined"))
                     {
@@ -1578,12 +1830,26 @@ namespace UniversalPatcher
                     DataGridViewComboBoxCell dgc = new DataGridViewComboBoxCell();
                     if (ft.OutputType == OutDataType.Float)
                     {
-                        Dictionary<double, string> possibleVals = ParseEnumHeaders(ft.Values);
+                        object cached;
+                        string key = "F:" + ft.Values;
+                        if (!enumValueCache.TryGetValue(key, out cached))
+                        {
+                            cached = ParseEnumHeaders(ft.Values);
+                            enumValueCache[key] = cached;
+                        }
+                        Dictionary<double, string> possibleVals = (Dictionary<double, string>)cached;
                         dgc.DataSource = new BindingSource(possibleVals, null);
                     }
                     else
                     {
-                        Dictionary<int, string> possibleVals = ParseIntEnumHeaders(ft.Values);
+                        object cached;
+                        string key = "I:" + ft.Values;
+                        if (!enumValueCache.TryGetValue(key, out cached))
+                        {
+                            cached = ParseIntEnumHeaders(ft.Values);
+                            enumValueCache[key] = cached;
+                        }
+                        Dictionary<int, string> possibleVals = (Dictionary<int, string>)cached;
                         dgc.DataSource = new BindingSource(possibleVals, null);
                     }
                     dgc.ValueMember = "key";
@@ -1632,6 +1898,15 @@ namespace UniversalPatcher
                 stopwatch.Start();
                 dgColumnHeaders = new Dictionary<string, int>();
                 dgRowHeaders = new Dictionary<string, int>();
+                pendingColHeaders.Clear();
+                pendingRowHeaders.Clear();
+                pendingGridCells.Clear();
+                cellBackColors.Clear();
+                cellFontStyles.Clear();
+                enumValueCache.Clear();
+                cmpLookupTinfo = null;
+                cmpLookup = null;
+                loadingGrid = true;
 
                 CompareFile selectedFile = compareFiles[currentFile];
                 PcmFile PCM = selectedFile.pcm;
@@ -1646,12 +1921,17 @@ namespace UniversalPatcher
                 if (td.Units.ToLower().Contains("bitmask"))
                     labelUnits.Text = "Units: Boolean";
                 else
-                    labelUnits.Text = "Units: " + (td.Units ?? "");
+                {
+                    labelUnits.Text = "Units: " + td.DisplayUnitText();
+                    if (UnitConverter.For(td) != null)
+                        labelUnits.Text += " (definition: " + td.Units + ")";
+                }
                 if (td.ValueType() == TableValueType.selection)
                     labelUnits.Text += ", Values: " + td.Values;
 
                 dataGridView1.Rows.Clear();
                 dataGridView1.Columns.Clear();
+                deferGridBuild = true;
 
                 bool xySwapped = chkSwapXY.Checked;
 
@@ -1724,7 +2004,7 @@ namespace UniversalPatcher
                                 if (compareTableInfos[currentCmpFile] != null)
                                 {
                                     cmpTinfo = compareTableInfos[currentCmpFile];
-                                    cmpCell = cmpTinfo.tableCells.Where(X => X.RowhHeader == tcell.RowhHeader && X.ColHeader == tcell.ColHeader).FirstOrDefault();
+                                    cmpCell = FindCmpCellByHeaders(cmpTinfo, tcell);
                                 }
                             }
                             string colHdr;
@@ -1808,8 +2088,7 @@ namespace UniversalPatcher
                             gridCol = GetColumnByHeader(colHdr);
                             gridRow = GetRowByHeader(rowHdr);
                             //Debug.WriteLine("Grid col: " + gridCol.ToString() + ", Gridrow: " + gridRow.ToString());
-                            AddCellByType(ft, gridRow, gridCol);
-                            SetCellValue(gridRow, gridCol, tcell, cmpCell);
+                            QueueGridCell(gridRow, gridCol, ft, tcell, cmpCell);
                         }
                         for (int d = 0; d < cmpFiles.Count; d++)
                         {
@@ -1887,8 +2166,7 @@ namespace UniversalPatcher
                                     }
                                     gridCol = GetColumnByHeader(cmpColHdr);
                                     gridRow = GetRowByHeader(cmpRowHdr);
-                                    AddCellByType(cmpCell.td, gridRow, gridCol);
-                                    SetCellValue(gridRow, gridCol, cmpCell, null);
+                                    QueueGridCell(gridRow, gridCol, cmpCell.td, cmpCell, null);
                                 }
                             }
 
@@ -1896,6 +2174,17 @@ namespace UniversalPatcher
 
                     }
                 }
+                //Create all rows & columns at once, then fill cells in original order
+                deferGridBuild = false;
+                FlushPendingGridHeaders();
+                Debug.WriteLine("LoadTable, grid created, time Taken: " + stopwatch.Elapsed.TotalMilliseconds.ToString("#,##0.00 'milliseconds'"));
+                for (int p = 0; p < pendingGridCells.Count; p++)
+                {
+                    PendingGridCell pc = pendingGridCells[p];
+                    AddCellByType(pc.Td, pc.Row, pc.Col);
+                    SetCellValue(pc.Row, pc.Col, pc.Cell, pc.CmpCell);
+                }
+                pendingGridCells.Clear();
                 Debug.WriteLine("LoadTable, SetCellValue done for main all files, time Taken: " + stopwatch.Elapsed.TotalMilliseconds.ToString("#,##0.00 'milliseconds'"));
 
 
@@ -1915,11 +2204,11 @@ namespace UniversalPatcher
                             if (radioSideBySide.Checked)
                             {
                                 if (dataGridView1.Rows[r].Cells[c].Value == null)
-                                    dataGridView1.Rows[r].Cells[c].Style.BackColor = Color.DarkGray;
+                                    SetCellBackColor(r, c, Color.DarkGray);
                             }
                             else
                             {
-                                dataGridView1.Rows[r].Cells[c].Style.BackColor = Color.DarkGray;
+                                SetCellBackColor(r, c, Color.DarkGray);
                             }
                         }
                     }
@@ -1928,7 +2217,8 @@ namespace UniversalPatcher
                 dataGridView1.EndEdit();
                 //ShowCellInfo((TableCell)dataGridView1.Rows[0].Cells[0].Tag, false);
                 Debug.WriteLine("LoadTable time before resume layout: " + stopwatch.Elapsed.TotalMilliseconds.ToString("#,##0.00 'milliseconds'"));
-                DrawingControl.ResumeDrawing(dataGridView1);
+                loadingGrid = false;
+                DrawingControl.ResumeDrawing(dataGridView1);   //ResumeDrawing calls Refresh(), no extra Invalidate needed
                 if (enableDiff)
                 {
                     radioDifference.Enabled = true;
@@ -1962,6 +2252,11 @@ namespace UniversalPatcher
                 var line = frame.GetFileLineNumber();
                 LoggerBold("Error, frmTableEditor line " + line + ": " + ex.Message);
             }
+            deferGridBuild = false;
+            loadingGrid = false;
+            pendingColHeaders.Clear();
+            pendingRowHeaders.Clear();
+            pendingGridCells.Clear();
             this.dataGridView1.CellValueChanged += new System.Windows.Forms.DataGridViewCellEventHandler(this.DataGridView1_CellValueChanged);
             this.numExtraOffset.ValueChanged += new System.EventHandler(this.numExtraOffset_ValueChanged);
         }
@@ -2015,8 +2310,8 @@ namespace UniversalPatcher
                 if (numDecimals.Value < 0 && td != null)
                 {
                     this.numDecimals.ValueChanged -= new System.EventHandler(this.numDecimals_ValueChanged);
-                    numDecimals.Value = td.Decimals;
-                    decimals = td.Decimals;
+                    numDecimals.Value = td.DisplayDecimals();
+                    decimals = td.DisplayDecimals();
                     this.numDecimals.ValueChanged += new System.EventHandler(this.numDecimals_ValueChanged);
                 }
                 string formatStr = "0";
@@ -2049,7 +2344,7 @@ namespace UniversalPatcher
                     if (formatStr != "" && dgvc.GetType() != typeof(DataGridViewComboBoxColumn) )
                         dgvc.DefaultCellStyle.Format = formatStr;
                 }
-                dataGridView1.AutoResizeColumns();
+                FastAutoResizeColumns();
                 dataGridView1.AutoResizeRowHeadersWidth(DataGridViewRowHeadersWidthSizeMode.AutoSizeToAllHeaders);
                 if (autoResizeToolStripMenuItem.Checked) AutoResize();
                 stopwatch.Stop();
@@ -2535,7 +2830,10 @@ namespace UniversalPatcher
         {
             this.chkSwapXY.CheckedChanged -= new System.EventHandler(this.chkSwapXY_CheckedChanged);
             chkSwapXY.Checked = swapped;
-            tuner.SwapXy = swapped;
+            if (tuner != null)
+            {
+                tuner.SwapXy = swapped;
+            }
             this.chkSwapXY.CheckedChanged += new System.EventHandler(this.chkSwapXY_CheckedChanged);
         }
 
@@ -3938,7 +4236,7 @@ namespace UniversalPatcher
                         TableData cmpTd = FindTableData(td, cmpPcm.tableDatas);
                         if (cmpTd != null)
                         {
-                            AddCompareFiletoMenu(cmpPcm, tuner.FileLetters[l] + ":" + cmpPcm.FileName, selectedCompareBin);
+                            AddCompareFiletoMenu(cmpPcm, tuner.FileLetters[l] + ":" + cmpPcm.FileName, tuner.selectedCompareBin);
                             groupSelectCompare.Enabled = true;
                         }
                     }

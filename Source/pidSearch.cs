@@ -31,7 +31,7 @@ namespace UniversalPatcher
                 return;
             }
 
-            if (PCM.configFile.StartsWith("diesel01"))
+            if (PCM.configFile.ToUpper().StartsWith("DIESEL01"))
             {
                 startAddress = SearchBytes(PCM, "00 00 04 * * * * * * * 00 01 04 * * * * * * * 00 02 02", 0, PCM.fsize - 23);
                 step = 10;
@@ -39,7 +39,7 @@ namespace UniversalPatcher
                     SearchPids(step,true);
                 return;
             }
-            else if (PCM.configFile.StartsWith("p01"))
+            else if (PCM.configFile.ToUpper().StartsWith("P01"))
             {
                 step = 8;
                 startAddress = SearchBytes(PCM, "00 01 02 00 * * * * 00 03 01 00 * * * * 00 04 00 00 * * * * 00 05 00 00", 0, PCM.fsize - 28);
@@ -47,7 +47,7 @@ namespace UniversalPatcher
                     SearchPids(step, false);
                 return;
             }
-            else if (PCM.configFile.StartsWith("v6"))
+            else if (PCM.configFile.ToUpper().StartsWith("V6"))
             {
                 startAddress = SearchBytes(PCM, "00 00 02 00 * * * * * * 00 01 02 00", 0, PCM.fsize - 14);
                 step = 10;

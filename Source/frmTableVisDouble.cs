@@ -1888,8 +1888,7 @@ namespace UniversalPatcher
                 else
                     newTd.Rows = 1;
                 newTd.Columns = 1;
-                frmTdEditor fte = new frmTdEditor();
-                fte.td = newTd;
+                frmTdEditor fte = new frmTdEditor(newTd, vis1.PCM.tableDatas);
                 fte.LoadTd();
                 if (fte.ShowDialog() == DialogResult.OK)
                 {
@@ -1944,8 +1943,7 @@ namespace UniversalPatcher
                 else
                     newTd.Rows = 1;
                 newTd.Columns = 1;
-                frmTdEditor fte = new frmTdEditor();
-                fte.td = newTd;
+                frmTdEditor fte = new frmTdEditor(newTd, vis2.PCM.tableDatas);
                 fte.LoadTd();
                 if (fte.ShowDialog() == DialogResult.OK)
                 {

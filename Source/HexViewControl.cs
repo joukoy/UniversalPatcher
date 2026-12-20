@@ -22,7 +22,7 @@ namespace UniversalPatcher
         private Font   _font      = new Font("Courier New", 9f, FontStyle.Regular, GraphicsUnit.Point);
         private int    _cellW     = 35;   // Solun leveys pikseleinä
         private int    _cellH     = 18;   // Solun korkeus pikseleinä
-        private int    _headerW   = 80;   // Riviotsikon leveys
+        //private int    _headerW   = 80;   // Riviotsikon leveys
 
         // Kirjaimen koon mukaan laskettuna päivitetään EnsureMeasurements()-kutsussa
         private int    _charW, _charH;

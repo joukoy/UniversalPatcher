@@ -49,6 +49,8 @@ namespace UniversalPatcher
             this.chkDisplayMetric = new System.Windows.Forms.CheckBox();
             this.chkDisplayImperial = new System.Windows.Forms.CheckBox();
             this.chkDisplayUndefined = new System.Windows.Forms.CheckBox();
+            this.labelUnitSystem = new System.Windows.Forms.Label();
+            this.comboUnitSystem = new System.Windows.Forms.ComboBox();
             this.label5 = new System.Windows.Forms.Label();
             this.numSplashTime = new System.Windows.Forms.NumericUpDown();
             this.chkXdfUseTableName = new System.Windows.Forms.CheckBox();
@@ -248,6 +250,8 @@ namespace UniversalPatcher
             this.groupBox4.Controls.Add(this.chkDisplayMetric);
             this.groupBox4.Controls.Add(this.chkDisplayImperial);
             this.groupBox4.Controls.Add(this.chkDisplayUndefined);
+            this.groupBox4.Controls.Add(this.labelUnitSystem);
+            this.groupBox4.Controls.Add(this.comboUnitSystem);
             this.groupBox4.Location = new System.Drawing.Point(9, 211);
             this.groupBox4.Name = "groupBox4";
             this.groupBox4.Size = new System.Drawing.Size(303, 67);
@@ -284,6 +288,24 @@ namespace UniversalPatcher
             this.chkDisplayUndefined.TabIndex = 0;
             this.chkDisplayUndefined.Text = "Undefined";
             this.chkDisplayUndefined.UseVisualStyleBackColor = true;
+            // 
+            // labelUnitSystem
+            // 
+            this.labelUnitSystem.AutoSize = true;
+            this.labelUnitSystem.Location = new System.Drawing.Point(10, 43);
+            this.labelUnitSystem.Name = "labelUnitSystem";
+            this.labelUnitSystem.Size = new System.Drawing.Size(95, 13);
+            this.labelUnitSystem.TabIndex = 3;
+            this.labelUnitSystem.Text = "Convert values to:";
+            // 
+            // comboUnitSystem
+            // 
+            this.comboUnitSystem.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.comboUnitSystem.FormattingEnabled = true;
+            this.comboUnitSystem.Location = new System.Drawing.Point(115, 40);
+            this.comboUnitSystem.Name = "comboUnitSystem";
+            this.comboUnitSystem.Size = new System.Drawing.Size(150, 21);
+            this.comboUnitSystem.TabIndex = 4;
             // 
             // label5
             // 
@@ -585,6 +607,8 @@ namespace UniversalPatcher
         private System.Windows.Forms.CheckBox chkDisplayMetric;
         private System.Windows.Forms.CheckBox chkDisplayImperial;
         private System.Windows.Forms.CheckBox chkDisplayUndefined;
+        private System.Windows.Forms.Label labelUnitSystem;
+        private System.Windows.Forms.ComboBox comboUnitSystem;
         private System.Windows.Forms.Label label5;
         private System.Windows.Forms.NumericUpDown numSplashTime;
         private System.Windows.Forms.CheckBox chkXdfUseTableName;

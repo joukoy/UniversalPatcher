@@ -129,54 +129,6 @@ namespace UniversalPatcher
                 return double.MinValue;
             return LastPidValues[idx];
         }
-        public string[] CalculatePidValues(double[] pidValues)
-        {
-            //double[] calculatedDoubleValues = CalculatePidDoubleValues(pidValues);
-            string[] calculatedvalues = new string[datalogger.SelectedPids.Count];
-            try
-            {
-                for (int pp=0;pp<datalogger.SelectedPids.Count;pp++)
-                {
-                    LogParam.PidSettings pidProfile = datalogger.SelectedPids[pp];
-                    calculatedvalues[pp] = pidProfile.Parameter.GetCalculatedStringValue(pidProfile, false);
-                }
-            }
-            catch (Exception ex)
-            {
-                var st = new StackTrace(ex, true);
-                // Get the top stack frame
-                var frame = st.GetFrame(st.FrameCount - 1);
-                // Get the line number from the stack frame
-                var line = frame.GetFileLineNumber();
-                LoggerBold("Error, SlotHandler line " + line + ": " + ex.Message);
-            }
-            return calculatedvalues;
-        }
-
-        public double[] CalculatePidDoubleValues(double[] rawPidValues)
-        {
-            double[] calculatedDoubleValues = new double[datalogger.SelectedPids.Count];
-            try
-            {
-                for (int pp = 0; pp < datalogger.SelectedPids.Count; pp++)
-                {
-                    LogParam.PidSettings pidProfile = datalogger.SelectedPids[pp];
-                    LogParam.PidParameter parm = pidProfile.Parameter;
-                    
-                    calculatedDoubleValues[pp] = parm.GetCalculatedValue(pidProfile,false);
-                }
-            }
-            catch (Exception ex)
-            {
-                var st = new StackTrace(ex, true);
-                // Get the top stack frame
-                var frame = st.GetFrame(st.FrameCount - 1);
-                // Get the line number from the stack frame
-                var line = frame.GetFileLineNumber();
-                Debug.WriteLine("Error, Slothandler line " + line + ": " + ex.Message);
-            }
-            return calculatedDoubleValues;
-        }
         public void SetupPassivePidFilters()
         {
             for (int d=0;d<PassiveSources.Count;d++)
@@ -511,7 +463,7 @@ namespace UniversalPatcher
                 LoggerBold("Error, Slothandler line " + line + ": " + ex.Message);
             }
 
-            Debug.WriteLine("Slot Request msg:" + BitConverter.ToString(msg.ToArray()) );
+            if (DataLogger.VerboseLogDebug) Debug.WriteLine("Slot Request msg:" + BitConverter.ToString(msg.ToArray()) );
             return msg.ToArray();
         }
 
@@ -601,7 +553,7 @@ namespace UniversalPatcher
                     {
                         if (msg[1] != DeviceId.Tool || msg[2] != DeviceId.Pcm)
                         {
-                            Debug.WriteLine("This message is not for us?");
+                            if (DataLogger.VerboseLogDebug) Debug.WriteLine("This message is not for us?");
                             return retVal;
                         }
                     }
@@ -611,15 +563,15 @@ namespace UniversalPatcher
                         int src = ReadInt32(msg.Data, 0, true);
                         if (PassiveSources.Contains(src))
                         {
-                            Debug.WriteLine("CANID match, possible passive pid: CanID: " + src.ToString("X8") + ", MsgLength: " + (msg.Length -4).ToString());
+                            if (DataLogger.VerboseLogDebug) Debug.WriteLine("CANID match, possible passive pid: CanID: " + src.ToString("X8") + ", MsgLength: " + (msg.Length -4).ToString());
                             List<LogParam.PidSettings> pids = datalogger.SelectedPids.Where(X => X.Parameter.Type == LogParam.DefineBy.Passive && 
                                 X.Parameter.Address == src && X.Parameter.PassivePid.MsgLength == (msg.Length - 4)).ToList();
                             if (pids.Count > 0)
                             {
-                                Debug.WriteLine("Found " + pids.Count.ToString() + " matching passive pids");
+                                if (DataLogger.VerboseLogDebug) Debug.WriteLine("Found " + pids.Count.ToString() + " matching passive pids");
                                 foreach (LogParam.PidSettings ps in pids)
                                 {
-                                    Debug.WriteLine("Match with " + ps.Parameter.Name);
+                                    if (DataLogger.VerboseLogDebug) Debug.WriteLine("Match with " + ps.Parameter.Name);
                                     if (ps.Parameter.PassivePid.NumBits > 32)
                                     {
                                         ps.LastPassiveTextValue = ExtractPassivePidText(msg.Data, ps.Parameter.PassivePid.BitStartPos + 32,
@@ -637,12 +589,12 @@ namespace UniversalPatcher
                         }                            
                         if (msg[0] != 0x00 || msg[3] != 0xE8)
                         {
-                            Debug.WriteLine("This message is not for us?");
+                            if (DataLogger.VerboseLogDebug) Debug.WriteLine("This message is not for us?");
                             return retVal;
                         }
                     }
                     byte SlotNr = msg[4];
-                    Debug.WriteLine("Parsing message: " + msg.ToString() + " - Slot: " + SlotNr.ToString("X"));
+                    if (DataLogger.VerboseLogDebug) Debug.WriteLine("Parsing message: " + msg.ToString() + " - Slot: " + SlotNr.ToString("X"));
                     if (!SlotIndex.ContainsKey(SlotNr))
                     {
                         Debug.WriteLine("Slot not found: " + SlotNr.ToString("X"));
@@ -719,12 +671,15 @@ namespace UniversalPatcher
                             break;
                         }
                     }
-                    Debug.Write("Slot: " + SlotNr.ToString("X2"));
-                    for (int p=0;p<retVal.Count;p++)
+                    if (DataLogger.VerboseLogDebug)
                     {
-                         Debug.Write(", pid: " + retVal[p].PidNr.ToString("X4") + ", value: " + retVal[p].PidValue.ToString());
+                        Debug.Write("Slot: " + SlotNr.ToString("X2"));
+                        for (int p = 0; p < retVal.Count; p++)
+                        {
+                            Debug.Write(", pid: " + retVal[p].PidNr.ToString("X4") + ", value: " + retVal[p].PidValue.ToString());
+                        }
+                        Debug.WriteLine("");
                     }
-                    Debug.WriteLine("");
                 }
             }
             catch (Exception ex)
@@ -739,8 +694,9 @@ namespace UniversalPatcher
             return retVal;
         }
 
-        public void HandleSlotMessage(OBDMessage oMsg)
+        public bool HandleSlotMessage(OBDMessage oMsg, out long timeStamp)
         {
+            timeStamp = 0;
             try
             {
                 List<ReadValue> newReadValues = ParseMessage(oMsg);
@@ -757,23 +713,15 @@ namespace UniversalPatcher
                 if (!newPidValues.Contains(double.MinValue))
                 {
                     Array.Copy(newPidValues, LastPidValues, LastPidValues.Length);
-                    Debug.WriteLine("All  pids received");
-                    LogData ld = new LogData(LastPidValues.Length);
-                    ld.TimeStamp = oMsg.TimeStamp;
-                    Array.Copy(newPidValues, ld.Values, ld.Values.Length);
-                    lock (datalogger.LogFileQueue)
-                    {
-                        datalogger.LogFileQueue.Enqueue(ld);
-                    }
-                    //"Clear" array, so we know when all values are received
+                    if (DataLogger.VerboseLogDebug) Debug.WriteLine("All  pids received");
+                    timeStamp = oMsg.TimeStamp;
                     for (int b = 0; b < newPidValues.Length; b++)
                     {
                         newPidValues[b] = double.MinValue;
                     }
                     ReceivedRows++;
-
+                    return true;
                 }
-
             }
             catch (Exception ex)
             {
@@ -784,6 +732,7 @@ namespace UniversalPatcher
                 var line = frame.GetFileLineNumber();
                 LoggerBold("Error, Slothandler line " + line + ": " + ex.Message);
             }
+            return false;
         }
     }
 }

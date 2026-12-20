@@ -115,6 +115,7 @@
     <Reference Include="System.Management" />
     <Reference Include="System.Numerics" />
     <Reference Include="System.Web" />
+    <Reference Include="System.Web.Extensions" />
     <Reference Include="System.Windows.Forms.DataVisualization" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
@@ -139,6 +140,10 @@
     </Compile>
     <Compile Include="ChecksumSearcher.cs" />
     <Compile Include="ComputeSimilarity.cs" />
+    <Compile Include="ConfigSelectDialog.cs" />
+    <Compile Include="CpuIdentifyForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Crc.cs" />
     <Compile Include="DataLogger\CANQuery.cs" />
     <Compile Include="DataLogger\Devices\Elm327Device.cs" />
@@ -240,9 +245,11 @@
     <Compile Include="DataLogger\isotphandler.cs" />
     <Compile Include="DataLogger\isotphandlerdefs.cs" />
     <Compile Include="DataLogger\LogConverter.cs" />
+    <Compile Include="DataLogger\LogFileReader.cs" />
     <Compile Include="DataLogger\LogParam.cs" />
     <Compile Include="DataLogger\LogParamFile.cs" />
     <Compile Include="DataLogger\OBDConnection.cs" />
+    <Compile Include="DataLogger\SampleStore.cs" />
     <Compile Include="DataLogger\Simulator.cs" />
     <Compile Include="DataLogger\UpGauge.cs" />
     <Compile Include="DataLogger\GmKeys.cs" />
@@ -261,6 +268,7 @@
     <Compile Include="DataLogger\SBEC.cs" />
     <Compile Include="DataLogger\WideBand.cs" />
     <Compile Include="DBC.cs" />
+    <Compile Include="FileSelectDialog.cs" />
     <Compile Include="frmByteSwap.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -312,6 +320,18 @@
     </Compile>
     <Compile Include="frmExtraOffset.Designer.cs">
       <DependentUpon>frmExtraOffset.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmHdrSetup.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmHdrSetup.Designer.cs">
+      <DependentUpon>frmHdrSetup.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmHeaderSetup.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmHeaderSetup.Designer.cs">
+      <DependentUpon>frmHeaderSetup.cs</DependentUpon>
     </Compile>
     <Compile Include="frmHistogram.cs">
       <SubType>Form</SubType>
@@ -493,6 +513,9 @@
     <Compile Include="frmSelectMassTarget.Designer.cs">
       <DependentUpon>frmSelectMassTarget.cs</DependentUpon>
     </Compile>
+    <Compile Include="frmSelectPhzController.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="frmSelectTableDataProperties.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -636,6 +659,8 @@
     <Compile Include="J2534DotNet\J2534Device.cs" />
     <Compile Include="J2534DotNet\J2534DllWrapper.cs" />
     <Compile Include="ListViewSorter.cs" />
+    <Compile Include="DataLogger\AldlLogger.cs" />
+    <Compile Include="DataLogger\Devices\AldlDevice.cs" />
     <Compile Include="DataLogger\Analyzer.cs" />
     <Compile Include="DataLogger\Devices\AllProDeviceImplementation.cs" />
     <Compile Include="DataLogger\Devices\AvtDevice.cs" />
@@ -672,6 +697,12 @@
     </Compile>
     <Compile Include="Ngc3Checksum.cs" />
     <Compile Include="PcmPlatform.cs" />
+    <Compile Include="PhzFile.cs" />
+    <Compile Include="CalImageFile.cs" />
+    <Compile Include="OlsFile.cs" />
+    <Compile Include="OlsTables.cs" />
+    <Compile Include="TunImageFile.cs" />
+    <Compile Include="ForeignFormatPlugin.cs" />
     <Compile Include="ReDo.cs" />
     <Compile Include="RootFinding.cs" />
     <Compile Include="SavingMath.cs" />
@@ -704,6 +735,14 @@
     <Compile Include="TableInfo.cs" />
     <Compile Include="TableSeek.cs" />
     <Compile Include="tableSearch.cs" />
+    <Compile Include="TableSeekGenerator.cs" />
+    <Compile Include="OpcodeLibrary.cs" />
+    <Compile Include="SubroutineMatcher.cs" />
+    <Compile Include="AiExport.cs" />
+    <Compile Include="AldlLibrary.cs" />
+    <Compile Include="Hc11AdcTrace.cs" />
+    <Compile Include="Hc11Axis.cs" />
+    <Compile Include="Hc11Library.cs" />
     <Compile Include="TimestampFormat.cs" />
     <Compile Include="TinyTuner.cs" />
     <Compile Include="TreeParts.cs" />
@@ -711,6 +750,7 @@
       <SubType>Component</SubType>
     </Compile>
     <Compile Include="TunerTheme.cs" />
+    <Compile Include="UnitConversion.cs" />
     <Compile Include="Units.cs" />
     <Compile Include="UpatcherSettings.cs" />
     <Compile Include="UPLogger.cs" />
@@ -721,6 +761,8 @@
     <Compile Include="win32.cs" />
     <Compile Include="TableData.cs" />
     <Compile Include="xdf.cs" />
+    <Compile Include="TunerPaths.cs" />
+    <Compile Include="XmlPaths.cs" />
     <EmbeddedResource Include="AboutBox1.resx">
       <DependentUpon>AboutBox1.cs</DependentUpon>
       <SubType>Designer</SubType>
@@ -734,6 +776,7 @@
     </EmbeddedResource>
     <EmbeddedResource Include="DataLogger\frmDashboard.resx">
       <DependentUpon>frmDashboard.cs</DependentUpon>
+      <SubType>Designer</SubType>
     </EmbeddedResource>
     <EmbeddedResource Include="DataLogger\FrmDeviceTree.resx">
       <DependentUpon>FrmDeviceTree.cs</DependentUpon>
@@ -801,6 +844,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="frmExtraOffset.resx">
       <DependentUpon>frmExtraOffset.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmHdrSetup.resx">
+      <DependentUpon>frmHdrSetup.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmHeaderSetup.resx">
+      <DependentUpon>frmHeaderSetup.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmHistogram.resx">
       <DependentUpon>frmHistogram.cs</DependentUpon>
@@ -1034,6 +1083,9 @@
     <PostBuildEvent>copy $(TargetPath) $(ProjectDir)..\
 
 copy $(TargetDir)$(TargetName).pdb $(ProjectDir)..\
+
+if exist "$(ProjectDir)..\ForeignFormats\bin\ForeignFormats.dll" copy /Y "$(ProjectDir)..\ForeignFormats\bin\ForeignFormats.dll" "$(TargetDir)"
+if exist "$(ProjectDir)..\ForeignFormats\bin\ForeignFormats.dll" copy /Y "$(ProjectDir)..\ForeignFormats\bin\ForeignFormats.dll" "$(ProjectDir)..\"
 </PostBuildEvent>
   </PropertyGroup>
 </Project>

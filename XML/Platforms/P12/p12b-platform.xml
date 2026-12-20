@@ -1,0 +1,8 @@
+<?xml version="1.0"?>
+<PcmPlatform xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <SegmentFile>p12b.xml</SegmentFile>
+  <MSB>true</MSB>
+  <TableSeekFile>TableSeek-p12b.xml</TableSeekFile>
+  <SegmentSeekFile>SegmentSeek-p12.xml</SegmentSeekFile>
+  <PidSearchStep>0</PidSearchStep>
+</PcmPlatform>

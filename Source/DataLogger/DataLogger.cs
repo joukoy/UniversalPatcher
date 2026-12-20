@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -18,7 +18,7 @@ using System.Xml.Linq;
 
 namespace UniversalPatcher
 {
-    public class DataLogger
+    public partial class DataLogger
     {
         public DataLogger()
         {
@@ -26,16 +26,19 @@ namespace UniversalPatcher
         }
         private CancellationTokenSource logTokenSource = new CancellationTokenSource();
         private CancellationTokenSource logWriterTokenSource = new CancellationTokenSource();
+        private CancellationTokenSource logDecoderTokenSource = new CancellationTokenSource();
         private CancellationToken logToken;
         private CancellationToken logWriterToken;
+        private CancellationToken logDecoderToken;
         public Task logTask;
         private Task logWriterTask;
+        private Task logDecoderTask;
         //public IPort port;
         public bool Connected = false;
         public List<PidConfig> PidProfile { get; set; }
-        private StreamWriter logwriter;
+        //private StreamWriter logwriter;
+        private RawLogWriter logwriter;
         private string logseparator = ";";
-        //public Device MainConnection.ObdDevice;
         public int ReceivedBytes = 0;
         public string OS;
         public SlotHandler slothandler;
@@ -46,16 +49,28 @@ namespace UniversalPatcher
         private  bool AllSlotsRequested = false;
         private  bool passive;
         public int maxPassiveSlotsPerRequest = 50;
-        //public  bool stopLogLoop;
         public  byte priority = Priority.Physical0;
         private  DateTime lastPresent = DateTime.Now;
         private  DateTime lastElmStop = DateTime.Now;
 
         //public  Queue<Analyzer.AnalyzerData> analyzerq = new Queue<Analyzer.AnalyzerData>();
         public  Queue<LogData> LogFileQueue = new Queue<LogData>();
+        public Queue<LogData> LogEventQueue = new Queue<LogData>();
+        // Signals for writer/decoder threads: wake up immediately when data is queued (no Sleep polling)
+        private readonly AutoResetEvent logFileSignal = new AutoResetEvent(false);
+        private readonly AutoResetEvent logEventSignal = new AutoResetEvent(false);
+        /// <summary>
+        /// Write Debug output for every received message / row. Off by default:
+        /// formatting messages and sending them to debugger output slows down logging a lot.
+        /// </summary>
+        public static bool VerboseLogDebug = false;
         private Queue<QueuedCommand> queuedCommands = new Queue<QueuedCommand>();
 
-        public List<LogData> LogDataBuffer;
+        //public List<LogData> LogDataBuffer;
+        //public int DatalogRowCount;
+        public volatile LogData LastLogData;
+        public LogParam.PidSettings[] LogPids = new LogParam.PidSettings[0];  // snapshot: selected + math-PID subpids
+        public string CurrentLogfile { get; internal set; }
 
         //Set these values before StartLogging()
         public DateTime LogStartTime;
@@ -72,9 +87,6 @@ namespace UniversalPatcher
         //public ushort CanPcmAddr;
         //public byte CanPcmAddrByte1;
         //public byte CanPcmAddrByte2;
-
-        public double[] LastCalculatedValues;
-        public string[] LastCalculatedStringValues;
 
         public List<LogParam.PidParameter> PidParams = new List<LogParam.PidParameter>();
         public List<LogParam.PidSettings> SelectedPids = new List<LogParam.PidSettings>();
@@ -107,13 +119,15 @@ namespace UniversalPatcher
             Jet,
             OBDX,
             J2534,
-            UPX_OBD
+            UPX_OBD,
+            ALDL
         }
         public enum LoggingProtocol
         {
             HSCAN,
             LSCAN,
             VPW,
+            ALDL,
         }
 
         public enum iPortType
@@ -133,17 +147,138 @@ namespace UniversalPatcher
 
         public class LogData
         {
-            public LogData(int Size)
+            private readonly LogParam.PidSettings[] pids;
+            private volatile double[] calculatedValues;
+            private volatile string[] calculatedStringValues;
+            private readonly object calcLock = new object();
+            private string[] passiveTexts;
+            // Per PID intermediate results, shared by the numeric and the text calculation.
+            // Always accessed inside calcLock.
+            private LogParam.CalcCache[] calcCaches;
+
+            private LogParam.CalcCache CacheFor(int i)
             {
-                Values = new double[Size];
-                CalculatedValues = new double[Size];
+                if (calcCaches == null) calcCaches = new LogParam.CalcCache[pids.Length];
+                if (calcCaches[i] == null) calcCaches[i] = new LogParam.CalcCache();
+                return calcCaches[i];
             }
+
+            public LogData(LogParam.PidSettings[] pidSnapshot)
+            {
+                pids = pidSnapshot;
+                Values = new double[pidSnapshot.Length];
+                for (int i = 0; i < Values.Length; i++) Values[i] = double.MinValue;
+            }
+
+            public LogParam.PidSettings[] Pids => pids;
             public double[] Values { get; set; }
-            public double[] CalculatedValues { get; set; }
             public long TimeStamp { get; set; }
             public ulong DevTimeStamp { get; set; }
-        }
 
+            public void SetPassiveText(int index, string text)
+            {
+                if (string.IsNullOrEmpty(text)) return;
+                if (passiveTexts == null) passiveTexts = new string[Values.Length];
+                passiveTexts[index] = text;
+            }
+
+            public double[] CalculatedValues
+            {
+                get
+                {
+                    var v = calculatedValues;
+                    if (v != null) return v;
+                    lock (calcLock)
+                    {
+                        if (calculatedValues == null) Calculate();
+                        return calculatedValues;
+                    }
+                }
+            }
+
+            public string[] CalculatedStringValues
+            {
+                get
+                {
+                    var v = calculatedStringValues;
+                    if (v != null) return v;
+                    lock (calcLock)
+                    {
+                        if (calculatedStringValues == null) Calculate();
+                        return calculatedStringValues;
+                    }
+                }
+            }
+
+            private double ResolveRaw(LogParam.PidParameter parm, LogParam.PidSettings settings)
+            {
+                for (int i = 0; i < pids.Length; i++)
+                    if (ReferenceEquals(pids[i], settings)) return Values[i];
+                for (int i = 0; i < pids.Length; i++)
+                    if (ReferenceEquals(pids[i].Parameter, parm)) return Values[i];
+                if (parm.Type == LogParam.DefineBy.Pid)
+                    for (int i = 0; i < pids.Length; i++)
+                        if (pids[i].Parameter.Type == LogParam.DefineBy.Pid && pids[i].Parameter.Address == parm.Address)
+                            return Values[i];
+                return double.MinValue;
+            }
+
+            private string ResolvePassiveText(LogParam.PidSettings settings)
+            {
+                if (passiveTexts == null) return null;
+                for (int i = 0; i < pids.Length; i++)
+                    if (ReferenceEquals(pids[i], settings)) return passiveTexts[i];
+                return null;
+            }
+
+            private void Calculate()
+            {
+                var dbl = new double[pids.Length];
+                var str = new string[pids.Length];
+                for (int i = 0; i < pids.Length; i++)
+                {
+                    LogParam.PidSettings p = pids[i];
+                    LogParam.CalcCache cache = CacheFor(i);
+                    dbl[i] = p.Parameter.GetCalculatedValue(p, false, ResolveRaw, cache);
+                    str[i] = p.Parameter.GetCalculatedStringValue(p, false, ResolveRaw, ResolvePassiveText, cache);
+                }
+                calculatedStringValues = str;
+                calculatedValues = dbl;
+            }
+            private double[] calcD;
+            private string[] calcS;
+            private bool[] doneD, doneS;
+
+            public double GetValue(int i)
+            {
+                lock (calcLock)
+                {
+                    if (calcD == null) { calcD = new double[pids.Length]; doneD = new bool[pids.Length]; }
+                    if (!doneD[i])
+                    {
+                        var p = pids[i];
+                        calcD[i] = p.Parameter.GetCalculatedValue(p, false, ResolveRaw, CacheFor(i));
+                        doneD[i] = true;
+                    }
+                    return calcD[i];
+                }
+            }
+
+            public string GetStringValue(int i)
+            {
+                lock (calcLock)
+                {
+                    if (calcS == null) { calcS = new string[pids.Length]; doneS = new bool[pids.Length]; }
+                    if (!doneS[i])
+                    {
+                        var p = pids[i];
+                        calcS[i] = p.Parameter.GetCalculatedStringValue(p, false, ResolveRaw, ResolvePassiveText, CacheFor(i));
+                        doneS[i] = true;
+                    }
+                    return calcS[i];
+                }
+            }
+        }
         public class ReadValue
         {
             public ReadValue()
@@ -187,7 +322,7 @@ namespace UniversalPatcher
             }
 
             public event EventHandler<LogDataEvent> LogDataAdded;
-
+            public bool HasSubscribers => LogDataAdded != null;
             protected virtual void OnLogUpdated(LogDataEvent e)
             {
                 LogDataAdded?.Invoke(this, e);
@@ -200,7 +335,19 @@ namespace UniversalPatcher
             }
 
         }
+        private readonly Dictionary<object, int[]> demands = new Dictionary<object, int[]>();
+        private volatile int[] demandedIndexes = new int[0];
 
+        public void SetDemand(object owner, int[] indexes)
+        {
+            lock (demands)
+            {
+                if (indexes == null || indexes.Length == 0) demands.Remove(owner);
+                else demands[owner] = indexes;
+                demandedIndexes = demands.Values.SelectMany(x => x).Distinct().ToArray();
+            }
+        }
+        public void ClearDemand(object owner) { SetDemand(owner, null); }
         public Device CreateSerialDevice(string serialPortName, string serialPortDeviceType, iPortType portType, ref IPort port)
         {
             try
@@ -232,6 +379,8 @@ namespace UniversalPatcher
                     case Elm327Device.DeviceType:
                         device = new Elm327Device(port);
                         break;
+                    case AldlDevice.DeviceType:
+                        device = new AldlDevice(port);
                         break;
                     default:
                         device = null;
@@ -259,34 +408,33 @@ namespace UniversalPatcher
             RealTimeControls = LoadRealTimeControls();
             slothandler = new SlotHandler();
         }
-        public  bool CreateLog(string path)
+        /// <summary>
+        /// Close log file if open (used when logging start fails after CreateLog)
+        /// </summary>
+        public void CloseLog()
+        {
+            if (logWriterTask != null && !logWriterTask.IsCompleted)
+                return;     //Writer thread owns the file and closes it when stopped
+            if (logwriter != null) logwriter.Dispose();
+            logwriter = null;
+        }
+
+        public bool CreateLog(string path)
         {
             try
             {
                 Logger("Writing to logfile: " + path);
+                BuildPidSnapshot();
                 logseparator = AppSettings.LoggerLogSeparator;
-                LogFileQueue.Clear();
-                if (logwriter != null && logwriter.BaseStream != null)
-                {
-                    logwriter.Close();
-                }
-                if (File.Exists(path))
-                {                    
-                    logwriter = new StreamWriter(path, true);
-                }
-                else
-                {
-                    StringBuilder sb = new StringBuilder("Time" + logseparator + "Elapsed time" + logseparator);
-                    for (int c = 0; c < SelectedPids.Count; c++)
-                    {
-                        sb.Append(SelectedPids[c].Parameter.Name);
-                        if (c < SelectedPids.Count - 1)
-                            sb.Append(logseparator);
-                    }
-                    string header = sb.ToString();
-                    logwriter = new StreamWriter(path);
-                    logwriter.WriteLine(header);
-                }
+                lock (LogFileQueue) { LogFileQueue.Clear(); }
+                lock (LogEventQueue) { LogEventQueue.Clear(); }
+                if (logwriter != null) logwriter.Dispose();
+                logwriter = new RawLogWriter(path);
+                logwriter.WriteRaw("UPX logfile " + DateTime.Now.ToString() + ";selected=" + SelectedPids.Count.ToString() + "\n");
+                XElement xml = LogParamFile.PidsToXml(LogPids.ToList());
+                logwriter.WriteRaw(xml.ToString() + "\n");
+                logwriter.WriteRaw("LOGDATA:\n");
+                CurrentLogfile = path;
                 return true;
             }
             catch (Exception ex)
@@ -295,23 +443,22 @@ namespace UniversalPatcher
             }
             return false;
         }
-
-        public void WriteLog(string[] logvalues, string timestamp)
+        public void WriteLog(LogData ld)
         {
             try
             {
                 if (logwriter != null && writelog)
                 {
                     string CultureDecim = Thread.CurrentThread.CurrentCulture.NumberFormat.NumberDecimalSeparator;
-                    string Decim = AppSettings.LoggerDecimalSeparator;
-                    StringBuilder sb = new StringBuilder(timestamp + logseparator + DateTime.Now.Subtract(LogStartTime).ToString() + logseparator);
-                    for (int c = 0; c < logvalues.Length; c++)
+                    StringBuilder sb = new StringBuilder(ld.TimeStamp.ToString());
+                    //StringBuilder sb = new StringBuilder(DatalogRowNumber.ToString() + logseparator +  timestamp + logseparator + DateTime.Now.Subtract(LogStartTime).ToString() + logseparator);
+                    for (int c = 0; c < ld.Values.Length; c++)
                     {
-                        sb.Append(logvalues[c].Replace(CultureDecim, Decim));
-                        if (c < (logvalues.Length - 1))
-                            sb.Append(logseparator);
+                        sb.Append(';');
+                        if (ld.Values[c] != double.MinValue)
+                            sb.Append(ld.Values[c].ToString(CultureInfo.InvariantCulture));
                     }
-                    logwriter.WriteLine(sb.ToString());
+                    logwriter.WriteDataRow(sb.ToString().Trim(';'));
                 }
             }
             catch (Exception ex)
@@ -325,49 +472,199 @@ namespace UniversalPatcher
             }
         }
 
-
-        private void LogWriterLoop()
+        // Converts a saved UPX logfile to CSV (decoding + conversions).
+        // Works on the file only, the state of the logger (SelectedPids, LogPids) is not used.
+        public void WriteLogToCsv(string logFile, string CsvFile)
         {
-            Thread.CurrentThread.IsBackground = true;
-            //while (!stopLogLoop)
-            while (!logWriterToken.IsCancellationRequested)
+            try
             {
-                try
+                Logger("Writing CSV file: " + CsvFile);
+                string CultureDecim = Thread.CurrentThread.CurrentCulture.NumberFormat.NumberDecimalSeparator;
+                string Decim = AppSettings.LoggerDecimalSeparator;
+                string sep = AppSettings.LoggerLogSeparator;
+
+                using (LogFileReader reader = new LogFileReader())
                 {
-                    while (LogFileQueue.Count == 0)
+                    if (!reader.Open(logFile, null))
                     {
-                        Thread.Sleep(100);
-                        if (logWriterToken.IsCancellationRequested)
+                        return;
+                    }
+                    if (reader.IsCsv)
+                    {
+                        LoggerBold("The file is already a CSV file");
+                        return;
+                    }
+                    int cols = reader.SelectedCount;      // hidden math sub-pids are not written to the CSV
+
+                    using (StreamWriter csv = new StreamWriter(CsvFile))
+                    {
+                        StringBuilder sb = new StringBuilder("Time" + sep + "Elapsed time" + sep);
+                        for (int c = 0; c < cols; c++)
                         {
-                            if (logwriter != null && logwriter.BaseStream != null)
+                            sb.Append(reader.Pids[c].Parameter.Name);
+                            if (c < cols - 1) sb.Append(sep);
+                        }
+                        csv.WriteLine(sb.ToString());
+
+                        reader.Seek(0);
+                        LogData ld;
+                        bool firstrow = true;
+                        DateTime starttime = DateTime.Now;
+                        while ((ld = reader.ReadNext()) != null)
+                        {
+                            if (ld.Values == null || ld.Values.Length == 0) break;
+                            if (ld.TimeStamp < DateTime.MinValue.Ticks || ld.TimeStamp > DateTime.MaxValue.Ticks)
                             {
-                                logwriter.Close();
+                                Debug.WriteLine("Error in timestamp");
+                                continue;
                             }
-                            logwriter = null;
-                            return;
+                            DateTime tStamp = new DateTime(ld.TimeStamp);
+                            if (firstrow) { starttime = tStamp; firstrow = false; }
+
+                            sb = new StringBuilder(tStamp.ToString(AppSettings.LoggerTimestampFormat) + sep +
+                                                   tStamp.Subtract(starttime).ToString() + sep);
+                            for (int c = 0; c < cols && c < ld.Values.Length; c++)
+                            {
+                                string val = ld.GetStringValue(c) ?? "";
+                                sb.Append(val.Replace(CultureDecim, Decim));
+                                if (c < cols - 1) sb.Append(sep);
+                            }
+                            csv.WriteLine(sb.ToString());
                         }
                     }
-                    LogData ld;
-                    lock (LogFileQueue)
+                }
+                Logger("[OK]");
+            }
+            catch (Exception ex)
+            {
+                var st = new StackTrace(ex, true);
+                // Get the top stack frame
+                var frame = st.GetFrame(st.FrameCount - 1);
+                // Get the line number from the stack frame
+                var line = frame.GetFileLineNumber();
+                LoggerBold("Error, DataLogger line " + line + ": " + ex.Message);
+            }
+        }
+
+        // Converts the log that was written last
+        public void WriteLogToCsv(string CsvFile)
+        {
+            WriteLogToCsv(CurrentLogfile, CsvFile);
+        }
+        private void LogDecoderLoop()
+        {
+            while (true)
+            {
+                LogData ld = null;
+                lock (LogEventQueue)
+                {
+                    if (LogEventQueue.Count > 0) ld = LogEventQueue.Dequeue();
+                }
+                if (ld == null)
+                {
+                    if (logDecoderToken.IsCancellationRequested) break;
+                    logEventSignal.WaitOne(50);    //Wake up when new data queued (timeout for cancel check)
+                    continue;
+                }
+                try
+                {
+                    if (LoggerDataEvents.HasSubscribers)
                     {
-                        ld = LogFileQueue.Dequeue();
+                        var idx = demandedIndexes;
+                        for (int k = 0; k < idx.Length; k++)
+                            ld.GetValue(idx[k]);          // Only for subscribed pids
+                        LoggerDataEvents.Add(ld);
                     }
-                    LastCalculatedStringValues = slothandler.CalculatePidValues(ld.Values);
-                    string tStamp = new DateTime((long)ld.TimeStamp).ToString(AppSettings.LoggerTimestampFormat);
-                    WriteLog(LastCalculatedStringValues, tStamp);
-                    //Data for Histogram & Graphics:
-                    ld.CalculatedValues = slothandler.CalculatePidDoubleValues(ld.Values);
-                    Array.Copy(ld.CalculatedValues, LastCalculatedValues, LastCalculatedValues.Length);
-                    LoggerDataEvents.Add(ld);
-                    LogDataBuffer.Add(ld);
                 }
                 catch (Exception ex)
                 {
-                    Debug.WriteLine("LogWriterLoop error: " + ex.Message);
+                    Debug.WriteLine("LogDecoderLoop error: " + ex.Message);
                 }
             }
-            logwriter.Close();
-            logwriter = null;
+        }
+        public void BuildPidSnapshot()
+        {
+            var list = new List<LogParam.PidSettings>(SelectedPids);
+            foreach (var ps in SelectedPids)
+            {
+                if (ps.Parameter == null || ps.Parameter.Type != LogParam.DefineBy.Math) continue;
+                foreach (var lp in ps.Parameter.GetLinkedPids())
+                {
+                    if (lp == null) continue;
+                    if (list.Any(x => ReferenceEquals(x.Parameter, lp))) continue;
+                    list.Add(new LogParam.PidSettings(lp));
+                }
+            }
+            LogPids = list.ToArray();
+        }
+        public sealed class RawLogWriter : IDisposable
+        {
+            private readonly FileStream fs;
+            private readonly Encoding enc = new UTF8Encoding(false);
+            private readonly object lockObj = new object();
+            private long position;
+            public long DataStart { get; private set; } = -1;
+
+            public RawLogWriter(string path)
+            {
+                fs = new FileStream(path, FileMode.Create, FileAccess.Write, FileShare.Read, 65536);
+            }
+
+            public void WriteRaw(string text)
+            {
+                lock (lockObj)
+                {
+                    byte[] b = enc.GetBytes(text);
+                    fs.Write(b, 0, b.Length);
+                    position += b.Length;
+                }
+            }
+
+            public long WriteDataRow(string line)
+            {
+                long start;
+                lock (lockObj)
+                {
+                    start = position;
+                    if (DataStart < 0) DataStart = start;
+                    byte[] b = enc.GetBytes(line + "\n");
+                    fs.Write(b, 0, b.Length);
+                    position += b.Length;
+                }
+                return start;
+            }
+
+            public void Dispose() => fs.Dispose();
+        }
+        private void LogWriterLoop()
+        {
+            try
+            {
+                while (true)
+                {
+                    LogData ld = null;
+                    lock (LogFileQueue)
+                    {
+                        if (LogFileQueue.Count > 0) ld = LogFileQueue.Dequeue();
+                    }
+                    if (ld == null)
+                    {
+                        if (logWriterToken.IsCancellationRequested) break;
+                        logFileSignal.WaitOne(50);    //Wake up when new data queued (timeout for cancel check)
+                        continue;
+                    }
+                    WriteLog(ld);
+                }
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine("LogWriterLoop error: " + ex.Message);
+            }
+            finally
+            {
+                if (logwriter != null) logwriter.Dispose();
+                logwriter = null;
+            }
         }
         public void SaveOldProfile(string FileName)
         {
@@ -391,83 +688,6 @@ namespace UniversalPatcher
             }
         }
 
-
-        public int LoadProfileFromCsv(string FileName)
-        {
-            int tStamps = 0;
-            try
-            {
-                StreamReader sr = new StreamReader(FileName);
-                string hdrLine = sr.ReadLine();
-                sr.Close();
-                string[] hdrArray = hdrLine.Split(new string[] { AppSettings.LoggerLogSeparator }, StringSplitOptions.None);
-                for (int i = 0; i < hdrArray.Length; i++)
-                {
-                    if (hdrArray[i].ToLower().Contains("time"))
-                    {
-                        tStamps++;
-                    }
-                    else
-                    {
-                        break;
-                    }
-                }
-                Logger("Creating new profile from CSV...");
-                SelectedPids = new List<LogParam.PidSettings>();
-                for (int p = tStamps; p < hdrArray.Length; p++)
-                {
-                    LogParam.PidParameter parm = PidParams.Where(X => X.Name.ToLower() == hdrArray[p].ToLower()).FirstOrDefault();
-                    if (parm == null)
-                    {
-                        //Logger("Unknown PID: " + hdrArray[p] + ", Adding temporary PID configuration");
-                        parm = new LogParam.PidParameter();
-                        parm.Name = hdrArray[p];
-                        parm.Type = LogParam.DefineBy.Math;
-                        parm.AddPid("0003", "Raw");
-                        parm.Id = "Math" + parm.Name;
-                        parm.Conversions.Add(new Conversion("Raw", "x", "0.00"));
-                        //PidParams.Add(parm);
-                    }
-                    LogParam.PidSettings pidSettings = new LogParam.PidSettings(parm);
-                    if (parm.Conversions[0].IsBitMapped)
-                    {
-                        pidSettings.Units = parm.Conversions[0];
-                    }
-                    else
-                    {
-                        pidSettings.Units = parm.Conversions.Where(X => X.Units == "Raw").FirstOrDefault();
-                    }
-                    if (pidSettings.Units == null)
-                    {
-                        pidSettings.Units = parm.Conversions[0];
-                    }
-                    SelectedPids.Add(pidSettings);
-                }
-                Logger("OK");
-
-/*                PidProfile = new List<PidConfig>();
-                for (int p=tStamps; p< hdrArray.Length;p++)
-                {
-                    PidConfig pc = new PidConfig();
-                    pc.PidName = hdrArray[p];
-                    pc.addr = 0xffffff;
-                    pc.Math = "X";
-                    PidProfile.Add(pc);
-                }
-*/
-                slothandler = new SlotHandler();
-            }
-            catch (Exception ex)
-            {
-                var st = new StackTrace(ex, true);
-                // Get the top stack frame
-                var frame = st.GetFrame(st.FrameCount - 1);
-                // Get the line number from the stack frame
-                var line = frame.GetFileLineNumber();
-                LoggerBold("Error, Datalogger line " + line + ": " + ex.Message);
-            }
-            return tStamps;
-        }
 
         public static uint GetPidAddressbySearchstring(LogParam.PidSettings pidProfile)
         {
@@ -687,6 +907,11 @@ namespace UniversalPatcher
                 ushort expectedSrc;
                 OBDMessage request = null;
                 int addr = parm.Address;
+                if (!Connected)
+                {
+                    Logger("Pid query failure: Not connected");
+                    return rv;
+                }
                 if (MainConnection.LoggingProto == LoggingProtocol.VPW)
                 {
                     expectedSrc = (ushort)(DeviceId.Tool << 8 | DeviceId.Pcm);
@@ -1409,27 +1634,30 @@ namespace UniversalPatcher
         */
         public void StopLogging()
         {
-            logWriterTokenSource.Cancel();
             logTokenSource.Cancel();
+            logDecoderTokenSource.Cancel();
             Application.DoEvents();
-            if (passive)
+            if ((passive && MainConnection.ObdDevice.LogDeviceType != LoggingDevType.J2534) || MainConnection.LoggingProto == LoggingProtocol.ALDL)
             {
-                if (MainConnection.ObdDevice.LogDeviceType != LoggingDevType.J2534 )
+                Debug.WriteLine("Waiting for log loop to end");
+                while (LogRunning)
                 {
-                    //DateTime startWait = DateTime.Now;
-                    //while (DateTime.Now.Subtract(lastPresent).TotalMilliseconds< 5000)
-                    Debug.WriteLine("Waiting for log loop to end");
-                    while (LogRunning)
-                    {
-                        Thread.Sleep(100);
-                        Application.DoEvents();
-                    }
-                    Debug.WriteLine("Logging loop finished");
+                    Thread.Sleep(100);
+                    Application.DoEvents();
                 }
+                Debug.WriteLine("Logging loop finished");
             }
-            if (MainConnection.LoggingProto != LoggingProtocol.VPW)
+            logWriterTokenSource.Cancel();
+            logDecoderTokenSource.Cancel();
+            logFileSignal.Set();
+            logEventSignal.Set();
+            DateTime t0 = DateTime.Now;
+            while (((logWriterTask != null && !logWriterTask.IsCompleted) ||
+                    (logDecoderTask != null && !logDecoderTask.IsCompleted)) &&
+                   DateTime.Now.Subtract(t0).TotalSeconds < 5)
             {
-                slothandler.ResetFilters();
+                Thread.Sleep(20);
+                Application.DoEvents();
             }
         }
 
@@ -1437,6 +1665,10 @@ namespace UniversalPatcher
         {
             try
             {
+                BuildPidSnapshot();
+                LastLogData = null;
+                lock (LogEventQueue) { LogEventQueue.Clear(); }
+
                 ReceivedBytes = 0;
                 if (MainConnection.ObdDevice == null)
                 {
@@ -1449,6 +1681,10 @@ namespace UniversalPatcher
                 }
 
                 MainConnection.ObdDevice.SetTimeout(TimeoutScenario.DataLogging1);
+                if (MainConnection.LoggingProto == LoggingProtocol.ALDL)
+                {
+                    return StartAldlLogging();
+                }
 
                 if (AnalyzerRunning == false && MainConnection.LoggingProto == LoggingProtocol.VPW)
                 {
@@ -1475,23 +1711,26 @@ namespace UniversalPatcher
                 {
                     slothandler.SetupPassivePidFilters();
                 }
-                LastCalculatedValues = new double[SelectedPids.Count];
-                LastCalculatedStringValues = new string[SelectedPids.Count];
                 logTokenSource = new CancellationTokenSource();
                 logToken = logTokenSource.Token;
-                LogDataBuffer = new List<LogData>();
-                logTask = Task.Factory.StartNew(() => DataLoggingLoop(), logToken);
+                // LongRunning: dedicated threads, these loops don't block ThreadPool threads
+                logTask = Task.Factory.StartNew(() => DataLoggingLoop(), logToken, TaskCreationOptions.LongRunning, TaskScheduler.Default);
+
+                logDecoderTokenSource = new CancellationTokenSource();
+                logDecoderToken = logDecoderTokenSource.Token;
+                logDecoderTask = Task.Factory.StartNew(() => LogDecoderLoop(), logDecoderToken, TaskCreationOptions.LongRunning, TaskScheduler.Default);   // aina käynnissä
+
                 if (writelog)
                 {
                     logWriterTokenSource = new CancellationTokenSource();
                     logWriterToken = logWriterTokenSource.Token;
-                    logWriterTask = Task.Factory.StartNew(() => LogWriterLoop(), logWriterToken);
+                    logWriterTask = Task.Factory.StartNew(() => LogWriterLoop(), logWriterToken, TaskCreationOptions.LongRunning, TaskScheduler.Default);
                 }
                 return true;
             }
             catch (Exception ex)
             {
-                logwriter = null;
+                if (logwriter != null) logwriter.Dispose(); logwriter = null;
                 MainConnection.ObdDevice.Dispose();
                 MainConnection.ObdDevice = null;
                 var st = new StackTrace(ex, true);
@@ -1586,7 +1825,7 @@ namespace UniversalPatcher
                 OBDMessage msg;
                 byte[] rq = slothandler.CreateNextSlotRequestMessage(FirstRequest);
                 msg = new OBDMessage(rq);
-                Debug.WriteLine("Requesting Slots: " + msg.ToString());
+                if (DataLogger.VerboseLogDebug) Debug.WriteLine("Requesting Slots: " + msg.ToString());
                 bool resp = MainConnection.ObdDevice.SendMessage(msg, -maxSlotsPerRequest);
                 Thread.Sleep(100);
                 Application.DoEvents();
@@ -1603,6 +1842,10 @@ namespace UniversalPatcher
         {
             try
             {
+                if (MainConnection.LoggingProto == LoggingProtocol.ALDL)
+                {
+                    return "";      // ALDL: no OS query, the PROM id is in the data list
+                }
                 Receiver.SetReceiverPaused(true);
                 Debug.WriteLine("OS?");
                 //MainConnection.ObdDevice.ClearMessageBuffer();
@@ -2414,129 +2657,6 @@ namespace UniversalPatcher
 
             return true;
         }
-        public void LoadLogFile(string LogFile)
-        {
-            try
-            {
-                Logger("Loading file: " + LogFile);
-                LogDataBuffer = new List<LogData>();
-                DateTime startTime = DateTime.MinValue;
-                DateTime prevTStamp = DateTime.MinValue;
-                StreamReader sr = new StreamReader(LogFile);
-                string logLine = sr.ReadLine();
-                int tStamps = LoadProfileFromCsv(LogFile);
-                int elapsedIndex = -1;
-                string[] hdrArray = logLine.Split(new string[] { AppSettings.LoggerLogSeparator }, StringSplitOptions.None);
-                for (int x = 0; x < hdrArray.Length; x++)
-                {
-                    if (hdrArray[x].ToLower().Contains("elapsed time"))
-                    {
-                        elapsedIndex = x;
-                        break;
-                    }
-                }
- /*               for (int h=0; h<hdrArray.Length; h++)
-                {
-                    int count = 1;
-                    for (int h2=h+1;h2<hdrArray.Length; h2++)
-                    {
-                        if (hdrArray[h2] == hdrArray[h])
-                        {
-                            Logger("Renaming duplicate column: " + hdrArray[h2] + " => ", false);
-                            hdrArray[h2] = hdrArray[h] + " #" + count.ToString();
-                            Logger(hdrArray[h2]);
-                            count++;
-                        }
-                    }
-                }*/
-                int faketimestamps = 0;
-                int row = 0;
-                DateTime fDT = File.GetCreationTime(LogFile);
-                string tStampDate = fDT.ToString("yyyy.MM.dd.");
-                bool tStampErrorReported = false;
-                TimestampFormat TSF = new TimestampFormat(fDT);
-                while ((logLine = sr.ReadLine()) != null)
-                {
-                    string[] lParts = logLine.Split(new string[] { AppSettings.LoggerLogSeparator }, StringSplitOptions.None);
-                    if (row < 2 && lParts.Length != hdrArray.Length)
-                    {
-                        throw new Exception(Environment.NewLine + "Column count don't match header. Check Log separator!");
-                    }
-                    if (lParts.Length != hdrArray.Length)
-                    {
-                        Logger("Columns don't match in row " + (row + 1).ToString() + ", skipping");
-                        continue;
-                    }
-                    double val;
-                    LogData ld = new LogData(lParts.Length - tStamps);
-                    DateTime tStamp = TSF.ConvertTimeStamp(lParts[0]);
-                    if (tStamp == fDT && !tStampErrorReported)
-                    {
-                        tStampErrorReported = true;
-                        Logger("Timestamp format not match, Format: " + AppSettings.LoggerTimestampFormat + ", Timestamp: " + lParts[0]);
-                    }
-                    if (prevTStamp.Ticks >= tStamp.Ticks)
-                    {
-                        tStamp = prevTStamp.AddMilliseconds(1);
-                        faketimestamps++;
-                    }
-                    prevTStamp = tStamp;
-                    ld.TimeStamp = tStamp.Ticks;
-                    if (startTime == DateTime.MinValue)
-                    {
-                        startTime = tStamp;
-                    }
-                    else if (elapsedIndex > -1)
-                    {
-                        string elapsedStr = lParts[elapsedIndex];
-                        TimeSpan elapsed = TimeSpan.Parse(elapsedStr);
-                        tStamp = startTime.Add(elapsed);
-                    }
-                    for (int r = tStamps; r < lParts.Length; r++)
-                    {
-                        if (string.IsNullOrEmpty(lParts[r]))
-                        {
-                            ld.Values[r - tStamps] = double.MinValue;
-                        }
-                        else
-                        {
-                            string valStr = lParts[r].Replace(",", ".");
-                            if (OffStrings.Contains(valStr.ToLower()))
-                                valStr = "0";
-                            else if (OnStrings.Contains(valStr.ToLower()))
-                                valStr = "1";
-
-                            if (double.TryParse(valStr, NumberStyles.Any, CultureInfo.InvariantCulture, out val))
-                            {
-                                ld.Values[r - tStamps] = val;
-                            }
-                            else
-                            {
-                                ld.Values[r - tStamps] = double.MinValue;
-                            }
-                        }
-                    }
-                    ld.CalculatedValues = ld.Values;
-                    LogDataBuffer.Add(ld);
-                    row++;
-                }
-                sr.Close();
-                if (faketimestamps > (LogDataBuffer.Count/100))
-                {
-                    Logger(Environment.NewLine + "Timestamps adjusted, timing may not be accurate (" + faketimestamps.ToString() + " of " + LogDataBuffer.Count.ToString()+")");
-                }
-                Logger("[OK]");
-            }
-            catch (Exception ex)
-            {
-                var st = new StackTrace(ex, true);
-                // Get the top stack frame
-                var frame = st.GetFrame(st.FrameCount - 1);
-                // Get the line number from the stack frame
-                var line = frame.GetFileLineNumber();
-                LoggerBold("Error, DataLogger line " + line + ": " + ex.Message + ", inner exception: " + ex.InnerException);
-            }
-        }
 
         private bool SendQueuedCommand()
         {
@@ -2624,6 +2744,39 @@ namespace UniversalPatcher
             }
         }
 
+        private void FillRawValues(LogData ld)
+        {
+            var pids = ld.Pids;
+            for (int i = 0; i < pids.Length; i++)
+            {
+                var ps = pids[i];
+                var parm = ps.Parameter;
+                double v = double.MinValue;
+                switch (parm.Type)
+                {
+                    case LogParam.DefineBy.WB_Afr:
+                        v = WB.AFR;
+                        break;
+                    case LogParam.DefineBy.WB_Raw:
+                        v = WB.RAW;
+                        break;
+                    case LogParam.DefineBy.Passive:
+                        v = ps.LastPassiveRawValue;
+                        ld.SetPassiveText(i, ps.LastPassiveTextValue);
+                        break;
+                    case LogParam.DefineBy.Address:
+                        if (ps.Os != null && ps.Os.addr != int.MinValue)
+                            v = slothandler.GetLastPidValue(ps.Os.addr);
+                        break;
+                    case LogParam.DefineBy.Math:
+                        break;      // Count from subpids
+                    default:        // Pid, Proprietary
+                        v = slothandler.GetLastPidValue(parm.Address);
+                        break;
+                }
+                ld.Values[i] = v;
+            }
+        }
         public void DataLoggingLoop()
         {
             Thread.CurrentThread.IsBackground = true;
@@ -2709,7 +2862,8 @@ namespace UniversalPatcher
                         }
                         foreach (OBDMessage oMsg in oMsgs)
                         {
-                            Debug.WriteLine("Received: " + oMsg.ToString() + ", Elmprompt: " + oMsg.ElmPrompt + " Slot count: " + SlotCount.ToString());
+                            if (VerboseLogDebug)
+                                Debug.WriteLine("Received: " + oMsg.ToString() + ", Elmprompt: " + oMsg.ElmPrompt + " Slot count: " + SlotCount.ToString());
                             if (logToken.IsCancellationRequested)
                             {
                                 break;
@@ -2726,9 +2880,24 @@ namespace UniversalPatcher
                             //We really have received a Slot!
                             SlotCount++;
                             LastRecvTime = DateTime.Now;
-                            Debug.WriteLine("Decoding message");
-                            slothandler.HandleSlotMessage(oMsg);
-                            Application.DoEvents();
+                            if (VerboseLogDebug)
+                                Debug.WriteLine("Decoding message");
+                            
+                            if (slothandler.HandleSlotMessage(oMsg, out long rowStamp))
+                            {
+                                LogData ld = new LogData(LogPids);
+                                ld.TimeStamp = rowStamp;
+                                FillRawValues(ld);
+                                LastLogData = ld;
+                                if (writelog)
+                                {
+                                    lock (LogFileQueue) { LogFileQueue.Enqueue(ld); }
+                                    logFileSignal.Set();
+                                }
+                                lock (LogEventQueue) { LogEventQueue.Enqueue(ld); }
+                                logEventSignal.Set();
+                            }
+                            //Application.DoEvents() removed: this loop runs in background thread, DoEvents only wasted time here
                         }
                     } //Inner logloop
                     if (logToken.IsCancellationRequested)
@@ -2769,7 +2938,6 @@ namespace UniversalPatcher
             LogRunning = false;
             return;
         }
-
 
     }
 }

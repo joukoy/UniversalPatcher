@@ -26,7 +26,7 @@ namespace UniversalPatcher
                 uint addr = 0;
                 if (DR.address == "filesize")
                 {
-                    data = (UInt64)new FileInfo(PCM.FileName).Length;
+                    data = (UInt64)PCM.fsize;
                 }
                 else
                 {

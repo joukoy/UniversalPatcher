@@ -117,6 +117,8 @@ namespace UniversalPatcher
             TunerUseSessionTabs = false;
             HistogramLastLiveProfiles = new List<string>();
             HistogramLastLogfileProfiles = new List<string>();
+            RecentBinFiles = new List<string>();
+            RecentBinFilesMax = 5;
             LastScriptFile = "";
             LastJScriptFile = "";
             DashboardRows = 2;
@@ -251,6 +253,8 @@ namespace UniversalPatcher
         public bool TunerShowUnitsUndefined { get; set; }
         public bool TunerShowUnitsImperial { get; set; }
         public bool TunerShowUnitsMetric { get; set; }
+        /// <summary>Tuner: show values converted to metric or imperial units (Native = as defined)</summary>
+        public UnitSystemSelection TunerUnitSystem { get; set; }
         public bool TunerUseSessionTabs { get; set; }
         public bool TunerXYSwapWideTables { get; set; }
         public int TunerPreviewTablesMax { get; set; }
@@ -358,6 +362,8 @@ namespace UniversalPatcher
         public bool ConfirmProgramExit { get; set; }
         public List<string> HistogramLastLogfileProfiles { get; set; }
         public List<string> HistogramLastLiveProfiles { get; set; }
+        public List<string> RecentBinFiles { get; set; }      //Tuner: File - Recent files, newest first
+        public int RecentBinFilesMax { get; set; }
         public string LastScriptFile { get; set; }
         public string LastJScriptFile { get; set; }
         public int DashboardRows { get; set; }
@@ -399,6 +405,10 @@ namespace UniversalPatcher
         public DataLogger.iPortType SerialServerDevicePortType { get; set; }
         public int SerialServerBaudRate { get; set; }
         public string LastLogConverterXml { get; set; }
+        /// <summary>Old XML root files shadowed by XML subfolders: 0 = ask, 1 = move automatically, 2 = never</summary>
+        public int XmlRootCleanup { get; set; }
+        /// <summary>Move OS tuner files from Tuner root to Tuner\[family]: 0 = ask, 1 = move automatically, 2 = never</summary>
+        public int TunerMoveToFamily { get; set; }
         public TimeoutScenario TimeoutLoggingActive { get; set; }
         public TimeoutScenario TimeoutLoggingActiveObdlink { get; set; }
         public TimeoutScenario TimeoutLoggingPassive { get; set; }

@@ -473,7 +473,7 @@ namespace UniversalPatcher
                     SendCommand(port, "ATL1");    // Linefeed on
                     SendCommand(port, "ATE0");    // Echo off
                     this.CanId = AppSettings.WBCanID;
-                    string wbInitFile = Path.Combine(Application.StartupPath, "XML", "wbinit.txt");
+                    string wbInitFile = XmlPaths.Get("wbinit.txt");
                     if (File.Exists(wbInitFile))
                     {
                         string[] initContent = File.ReadAllLines(wbInitFile);

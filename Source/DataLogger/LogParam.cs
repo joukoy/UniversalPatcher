@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -14,6 +14,8 @@ namespace UniversalPatcher
 {
     public class LogParam
     {
+        public delegate double RawValueResolver(PidParameter parm, PidSettings settings);
+
         public enum ProfileDataType
         {
             UBYTE = 0,              //UNSIGNED INTEGER - 8 BIT
@@ -92,6 +94,21 @@ namespace UniversalPatcher
             public int NumBits { get; set; }
             public bool MSB { get; set; }
             public string Origin { get; set; }
+        }
+        /// <summary>
+        /// Holds intermediate results of one PID calculation for one sample, so that
+        /// GetCalculatedValue and GetCalculatedStringValue do not repeat the same work.
+        /// Create one per PID per sample, never reuse across samples.
+        /// Not thread safe: the caller must serialize access (LogData does this with a lock).
+        /// </summary>
+        public class CalcCache
+        {
+            internal bool InputDone;
+            internal bool InputOk;
+            internal double PidVal;
+            internal string Expr;
+            internal bool NumberDone;
+            internal double Number;
         }
         public class PidSettings
         {
@@ -179,7 +196,7 @@ namespace UniversalPatcher
             private string PidId;
 
             private List<string> VarStrings;
-            //public bool Enabled { get; set; }
+            private static readonly object parserLock = new object();
             public string Id 
             {
                 get
@@ -493,7 +510,131 @@ namespace UniversalPatcher
             }
 
 
-            public double GetCalculatedValue(PidSettings pidProfile, bool UseQuery)
+            /// <summary>
+            /// Resolves the input of this PID: a raw value (non-math PID) or the ready-made math
+            /// expression with the linked PID values substituted (math PID).
+            /// Returns false if the value is not available. The result is stored in the cache (if given).
+            /// </summary>
+            private bool ResolveInput(PidSettings pidProfile, bool useQuery, RawValueResolver resolver, CalcCache cache, out double pidVal, out string expr)
+            {
+                if (cache != null && cache.InputDone)
+                {
+                    pidVal = cache.PidVal;
+                    expr = cache.Expr;
+                    return cache.InputOk;
+                }
+                bool ok = ResolveInputUncached(pidProfile, useQuery, resolver, out pidVal, out expr);
+                if (cache != null)
+                {
+                    cache.PidVal = pidVal;
+                    cache.Expr = expr;
+                    cache.InputOk = ok;
+                    cache.InputDone = true;
+                }
+                return ok;
+            }
+
+            private bool ResolveInputUncached(PidSettings pidProfile, bool useQuery, RawValueResolver resolver, out double pidVal, out string expr)
+            {
+                pidVal = 0;
+                expr = pidProfile.Units.Expression;
+                if (Type == DefineBy.Math)
+                {
+                    foreach (LogPid mPid in Pids)
+                    {
+                        PidParameter mParm = mPid.Parameter;
+                        if (mParm != null)
+                        {
+                            PidSettings mProfile = new PidSettings();
+                            mProfile.Parameter = mParm;
+                            mProfile.Units = mPid.Units;
+                            mProfile.Os = mPid.Os;
+                            double mPidVal = mParm.GetCalculatedValue(mProfile, useQuery, resolver);
+                            if (mPidVal == double.MinValue)
+                            {
+                                return false;
+                            }
+                            expr = expr.Replace(mPid.Variable, mPidVal.ToString());
+                        }
+                    }
+                    return true;
+                }
+                pidVal = ReadRaw(pidProfile, useQuery, resolver);
+                return pidVal != double.MinValue;
+            }
+
+            /// <summary>
+            /// Reads the raw value of a non-math PID. Returns double.MinValue if not available.
+            /// </summary>
+            private double ReadRaw(PidSettings pidProfile, bool useQuery, RawValueResolver resolver)
+            {
+                if (resolver != null)
+                {
+                    return resolver(this, pidProfile);
+                }
+                if (Type == DefineBy.WB_Afr)
+                {
+                    return WB.AFR;
+                }
+                if (Type == DefineBy.WB_Raw)
+                {
+                    return WB.RAW;
+                }
+                if (Type == DefineBy.Passive)
+                {
+                    return pidProfile.LastPassiveRawValue;
+                }
+                int addr;
+                if (Type == DefineBy.Address)
+                {
+                    addr = pidProfile.Os.addr;
+                    if (addr == int.MinValue)
+                    {
+                        return double.MinValue;
+                    }
+                }
+                else
+                {
+                    addr = Address;
+                }
+                if (useQuery)
+                {
+                    DataLogger.ReadValue rv = datalogger.QuerySinglePidValue(this);
+                    if (rv.FailureCode > 0)
+                    {
+                        return double.MinValue;
+                    }
+                    return rv.PidValue;
+                }
+                return datalogger.slothandler.GetLastPidValue(addr);
+            }
+
+            /// <summary>
+            /// Evaluates the expression. With a cache the (expensive) parsing is done only once,
+            /// so GetCalculatedValue and GetCalculatedStringValue share the result.
+            /// </summary>
+            private double ParseNumber(string expr, CalcCache cache)
+            {
+                if (cache != null && cache.NumberDone)
+                {
+                    return cache.Number;
+                }
+                double number = parser.Parse(expr);
+                if (cache != null)
+                {
+                    cache.Number = number;
+                    cache.NumberDone = true;
+                }
+                return number;
+            }
+
+            /// <summary>
+            /// Calculates the numeric value of the PID.
+            /// cache: optional, per PID per sample. If the same cache object is given to
+            /// GetCalculatedStringValue (for the same sample), the raw value resolving and
+            /// the expression parsing are done only once. Do not share a cache between samples.
+            /// </summary>
+            public double GetCalculatedValue(PidSettings pidProfile, bool UseQuery, RawValueResolver resolver = null, CalcCache cache = null)
             {
                 try
                 {
@@ -501,96 +642,23 @@ namespace UniversalPatcher
                     {
                         return double.MinValue;
                     }
-                    string math = pidProfile.Units.Expression;
-                    if (Type == DefineBy.Math)
+                    if (!ResolveInput(pidProfile, UseQuery, resolver, cache, out double pidVal, out string math))
                     {
-                        foreach (LogPid mPid in Pids)
-                        {
-                            PidParameter mParm = mPid.Parameter;
-                            if (mParm != null)
-                            {
-                                PidSettings mProfile = new PidSettings();
-                                mProfile.Parameter = mParm;
-                                mProfile.Units = mPid.Units;
-                                mProfile.Os = mPid.Os;
-                                double mPidVal = mParm.GetCalculatedValue(mProfile, UseQuery);
-                                if (mPidVal == double.MinValue)
-                                {
-                                    return double.MinValue;
-                                }
-                                math = math.Replace(mPid.Variable, mPidVal.ToString());
-                            }
-                        }
+                        return double.MinValue;
                     }
-                    else
+                    if (Type != DefineBy.Math)
                     {
-                        double pidVal;
-                        if (Type == DefineBy.WB_Afr)
-                        {
-                            pidVal = WB.AFR;
-                        }
-                        else if (Type == DefineBy.WB_Raw)
-                        {
-                            pidVal = WB.RAW;
-                        }
-                        else if (Type == DefineBy.Passive)
-                        {
-                            pidVal = pidProfile.LastPassiveRawValue;
-                        }
-                        else
-                        {
-                            int addr;
-                            if (Type == DefineBy.Address)
-                            {
-                                addr = pidProfile.Os.addr;
-                                if (addr == int.MinValue)
-                                {
-                                    return double.MinValue;
-                                }
-                            }
-                            else
-                            {
-                                addr = Address;
-                            }
-                            if (UseQuery)
-                            {
-                                DataLogger.ReadValue rv = datalogger.QuerySinglePidValue(this);
-                                if (rv.FailureCode > 0)
-                                {
-                                    return double.MinValue;
-                                }
-                                pidVal = rv.PidValue;
-                            }
-                            else
-                            {
-                                pidVal = datalogger.slothandler.GetLastPidValue(addr);
-                            }
-                        }
-                        if (pidVal == double.MinValue)
-                        {
-                            return double.MinValue;
-                        }
-
-                        if (math.ToLower().StartsWith("circuitstatus"))
+                        string lowMath = math.ToLower();
+                        if (lowMath.StartsWith("circuitstatus"))
                         {
                             //BYTES 1-2 ARE THE DTC ENCODED AS BCD (PO443 = $04 $43) BYTE 3 BIT 7 PCM CONTROLLED STATE OF THE OUTPUT (1=ON 2=OFF)
-                            byte b1 = (byte)((UInt32)pidVal >> 16);
-                            byte b2 = (byte)((UInt32)pidVal >> 8);
                             byte b3 = (byte)((UInt32)pidVal);
                             if ((b3 & 0x80) == 0)
                                 return 0;
                             else
                                 return 1;
                         }
-                        else if (math.ToLower().StartsWith("enum:"))
-                        {
-                            return pidVal;
-                        }
-                        else if (math.ToLower().StartsWith("bits:"))
-                        {
-                            return pidVal;
-                        }
-                        else if (math.ToLower().StartsWith("bytes:"))
+                        else if (lowMath.StartsWith("enum:") || lowMath.StartsWith("bits:") || lowMath.StartsWith("bytes:"))
                         {
                             return pidVal;
                         }
@@ -605,8 +673,8 @@ namespace UniversalPatcher
                         }
                         math = math.Replace("x", pidVal.ToString());
                     }
-                    Debug.WriteLine("Math: " + math);
-                    return parser.Parse(math);
+                    //Debug.WriteLine("Pid:" + pidProfile.Parameter.Name + ", Math: " + math);
+                    return ParseNumber(math, cache);
                 }
                 catch (Exception ex)
                 {
@@ -621,7 +689,10 @@ namespace UniversalPatcher
 
             }
 
-            public string GetCalculatedStringValue(PidSettings pidProfile, bool useQuery)
+            /// <summary>
+            /// Calculates the display text of the PID. See GetCalculatedValue for the cache parameter.
+            /// </summary>
+            public string GetCalculatedStringValue(PidSettings pidProfile, bool useQuery, RawValueResolver resolver = null, Func<PidSettings, string> passiveText = null, CalcCache cache = null)
             {
                 try
                 {
@@ -629,86 +700,26 @@ namespace UniversalPatcher
                     {
                         return "";
                     }
-                    string math = pidProfile.Units.Expression;
-                    if (Type == DefineBy.Math)
+                    if (Type == DefineBy.Passive)
                     {
-                        foreach (LogPid mPid in Pids)
+                        if (passiveText != null)
                         {
-
-                            PidParameter mParm = mPid.Parameter;
-                            if (mParm != null)
-                            {
-                                PidSettings mProfile = new PidSettings();
-                                mProfile.Parameter = mParm;
-                                mProfile.Units = mPid.Units;
-                                mProfile.Os = mPid.Os;
-                                double mPidVal = mParm.GetCalculatedValue(mProfile,useQuery);
-                                if (mPidVal == double.MinValue)
-                                {
-                                    return "";
-                                }
-                                math = math.Replace(mPid.Variable, mPidVal.ToString());
-                            }
+                            string pTxt = passiveText(pidProfile);
+                            if (!string.IsNullOrEmpty(pTxt)) return pTxt;
+                        }
+                        if (resolver == null && !string.IsNullOrEmpty(pidProfile.LastPassiveTextValue))
+                        {
+                            return pidProfile.LastPassiveTextValue;
                         }
                     }
-                    else
+                    if (!ResolveInput(pidProfile, useQuery, resolver, cache, out double pidVal, out string math))
                     {
-                        double pidVal;
-                        if (Type == DefineBy.WB_Afr)
-                        {
-                            pidVal = WB.AFR;
-                        }
-                        else if (Type == DefineBy.WB_Raw)
-                        {
-                            pidVal = WB.RAW;
-                        }
-                        else if (Type == DefineBy.Passive)
-                        {
-                            if (string.IsNullOrEmpty(pidProfile.LastPassiveTextValue))
-                            {
-                                pidVal = pidProfile.LastPassiveRawValue;
-                            }
-                            else
-                            {
-                                return pidProfile.LastPassiveTextValue;
-                            }
-                        }
-                        else
-                        {
-                            int addr;
-                            if (Type == DefineBy.Address)
-                            {
-                                addr = pidProfile.Os.addr;
-                                if (addr == int.MinValue)
-                                {
-                                    return "";
-                                }
-                                Address = addr;
-                            }
-                            else
-                            {
-                                addr = Address;
-                            }
-                            if (useQuery)
-                            {
-                                DataLogger.ReadValue rv = datalogger.QuerySinglePidValue(this);
-                                if (rv.FailureCode > 0)
-                                {
-                                    return "";
-                                }
-                                pidVal = rv.PidValue;
-                            }
-                            else
-                            {
-                                pidVal = datalogger.slothandler.GetLastPidValue(addr);
-                            }
-                        }
-                        if (pidVal == double.MinValue)
-                        {
-                            return "";
-                        }
-
-                        if (math.ToLower().StartsWith("circuitstatus"))
+                        return "";
+                    }
+                    if (Type != DefineBy.Math)
+                    {
+                        string lowMath = math.ToLower();
+                        if (lowMath.StartsWith("circuitstatus"))
                         {
                             //BYTES 1-2 ARE THE DTC ENCODED AS BCD (PO443 = $04 $43) BYTE 3 BIT 7 PCM CONTROLLED STATE OF THE OUTPUT (1=ON 2=OFF)
                             byte b1 = (byte)((UInt32)pidVal >> 16);
@@ -721,15 +732,15 @@ namespace UniversalPatcher
                                 retVal += "ON";
                             return retVal;
                         }
-                        else if (math.ToLower().StartsWith("enum:"))
+                        else if (lowMath.StartsWith("enum:"))
                         {
                             return ParseEnumValue(math, pidVal);
                         }
-                        else if (math.ToLower().StartsWith("bits:"))
+                        else if (lowMath.StartsWith("bits:"))
                         {
                             return ParseBitsValue(math,pidVal);
                         }
-                        else if (math.ToLower().StartsWith("bytes:"))
+                        else if (lowMath.StartsWith("bytes:"))
                         {
                             return ParseBytesValue(math,pidVal);
                         }
@@ -741,7 +752,8 @@ namespace UniversalPatcher
                         math = math.Replace("x", pidVal.ToString());
                     }
                     //Debug.WriteLine("Math: " + math);
-                    return parser.Parse(math).ToString(pidProfile.Units.Format);
+                    double calc = ParseNumber(math, cache);
+                    return calc.ToString(pidProfile.Units.Format);
                 }
                 catch (Exception ex)
                 {

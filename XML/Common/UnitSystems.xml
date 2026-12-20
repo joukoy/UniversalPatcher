@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  UniversalPatcher unit catalogue: metric / imperial display conversion for the Tuner.
+
+  Table definitions (TableSeek, Tuner files, XDF imports) keep the units the ECU uses internally.
+  When "Convert to" in Tuner settings is Metric or Imperial, values, units, min/max and axis
+  headers are converted for display only. Values typed in are converted back before saving.
+
+  <Unit>
+    Id        Unique id, used in <Conversion>.
+    Name      Text shown when a value is converted TO this unit.
+    Quantity  Free text (Temperature, Speed...), for information.
+    System    Metric, Imperial or None. None = never converted (time, rpm, percent...),
+              but known, so compound units like "km/h per update" or "kPa per Nm" can be split.
+    Aliases   Spellings found in definitions, separated with ';'. Case-insensitive.
+              Spaces are significant only inside a spelling ("Deg C").
+
+  <Conversion>
+    display = native * Factor + Offset   (From -> To). The reverse direction is calculated.
+    Enabled   false = known but not converted (e.g. g/s, which most US tuners also use).
+
+  Compound units are converted without Offset (a rate or difference of a temperature has no +32):
+    "degC per ohm" -> "°F per ohm" (x1.8),  "EQ per degC" -> "EQ per °F" (/1.8),
+    "Pulses/Mile" -> "Pulses/km",  "kPa per Nm" -> "psi per lb-ft".
+  Temperature differences (hysteresis, offsets) should use unit "K" or "degC_delta" in the definition.
+-->
+<UnitCatalog>
+  <Units>
+    <!-- Temperature -->
+    <Unit Id="degC" Name="°C" Quantity="Temperature" System="Metric" Aliases="degC;deg C;Deg_C;Degrees C;Degrees_C;Degrees Celsius;Celsius;Grad C;°C;Deg. C;DegC" />
+    <Unit Id="degF" Name="°F" Quantity="Temperature" System="Imperial" Aliases="degF;deg F;Deg_F;Degrees F;Degrees_F;Fahrenheit;°F;Deg. F;DegF" />
+    <Unit Id="degC_delta" Name="K" Quantity="Temperature difference" System="Metric" Aliases="K;Grad K;degC_delta;deg C delta;Kelvin delta" />
+    <Unit Id="degF_delta" Name="Δ°F" Quantity="Temperature difference" System="Imperial" Aliases="degF_delta;deg F delta;Δ°F" />
+
+    <!-- Speed / acceleration -->
+    <Unit Id="kmh" Name="km/h" Quantity="Speed" System="Metric" Aliases="km/h;kph;kPH;KPH;kmh;km/hr;Km/h" />
+    <Unit Id="mph" Name="mph" Quantity="Speed" System="Imperial" Aliases="mph;MPH;Mph;miles/h;mi/h" />
+    <Unit Id="kmh_s" Name="km/h/s" Quantity="Acceleration" System="Metric" Aliases="km/h/s;kph/s;km/h/sec;KPH/Sec" />
+    <Unit Id="mph_s" Name="mph/s" Quantity="Acceleration" System="Imperial" Aliases="MPH/Sec;mph/s;MPH/s;mph/sec;MPH_s" />
+    <Unit Id="m_s2" Name="m/s²" Quantity="Acceleration" System="Metric" Aliases="m/s^2;m/(s^2);m/s2;m/s²" />
+    <Unit Id="ft_s2" Name="ft/s²" Quantity="Acceleration" System="Imperial" Aliases="ft/s^2;ft/(s^2);ft/s2;ft/s²" />
+
+    <!-- Pressure -->
+    <Unit Id="kPa" Name="kPa" Quantity="Pressure" System="Metric" Aliases="kPa;KPA;kpa;k_Pa;KPa" />
+    <Unit Id="hPa" Name="hPa" Quantity="Pressure" System="Metric" Aliases="hPa;mbar" />
+    <Unit Id="bar" Name="bar" Quantity="Pressure" System="Metric" Aliases="bar" />
+    <Unit Id="psi" Name="psi" Quantity="Pressure" System="Imperial" Aliases="psi;PSI;Psi;lb/in2" />
+    <Unit Id="inH2O" Name="inH2O" Quantity="Pressure" System="Imperial" Aliases="inH2O;In. of H2O;In H2O;in H2O;InchOfWat;Inches H2O;In.H2O" />
+    <Unit Id="kPa_s" Name="kPa/s" Quantity="Pressure rate" System="Metric" Aliases="kPa/s;kPa/sec" />
+    <Unit Id="psi_s" Name="psi/s" Quantity="Pressure rate" System="Imperial" Aliases="PSI/Sec;PSI_s;psi/s;psi/sec" />
+
+    <!-- Torque -->
+    <Unit Id="Nm" Name="Nm" Quantity="Torque" System="Metric" Aliases="Nm;N.m;N*m;N-m;Newton meters" />
+    <Unit Id="lbft" Name="lb-ft" Quantity="Torque" System="Imperial" Aliases="lb-ft;lb.ft;lbft;lb ft;Ft_lbs;ft-lb;ft.lb;ft lbs;Foot_Pounds;Foot Pounds" />
+
+    <!-- Mass flow / mass -->
+    <Unit Id="g_s" Name="g/s" Quantity="Mass flow" System="Metric" Aliases="g/s;Grams/Second;GPS;gps;gm/s;grams/s" />
+    <Unit Id="lb_min" Name="lb/min" Quantity="Mass flow" System="Imperial" Aliases="lb/min" />
+    <Unit Id="kg_h" Name="kg/h" Quantity="Mass flow" System="Metric" Aliases="kg/h" />
+    <Unit Id="lb_h" Name="lb/h" Quantity="Mass flow" System="Imperial" Aliases="lb/h;lb/hr" />
+    <Unit Id="kg" Name="kg" Quantity="Mass" System="Metric" Aliases="kg" />
+    <Unit Id="lb" Name="lb" Quantity="Mass" System="Imperial" Aliases="lb;lbs;pounds" />
+
+    <!-- Volume -->
+    <Unit Id="L" Name="L" Quantity="Volume" System="Metric" Aliases="L;l;Liters;Litres;liter;litre" />
+    <Unit Id="gal" Name="gal" Quantity="Volume" System="Imperial" Aliases="gal;gallon;gallons;US gal" />
+    <Unit Id="L_h" Name="L/h" Quantity="Volume flow" System="Metric" Aliases="l/h;L/h" />
+    <Unit Id="gal_h" Name="gal/h" Quantity="Volume flow" System="Imperial" Aliases="gal/h;gph" />
+
+    <!-- Distance -->
+    <Unit Id="km" Name="km" Quantity="Distance" System="Metric" Aliases="km;kilometers;kilometres" />
+    <Unit Id="mi" Name="mi" Quantity="Distance" System="Imperial" Aliases="mi;mile;miles;Mile;Miles" />
+    <Unit Id="m" Name="m" Quantity="Distance" System="Metric" Aliases="m;meters;metres" />
+    <Unit Id="ft" Name="ft" Quantity="Distance" System="Imperial" Aliases="ft;feet" />
+    <Unit Id="cm" Name="cm" Quantity="Distance" System="Metric" Aliases="cm" />
+    <Unit Id="in" Name="in" Quantity="Distance" System="Imperial" Aliases="in;inch;inches" />
+
+    <!-- Known units that are never converted: they only help splitting compound units -->
+    <Unit Id="time" Name="" Quantity="Time" System="None" Aliases="s;sec;Sec;second;seconds;Seconds;ms;Milliseconds;milliseconds;us;Microseconds;microseconds;min;h;hour;hours" />
+    <Unit Id="speed_rot" Name="" Quantity="Engine speed" System="None" Aliases="rpm;RPM;1/min;U/min;(1/min);rev;revs;Revolutions;rev/min" />
+    <Unit Id="neutral" Name="" Quantity="Dimensionless / counts" System="None" Aliases="%;Percent;1;-;update;updates;update cycles;step;steps;pass;passes;cycle;cycles;sample;samples;count;counts;Counts;Count;Pulses;pulses;segment;segments;ohm;Ohm;V;mV;A;mA;Hz;deg;Degrees;g;mg;EQ;AFR;ratio;Ratio;factor;multiplier;Nms" />
+  </Units>
+
+  <Conversions>
+    <Conversion From="degC" To="degF" Factor="1.8" Offset="32" />
+    <Conversion From="degC_delta" To="degF_delta" Factor="1.8" />
+    <Conversion From="kmh" To="mph" Factor="0.621371192237334" />
+    <Conversion From="kmh_s" To="mph_s" Factor="0.621371192237334" />
+    <Conversion From="m_s2" To="ft_s2" Factor="3.28083989501312" />
+    <Conversion From="kPa" To="psi" Factor="0.145037737730209" />
+    <Conversion From="hPa" To="psi" Factor="0.0145037737730209" />
+    <Conversion From="bar" To="psi" Factor="14.5037737730209" />
+    <Conversion From="inH2O" To="kPa" Factor="0.249088908333" />
+    <Conversion From="kPa_s" To="psi_s" Factor="0.145037737730209" />
+    <Conversion From="Nm" To="lbft" Factor="0.737562149277265" />
+    <Conversion From="g_s" To="lb_min" Factor="0.132277357" Enabled="false" />
+    <Conversion From="kg_h" To="lb_h" Factor="2.20462262184878" />
+    <Conversion From="kg" To="lb" Factor="2.20462262184878" />
+    <Conversion From="L" To="gal" Factor="0.264172052358148" />
+    <Conversion From="L_h" To="gal_h" Factor="0.264172052358148" />
+    <Conversion From="km" To="mi" Factor="0.621371192237334" />
+    <Conversion From="m" To="ft" Factor="3.28083989501312" />
+    <Conversion From="cm" To="in" Factor="0.393700787401575" />
+  </Conversions>
+</UnitCatalog>

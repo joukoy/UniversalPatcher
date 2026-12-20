@@ -22,7 +22,8 @@ public static class Helpers
     public static string EmptyCategories = "(Empty)";
     public static string PatchFilter = "PATCH files (*.patch;*.xml)|*.patch;*.xml|All files (*.*)|*.*";
     public static string XmlPatchFilter = "XMLPATCH files(*.xmlpatch)|*.xmlpatch|All files(*.*)|*.*";
-    public static string BinFilter = "BIN files (*.bin)|*.bin|All files (*.*)|*.*";
+    public static string UpxLogFilter = "UPX log files (*.upxlog;*.csv)|*.upxlog;*.csv|All files (*.*)|*.*";
+    public static string BinFilter = "BIN files (*.bin;*.phz;*.cal;*.tun;*.ols)|*.bin;*.phz;*.cal;*.tun;*.ols|All files (*.*)|*.*";
     public static string CsvFilter = "CSV files (*.csv)|*.csv|All files (*.*)|*.*";
     public static string DbcFilter = "DBC files (*.dbc)|*.dbc|All files (*.*)|*.*";
     public static string XmlFilter = "XML files (*.xml)|*.xml|All files (*.*)|*.*";
@@ -32,7 +33,9 @@ public static class Helpers
     public static string ChecksumSearchFilter = "Cksum files (*.xml)|*.xml|All files (*.*)|*.*";
     public static string DisplayProfileFilter = "DisplayProfile files (*.xml)|*.xml|All files (*.*)|*.*";
     public static string PidParmFilter = "PidParameter files (*.xml)|*.xml|All files (*.*)|*.*";
-    public static string TablelistFilter = "Tablelist files (*.xml)|*.xml|All files (*.*)|*.*";
+    public static string TablelistFilter = "Tablelist files (*.upx;*.xml)|*.upx;*.xml|All files (*.*)|*.*";
+    //Opening only: map definitions of .kp/.ols files can be loaded like a tablelist, not saved
+    public static string TablelistOpenFilter = "Tablelist files (*.upx;*.xml;*.kp;*.ols)|*.upx;*.xml;*.kp;*.ols|Tablelist files (*.upx;*.xml)|*.upx;*.xml|Map packs (*.kp;*.ols)|*.kp;*.ols|All files (*.*)|*.*";
     public static string PlatformConfigFilter = "Platform files (*.xml)|*.xml|All files (*.*)|*.*";
     public static string SegmentseekFilter = "Segmentseek files (*.xml)|*.xml|All files (*.*)|*.*";
     public static string TableseekFilter = "Tableseek files (*.xml)|*.xml|All files (*.*)|*.*";
@@ -155,7 +158,7 @@ public static class Helpers
         }
     }
     */
-    public static List<string> SelectMultipleFiles(string Title = "Select files", string Filter = "BIN files (*.bin)|*.bin|All files (*.*)|*.*", string defaultFile = "")
+    public static List<string> SelectMultipleFiles(string Title = "Select files", string Filter = "BIN files (*.bin;*.phz;*.cal;*.tun;*.ols)|*.bin;*.phz;*.cal;*.tun;*.ols|All files (*.*)|*.*", string defaultFile = "")
     {
         List<string> fileList = new List<string>();
 
@@ -191,7 +194,9 @@ public static class Helpers
 
     private static string GenerateFilter()
     {
-        string Filter = "BIN files (*.bin)|*.bin";
+        //Formats from the optional ForeignFormats.dll: "" when it is not installed
+        string foreignPatterns = ForeignFormatPlugin.ImageFilterPatterns();
+        string Filter = "BIN/PHZ/CAL/TUN/OLS" + ForeignFormatPlugin.ImageFilterNames() + " files (*.bin;*.phz;*.cal;*.tun;*.ols" + foreignPatterns + ")|*.bin;*.phz;*.cal;*.tun;*.ols" + foreignPatterns + "|BIN files (*.bin)|*.bin";
         int def = int.MaxValue;
         for (int f = 0; f < fileTypeList.Count; f++)
         {
@@ -211,6 +216,19 @@ public static class Helpers
                 Filter += newFilter;
             }
         }
+        if (!fileTypeList.Any(X => X.Extension != null && X.Extension.ToLower().Contains("*.phz")))
+            Filter += "|PcmHammer PHZ files (*.phz)|*.phz";
+        if (!fileTypeList.Any(X => X.Extension != null && X.Extension.ToLower().Contains("*.cal")))
+            Filter += "|CAL files (*.cal)|*.cal";
+        if (!fileTypeList.Any(X => X.Extension != null && X.Extension.ToLower().Contains("*.tun")))
+            Filter += "|TUN files, experimental (*.tun)|*.tun";
+        if (!fileTypeList.Any(X => X.Extension != null && X.Extension.ToLower().Contains("*.ols")))
+            Filter += "|OLS files, read only (*.ols)|*.ols";
+        foreach (ForeignFormatInfo ff in ForeignFormatPlugin.ImageFormats)
+        {
+            if (!fileTypeList.Any(X => X.Extension != null && X.Extension.ToLower().Contains(ff.Patterns.ToLower())))
+                Filter += "|" + ff.Filter;
+        }
         Filter += "|All files (*.*)|*.*";
         return Filter;
     }
@@ -226,7 +244,7 @@ public static class Helpers
             }
             else if (Filter == XmlFilter)
             {
-                return Path.Combine(Application.StartupPath, "XML");
+                return XmlPaths.Root;
             }
             else if (Filter == PatchFilter || Filter == XmlPatchFilter)
             {
@@ -254,7 +272,7 @@ public static class Helpers
             if (Folder != lastfolder.LastFolder)
             {
                 lastfolder.LastFolder = Folder;
-                string lastFoldersFile = Path.Combine(Application.StartupPath, "XML", "lastfolders.xml");
+                string lastFoldersFile = XmlPaths.Get("lastfolders.xml");
                 using (FileStream stream = new FileStream(lastFoldersFile, FileMode.Create))
                 {
                     System.Xml.Serialization.XmlSerializer writer = new System.Xml.Serialization.XmlSerializer(typeof(List<FiletypeFolder>));
@@ -957,4 +975,41 @@ public static class Helpers
         return displayableLines;
     }
 
+    public static TableLayoutPanel CreateValueEditor(string header, int count)
+    {
+        string[] values = header.Split(new char[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
+        if (count > 0 && values.Length != count)
+        {
+            Array.Resize(ref values, count);
+        }
+        TableLayoutPanel table = new TableLayoutPanel
+        {
+            ColumnCount = values.Length,
+            RowCount = 1,
+            Dock = DockStyle.Top,
+            AutoSize = false,
+            AutoSizeMode = AutoSizeMode.GrowAndShrink,
+            Padding = new Padding(0),
+            Margin = new Padding(0)
+        };
+
+        for (int i = 0; i < values.Length; i++)
+        {
+            table.ColumnStyles.Add(
+                new ColumnStyle(SizeType.Percent, 100f / values.Length));
+
+            var textBox = new TextBox
+            {
+                Text = values[i],
+                Dock = DockStyle.Fill,
+                Tag = i,
+                Margin = new Padding(2),
+                TextAlign = HorizontalAlignment.Center
+            };
+            if (count < 0) textBox.ReadOnly = true; //For original text
+            table.Controls.Add(textBox, i, 0);
+        }
+
+        return table;
+    }
 }

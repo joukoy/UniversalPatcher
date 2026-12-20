@@ -1,0 +1,2433 @@
+<?xml version="1.0"?>
+<ArrayOfAldlStreamInfo xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <AldlStreamInfo>
+    <Id>A001</Id>
+    <File>A001.DS</File>
+    <Title>DATA STREAM A1 SPECIFICATION</Title>
+    <Usage>1.8l L4 TBI (LH8) - (O) - 82, 83, 84, 85, 86 | 2.5l L4 TBI (LR8, L68) - (R, U) - 83, 84, 85, 86 | 2.5l L4 TBI (LQ9) - (2) - 83, 84, 85, 86 | 2.5l L4 TBI (LN8) - (E) - 85, 86 TRUCKS | 5.0 CFI (LU5) (S) - 83 | 1.8l TBI (LH8) (VIN=0) 82, 83, 84, 85, 86 | 2.0l TBI (LQ5) (VIN=P) 83 | 2.5l TBI (LR8) (VIN=R) 83, 84, 85, 86 | 2.5l TBI (L68) (VIN=U) 83, 84, 85, 86 | 2.5l TBI (LN8) (VIN=E) 85, 86 TRUCKS | 2.5l TBI (LQ9) (VIN=2) 83, 84, 85, 86 | 5.0 CFI (LU5) (VIN=S) 83</Usage>
+    <Baud>160</Baud>
+    <MessageId>-1</MessageId>
+    <Words>0:20,1:20</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A002</Id>
+    <File>A002.DS</File>
+    <Title>DATA STREAM A2 SPECIFICATION</Title>
+    <Usage>3.8l V6 MFI BUICK (LN3) - (3) - 84 | 3.8l MFI (LN3) (VIN=3) 84</Usage>
+    <Baud>160</Baud>
+    <MessageId>-1</MessageId>
+    <Words>0:20,1:20</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A003</Id>
+    <File>A003.DS</File>
+    <Title>DATA STREAM A3 SPECIFICATION</Title>
+    <Usage>3.8l SFI (LG3) (VIN=3) 86 | 3.8l SFI (LG2) (VIN=B) 86 | 3.8l SFI (LC2) (VIN=7) 86</Usage>
+    <Baud>160</Baud>
+    <MessageId>-1</MessageId>
+    <Words>0:25,1:25</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A004</Id>
+    <File>A004.DS</File>
+    <Title>DATA STREAM A4 SPECIFICATION</Title>
+    <Usage>3.8l SFI (LG2) (VIN=b) 86 'Buick E' Only</Usage>
+    <Baud>8192</Baud>
+    <MessageId>-1</MessageId>
+    <Words>0:31,1:42</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A005</Id>
+    <File>A005.DS</File>
+    <Title>DATA STREAM A5 SPECIFICATION</Title>
+    <Usage>3.0l CLCC (LK9) - (E) - 84 85 | 3.8l V6 CLCC (LD5) - (A) - 84, 85, 86, 87 | 4.1l V6 CLCC (LC4) - (4) - 84, 85 | 4.3L V6 CLCC (LS5) - (S) - 85, 86 | 3.0 CLCC (LK9) (VIN=E) 84 85 (84) | 3.8l CLCC (LD5) (VIN=A) 84, 85, 86, 87 (87) | 4.1l CLCC (LC4) (VIN=4) 84, 85 | 4.3L CLCC (LS5) (VIN=S) 85, 86</Usage>
+    <Baud>160</Baud>
+    <MessageId>-1</MessageId>
+    <Words>0:11,1:20,2:120</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A006</Id>
+    <File>A006.DS</File>
+    <Title>DATA STREAM A6 SPECIFICATION</Title>
+    <Usage>5.0l V8 CLCC (LV2) - (Y) - 84 | 5.0l V8 CLCC (L69) - (G) - 84 | 5.0l V8 CLCC (LG4) - (H) - 84 | 5.0l V8 CLCC (LG8) - (9) - 84 | 5.0l V8 CLCC (LM1) - (6) - 84 | 5.0l CLCC (LV2) (VIN=Y) 84 | 5.0l CLCC (L69) (VIN=G) 84 | 5.0l CLCC (LG4) (VIN=H) 84 | 5.0l CLCC (LG8) (VIN=9) 84 | 5.7l CLCC (LM1) (VIN=6) 84</Usage>
+    <Baud>160</Baud>
+    <MessageId>-1</MessageId>
+    <Words>0:20,1:20</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A007</Id>
+    <File>A007.DS</File>
+    <Title>DATA STREAM A7 SPECIFICATION</Title>
+    <Usage>5.0l V8 CLCC (LV2) - (Y) - 85, 86, 87 | 5.0l V8 CLCC (LG8) - (9) - 85 | 5.0l V8 CLCC (L69) - (G) - 85 | 5.0L V8 CLCC (LG4) - (H) - 85, 86, 87 | 5.7L V8 CLCC (LM1) - (6) - 85, 86, 87, 88 | 4.3L V8 CLCC (LB1) - (N) - 85, 86 | 5.0L V8 CLCC (LF3) - (H) - 85, 86 | 5.7L V8 CLCC (LS9) - (L) - 85, 86 | 5.0l CLCC (LV2) (VIN=Y) 85, 86, 87 | 5.0l CLCC (LG8) (VIN=9) 85 | 5.0l CLCC (L69) (VIN=G) 85, 86, 87, 88 | 5.0L CLCC (LG4) (VIN=H) 85, 86, 87</Usage>
+    <Baud>160</Baud>
+    <MessageId>-1</MessageId>
+    <Words>0:20,1:20</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A008</Id>
+    <File>A008.DS</File>
+    <Title>DATA STREAM A8 SPECIFICATION</Title>
+    <Usage>3.8l SFI (LG3) (VIN=3) 86 | 3.8l SFI (LC2) (VIN=7) 86 | 3.8l SFI (LG2) (VIN=B) 86 | 3.8l SFI (LG3) (VIN=3) 87, 88 | 3.8l SFI (LG2) (VIN=B) 86, 87 | 3.8l SFI (LC2) (VIN=7) 87, 89, 91 | 3.8l SFI (LG3) (VIN=3) 86 (A/C/H CARS) | 3.8l SFI (LC2) (VIN=7) 86 (G CARS) | 3.8l SFI (LG2) (VIN=B) 86 (A/C/H CARS)</Usage>
+    <Baud>160</Baud>
+    <MessageId>-1</MessageId>
+    <Words>0:25,1:25</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A010</Id>
+    <File>A010.DS</File>
+    <Title>DATA STREAM A10 SPECIFICATION</Title>
+    <Usage>3.0l V6 MFI BUICK - (LN7) - (L) - 86 | 3.0l MFI (LN7) (VIN=L) 86 (H/N CARS)</Usage>
+    <Baud>160</Baud>
+    <MessageId>-1</MessageId>
+    <Words>0:25,1:25</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A011</Id>
+    <File>A011.DS</File>
+    <Title>DATA STREAM A11 SPECIFICATION</Title>
+    <Usage>3.0l MFI (LN7) (VIN=L) 86 | 3.0l MFI (LN7) (VIN=L) 87, 88 | 3.0l MFI (LN7) (VIN=L) 86 (H/N CARS)</Usage>
+    <Baud>160</Baud>
+    <MessageId>-1</MessageId>
+    <Words>0:25,1:25</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A012</Id>
+    <File>A012.DS</File>
+    <Title>DATA STREAM A12 SPECIFICATION</Title>
+    <Usage>3.8l CLCC V6 (LC3) - (9) - 84 | 3.8l CLC (LC3) (VIN=9) 84</Usage>
+    <Baud>160</Baud>
+    <MessageId>-1</MessageId>
+    <Words>0:20,1:20</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A014</Id>
+    <File>A014.DS</File>
+    <Title>DATA STREAM A14 SPECIFICATION</Title>
+    <Usage>3.0l MFI (LN7) - (L) - 85 | 3.8l MFI (LN3) - (3) - 85 | 3.8l V6 SFI-T(LM9) - (9) - 84, 85 | 3.0l MFI (LN7) (VIN=L) 85 | 3.8l MFI (LN3) (VIN=3) 85 | 3.8l SFI-T(LM9) (VIN=9) 84, 85</Usage>
+    <Baud>160</Baud>
+    <MessageId>-1</MessageId>
+    <Words>0:8,1:20,2:8,3:20</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A015</Id>
+    <File>A015.DS</File>
+    <Title>DATA STREAM A15 SPECIFICATION</Title>
+    <Usage>1.8l MFI TURBO PONTIAC - (LA5) - (J) - 84, 85 | 1.8l MFI-T (LA5) (VIN=J) 84, 85</Usage>
+    <Baud>160</Baud>
+    <MessageId>-1</MessageId>
+    <Words>0:20,1:20</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A016</Id>
+    <File>A016.DS</File>
+    <Title>DATA STREAM A16 SPECIFICATION</Title>
+    <Usage>1.8l MFI TURBO PONTIAC - (LA5) - (J) - 86 | 1.8l MFI-T (LA5) (VIN=J) 86</Usage>
+    <Baud>160</Baud>
+    <MessageId>-1</MessageId>
+    <Words>0:25,1:25</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A017</Id>
+    <File>A017.DS</File>
+    <Title>DATA STREAM A17 SPECIFICATION</Title>
+    <Usage>2.0l TBI CHEVY - (LQ5) - (P) - 83, 84, 85, 86 | 2.5l TBI - (LR8) - (U) - 82 | 2.0l TBI (LQ5) (VIN=P) 84, 85, 86 | 2.5l TBI (LR8) (VIN=R) 82</Usage>
+    <Baud>160</Baud>
+    <MessageId>-1</MessageId>
+    <Words>0:20,1:20</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A018</Id>
+    <File>A018.DS</File>
+    <Title>DATA STREAM A18 SPECIFICATION</Title>
+    <Usage>2.8 CARB (LE2) - (X) - 84, 85 | 2.8 CARB (LC1) - (1) - 84 | 2.8 CARB (LH7) - (Z) - 84 | 2.8 CARB (LL1) - (L) - 84 | ³ 2.8 CARB (LR2) - (B) - 84, 85 | 2.8 CARB (LE2) (VIN=X) 84, 85 | 2.8 CARB (LC1) (VIN=1) 84 | 2.8 CARB (LH7) (VIN=Z) 84 | 2.8 CARB (LL1) (VIN=L) 84 | 2.8 CARB (LR2) (VIN=B) 84, 85</Usage>
+    <Baud>160</Baud>
+    <MessageId>-1</MessageId>
+    <Words>0:20,1:20</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A019</Id>
+    <File>A019.DS</File>
+    <Title>DATA STREAM A19 SPECIFICATION</Title>
+    <Usage>2.8l CARB CHEVY - (LE2) - (X) - 86 | 2.8l CARB (LE2) (VIN=X) 86</Usage>
+    <Baud>160</Baud>
+    <MessageId>-1</MessageId>
+    <Words>0:20,1:20</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A020</Id>
+    <File>A020.DS</File>
+    <Title>DATA STREAM A20 SPECIFICATION</Title>
+    <Usage>2.8l MFI (LB6) - (W) - 85, 86 | 2.8l MFI (LB8) - (S) - 86, 87, 88, 89 | 5.0l MFI (LB9) - (F) - 85 | 2.8l MFI (LB6) (VIN=W) 85, 86 | 2.8l MFI (LB8) (VIN=S) 86, 87, 88, 89 | 5.0l MFI (LB9) (VIN=F) 85</Usage>
+    <Baud>160</Baud>
+    <MessageId>-1</MessageId>
+    <Words>0:25,1:25</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A021</Id>
+    <File>A021.DS</File>
+    <Title>DATA STREAM A21 SPECIFICATION</Title>
+    <Usage>4.1L DFI - (LT8) - (8) - 85 CADILLAC "C" CAR | 4.1l DFI (LT8) (VIN=8) 85 CADILLAC "C" CAR</Usage>
+    <Baud>160</Baud>
+    <MessageId>-1</MessageId>
+    <Words>0:21,1:29</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A022</Id>
+    <File>A022.DS</File>
+    <Title>DATA STREAM A22 SPECIFICATION</Title>
+    <Usage>4.1L DFI - (LT8) - (8) - 86, 87 CADILLAC "C" CAR | 4.1l DFI (LT8) (VIN=8) | 86,87 CADILLAC "C" CAR</Usage>
+    <Baud>160</Baud>
+    <MessageId>-1</MessageId>
+    <Words>0:21,1:29</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A023</Id>
+    <File>A023.DS</File>
+    <Title>DATA STREAM A23 SPECIFICATION</Title>
+    <Usage>4.1L DFI - (LT8) - (8) - 86,87 CADILLAC "E" AND "K" CAR | 4.1l DFI (LT8) (VIN=8) | 86,87 CADILLAC "E" AND "K" CAR</Usage>
+    <Baud>8192</Baud>
+    <MessageId>-1</MessageId>
+    <Words>0:1</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A024</Id>
+    <File>A024.DS</File>
+    <Title>DATA STREAM A24 SPECIFICATION</Title>
+    <Usage>2.0l TBI (LL8) (VIN = 1) 87' J,L - CAR | 2.0l TBI (LL8) (VIN = 1) 88' L - CAR LAST 6 VIN DIGITS &lt; 500000</Usage>
+    <Baud>8192</Baud>
+    <MessageId>240</MessageId>
+    <Words>0:63,1:255</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A025</Id>
+    <File>A025.DS</File>
+    <Title>DATA STREAM A25 SPECIFICATION</Title>
+    <Usage>2.8L PFI (LB6) (VIN=W) 87 "A" CARS | 2.8L PFI (LB6) (VIN=W) 87 "J" CARS | 2.8L PFI (LB6) (VIN=W) LB6-88A "L" CARS | (ASSEMBLY PLANTS E/Y, VIN SERIAL &lt;500001)</Usage>
+    <Baud>8192</Baud>
+    <MessageId>240</MessageId>
+    <Words>0:63</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A026</Id>
+    <File>A026.DS</File>
+    <Title>DATA STREAM A26 SPECIFICATION</Title>
+    <Usage>2.0L OHC PFI TURBO - (LT3) - (M) - 87, 88,89,90 | 2.0L PFI-TURBO (LT3) (VIN=M) 87, 88, 89, 90</Usage>
+    <Baud>8192</Baud>
+    <MessageId>240</MessageId>
+    <Words>0:63</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A027</Id>
+    <File>A027.DS</File>
+    <Title>DATA STREAM A27 SPECIFICATION</Title>
+    <Usage>2.0L OHC TBI - (LT2) - (K) - 87 | 2.5L TBI - (LR8) - (R) - 87,88 | 2.5L TBI - (L68) - (U) - 87,88 | 2.0L TBI (LT2) (VIN=K) 87 | 2.5L TBI (LR8) (VIN=R) 87, 88, 89 | 2.5L TBI (L68) (VIN=U) 87, 88</Usage>
+    <Baud>8192</Baud>
+    <MessageId>-1</MessageId>
+    <Words>0:63,1:22</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A028</Id>
+    <File>A028.DS</File>
+    <Title>DATA STREAM A28 SPECIFICATION</Title>
+    <Usage>5.0L PFI (LB9) (VIN=F) 86, 87, 88 | 5.7L MFI (L98) (VIN=8) 85, 86, 87, 88</Usage>
+    <Baud>8192</Baud>
+    <MessageId>128</MessageId>
+    <Words>0:25,1:63</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A029</Id>
+    <File>A029.DS</File>
+    <Title>DATA STREAM A29 SPECIFICATION</Title>
+    <Usage>2.8L PFI CPC - (L44) - (9) - 85, 86, 87, 88 | 2.8L PFI (L44) (VIN=9) 85, 86, 87, 88</Usage>
+    <Baud>160</Baud>
+    <MessageId>-1</MessageId>
+    <Words />
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A030</Id>
+    <File>A030.DS</File>
+    <Title>SPECIFICATIONS FOR DATA STREAM INFORMATION</Title>
+    <Usage>4.3L TBI CPC - (LB4) - (Z) - 86, 87 CARS | 4.3L TBI (LB4) (VIN=Z) 86, 87 CARS</Usage>
+    <Baud>160</Baud>
+    <MessageId>-1</MessageId>
+    <Words />
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A032</Id>
+    <File>A032.DS</File>
+    <Title>DATA STREAM A32 SPECIFICATION</Title>
+    <Usage>2.5L PFI (LN8) (VIN=E) 87 TRUCKS | 2.5L PFI (LN8) (VIN=E) 87 S/T TRUCKS</Usage>
+    <Baud>8192</Baud>
+    <MessageId>240</MessageId>
+    <Words>0:63</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A033</Id>
+    <File>A033.DS</File>
+    <Title>DATA STREAM A33 SPECIFICATION</Title>
+    <Usage>4.3L TBI - (LB4) - (Z) - 86,87,88 TRUCKS | ³ 5.0L TBI - (L03) - (H) - 87,88 TRUCKS | ³ 5.7L TBI - (L05) - (K) - 87,88 TRUCKS | 4.3L TBI (LB4) (VIN=Z) 86,87,88 TRUCKS | 5.0L TBI (L03) (VIN=H) 87,88 TRUCKS | 5.7L TBI (L05) (VIN=K) 87,88 TRUCKS | 4.3L TBI (LB4) (VIN=Z) 91 TRUCKS</Usage>
+    <Baud>160</Baud>
+    <MessageId>-1</MessageId>
+    <Words>0:20</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A034</Id>
+    <File>A034.DS</File>
+    <Title>DATA STREAM A34 SPECIFICATION</Title>
+    <Usage>2.5L TBI - (LN8) - 88,89 | 2.5L TBI - (LN8) - 87 | 2.5L TBI (LN8) (VIN=E) 88,89 | 2.5L TBI (LN8) (VIN=E) 87 S/T TRUCKS</Usage>
+    <Baud>8192</Baud>
+    <MessageId>240</MessageId>
+    <Words>0:63</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A035</Id>
+    <File>A035.DS</File>
+    <Title>DATA STREAM A35 SPECIFICATION</Title>
+    <Usage>2.8L TBI CPC - (LL2) - (R) - 86,87 TRUCKS | 2.8L TBI (LL2) (VIN=R) 86,87 TRUCKS</Usage>
+    <Baud>160</Baud>
+    <MessageId>-1</MessageId>
+    <Words>0:20</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A036</Id>
+    <File>A036.DS</File>
+    <Title>SPECIFICATIONS FOR DATA STREAM INFORMATION</Title>
+    <Usage>2.0l TBI (LL8) (VIN = 1) 88' J - CAR | 2.0l TBI (LL8) (VIN = 1) 88' L - CAR LAST 6 VIN DIGITS &gt; 500000 | 2.0l TBI (LL8) (VIN = 1) 89' J,L - CAR</Usage>
+    <Baud>8192</Baud>
+    <MessageId>240</MessageId>
+    <Words>0:63,1:22</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A037</Id>
+    <File>A037.DS</File>
+    <Title>DATA STREAM A37 SPECIFICATION</Title>
+    <Usage>2.0L OHC TBI - (LT2) - (K) - 88 | 2.0L TBI (LT2) (VIN=K) 88</Usage>
+    <Baud>8192</Baud>
+    <MessageId>-1</MessageId>
+    <Words>0:63,1:22</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A038</Id>
+    <File>A038.DS</File>
+    <Title>DATA STREAM A38 SPECIFICATION</Title>
+    <Usage>2.8L PFI MAF(LB6) (VIN=W) 88 "A" CARS CALIFORNIA EMISSIONS | 2.8L PFI MAF(LB6) (VIN=W) 87 "A" CARS CALIFORNIA EMISSIONS | 2.8L PFI MAF(LB6) (VIN=W) 87 "J" CARS CALIFORNIA EMISSIONS | 2.8L PFI MAF(LB6) (VIN=W) 87 "L" CARS CALIFORNIA EMISSIONS | 2.8L PFI MAF(LB6) (VIN=W) 88-LB6B "L" CARS CALIFORNIA EMISSIONS | (ASSEMBLY PLANTS E/Y, VIN SERIAL &gt;500000) 88 "L"</Usage>
+    <Baud>8192</Baud>
+    <MessageId>240</MessageId>
+    <Words>0:63</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A039</Id>
+    <File>A039.DS</File>
+    <Title>DATA STREAM A39 SPECIFICATION</Title>
+    <Usage>2.8L PFI SD(LB6) (VIN=W) 88 "J" CARS</Usage>
+    <Baud>8192</Baud>
+    <MessageId>240</MessageId>
+    <Words>0:63</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A040</Id>
+    <File>A040.DS</File>
+    <Title>DATA STREAM A40 SPECIFICATION</Title>
+    <Usage>2.8L TBI (LL2) (VIN=R) 88,89,90,91 TRUCKS | 3.1L TBI (LG6) (VIN=D) 89 TRUCKS | 2.8L TBI (LL2) (VIN=R) 92 S TRUCK | 2.8L TBI (LL2) (VIN=R) 93 S TRUCK | 2.8L TBI (LL2) (VIN=R) 88,89,90,91 TRUCK</Usage>
+    <Baud>160</Baud>
+    <MessageId>-1</MessageId>
+    <Words>0:20</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A041</Id>
+    <File>A041.DS</File>
+    <Title>DATA STREAM A41 SPECIFICATION</Title>
+    <Usage>5.0L TBI - (LO3) - ( ) - 88 CARS | 5.0L TBI (L03) (VIN=H) 88 CAR</Usage>
+    <Baud>160</Baud>
+    <MessageId>-1</MessageId>
+    <Words>0:20</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A042</Id>
+    <File>A042.DS</File>
+    <Title>DATA STREAM A42 SPECIFICATION</Title>
+    <Usage>3800 SFI - (LN3) - (C) - 88 | 3800 SFI (LN3) (VIN=C) 88 (EXCEPT TORONADO)</Usage>
+    <Baud>8192</Baud>
+    <MessageId>240</MessageId>
+    <Words>0:16,1:28,2:42,3:67</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A043</Id>
+    <File>A043.DS</File>
+    <Title>DATA STREAM A43 SPECIFICATION</Title>
+    <Usage>5.0l CLCC (LV2) (VIN=Y) 88, 89, 90 | 5.0l CLCC (LG8) (VIN=9) 88, 89, 90</Usage>
+    <Baud>160</Baud>
+    <MessageId>-1</MessageId>
+    <Words>0:25</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A044</Id>
+    <File>A044.DS</File>
+    <Title>DATA STREAM A44 SPECIFICATION</Title>
+    <Usage>2.3l MFI BOCL - (LD2) - (D) - 88 | 2.3l MFI (LD2) (VIN=D) 88 (N CARS)</Usage>
+    <Baud>8192</Baud>
+    <MessageId>240</MessageId>
+    <Words>0:64,1:29</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A045</Id>
+    <File>A045.DS</File>
+    <Title>DATA STREAM A45 SPECIFICATION</Title>
+    <Usage>4.1 DFI (LT8) (VIN=8) 83,84,85</Usage>
+    <Baud>160</Baud>
+    <MessageId>-1</MessageId>
+    <Words>0:28,1:17</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A046</Id>
+    <File>A046.DS</File>
+    <Title>DATA STREAM A46 SPECIFICATION</Title>
+    <Usage>6.0L DFI - (L62) - (9) 81,82,83,84 | 6.0 DFI (L62) (VIN=9) 81,82,83,84</Usage>
+    <Baud>80</Baud>
+    <MessageId>-1</MessageId>
+    <Words>0:34</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A047</Id>
+    <File>A047.DS</File>
+    <Title>DATA STREAM A47 SPECIFICATION</Title>
+    <Usage>4.1L DFI - LT8 - (8) - 82 | 4.1 DFI (LT8) (VIN=8) 82</Usage>
+    <Baud>160</Baud>
+    <MessageId>-1</MessageId>
+    <Words>0:39</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A048</Id>
+    <File>A048.DS</File>
+    <Title>DATA STREAM A48 SPECIFICATION</Title>
+    <Usage>2.0 TBI (LQ5) (VIN=6) 82 | 2.0 TBI (LR9) (VIN=B) 82</Usage>
+    <Baud>160</Baud>
+    <MessageId>-1</MessageId>
+    <Words>0:20</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A049</Id>
+    <File>A049.DS</File>
+    <Title>DATA STREAM A49 SPECIFICATION</Title>
+    <Usage>4.3L CLCC - (LV8) - (VIN=F) - 82 | 5.0L CLCC (LG4) (VIN=H) 82</Usage>
+    <Baud>160</Baud>
+    <MessageId>-1</MessageId>
+    <Words>0:20</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A051</Id>
+    <File>A051.DS</File>
+    <Title>DATA STREAM A51 SPECIFICATION</Title>
+    <Usage>4.1L DFI - LC7 - (7) - 87 88 'V' CAR ONLY | 4.1 DFI (LC7) (VIN=7) 87,88 'V' CAR ONLY -</Usage>
+    <Baud>8192</Baud>
+    <MessageId>-1</MessageId>
+    <Words>0:40,1:43</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A052</Id>
+    <File>A052.DS</File>
+    <Title>DATA STREAM A52 SPECIFICATION</Title>
+    <Usage>1988 CADILLAC "C" | ALDL MODING AND DATA INFORMATION | Purpose: The purpose of this document is to provide a | definition of the ALDL moding and data list for the 1988 | Cadillac "C" (DEVILLE/FLEETWOOD) vehicles equipped with the 4.5L | V-8 Digital Fuel Injected engine. | Organization: A complete ALDL listing (BCM data list, ECM | long data list and ECM Short data list) is provided first. | Following the listing is documentation concerning the ALDL | initiation mechanization and mode availability. ALDL mode | initiation mechanization is identical to 1985 - 1987 Cadillac "C" | vehicles equipped with the 4.1L V-8 Digital Fuel Injected engine.</Usage>
+    <Baud>0</Baud>
+    <MessageId>-1</MessageId>
+    <Words>0:21,1:33,2:17,3:0</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A053</Id>
+    <File>A053.DS</File>
+    <Title>DATA STREAM A53 SPECIFICATION</Title>
+    <Usage>1.6L OHC TBI - (L73) - 87, 88, 89 | 2.6L TBI (L73) (VIN=6) 87,88,89</Usage>
+    <Baud>8192</Baud>
+    <MessageId>240</MessageId>
+    <Words>0:63</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A054</Id>
+    <File>A054.DS</File>
+    <Title>DATA STREAM A54 SPECIFICATION</Title>
+    <Usage>4.5L DFI - LR6 - (5) - 88,89 CADILLAC E/K CAR ONLY | 4.5L DFI (LR6) (VIN=5) 88,89 CADILLAC 'E/K' CAR ONLY</Usage>
+    <Baud>8192</Baud>
+    <MessageId>-1</MessageId>
+    <Words>0:42,1:33,2:17,3:1</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A055</Id>
+    <File>A055.DS</File>
+    <Title>DATA STREAM A55 SPECIFICATION</Title>
+    <Usage>2.0L OHC TBI - (LT2) - (K) - 89 | 2.5L OHC TBI - (L68) - (U) - 89 | 2.0L TBI (LT2) (VIN=K) 89 | 2.5L TBI (L68) (VIN=U) 89</Usage>
+    <Baud>8192</Baud>
+    <MessageId>-1</MessageId>
+    <Words>0:63,1:22</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A056</Id>
+    <File>A056.DS</File>
+    <Title />
+    <Usage />
+    <Baud>0</Baud>
+    <MessageId>-1</MessageId>
+    <Words />
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A057</Id>
+    <File>A057.DS</File>
+    <Title>DATA STREAM A57 SPECIFICATION</Title>
+    <Usage>3.1L PFI (LH0) (VIN=T) 90 A-CAR ALL WHEEL DRIVE ONLY | 3.1l PFI (LH0) (VIN=T) 88 1/2 AWD "A" CAR ONLY | 3.1l PFI (LH0) (VIN=T) 89 | 2.8l PFI (LB6) (VIN=W) 89 | 3.1L PFI (LH0) (VIN=T) 90 1W ONLY | W/VIN POSITIONS 10-17: 9000000-9107251 | OR VIN POSITIONS 10-17: 1000000-1103370 | 2.8l PFI (LB6) (VIN=W) 88 "J" CARS | 2.8l PFI (LB6) (VIN=W) 87/88 "A" CARS | 2.8l PFI (LB6) (VIN=W) 87 "J" CARS | 2.8l PFI (LB6) (VIN=W) 87/88 "L" CARS | 2.8l PFI (LB6) (VIN=W) 88 "W" CARS</Usage>
+    <Baud>8192</Baud>
+    <MessageId>240</MessageId>
+    <Words>0:63</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A058</Id>
+    <File>A058.DS</File>
+    <Title>DATA STREAM A58 SPECIFICATION</Title>
+    <Usage>4.3L TBI (LB4) (VIN=Z) 89 TRUCKS | 4.3L TBI (LB4) (VIN=Z) 90 91 S/T TRUCKS w/auto TRANS | 4.3L TBI (LB4) (VIN=Z) 90 C/K/G/M/L/R/V TRUCKS | 4.3L TBI (LU2) (VIN=B) 90 TRUCKS | 5.0L TBI (L03) (VIN=H) 89, 90 TRUCKS | 5.7L TBI (L05) (VIN=K) 89 TRUCKS | 5.7L TBI (L05) (VIN=K) 90 TRUCKS LIGHT DUTY EMISSIONS | 6.0L TBI (LS0) (VIN=P) 89 TRUCKS | 7.4L TBI (L19) (VIN=N) 89 TRUCKS | ³ 7.4L TBI (L19) (VIN=N) 90 TRUCKS LIGHT DUTY EMISSIONS | 7.4L TBI (L19) (VIN=N) 91 TRUCKS LIGHT DUTY EMISSIONS | note: the cranked in clear flood flag will not work for this</Usage>
+    <Baud>160</Baud>
+    <MessageId>-1</MessageId>
+    <Words>0:20</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A059</Id>
+    <File>A059.DS</File>
+    <Title>DATA STREAM A59 SPECIFICATION</Title>
+    <Usage>5.0l PFI - (LB9) - (F) - 89 | 5.7l PFI - (L98) - (8) - 89 | 5.0l PFI (LB9) (VIN=F) 89 | 5.7l PFI (L98) (VIN=8) 89</Usage>
+    <Baud>8192</Baud>
+    <MessageId>128</MessageId>
+    <Words>0:25,1:63</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A060</Id>
+    <File>A060.DS</File>
+    <Title>DATA STREAM A60 SPECIFICATION</Title>
+    <Usage>5.0 CLC (LV2) (Y) - 1983 | DATA STREAM MODE: OPEN | 5.0 CLC (LV2) (VIN=Y) 83</Usage>
+    <Baud>80</Baud>
+    <MessageId>-1</MessageId>
+    <Words />
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A061</Id>
+    <File>A061.DS</File>
+    <Title>DATA STREAM A61 SPECIFICATION</Title>
+    <Usage>5.0 CLC (LV2) (Y) 1982 | DATA STREAM MODE: OPEN | 5.0 CLC (LV2) (VIN=Y) 82</Usage>
+    <Baud>80</Baud>
+    <MessageId>-1</MessageId>
+    <Words />
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A062</Id>
+    <File>A062.DS</File>
+    <Title>DATA STREAM A62 SPECIFICATION</Title>
+    <Usage>5.7 TBI (L83) (8) 1982 | 5.0 TBI (LU5) (7) 1982 | DATA STREAM MODE: OPEN | 5.0 TBI (LU5) (VIN=7) 82 | 5.7 MFI (L83) (VIN=8) 82</Usage>
+    <Baud>160</Baud>
+    <MessageId>-1</MessageId>
+    <Words />
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A063</Id>
+    <File>A063.DS</File>
+    <Title>DATA STREAM A63 SPECIFICATION</Title>
+    <Usage>4.3 TBI (LB4) (Z) 1985 | 5.0 CFI (LB9) (5) 1985 | 5.7 CFI (L83) (8) 1983, 1984, 1985 | DATA STREAM MODE: 10K | 4.3 TBI (LB4) (VIN=Z) 85 | 5.0 CFI (LB9) (VIN=5) 85 | 5.7 CFI (L83) (VIN=8) 83, 84, 85</Usage>
+    <Baud>160</Baud>
+    <MessageId>-1</MessageId>
+    <Words />
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A064</Id>
+    <File>A064.DS</File>
+    <Title>DATA STREAM A64 SPECIFICATION</Title>
+    <Usage>1.8 CLC (L46) (G) 1982 | 2.0 CLC (LR9) (B) 1982,1983,1984 | 2.5 CLC (LQ8) (F) 1982,1983,1985,1986 | 2.5 CLC (LW9) (5) 1982,1983 | 2.8 CLC (LC1) (1) 1982,1983 | 2.8 CLC (LE2) (X) 1981,1982,1983 | 2.8 CLC (LH7) (Z) 1982,1983 | 2.8 CLC (LL1) (L) 1983 | 2.8 CLC (LR2) (B) 1982,1983 | 3.0 CLC (LK9) (E) 1982,1983 | 3.8 CLC (LC3) (9) 1982,1983 | 3.8 CLC (LC8) (3) 1982,1983</Usage>
+    <Baud>80</Baud>
+    <MessageId>-1</MessageId>
+    <Words />
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A065</Id>
+    <File>A065.DS</File>
+    <Title>DATA STREAM A65 SPECIFICATION</Title>
+    <Usage>2.5 CLC LW9 (5) 81 | 2.8 CLC LH7 (Z) 81 | 3.8 CLC LC3 (K) 81 | 3.8 CLCT LC8 (3) 81 | 3.8 CLC LD5 (A) 81 | 4.1 CLC LC4 (4) 81 | 4.3 CLC LS5 (S) 81 | 4.3 CLC LV8 (F) 81 | 4.4 CLC L39 (J) 81 | 4.9 CLC L37 (W) 81 | 4.9 CLCT LV8 (T) 81 | 5.0 CLC LG4 (H) 81</Usage>
+    <Baud>160</Baud>
+    <MessageId>-1</MessageId>
+    <Words />
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A066</Id>
+    <File>A066.DS</File>
+    <Title>DATA STREAM A66 SPECIFICATION</Title>
+    <Usage>5.0l V8 CLCC (L69) - (G) - 86, 87, 88 | 5.0L V8 CLCC (LG4) - (H) - 88 | 5.0L CLCC (LG4) (VIN=H) 88 | 5.0L CLCC (L69) (VIN=G) 86,87,88</Usage>
+    <Baud>160</Baud>
+    <MessageId>-1</MessageId>
+    <Words>0:20,1:20</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A067</Id>
+    <File>A067.DS</File>
+    <Title>DATA STREAM A67 SPECIFICATION</Title>
+    <Usage>3.1L PFI - (LH0) - (T) - 88 1/2 AWD "A" CAR ONLY | ³ 3.1L PFI - (LH0) - (T) - 89</Usage>
+    <Baud>8192</Baud>
+    <MessageId>240</MessageId>
+    <Words>0:63</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A068</Id>
+    <File>A068.DS</File>
+    <Title>DATA STREAM A68 SPECIFICATION</Title>
+    <Usage>4.3L TBI - (LB4) - (Z) - 88 CARS | USAGE: | 4.3L TBI (LB4) (VIN=Z) 88 CARS</Usage>
+    <Baud>160</Baud>
+    <MessageId>-1</MessageId>
+    <Words>0:20</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A069</Id>
+    <File>A069.DS</File>
+    <Title>DATA STREAM A69 SPECIFICATION</Title>
+    <Usage>2.3l MFI (LD2) (VIN=D) 89 | 2.3l MFI (LD2) (VIN=D) 88 | USAGE:</Usage>
+    <Baud>8192</Baud>
+    <MessageId>240</MessageId>
+    <Words>0:64,1:29</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A071</Id>
+    <File>A071.DS</File>
+    <Title>DATA STREAM A71 SPECIFICATION</Title>
+    <Usage>3800 SFI - (LN3) - (C) - 88 | 3800 SFI (LN3) (VIN=C) 88 TORONADO</Usage>
+    <Baud>8192</Baud>
+    <MessageId>240</MessageId>
+    <Words>0:17,1:30,2:45,3:67</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A072</Id>
+    <File>A072.DS</File>
+    <Title>DATA STREAM A72 SPECIFICATION</Title>
+    <Usage>3800 SFI - (LN3) - (C) - 89 | 3800 SFI (LN3) (VIN=C) 89 (EXCEPT TORONADO)</Usage>
+    <Baud>8192</Baud>
+    <MessageId>240</MessageId>
+    <Words>0:16,1:28,2:42,3:67</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A073</Id>
+    <File>A073.DS</File>
+    <Title>DATA STREAM A73 SPECIFICATION</Title>
+    <Usage>3300 MFI (LG7) (VIN=N) 89 'N' CARS | 3300 MFI (LG7) (VIN=N) 89 'A' CARS</Usage>
+    <Baud>8192</Baud>
+    <MessageId>240</MessageId>
+    <Words>0:67</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A074</Id>
+    <File>A074.DS</File>
+    <Title>DATA STREAM A74 SPECIFICATION</Title>
+    <Usage>3.8 SFI - (LG3) - (3) - 87 TORONADO | 3.8L SFI (LG3) (VIN=3) 87 TORONADO</Usage>
+    <Baud>8192</Baud>
+    <MessageId>-1</MessageId>
+    <Words>0:17,1:30,2:45,3:31</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A075</Id>
+    <File>A075.DS</File>
+    <Title>SPECIFICATIONS FOR DATA STREAM INFORMATION</Title>
+    <Usage>3.8 SFI - (LG3) - (3) - 86 TORONADO | 3.8L SFI (LG3) (VIN=3) 86 TORONADO</Usage>
+    <Baud>8192</Baud>
+    <MessageId>-1</MessageId>
+    <Words>0:17,1:30,2:45,3:7,4:7,5:7,6:8,7:9,8:23,9:31</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A076</Id>
+    <File>A076.DS</File>
+    <Title>DATA STREAM A76 SPECIFICATION</Title>
+    <Usage>83 CHEVROLET TRUCK - CLCC | 83 4.1L CLCC - LE3 - VIN=D | 2.8L CLCC (LR2) (VIN=B) 83 CHEVY TRUCK</Usage>
+    <Baud>80</Baud>
+    <MessageId>-1</MessageId>
+    <Words>0:20</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A077</Id>
+    <File>A077.DS</File>
+    <Title>DATA STREAM A77 SPECIFICATION</Title>
+    <Usage>83 1.9L CLCC - LR1 - VIN=A | (ISUZU) | 1.9L ISUZU (LR1) (VIN=A) 83</Usage>
+    <Baud>80</Baud>
+    <MessageId>-1</MessageId>
+    <Words>0:20</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A078</Id>
+    <File>A078.DS</File>
+    <Title>DATA STREAM A78 SPECIFICATION</Title>
+    <Usage>84 - 6.2L DIESEL - LL4 - VIN=J | 84 - 6.2L DIESEL - LH6 - VIN=C | 6.2L DSL (LL4) (VIN=J) 84 | 6.2L DSL (LH6) (VIN=C) 84</Usage>
+    <Baud>10</Baud>
+    <MessageId>-1</MessageId>
+    <Words>0:16</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A079</Id>
+    <File>A079.DS</File>
+    <Title>DATA STREAM A79 SPECIFICATION</Title>
+    <Usage>84 1.9L CLCC - LR1 - VIN=A | (ISUZU) | 1.9L ISUZU (LR1) (VIN=A) 84</Usage>
+    <Baud>80</Baud>
+    <MessageId>-1</MessageId>
+    <Words>0:20</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A080</Id>
+    <File>A080.DS</File>
+    <Title>DATA STREAM A80 SPECIFICATION</Title>
+    <Usage>84.5 1.9L CLCC - LR1 - VIN=A | (ISUZU) | 1.9L ISUZU (LR1) (VIN=A) 84.5</Usage>
+    <Baud>80</Baud>
+    <MessageId>-1</MessageId>
+    <Words>0:20</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A081</Id>
+    <File>A081.DS</File>
+    <Title>DATA STREAM A81 SPECIFICATION</Title>
+    <Usage>88 6.2L DIESEL - LL4 - VIN=J | 88 6.2L DIESEL - LH6 - VIN=C | 6.2L DSL (LL4) (VIN=J) 88 | 6.2L DSL (LH6) (VIN=C) 88</Usage>
+    <Baud>100</Baud>
+    <MessageId>-1</MessageId>
+    <Words>0:16</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A082</Id>
+    <File>A082.DS</File>
+    <Title>DATA STREAM A82 SPECIFICATION</Title>
+    <Usage>DELETE *** 5.7L SFI (LT5) (VIN=J) 89, 90 | DATA STREAM NOT VALID | LT5 NOT AVAILABLE IN 89' | SEE A114 FOR 90' LT5 | 5.7L SFI (LT5) (VIN=J) 89</Usage>
+    <Baud>0</Baud>
+    <MessageId>-1</MessageId>
+    <Words />
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A083</Id>
+    <File>A083.DS</File>
+    <Title>DATA STREAM A83 SPECIFICATION</Title>
+    <Usage>5.0L TBI (L03) (VIN=E) 89, 90, 91, 92 'F' CARS</Usage>
+    <Baud>160</Baud>
+    <MessageId>-1</MessageId>
+    <Words>0:20</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A084</Id>
+    <File>A084.DS</File>
+    <Title>DATA STREAM A84 SPECIFICATION</Title>
+    <Usage>4.3L TBI - (LB4) - (Z) - 89,90 CARS | 4.3L TBI (LB4) (VIN=Z) 89, 90 CARS</Usage>
+    <Baud>160</Baud>
+    <MessageId>-1</MessageId>
+    <Words>0:20</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A085</Id>
+    <File>A085.DS</File>
+    <Title>DATA STREAM A85 SPECIFICATION</Title>
+    <Usage>3800 SFI - (LN3) - (C) - 89 TORONADO | 3800 SFI (LN3) (VIN=C) 89 TORONADO</Usage>
+    <Baud>8192</Baud>
+    <MessageId>240</MessageId>
+    <Words>0:45,1:67</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A086</Id>
+    <File>A086.DS</File>
+    <Title>DATA STREAM A86 SPECIFICATION</Title>
+    <Usage>4.5L SFI - LQ6 - (8) - 89 'V' CAR ONLY | 4.5 SFI (LQ6) (VIN=8) 89 'V' CAR ONLY -1G6VR3185KU100501 | DATA PIN: L/M | BAUD RATE : 8192</Usage>
+    <Baud>8192</Baud>
+    <MessageId>-1</MessageId>
+    <Words>0:40,1:43</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A088</Id>
+    <File>A088.DS</File>
+    <Title>DATA STREAM A88 SPECIFICATION</Title>
+    <Usage>2.8L PFI MAF(LB6) (VIN=W) 88 "W" | 2.8L PFI MAF(LB6) (VIN=W) 88 "A" CARS FEDERAL EMISSIONS | 2.8L PFI MAF(LB6) (VIN=W) LB6-88B "L" CARS FEDERAL EMISSIONS | 2.8L PFI MAF(LB6) (VIN=W) 87 "A" CARS FEDERAL EMISSIONS | 2.8L PFI MAF(LB6) (VIN=W) 87 "J" CARS FEDERAL EMISSIONS | 2.8L PFI MAF(LB6) (VIN=W) 87 "L" CARS FEDERAL EMISSIONS | (ASSEMBLY PLANTS E/Y, VIN SERIAL &gt;500000) 88 "L"</Usage>
+    <Baud>8192</Baud>
+    <MessageId>240</MessageId>
+    <Words>0:63</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A089</Id>
+    <File>A089.DS</File>
+    <Title>DATA STREAM A89 SPECIFICATION</Title>
+    <Usage>2.3l MFI BOCL - (LG0) - (A) - 89 | USAGE: | 2.3l MFI (LG0) (VIN=A) 89</Usage>
+    <Baud>8192</Baud>
+    <MessageId>240</MessageId>
+    <Words>0:64,1:29</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A090</Id>
+    <File>A090.DS</File>
+    <Title>DATA STREAM A90 SPECIFICATION</Title>
+    <Usage>5.0L TBI - (L03) - (E) - 89, 90 'B' CARS | 5.7L TBI - (L05) - (7) - 89, 90 'B' CARS | 5.0L TBI (L03) (VIN=E) 89, 90 'B' CARS | 5.7L TBI (L05) (VIN=7) 89 'B' CARS | 5.7L TBI (L05) (VIN=7) 90 'B/D' CARS</Usage>
+    <Baud>160</Baud>
+    <MessageId>-1</MessageId>
+    <Words>0:20</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A091</Id>
+    <File>A091.DS</File>
+    <Title>DATA STREAM A91 SPECIFICATION</Title>
+    <Usage>3.1l PFI TURBO - (LG5) - (V) - 89 | USAGE: | 3.1l PFI (LG5) (VIN=V) 89</Usage>
+    <Baud>8192</Baud>
+    <MessageId>240</MessageId>
+    <Words>0:63</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A092</Id>
+    <File>A092.DS</File>
+    <Title>DATA STREAM A92 SPECIFICATION</Title>
+    <Usage>2.3l MFI (LD2) (VIN=D) 90 N CAR | 2.3l MFI (LG0) (VIN=A) 90 L/N CAR | USAGE:</Usage>
+    <Baud>8192</Baud>
+    <MessageId>240</MessageId>
+    <Words>0:10,1:64,2:29</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A093</Id>
+    <File>A093.DS</File>
+    <Title>DATA STREAM A93 SPECIFICATION</Title>
+    <Usage>2.3l MFI (LD2) (VIN=D) 90 W CAR ONLY | 2.3l MFI (LG0) (VIN=A) 90 W CAR ONLY | USAGE:</Usage>
+    <Baud>8192</Baud>
+    <MessageId>240</MessageId>
+    <Words>0:64,1:29</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A094</Id>
+    <File>A094.DS</File>
+    <Title>DATA STREAM A94 SPECIFICATION</Title>
+    <Usage>3800 SFI - (LN3) - (C) - 90 C,H,E CARS | ³ 3800 SFI - (LN3) - (C) - 91 H CAR | USAGE: | 3800 SFI (LN3) (VIN=C) 90 91</Usage>
+    <Baud>8192</Baud>
+    <MessageId>240</MessageId>
+    <Words>0:67</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A095</Id>
+    <File>A095.DS</File>
+    <Title>DATA STREAM A95 SPECIFICATION</Title>
+    <Usage>4.5L SFI (LQ6) (VIN=8) 90 | 4.5L SFI (LW2) (VIN=3) 90 | 4.5L SFI (LQ6) (VIN=8) 91 6V-CAR | 4.9L SFI (L26) (VIN=B) 91 6C,E,K-CAR | 4.5L SFI (LQ6) (VIN=8) 92 6V-CAR | 4.9L SFI (L26) (VIN=B) 92 6C,E,K-CAR | 4.9L SFI (L26) (VIN=B) 93 6C,E,K-CAR | USAGE:</Usage>
+    <Baud>8192</Baud>
+    <MessageId>244</MessageId>
+    <Words>0:48</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A096</Id>
+    <File>A096.DS</File>
+    <Title>DATA STREAM A96 SPECIFICATION</Title>
+    <Usage>2.5 TBI (LR8) (VIN=R) 90 'W' CAR ONLY | USAGE: | 2.5 TBI (LR8) (VIN=R) 91 'W' CAR ONLY | 2.5 TBI (LR8) (VIN=R) 92 '1W' CAR ONLY</Usage>
+    <Baud>8192</Baud>
+    <MessageId>240</MessageId>
+    <Words>0:63</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A097</Id>
+    <File>A097.DS</File>
+    <Title>DATA STREAM A97 SPECIFICATION</Title>
+    <Usage>2.5L OHC TBI L68 VIN = U 1990 N CAR | 2.5 TBI (LR8) (VIN=R) 90 'A' CARS | 2.5L OHC TBI L68 VIN = U 1991 N CAR | 2.5L OHC TBI LR8 VIN = R 1991 A CAR | 2.5 TBI (LR8) (VIN=R) 92 '3,4A' CARS | USAGE: | 2.5 TBI (L68) (VIN=U) 91 'N' CARS | 2.5 TBI (L68) (VIN=U) 90 'N' CARS | 2.5 TBI (LR8) (VIN=R) 91 'A' CARS</Usage>
+    <Baud>8192</Baud>
+    <MessageId>-1</MessageId>
+    <Words>0:63</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A098</Id>
+    <File>A098.DS</File>
+    <Title>DATA STREAM A98 SPECIFICATION</Title>
+    <Usage>2.2 TBI (PUSHROD) (LM3) 1990 L &amp; J (VIN = G) | USAGE: | 2.2 TBI (LM3) (VIN=G) 90 | 2.2 TBI (LM3) (VIN=G) 91</Usage>
+    <Baud>8192</Baud>
+    <MessageId>20</MessageId>
+    <Words>0:63</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A099</Id>
+    <File>A099.DS</File>
+    <Title>DATA STREAM A99 SPECIFICATION</Title>
+    <Usage>2.5 L TRUCK TBI LN8 1990 S,T,M TRUCKS (VIN=E) | 2.5 L TRUCK TBI LN8 1991 S,T TRUCKS (VIN=E) | USAGE: | 2.5 TBI (LN8) (VIN=E) 90 | 2.5L TBI (LN8) (VIN=E) 91 S,T TRUCKS</Usage>
+    <Baud>8192</Baud>
+    <MessageId>240</MessageId>
+    <Words>0:63</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A100</Id>
+    <File>A100.DS</File>
+    <Title>DATA STREAM A100 SPECIFICATION</Title>
+    <Usage>5.0 PFI (LB9) (VIN=F) 90, 91 | 5.7 PFI (L98) (VIN=8) 90, 91 | USAGE: | 5.0 PFI (LB9) (VIN=F) 90, 91,92 | 5.7 PFI (L98) (VIN=8) 90, 91,92</Usage>
+    <Baud>8192</Baud>
+    <MessageId>244</MessageId>
+    <Words>0:63</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A103</Id>
+    <File>A103.DS</File>
+    <Title>DATA STREAM A103 SPECIFICATION</Title>
+    <Usage>3.1L TBI (LG6) (VIN=D) 90 | 3.1L TBI (LG6) (VIN=D) 91 | 3.1L TBI (LG6) (VIN=D) 92 S TRUCK | 3.1L TBI (LG6) (VIN=D) 93 S TRUCK | USAGE: | 3.1L TBI (LG6) (VIN=D) 92 | 3.1L TBI (LG6) (VIN=D) 93</Usage>
+    <Baud>0</Baud>
+    <MessageId>-1</MessageId>
+    <Words />
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A104</Id>
+    <File>A104.DS</File>
+    <Title>DATA STREAM A104 SPECIFICATION</Title>
+    <Usage>4.3L TBI (LB4) (VIN=Z) 90 C/K TRUCK | 4.3L TBI (LB4) (VIN=Z) 91 S/T TRUCK W/MANUAL TRANSMISSION | 4.3L TBI (LB4) (VIN=Z) 91 C,K,G,M,L TRUCK W/MANUAL TRANSMIS | 4.3L TBI (LB4) (VIN=Z) 90 M/L/G | 4.3L TBI (LB4) (VIN=Z) 90 S/T TRUCK W/MANUAL TRANSMISSION | 4.3L TBI (LB4) (VIN=Z) 92 C,K,S,T,M,L,G TRUCK | 4.3L TBI (LB4) (VIN=Z) 93 C,K TRUCK | USAGE: | 4.3L TBI (LB4) (VIN=Z) 90 C/K TRUCK 23 word data list | 4.3L TBI (LB4) (VIN=Z) 91 C,K,G,M,L TRUCK W/MANUAL TRANSMISSION</Usage>
+    <Baud>160</Baud>
+    <MessageId>-1</MessageId>
+    <Words>0:23</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A106</Id>
+    <File>A106.DS</File>
+    <Title>DATA STREAM A106 SPECIFICATION</Title>
+    <Usage>5.7L 1x2 TBI (L05) (VIN=K) 90 (HEAVY DUTY EMISSIONS) TRUCK | 7.4L 1x2 TBI (L19) (VIN=N) 90 (HEAVY DUTY EMISSIONS) TRUCK | 5.7L TBI (L05) (VIN=K) 91 HEAVY DUTY EMISSIONS | 7.4L TBI (L19) (VIN=N) 91 HEAVY DUTY EMISSIONS | 5.7L TBI (L05) (VIN=K) 92 HEAVY DUTY EMISSIONS | 7.4L TBI (L19) (VIN=N) 92 HEAVY DUTY EMISSIONS | 7.4L TBI (L19) (VIN=N) 93 C,K HEAVY DUTY EMISSIONS | USAGE: | 5.7L TBI (L05) (VIN=K) 90 HEAVY DUTY EMISSIONS | 7.4L TBI (L19) (VIN=N) 90 HEAVY DUTY EMISSIONS</Usage>
+    <Baud>0</Baud>
+    <MessageId>-1</MessageId>
+    <Words />
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A107</Id>
+    <File>A107.DS</File>
+    <Title>DATA STREAM A107 SPECIFICATION</Title>
+    <Usage>4.3L TBI (LB4) (VIN=Z) 90 (MD-DUTY) P TRUCK | 4.3L TBI (LB4) (VIN=Z) 91 (MD-DUTY) C,K,P TRUCK | 6.0L TBI (LS0) (VIN=P) 89, 90 (MD-DUTY) | 7.0L TBI (LR0) (VIN=M) 90 (MD-DUTY) | 4.3L TBI (LB4) (VIN=Z) 92 P TRUCK | 4.3L TBI (LB4) (VIN=Z) 93 (MD-DUTY) C,K,P TRUCK | 4.3L TBI (LB4) (VIN=Z) 94 (MD-DUTY ONLY) P TRUCK | 4.3L TBI (LB4) (VIN=Z) 95 (MD-DUTY ONLY) P TRUCK | USAGE: | 4.3L TBI (LB4) (VIN=Z) 93 (MD-DUTY) P TRUCK</Usage>
+    <Baud>0</Baud>
+    <MessageId>-1</MessageId>
+    <Words />
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A109</Id>
+    <File>A109.DS</File>
+    <Title>DATA STREAM A109 SPECIFICATION</Title>
+    <Usage>3.1L PFI (LH0) (VIN=T) 90 1W ONLY | (W/VIN POSITIONS 10-17: 9107251-9999999 | OR VIN POSITIONS 10-17: 1103370-1999999) | 3.1 PFI (LH0) (VIN=T) 90 1A,1J,1L,2A,2L,2W,3A,3W,4W | USAGE: | 3.1L PFI SD(LH0) (VIN=T) 90 1W ONLY | (ASSEMBLY PLANT 9, VIN SERIAL &gt; 114344) | (ASSEMBLY PLANT 1, VIN SERIAL &gt; 109835) | 3.1 PFI SD(LH0) (VIN=T) 90 1A,1J,1L,2A,2L,2W,3A,3W,4W | 3.1L PFI (LH0) (VIN=T) 91 4W (4 door) (vin serial &lt; 800,000)</Usage>
+    <Baud>8192</Baud>
+    <MessageId>240</MessageId>
+    <Words>0:63</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A110</Id>
+    <File>A110.DS</File>
+    <Title>DATA STREAM A110 SPECIFICATION</Title>
+    <Usage>3.1 PFI TURBO (LG5) (VIN=V) 90 W CAR ONLY | 3.1 PFI TURBO (LG5) (VIN=V) 89 W CAR ONLY | USAGE: | 3.1 PFI TURBO (LG5) (VIN=V) 90</Usage>
+    <Baud>8192</Baud>
+    <MessageId>240</MessageId>
+    <Words>0:63</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A111</Id>
+    <File>A111.DS</File>
+    <Title>DATA STREAM A111 SPECIFICATION</Title>
+    <Usage>1990 "Y" CAR WITH 5.7L (L98) (VIN=8) AND 5.7L (LT5) (VIN=J) | 1991 "Y" CAR WITH 5.7L (L98) (VIN=8) AND 5.7L (LT5) (VIN=J) | USAGE: | Central Computer Module 90 'Y' Cars (CCM) | Central Computer Module 91 'Y' Cars (CCM)</Usage>
+    <Baud>8192</Baud>
+    <MessageId>241</MessageId>
+    <Words>0:36,1:23</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A112</Id>
+    <File>A112.DS</File>
+    <Title>DATA STREAM A112 SPECIFICATION</Title>
+    <Usage>3.8L TPI (L27) (VIN=L) 90 W CAR ONLY | USAGE: | 3.8L MFI (L27) (VIN=L) 90 W car | 3.8L MFI (L27) (VIN=L) 91 W car | 3.8L MFI (L27) (VIN=L) 92 W car</Usage>
+    <Baud>8192</Baud>
+    <MessageId>244</MessageId>
+    <Words>0:64</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A113</Id>
+    <File>A113.DS</File>
+    <Title>DATA STREAM A113 SPECIFICATION</Title>
+    <Usage>3300 MFI (LG7) (VIN=N) 90 ECM | 3300 MFI (LG7) (VIN=N) 89 'A' CARS | USAGE:</Usage>
+    <Baud>8192</Baud>
+    <MessageId>240</MessageId>
+    <Words>0:67</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A114</Id>
+    <File>A114.DS</File>
+    <Title>DATA STREAM A114 SPECIFICATION</Title>
+    <Usage>5.7 SFI - LT5 (VIN = J) 1990 Y-CAR | USAGE: | 5.7 SFI (LT5) (VIN=J) 90</Usage>
+    <Baud>8192</Baud>
+    <MessageId>244</MessageId>
+    <Words>0:63</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A115</Id>
+    <File>A115.DS</File>
+    <Title>DATA STREAM A115 SPECIFICATION</Title>
+    <Usage>5.7 PFI - L98 (VIN = 8) 1990 "Y" CAR | USAGE: | 5.7 SFI (L98) (VIN=8) 90 'Y' Car only | 5.7 SFI (L98) (VIN=8) 91 'Y' Car only</Usage>
+    <Baud>8192</Baud>
+    <MessageId>244</MessageId>
+    <Words>0:63</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A116</Id>
+    <File>A116.DS</File>
+    <Title>DATA STREAM A116 SPECIFICATION</Title>
+    <Usage>1.6L TBI (L73) (VIN=6) 90 T CAR ONLY | 1.6L TBI (L73) (VIN=6) 91 T CAR ONLY | 1.6L TBI (L73) (VIN=6) 92 2T,7T CAR | 1.6L TBI (L73) (VIN=6) 93 2T,7T CAR | 1.6L TBI (L73) (VIN=6) 94 2T,7T CAR | USAGE: | 1.6 TBI (L73) (VIN=6) 90 | 1.6 TBI (L73) (VIN=6) 91 | 1.6 TBI (L73) (VIN=6) 92 | 1.6 TBI (L73) (VIN=6) 93 | 1.6 TBI (L73) (VIN=6) 94</Usage>
+    <Baud>8192</Baud>
+    <MessageId>240</MessageId>
+    <Words>0:63</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A117</Id>
+    <File>A117.DS</File>
+    <Title>DATA STREAM A117 SPECIFICATION</Title>
+    <Usage>2.0L TBI (LT2) (VIN=K) 89 T CAR | 2.0L TBI (LT2) (VIN=K) 90 T CAR | 2.0L TBI (LT2) (VIN=K) 91 T CAR | USAGE: | 2.0 TBI (LT2) (VIN=k) 89 'T' Car Only | 2.0 TBI (LT2) (VIN=k) 90 'T' Car Only | 2.0 TBI (LT2) (VIN=k) 91 'T' Car Only</Usage>
+    <Baud>8192</Baud>
+    <MessageId>240</MessageId>
+    <Words>0:63</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A118</Id>
+    <File>A118.DS</File>
+    <Title>DATA STREAM A118 SPECIFICATION</Title>
+    <Usage>USAGE: | Body Computer Module (bcm) 90 'Cadillac E/K' Only</Usage>
+    <Baud>8192</Baud>
+    <MessageId>241</MessageId>
+    <Words>1:42,2:20</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A119</Id>
+    <File>A119.DS</File>
+    <Title>DATA STREAM A119 SPECIFICATION</Title>
+    <Usage>USAGE: | Body Computer Module (bcm) 90 'Buick E' Only</Usage>
+    <Baud>8192</Baud>
+    <MessageId>241</MessageId>
+    <Words>1:42,2:20</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A120</Id>
+    <File>A120.DS</File>
+    <Title>DATA STREAM A120 SPECIFICATION</Title>
+    <Usage>USAGE: | Body Computer Module (bcm) 90 'Oldsmobile E' Only</Usage>
+    <Baud>8192</Baud>
+    <MessageId>241</MessageId>
+    <Words>1:44,2:20</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A121</Id>
+    <File>A121.DS</File>
+    <Title>DATA STREAM A121 SPECIFICATION</Title>
+    <Usage>USAGE: | Body Computer Module (bcm) 90 'Cadillac V' Only</Usage>
+    <Baud>8192</Baud>
+    <MessageId>241</MessageId>
+    <Words>1:46,2:20</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A122</Id>
+    <File>A122.DS</File>
+    <Title>DATA STREAM A122 SPECIFICATION</Title>
+    <Usage>USAGE: | Body Computer Module (bcm) 90 'Cadillac C' Only</Usage>
+    <Baud>8192</Baud>
+    <MessageId>244</MessageId>
+    <Words>1:21</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A123</Id>
+    <File>A123.DS</File>
+    <Title>DATA STREAM A123 SPECIFICATION</Title>
+    <Usage>USAGE: | 3.8l SFI (LG3) (VIN=3) 87 'Buick E' Only</Usage>
+    <Baud>8192</Baud>
+    <MessageId>-1</MessageId>
+    <Words>0:31,1:42,2:16</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A125</Id>
+    <File>A125.DS</File>
+    <Title>DATA STREAM A125 SPECIFICATION</Title>
+    <Usage>1990 Cadillac C/E/K/V | 1990 Chevrolet M/R/F | 1991 Chevrolet F | 1991 Chevrolet B | 1990-1991 Pontiac F | 1990 Oldmobile E | 1990 Buick E | 1992 H-car | 1992 GM300 | 1992 2,3H, 1,3,4B, 3,4,6C, 3,4,6E, 1,2F, 6K, 1L, 1M, 1R, 6V, 1Y | 1992 ZZ | 1993 1,3,4B 6C, 6K 1L 3,4C 3,4,6E 2,3,4H 1M 1R 6V 1Y 3,4A</Usage>
+    <Baud>8192</Baud>
+    <MessageId>250</MessageId>
+    <Words>0:19</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A126</Id>
+    <File>A126.DS</File>
+    <Title>DATA STREAM A126 SPECIFICATION</Title>
+    <Usage>1.6L PFI (LW0) (VIN=5) 90 R CAR ONLY | 1.6L PFI (L01) (VIN=6) 90 R CAR ONLY | 1.6L PFI (LW0) (VIN=5) 91 R CAR ONLY | 1.6L PFI (L01) (VIN=6) 91 R CAR ONLY | 1.6L PFI (L01) (VIN=6) 92 R CAR ONLY | USAGE: | 1.6L MFI (LW0) (VIN=5) 90 | 1.6L MFI (L01) (VIN=6) 90 | 1.6L MFI (LW0) (VIN=5) 91 | 1.6L MFI (L01) (VIN=6) 91 | 1.6L MFI (L01) (VIN=6) 92</Usage>
+    <Baud>8192</Baud>
+    <MessageId>244</MessageId>
+    <Words>0:40</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A129</Id>
+    <File>A129.DS</File>
+    <Title>DATA STREAM A129 SPECIFICATION</Title>
+    <Usage>5.0L TBI - (L03) - (E) - 91 GM300, &amp; D car | 5.7L TBI - (L05) - (7) - 91 GM300, D | 5.7L TBI - (L05) - (7) - 92 GM300, D | 4.3L TBI - (LB4) - (Z) - 92 1B | 5.0L TBI - (L03) - (E) - 92 1,3,4B &amp; 1 | 5.0L TBI - (L03) - (E) - 92 6D | 5.7L TBI - (L05) - (7) - 93 1B,3B,4B | 5.0L TBI - (L03) - (E) - 93 1B,F 2F 3B | 4.3L TBI - (LB4) - (Z) - 93 1B | USAGE: | 5.0L L03 (VIN=E) 91 B,gm300, D | 5.7L L05 (VIN=7) 91 B,gm300, D</Usage>
+    <Baud>160</Baud>
+    <MessageId>-1</MessageId>
+    <Words>0:23</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A130</Id>
+    <File>A130.DS</File>
+    <Title>DATA STREAM A130 SPECIFICATION</Title>
+    <Usage>3.8L TPI (L27) (VIN=L) 91 C CAR ONLY | 3.8L TPI (L27) (VIN=L) 92 H CAR ONLY | 3.8L TPI (L27) (VIN=L) 92 C CAR ONLY | USAGE:</Usage>
+    <Baud>8192</Baud>
+    <MessageId>244</MessageId>
+    <Words>0:64</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A131</Id>
+    <File>A131.DS</File>
+    <Title>Data Stream A132 Specification</Title>
+    <Usage>ENGINE OIL LIFE MONITOR (EOLM) USAGE: | 91 C-CAR | 92 H-CAR | 92 C-CAR | 93 4C,H 3,4B-CARS</Usage>
+    <Baud>8192</Baud>
+    <MessageId>-1</MessageId>
+    <Words>0:9</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A132</Id>
+    <File>A132.DS</File>
+    <Title>Data Stream A132 Specification</Title>
+    <Usage>REMOTE ACCESSORY CONTROL MODULE (RAC) USAGE: | 91 C-CAR | 92 H-CAR | 92 C-CAR | 93 3,4C 2,3,4H-CAR</Usage>
+    <Baud>8192</Baud>
+    <MessageId>-1</MessageId>
+    <Words>0:7</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A133</Id>
+    <File>A133.DS</File>
+    <Title>DATA STREAM A133 SPECIFICATION</Title>
+    <Usage>1990 Truck &amp; Bus L,M,S,T | 1991 Chevrolet L,M,S,T | 1991 Truck &amp; Bus L,M,S,T | 1992 Chevrolet L,M,S,T | 1992 Truck &amp; Bus L,M,S,T | 1993 Chevrolet L,M,S,T | 1993 Truck &amp; Bus L,M,S,T | 1993 3T | 4WAL | CAR LINE: | 90,91,92 M,L &amp; S,T(4 DOOR) | 93 L 3T</Usage>
+    <Baud>9600</Baud>
+    <MessageId>-1</MessageId>
+    <Words />
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A134</Id>
+    <File>A134.DS</File>
+    <Title>DATA STREAM A134 SPECIFICATION</Title>
+    <Usage>BOSCH ABS | CAR LINE: | 1990 Y, B, D, E, &amp; K Cars | 1991 Y,B &amp; E Cars | 1992 B car | 1992 3,4E, 6E,K | 1993 B, 3,4E, 6E CARS</Usage>
+    <Baud>8192</Baud>
+    <MessageId>249</MessageId>
+    <Words>0:76</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A135</Id>
+    <File>A135.DS</File>
+    <Title>DATA STREAM A135 SPECIFICATION</Title>
+    <Usage>2.0L OHC TBI LT2 VIN = K 1990 J CAR | 2.0L OHC TBI LT2 VIN = K 1991 J CAR</Usage>
+    <Baud>8192</Baud>
+    <MessageId>-1</MessageId>
+    <Words>0:63</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A136</Id>
+    <File>A136.DS</File>
+    <Title>DATA STREAM A136 SPECIFICATION</Title>
+    <Usage>3.1L TBI (LG6) (VIN=D) 91 U VAN | 3.1L TBI (LG6) (VIN=D) 92 U VAN | 3.1L TBI (LG6) (VIN=D) 93 U VAN | 3.1L TBI (LG6) (VIN=D) 94 1,2,3U VAN | 3.1L TBI (LG6) (VIN=D) 95 1,2,3U VAN | 3.1L TBI (LG6) (VIN=D) 94 U VAN | 3.1L TBI (LG6) (VIN=D) 95 U VAN</Usage>
+    <Baud>160</Baud>
+    <MessageId>-1</MessageId>
+    <Words>0:23</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A137</Id>
+    <File>A137.DS</File>
+    <Title>DATA STREAM A137 SPECIFICATION</Title>
+    <Usage>6.0L TBI (LS0) (VIN=P) 91 | 7.0L TBI (LR0) (VIN=M) 91 | 6.0L TBI (LS0) (VIN=P) 92 GMT530 TRUCK | 7.0L TBI (LR0) (VIN=M) 92 GMT530 TRUCK | 6.0L TBI (LS0) (VIN=P) 93 GMT530 TRUCK | 7.0L TBI (LR0) (VIN=M) 93 GMT530 TRUCK | 6.0L TBI (LS0) (VIN=P) 94 GMT530 TRUCK | 7.0L TBI (LR0) (VIN=M) 94 GMT530 TRUCK | 6.0L TBI (LS0) (VIN=P) 95 GMT530 TRUCK | 7.0L TBI (LR0) (VIN=M) 95 GMT530 TRUCK</Usage>
+    <Baud>160</Baud>
+    <MessageId>-1</MessageId>
+    <Words>0:23</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A138</Id>
+    <File>A138.DS</File>
+    <Title>DATA STREAM A138 SPECIFICATION</Title>
+    <Usage>4.3L TBI LB4 (VIN = Z) 91 | 5.7L TBI L05 (VIN = K) 91 | 7.4L TBI L19 (VIN = N) 91 | 4.3L TBI LB4 (VIN = Z) 92,93 C,K,P | 5.7L TBI L05 (VIN = K) 92,93 C,K,G,P | 7.4L TBI L19 (VIN = N) 92,93 C,K,G,P | 4.3L TBI LB4 (VIN=Z) 91,92,93 | 5.7L TBI L05 (VIN=K) 91,92,93 | 7.4L TBI L19 (VIN=N) 91,92,93</Usage>
+    <Baud>8192</Baud>
+    <MessageId>244</MessageId>
+    <Words>0:59</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A139</Id>
+    <File>A139.DS</File>
+    <Title>DATA STREAM A139 SPECIFICATION</Title>
+    <Usage>2.5L TBI L38 (VIN = A) 1991 S TRUCK | 2.5L TBI L38 V(IN = A) 1992 S TRUCK | 2.5L TBI L38 V(IN = A) 1993 S TRUCK | 2.5L TBI L38 (VIN=A) 1991 S-TRUCKS | 2.5L TBI L38 (VIN=A) 1992 S-TRUCKS | 2.5L TBI L38 (VIN=A) 1993 S-TRUCKS</Usage>
+    <Baud>8192</Baud>
+    <MessageId>240</MessageId>
+    <Words>0:63</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A140</Id>
+    <File>A140.DS</File>
+    <Title>DATA STREAM A140 SPECIFICATION</Title>
+    <Usage>3.1L PFI (LH0) (VIN=T) 91 W,A,J,L - CAR | 3.1L PFI (LH0) (VIN=T) 92 1,2,3,4W, 1,2J, 1,7L | 3.1L PFI (LH0) (VIN=T) 93 1J,L,2J,1,2,3W | 3.1L PFI (LH0) (VIN=T) 94 1,2J | 3.1L PFI (LH0) (VIN=T) 91 4W (4 door) (vin serial &gt; 799,999) | 3.1L PFI (LH0) (VIN=T) 92 1,2,3,4W, 1,2J, 1,7L - cars | 3.1L PFI (LH0) (VIN=T) 93 1J,L,2J,1,2,3W cars</Usage>
+    <Baud>8192</Baud>
+    <MessageId>244</MessageId>
+    <Words>0:63</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A141</Id>
+    <File>A141.DS</File>
+    <Title>DATA STREAM A141 SPECIFICATION</Title>
+    <Usage>3.4L PFI (LQ1) (VIN=X) 91 W-CAR</Usage>
+    <Baud>8192</Baud>
+    <MessageId>244</MessageId>
+    <Words>0:63</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A142</Id>
+    <File>A142.DS</File>
+    <Title>DATA STREAM A142 SPECIFICATION</Title>
+    <Usage>5.7 SFI - LT5 (VIN = J) 1991</Usage>
+    <Baud>8192</Baud>
+    <MessageId>244</MessageId>
+    <Words>0:63</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A143</Id>
+    <File>A143.DS</File>
+    <Title>DATA STREAM A143 SPECIFICATION</Title>
+    <Usage>3300 MFI (LG7) (VIN=N) 91 A,N-CAR | 3300 MFI (LG7) (VIN=N) 92 3,4A 2,3,4N cars | 3300 MFI (LG7) (VIN=N) 93 3,4A 2,3,4N cars</Usage>
+    <Baud>8192</Baud>
+    <MessageId>240</MessageId>
+    <Words>0:67</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A144</Id>
+    <File>A144.DS</File>
+    <Title>DATA STREAM A144 SPECIFICATION</Title>
+    <Usage>2.3l MFI (LD2) (VIN=D) 91 N CAR | 2.3l MFI (LG0) (VIN=A) 91 L/N CAR</Usage>
+    <Baud>8192</Baud>
+    <MessageId>244</MessageId>
+    <Words>0:63,1:30</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A145</Id>
+    <File>A145.DS</File>
+    <Title>DATA STREAM A145 SPECIFICATION</Title>
+    <Usage>2.3l MFI (LD2) (VIN=D) 91 W CAR</Usage>
+    <Baud>8192</Baud>
+    <MessageId>244</MessageId>
+    <Words>0:63,1:30</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A146</Id>
+    <File>A146.DS</File>
+    <Title>DATA STREAM A146 SPECIFICATION</Title>
+    <Usage>BCM USAGE: | CAR LINE: | 1991 GM30/33 (RIVIERA/REATTA) (VIN=E)</Usage>
+    <Baud>8192</Baud>
+    <MessageId>241</MessageId>
+    <Words>0:39,1:39,2:20,3:10</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A147</Id>
+    <File>A147.DS</File>
+    <Title>DATA STREAM A147 SPECIFICATION</Title>
+    <Usage>BCM USAGE: | CAR LINE: | 1991 TORONADO AND TORONADO TROFEO (BODY VIN=E)</Usage>
+    <Baud>8192</Baud>
+    <MessageId>241</MessageId>
+    <Words>1:40,3:10,4:1</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A148</Id>
+    <File>A148.DS</File>
+    <Title>DATA STREAM A148 SPECIFICATION</Title>
+    <Usage>3.1 PFI (LH0) (VIN=T) 90 1F, 2F | 3.1 PFI (LH0) (VIN=T) 91 1F, 2F | 3.1 PFI (LH0) (VIN=T) 92 1F, 2F</Usage>
+    <Baud>8192</Baud>
+    <MessageId>240</MessageId>
+    <Words>0:63</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A150</Id>
+    <File>A150.DS</File>
+    <Title>DATA STREAM A150 SPECIFICATION</Title>
+    <Usage>4.3L TBI LB4 (VIN = Z) 91 | 5.7L TBI L05 (VIN = K) 91 | 7.4L TBI L19 (VIN = N) 91 | TCM USAGE: THE R2 TRANSMISSION CAN BE USED WITH THE FOLLOWING ENGINES</Usage>
+    <Baud>8192</Baud>
+    <MessageId>245</MessageId>
+    <Words>0:85</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A151</Id>
+    <File>A151.DS</File>
+    <Title>DATA STREAM A151 SPECIFICATION</Title>
+    <Usage>BCM USAGE : | CAR LINE : | 1991 GM35 (ALLANTE) VIN = V | 1992 GM35 (ALLANTE) VIN = V</Usage>
+    <Baud>8192</Baud>
+    <MessageId>241</MessageId>
+    <Words>0:35,1:35,2:20,3:19</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A152</Id>
+    <File>A152.DS</File>
+    <Title>DATA STREAM A152 SPECIFICATION</Title>
+    <Usage>BCM USAGE : | CAR LINE : | 1991 GM30 (ELDORADO/SEVILLE) (VIN=E/K)</Usage>
+    <Baud>8192</Baud>
+    <MessageId>241</MessageId>
+    <Words>0:37,1:10,2:1</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A153</Id>
+    <File>A153.DS</File>
+    <Title>DATA STREAM A153 SPECIFICATION</Title>
+    <Usage>BCM USAGE : | CAR LINE : | 1991 DEVILLE/FLEETWOOD (VIN=C) | 1992 DEVILLE/FLEETWOOD (VIN=C) | 1993 DEVILLE/FLEETWOOD (VIN=C)</Usage>
+    <Baud>8192</Baud>
+    <MessageId>244</MessageId>
+    <Words>1:21</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A154</Id>
+    <File>A154.DS</File>
+    <Title>DATA STREAM A154 SPECIFICATION</Title>
+    <Usage>3.8L TPI (L27) (VIN=L) 91 E CAR ONLY | 3.8L TPI (L27) (VIN=L) 92 E (execpt Reatta) | 3.8L TPI (L27) (VIN=L) 93 E (execpt Reatta) | ENGINE USAGE: | 3.8L TPI (L27) (VIN=L) 92 E (Riviera, Toronado &amp; Trofeo) | 3.8L TPI (L27) (VIN=L) 93 E (Riviera, Toronado &amp; Trofeo)</Usage>
+    <Baud>8192</Baud>
+    <MessageId>244</MessageId>
+    <Words>0:64</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A155</Id>
+    <File>A155.DS</File>
+    <Title>DATA STREAM A155 SPECIFICATION</Title>
+    <Usage>1991 3C-CAR | 1992 H-CARS | 1992 3,4C-CARS | 1993 H,3,4C,6C CARS | TEVES ABS/ASR USAGE: | CAR LINE : | 1991 Buick C-car | 1991 3C,6C-car | 1992 3,4C,6C-cars</Usage>
+    <Baud>8192</Baud>
+    <MessageId>249</MessageId>
+    <Words>0:7</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A156</Id>
+    <File>A156.DS</File>
+    <Title>DATA STREAM A156A SPECIFICATION</Title>
+    <Usage>1992 1,2J, 1,7L, 2,3,4N CARS | DELCO 6 ABS | USAGE: 1991 N CAR | 1992 2J, 1L, 2,3,4N cars</Usage>
+    <Baud>8192</Baud>
+    <MessageId>249</MessageId>
+    <Words>0:7,1:7,2:7,3:7,4:8,5:10,6:10,7:24,8:25,9:26,10:7,11:7,12:7,13:7,14:8,15:9,16:7,17:7,18:7,19:7,20:7,21:8,22:9,23:33</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A157</Id>
+    <File>A157.DS</File>
+    <Title>Data Stream A157 Specification</Title>
+    <Usage>DIC USAGE : 1991 OLDSMOBILE C-CAR | 1992 OLDSMOBILE H-CAR | 1992 OLDSMOBILE C-CAR | 1993 OLDSMOBILE H-CAR | 1993 OLDSMOBILE C-CAR</Usage>
+    <Baud>8192</Baud>
+    <MessageId>242</MessageId>
+    <Words>0:20</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A159</Id>
+    <File>A159.DS</File>
+    <Title>DATA STREAM A159 SPECIFICATION</Title>
+    <Usage>LL4 6.2L VIN = J 1991 C,K,R,V,G,P | TCM USAGE: THE R2 TRANSMISSION WITH STAND ALONE TCM 91' | L57 6.5L VIN = Y 1993 C,K,G,P</Usage>
+    <Baud>8192</Baud>
+    <MessageId>245</MessageId>
+    <Words>0:85</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A160</Id>
+    <File>A160.DS</File>
+    <Title>DATA STREAM A160 SPECIFICATION</Title>
+    <Usage>4.3L TURBO LB4 (VIN = Z) 1991.5 SYCLONE | 4.3L TURBO LB4 (VIN = Z) 1992 T-truck | 4.3L TURBO LB4 (VIN = Z) 1993 T-truck | 4.3L TURBO (LB4) (VIN=Z) 91.5 SYCLONE TRUCK</Usage>
+    <Baud>8192</Baud>
+    <MessageId>240</MessageId>
+    <Words>0:63</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A162</Id>
+    <File>A162.DS</File>
+    <Title>DATA STREAM A162 SPECIFICATION</Title>
+    <Usage>3.1L PFI (LH0) (VIN=T) 91 W CHEV. VAR. FUEL VEHICLE | 3.1L PFI (LH0) (VIN=T) 91 1W-CAR (VFV)</Usage>
+    <Baud>8192</Baud>
+    <MessageId>244</MessageId>
+    <Words>0:63</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A163</Id>
+    <File>A163.DS</File>
+    <Title>DATA STREAM A163 SPECIFICATION</Title>
+    <Usage>3.8L SUPER CHARGED L67 (VIN = 1) 1992 PONTIAC H-CAR | 3.8L SUPER CHARGED L67 (VIN = 1) 1992 2,3C - CAR | 3.8L L27 (VIN = L) 1992 1,2,3 U van | 3.8L SUPER CHARGED L67 (VIN = 1) 1993 PONTIAC H-CAR | 3.8L SUPER CHARGED L67 (VIN = 1) 1993 2,3C - CAR | 3.8L SUPER CHARGED L67 (VIN=1) 1992 3,4C - CAR | 3.8L SUPER CHARGED L67 (VIN=1) 1993 3,4C - CAR</Usage>
+    <Baud>8192</Baud>
+    <MessageId>244</MessageId>
+    <Words>0:64</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A164</Id>
+    <File>A164.DS</File>
+    <Title>DATA STREAM A164 SPECIFICATION</Title>
+    <Usage>1992 Buick H-car (2,3,4H) | 1992 3,4C-car | 1993 3,4C 2,3,4H-CARS | HVAC USAGE: | 1993 3,4C 2,3,4H -car</Usage>
+    <Baud>8192</Baud>
+    <MessageId>234</MessageId>
+    <Words>0:34</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A165</Id>
+    <File>A165.DS</File>
+    <Title>DATA STREAM A165 SPECIFICATION</Title>
+    <Usage>1992 H-car | 1993 6E 6D 6K 2,3F 2H | DRIVER/PASSENGER DERM (SIR) | USAGE: 1992 H CAR | 1993 6E 6K 6D 2,3F 2H</Usage>
+    <Baud>8192</Baud>
+    <MessageId>250</MessageId>
+    <Words>1:43,3:43</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A167</Id>
+    <File>A167.DS</File>
+    <Title>DATA STREAM A167 SPECIFICATION</Title>
+    <Usage>2.2L PFI (LN2) (VIN = 4) 1992 1J,1L,7L CARS | 2.2L PFI (LN2) (VIN = 4) 1993 1J,1L,W,3A,4A CARS | 2.2L MFI LN2 (VIN=4) 1992 1J,L | 2.2L MFI LN2 (VIN=4) 1993 1J,L,W,3A,4A</Usage>
+    <Baud>8192</Baud>
+    <MessageId>244</MessageId>
+    <Words>0:60,1:255</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A168</Id>
+    <File>A168.DS</File>
+    <Title>DATA STREAM A168 SPECIFICATION</Title>
+    <Usage>2.0L PFI (LE4) (VIN = H) 1992 2J CARS | 2.0L PFI (LE4) (VIN = H) 1993 2J CARS | 2.0L PFI (LE4) (VIN = H) 1994 2J CARS | 2.0L MFI LE4 (VIN=H) 1992 2J, 7T | 2.0L MFI LE4 (VIN=H) 1993 2J | 2.0L MFI LE4 (VIN=H) 1994 2J</Usage>
+    <Baud>8192</Baud>
+    <MessageId>244</MessageId>
+    <Words>0:63,1:255</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A169</Id>
+    <File>A169.DS</File>
+    <Title>DATA STREAM A169 SPECIFICATION</Title>
+    <Usage>2.3L MFI (LD2) (VIN = D) 1992 2N,3N CAR | 2.3L MFI (LG0) (VIN = A) 1992 2N,3N,1L,7L CAR | 2.3L MFI (L40) (VIN = 3) 1992 2N,3N,4N CAR | 2.3L MFI DOHC LD2 (VIN=D) 1992 2,3N | 2.3L MFI OHC L40 (VIN=3) 1992 2,3,4N | 2.3L MFI DOHC H.O. LG0 (VIN=A) 1992 2,3N, 1,7L</Usage>
+    <Baud>8192</Baud>
+    <MessageId>244</MessageId>
+    <Words>0:63,1:31</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A170</Id>
+    <File>A170.DS</File>
+    <Title>DATA STREAM A170 SPECIFICATION</Title>
+    <Usage>2.3L MFI (LD2) (VIN = D) 1992 2W,3W CAR | 2.3L MFI DOHC LD2 (VIN=D) 1992 2,3W</Usage>
+    <Baud>8192</Baud>
+    <MessageId>244</MessageId>
+    <Words>0:63,1:31</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A171</Id>
+    <File>A171.DS</File>
+    <Title>DATA STREAM A171 SPECIFICATION</Title>
+    <Usage>5.7L SFI (LT5) (CPC/LOTUS) (VIN = J) 1992 1Y CAR | 5.7L SFI OHC LT5 (VIN=J) 1992 1Y</Usage>
+    <Baud>8192</Baud>
+    <MessageId>244</MessageId>
+    <Words>0:63</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A172</Id>
+    <File>A172.DS</File>
+    <Title>DATA STREAM A172 SPECIFICATION</Title>
+    <Usage>5.7L MFI H.O. LT1 (VIN = P) 1992 1Y CAR | 5.7L MFI H.O. LT1 (VIN = P) 1993 1Y 1,2F | 5.7L MFI H.O. LT1 (VIN=P) 1992 1Y</Usage>
+    <Baud>8192</Baud>
+    <MessageId>244</MessageId>
+    <Words>0:63,1:255,2:255</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A173</Id>
+    <File>A173.DS</File>
+    <Title>DATA STREAM A173 SPECIFICATION</Title>
+    <Usage>1992 "Y" CAR WITH 5.7L (LT1) (VIN=P) AND 5.7L (LT5) (VIN=J) | 1993 "Y" CAR WITH 5.7L (LT1) (VIN=P) AND 5.7L (LT5) (VIN=J) | USAGE: | Central Computer Module 92 'Y' Cars (CCM) | 93 'Y' Cars (CCM)</Usage>
+    <Baud>8192</Baud>
+    <MessageId>241</MessageId>
+    <Words>0:36,1:23</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A174</Id>
+    <File>A174.DS</File>
+    <Title>DATA STREAM A174A SPECIFICATION</Title>
+    <Usage>DELCO 6 ABS | USAGE: | 1992 1,2,3U van 1,2,3,4W car</Usage>
+    <Baud>8192</Baud>
+    <MessageId>249</MessageId>
+    <Words>0:7,1:7,2:7,3:7,4:8,5:10,6:10,7:24,8:25,9:27,10:7,11:7,12:7,13:7,14:8,15:9,16:7,17:7,18:7,19:7,20:7,21:8,22:9,23:33</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A175</Id>
+    <File>A175.DS</File>
+    <Title>DATA STREAM A175 SPECIFICATION</Title>
+    <Usage>BOSCH ABS/ASR | CAR LINE: | 1992 Y CAR | 1993 Y CAR | 1994 Y CAR</Usage>
+    <Baud>8192</Baud>
+    <MessageId>249</MessageId>
+    <Words>0:19</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A176</Id>
+    <File>A176.DS</File>
+    <Title>DATA STREAM A176 SPECIFICATION</Title>
+    <Usage>3.8L TPI (L27) (VIN=L) 92 E Reatta only | ENGINE USAGE:</Usage>
+    <Baud>8192</Baud>
+    <MessageId>244</MessageId>
+    <Words>0:67</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A177</Id>
+    <File>A177.DS</File>
+    <Title>DATA STREAM A177 SPECIFICATION</Title>
+    <Usage>4.3L TBI LB4 (VIN = Z) 92,93 C,K,P (PCM-6) | 5.7L TBI L05 (VIN = K) 92,93 C,K,G,P (PCM-6) | 7.4L TBI L19 (VIN = N) 92,93 C,K,G,P (PCM-6) | TCM USAGE: THE R2 TRANSMISSION CAN BE USED WITH THE FOLLOWING ENGINES | 4.3L TBI LB4 (VIN=Z) 92,93 | 5.7L TBI L05 (VIN=K) 92,93 | 7.4L TBI L19 (VIN=N) 92,93</Usage>
+    <Baud>8192</Baud>
+    <MessageId>245</MessageId>
+    <Words>0:85</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A178</Id>
+    <File>A178.DS</File>
+    <Title>DATA STREAM A178 SPECIFICATION</Title>
+    <Usage>4.3L CPI (L35) (V=W) 1992 M,L,S,T TRUCK | 4.3L CPI (L35) (VIN=W) 1994 M,L,S,T TRUCK (manual tran.) | MECH DWG: SK-2607B | ENGINE USAGE: | 4.3L CPI (L35) (VIN=W) 92 M,L,S,T TRUCK | 4.3L CPI (L35) (VIN=W) 94 M,L,S,T TRUCK</Usage>
+    <Baud>8192</Baud>
+    <MessageId>244</MessageId>
+    <Words>0:64</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A179</Id>
+    <File>A179.DS</File>
+    <Title>DATA STREAM A179 SPECIFICATION</Title>
+    <Usage>5.0L TBI (L03) (VIN=H) 92 C,K,G TRUCKS | 5.7L TBI (L05) (VIN=K) 92 C,K,G,R,V TRUCKS | 5.0L TBI (L03) (VIN=H) 93 C,K TRUCKS | 5.7L TBI (L05) (VIN=K) 93 C,K,P TRUCKS | 5.0L TBI (L03) (VIN=H) 94 C,K TRUCKS | 5.7L TBI (L05) (VIN=K) 94 C,K,P TRUCKS | 5.0L TBI (L03) (VIN=H) 95 C,K TRUCKS | 5.7L TBI (L05) (VIN=K) 95 C,K,P TRUCKS | ENGINE USAGE:</Usage>
+    <Baud>0</Baud>
+    <MessageId>-1</MessageId>
+    <Words />
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A180</Id>
+    <File>A180.DS</File>
+    <Title>DATA STREAM A180 SPECIFICATION</Title>
+    <Usage>BCM USAGE: | CAR LINE: | 1992 GM30/33 (RIVIERA/REATTA) (VIN=E) | 1993 GM30/33 (RIVIERA/REATTA) (VIN=E)</Usage>
+    <Baud>8192</Baud>
+    <MessageId>241</MessageId>
+    <Words>0:39,1:39,2:1,3:10</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A181</Id>
+    <File>A181.DS</File>
+    <Title>DATA STREAM A181 SPECIFICATION</Title>
+    <Usage>BCM USAGE: | CAR LINE: | 1992 TORONADO AND TORONADO TROFEO (BODY VIN=E) | 1993 TORONADO AND TORONADO TROFEO (BODY VIN=E)</Usage>
+    <Baud>8192</Baud>
+    <MessageId>241</MessageId>
+    <Words>1:40,3:10,4:1</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A182</Id>
+    <File>A182.DS</File>
+    <Title>DATA STREAM A182 SPECIFICATION</Title>
+    <Usage>BCM USAGE: | CAR LINE: | NOTE: DELETED 92 USAGE SEE DATA STREAM A153 | 1992 DEVILLE/FLEETWOOD (VIN=C)</Usage>
+    <Baud>8192</Baud>
+    <MessageId>244</MessageId>
+    <Words>1:21</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A183</Id>
+    <File>A183.DS</File>
+    <Title>DATA STREAM A183 SPECIFICATION</Title>
+    <Usage>IPC USAGE: | CAR LINE: | 1992 ELDORADO/SEVILLE (VIN=E/K)</Usage>
+    <Baud>8192</Baud>
+    <MessageId>242</MessageId>
+    <Words>0:40</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A184</Id>
+    <File>A184.DS</File>
+    <Title>DATA STREAM A184 SPECIFICATION</Title>
+    <Usage>1.8L PFI (LV6) (VIN=8) 92 1,7R CAR | 1.8L PFI (LV6) (VIN=8) 93 1,7R CAR | 1.8L PFI LV6 (VIN=8) 1992 1,7R | 1.8L PFI LV6 (VIN=8) 1993 1,7R</Usage>
+    <Baud>8192</Baud>
+    <MessageId>244</MessageId>
+    <Words>0:41,1:255</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A186</Id>
+    <File>A186.DS</File>
+    <Title>DATA STREAM A186 SPECIFICATION</Title>
+    <Usage>3.4L PFI (LQ1) (VIN=X) 92 W-CAR | 3.4L PFI (LQ1) (VIN=X) 93 W-CAR | 3.1L PFI (LH0) (VIN=T) 93 1W,2W,3W,4W -CAR | 3.1L PFI (LH0) (VIN=T) 94 1W</Usage>
+    <Baud>8192</Baud>
+    <MessageId>244</MessageId>
+    <Words>0:63</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A187</Id>
+    <File>A187.DS</File>
+    <Title>DATA STREAM A187 SPECIFICATION</Title>
+    <Usage>3.1L PFI (LH0) (VIN=T) 92 W CHEV. VAR. FUEL VEHICLE | 3.1L PFI (LH0) (VIN=T) 91 W CHEV. VAR. FUEL VEHICLE | 3.1L PFI (LH0) (VIN=T) 92 1W-CAR (VFV)</Usage>
+    <Baud>8192</Baud>
+    <MessageId>244</MessageId>
+    <Words>0:63</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A188</Id>
+    <File>A188.DS</File>
+    <Title>DATA STREAM A188 SPECIFICATION</Title>
+    <Usage>4.3L (LB4) (VIN=Z) 93 S,T TRUCK | 4.3L TBI (LB4) (VIN=Z) 93 VCM S,T TRUCK</Usage>
+    <Baud>8192</Baud>
+    <MessageId>244</MessageId>
+    <Words>0:58</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A189</Id>
+    <File>A189.DS</File>
+    <Title>DATA STREAM A189 SPECIFICATION</Title>
+    <Usage>1992 Truck &amp; Bus C,K TRUCK | 1993 Chevrolet C,K,G | 1993 Truck &amp; Bus C,K,G S,T &amp; M,L TRUCK | 1994 Truck &amp; Bus C,K,G S,T &amp; M,L TRUCK | 1995 Truck &amp; Bus C,K,G S,T &amp; M,L TRUCK | 4WAL | CAR LINE: | 92 3-SENSOR C,K, TRUCK | 93 3-SENSOR C,K,G TRUCK | 93 3-SENSOR S,T &amp; M,L TRUCK AND BUS | 94 3-SENSOR C,K,G,M,L,S,T TRUCK | 95 3-SENSOR C,K,G,M,L,S,T TRUCK</Usage>
+    <Baud>9600</Baud>
+    <MessageId>-1</MessageId>
+    <Words />
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A190</Id>
+    <File>A190.DS</File>
+    <Title>DATA STREAM A190 SPECIFICATION</Title>
+    <Usage>RWAL: | 4.3L TBI (LB4) (VIN=Z) 93 VCM S,T TRUCK</Usage>
+    <Baud>8192</Baud>
+    <MessageId>249</MessageId>
+    <Words>0:11</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A191</Id>
+    <File>A191.DS</File>
+    <Title>DATA STREAM A191 SPECIFICATION</Title>
+    <Usage>HVAC: | 4.3L TBI (LB4) (VIN=Z) 93 VCM S,T TRUCK</Usage>
+    <Baud>8192</Baud>
+    <MessageId>234</MessageId>
+    <Words>0:6</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A192</Id>
+    <File>A192.DS</File>
+    <Title>DATA STREAM A192 SPECIFICATION</Title>
+    <Usage>4.3L (LB4) (VIN=Z) 94 S,T TRUCK | 4.3L (LB4) (VIN=Z) 95 S,T TRUCK | 4.3L TBI (LB4) (VIN=Z) 94 VCM S,T TRUCK | 4.3L TBI (LB4) (VIN=Z) 95 VCM S,T TRUCK</Usage>
+    <Baud>8192</Baud>
+    <MessageId>244</MessageId>
+    <Words>0:38,1:42,2:43,3:44,4:7,5:37</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A193</Id>
+    <File>A193.DS</File>
+    <Title>DATA STREAM A193 SPECIFICATION</Title>
+    <Usage>FWAL: | 4.3L TBI (LB4) (VIN=Z) 94 VCM S,T TRUCK | 4.3L TBI (LB4) (VIN=Z) 95 VCM S,T TRUCK</Usage>
+    <Baud>8192</Baud>
+    <MessageId>249</MessageId>
+    <Words>0:7,1:14,2:13</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A194</Id>
+    <File>A194.DS</File>
+    <Title>DATA STREAM A194 SPECIFICATION</Title>
+    <Usage>HVAC: | 4.3L TBI (LB4) (VIN=Z) 94 VCM S,T TRUCK | 4.3L TBI (LB4) (VIN=Z) 95 VCM S,T TRUCK</Usage>
+    <Baud>8192</Baud>
+    <MessageId>234</MessageId>
+    <Words>0:2</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A195</Id>
+    <File>A195.DS</File>
+    <Title>DATA STREAM A195 SPECIFICATION</Title>
+    <Usage>5.7L TBI - (L05) - (K) - 1992 CNG COMPRESSED NATURAL GAS G VAN &amp; C/K TRUCK | 5.7L TBI (L05) (VIN=K) 92 VCM CNG VEHICLE</Usage>
+    <Baud>160</Baud>
+    <MessageId>-1</MessageId>
+    <Words />
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A196</Id>
+    <File>A196.DS</File>
+    <Title>DATA STREAM A196 SPECIFICATION</Title>
+    <Usage>LL4 6.2L VIN = J 1992 C,K | L65 6.5L VIN = F 1992 C,K | LL4 6.2L VIN = J 1993 C,K | L65 6.5L VIN = F 1993 C,K | TCM USAGE: THE R2 TRANSMISSION WITH STAND ALONE TCM 92'</Usage>
+    <Baud>8192</Baud>
+    <MessageId>245</MessageId>
+    <Words>0:85</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A197</Id>
+    <File>A197.DS</File>
+    <Title>DATA STREAM A197B SPECIFICATION</Title>
+    <Usage>1994 1W CARS | DELCO 6 ABS | USAGE: | 1993 1,2,3U van 1,2,3,4W car</Usage>
+    <Baud>8192</Baud>
+    <MessageId>249</MessageId>
+    <Words>0:7,1:7,2:7,3:7,4:8,5:10,6:10,7:24,8:25,9:27,10:7,11:7,12:7,13:7,14:8,15:9,16:7,17:7,18:7,19:7,20:7,21:8,22:9,23:33</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A198</Id>
+    <File>A198.DS</File>
+    <Title>DATA STREAM A198B SPECIFICATION</Title>
+    <Usage>DELCO 6 ABS | USAGE: | 1993 1,2F CAR</Usage>
+    <Baud>8192</Baud>
+    <MessageId>249</MessageId>
+    <Words>0:7,1:7,2:7,3:7,4:8,5:10,6:10,7:24,8:25,9:27,10:7,11:7,12:7,13:7,14:8,15:9,16:7,17:7,18:7,19:7,20:7,21:8,22:9,23:33</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A199</Id>
+    <File>A199.DS</File>
+    <Title>DATA STREAM A199B SPECIFICATION</Title>
+    <Usage>DELCO 6 ABS | USAGE: | 1993 1S CAR</Usage>
+    <Baud>8192</Baud>
+    <MessageId>249</MessageId>
+    <Words>0:7,1:7,2:7,3:7,4:8,5:10,6:10,7:24,8:25,9:27,10:7,11:7,12:7,13:7,14:8,15:9,16:7,17:7,18:7,19:7,20:7,21:8,22:9,23:33</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A200</Id>
+    <File>A200.DS</File>
+    <Title>DATA STREAM A200 SPECIFICATION</Title>
+    <Usage>1.6L PFI (L01) (VIN=6) 93 R-CAR | 1.6L PFI (L01) (VIN=6) 93 R CAR ONLY</Usage>
+    <Baud>8192</Baud>
+    <MessageId>244</MessageId>
+    <Words>0:40</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A201</Id>
+    <File>A201.DS</File>
+    <Title>DATA STREAM A201 SPECIFICATION</Title>
+    <Usage>L03 5.0L 93 VIN = H C,K,G | L05 5.7L 93 VIN = K C,K,G | L35 4.3L 93 VIN = W S,T,M,L | LB4 4.3L 93 VIN = Z G,M,L,S,T,C,K | L03 5.0L VIN = H 93 C,K,G | L05 5.7L VIN = K 93 C,K,G | L35 4.3L VIN = W 93 S,T,M,L | LB4 4.3L VIN = Z 93 G,M,L,S,T,C,K</Usage>
+    <Baud>8192</Baud>
+    <MessageId>244</MessageId>
+    <Words>0:63</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A202</Id>
+    <File>A202.DS</File>
+    <Title>DATA STREAM A202 SPECIFICATION</Title>
+    <Usage>1994 1,2J | DELCO 6 ABS | USAGE: | 1993 1,2J 1,7L 2,3,4N CARS</Usage>
+    <Baud>8192</Baud>
+    <MessageId>249</MessageId>
+    <Words>0:7,1:7,2:7,3:7,4:8,5:10,6:10,7:24,8:25,9:27,10:7,11:7,12:7,13:7,14:8,15:9,16:7,17:7,18:7,19:7,20:7,21:8,22:9,23:33</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A203</Id>
+    <File>A203.DS</File>
+    <Title>DATA STREAM A203 SPECIFICATION</Title>
+    <Usage>2.3L PFI DOHC LD2 (VIN=D) 1993 2,3N | 2.3L PFI OHC L40 (VIN=3) 1993 2,3,4N | 2.3L PFI DOHC H.O. LG0 (VIN=A) 1993 1L 2,3N</Usage>
+    <Baud>8192</Baud>
+    <MessageId>244</MessageId>
+    <Words>0:63,1:29,2:255,3:255</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A204</Id>
+    <File>A204.DS</File>
+    <Title>DATA STREAM A204 SPECIFICATION</Title>
+    <Usage>L03 TBI 5.0L VIN = H C,K,G | L05 TBI 5.7L VIN = K C,K,G | L35 CPI 4.3L VIN = W S,T,M,L | LB4 TBI 4.3L VIN = Z G,M,L,S,T,C,K | TCM USAGE: PCM-6 4L60E | 4.3L TBI LB4 (VIN=Z) 93 | 4.3L TBI L35 (VIN=W) 93 | 5.0L TBI L03 (VIN=H) 93 | 5.7L TBI L05 (VIN=K) 93</Usage>
+    <Baud>8192</Baud>
+    <MessageId>245</MessageId>
+    <Words>0:80</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A205</Id>
+    <File>A205.DS</File>
+    <Title>DATA STREAM A205 SPECIFICATION</Title>
+    <Usage>3.8L SFI (L27) (VIN = L) 1993 3,4C, 2,3,4H, 4W 1,2,3U | 3.8L SFI (L27) (VIN=L) 93 3,4C 2,3,4H 4W 1,2,3U</Usage>
+    <Baud>8192</Baud>
+    <MessageId>244</MessageId>
+    <Words>0:64</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A206</Id>
+    <File>A206.DS</File>
+    <Title>DATA STREAM A206 SPECIFICATION</Title>
+    <Usage>IPC USAGE: | CAR LINE: | 1993 ELDORADO/SEVILLE (VIN=E/K)</Usage>
+    <Baud>8192</Baud>
+    <MessageId>242</MessageId>
+    <Words>0:41,1:9</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A207</Id>
+    <File>A207.DS</File>
+    <Title>DATA STREAM A207 SPECIFICATION</Title>
+    <Usage>5.7L SFI (LT5) (CPC/LOTUS) (VIN = J) 1993 1Y CAR | 5.7L SFI (LT5) (CPC/LOTUS) (VIN = J) 1994 1Y CAR | 5.7L SFI (LT5) (CPC/LOTUS) (VIN = J) 1995 1Y CAR | 5.7L SFI OHC LT5 (VIN=J) 1993 1Y | 5.7L SFI OHC LT5 (VIN=J) 1994 1Y | 5.7L SFI OHC LT5 (VIN=J) 1995 1Y</Usage>
+    <Baud>8192</Baud>
+    <MessageId>244</MessageId>
+    <Words>0:67</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A208</Id>
+    <File>A208.DS</File>
+    <Title>DATA STREAM A208 SPECIFICATION</Title>
+    <Usage>BOSCH ABS/ASR | CAR LINE: | 1993 6D CAR | 1994 6D CAR</Usage>
+    <Baud>8192</Baud>
+    <MessageId>249</MessageId>
+    <Words>0:19</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A209</Id>
+    <File>A209.DS</File>
+    <Title>DATA STREAM A209 SPECIFICATION</Title>
+    <Usage>BOSCH ABS/ASR | CAR LINE: | 1993 6E/K 6 K SPECIAL w/137-ID8 6V CARS</Usage>
+    <Baud>8192</Baud>
+    <MessageId>249</MessageId>
+    <Words>0:19</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A210</Id>
+    <File>A210.DS</File>
+    <Title>DATA STREAM A210 SPECIFICATION</Title>
+    <Usage>4.6L SFI (L37) (VIN=9) 92.5 6V | 4.6L SFI (L37) (VIN=9) 93 6V | CAR LINE: | 4.6L MFI (L37) (VIN=9) 92.5 6V,E,K | 4.6L MFI (LD8) (VIN=Y) 93 6V</Usage>
+    <Baud>8192</Baud>
+    <MessageId>244</MessageId>
+    <Words>0:36,1:48,2:45,3:67,4:5,5:88</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A211</Id>
+    <File>A211.DS</File>
+    <Title>DATA STREAM A211 SPECIFICATION</Title>
+    <Usage>1993 (BROUGHAM) 6D CAR | 1994 (BROUGHAM) 6D CAR | 1995 (BROUGHAM) 6D CAR | BCM USAGE: (dcm)(ccm) | CAR LINE: | 1993 BROUGHAM (VIN = D) | 1994 BROUGHAM (VIN = D) | 1995 BROUGHAM (VIN = D)</Usage>
+    <Baud>8192</Baud>
+    <MessageId>241</MessageId>
+    <Words>0:8,1:16</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A212</Id>
+    <File>A212.DS</File>
+    <Title>DATA STREAM A212 SPECIFICATION</Title>
+    <Usage>BCM USAGE: | CAR LINE: | 1993 ALLANTE (VIN = V) | 1994 ALLANTE (VIN = V)</Usage>
+    <Baud>8192</Baud>
+    <MessageId>241</MessageId>
+    <Words>1:37,3:21,4:1</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A213</Id>
+    <File>A213.DS</File>
+    <Title>DATA STREAM A213 SPECIFICATION</Title>
+    <Usage>5.7L (L05) (VIN = 7) 1993 6D - CAR | ECM USAGE: | CAR LINE: | 1993 5.7l L05 (VIN = 7) 1993 6D - CAR</Usage>
+    <Baud>8192</Baud>
+    <MessageId>244</MessageId>
+    <Words>0:64,1:255</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A214</Id>
+    <File>A214.DS</File>
+    <Title>DATA STREAM A214 SPECIFICATION</Title>
+    <Usage>3.1L SFI (LH0/GENIIS/VIN=T) 93 1W,2W,3W,4W 4T60E AND NB2 ONLY | ECM USAGE: | CAR LINE:</Usage>
+    <Baud>8192</Baud>
+    <MessageId>228</MessageId>
+    <Words>0:63,1:24,2:19</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A215</Id>
+    <File>A215.DS</File>
+    <Title>DATA STREAM A215 SPECIFICATION</Title>
+    <Usage>3.4L SFI L32 VIN=S 93 1F,2F ALL | ECM USAGE: | CAR LINE: | 3.4L SFI (L32) (VIN = S) 93 1,2F ALL</Usage>
+    <Baud>8192</Baud>
+    <MessageId>228</MessageId>
+    <Words>0:63,1:24,2:19,3:255</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A216</Id>
+    <File>A216.DS</File>
+    <Title>DATA STREAM A216 SPECIFICATION</Title>
+    <Usage>TCM USAGE: PCM-6 4L60E DIESEL | 6.2L LH6 (VIN=C) 93 C,K,G</Usage>
+    <Baud>8192</Baud>
+    <MessageId>245</MessageId>
+    <Words>0:80</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A217</Id>
+    <File>A217.DS</File>
+    <Title>DATA STREAM A217 SPECIFICATION</Title>
+    <Usage>L03 TBI 5.0L 94 VIN = H C,K,G | L05 TBI 5.7L 94 VIN = K C,K,G | L35 CPI 4.3L 94 VIN = W S,T,M,L | LB4 TBI 4.3L 94 VIN = Z G,M,L,S,T,C,K | LB4 TBI 4.3L 94 VIN = Z C,K MANUAL TRANS. | L03 TBI 5.0L 95 VIN=H C,K,G | L05 TBI 5.7L 95 VIN=K C,K,G | L35 CPI 4.3L 95 VIN=W S,T,M,L | LB4 TBI 4.3L 95 VIN=Z G,M,L,S,T,C,K | PCM-6 WITH 4L60E TRANSMISSION | ENGINE USAGE: | L03 5.0L 94 VIN = H C,K,G</Usage>
+    <Baud>8192</Baud>
+    <MessageId>244</MessageId>
+    <Words>0:63</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A218</Id>
+    <File>A218.DS</File>
+    <Title>DATA STREAM A218 SPECIFICATION</Title>
+    <Usage>L03 TBI 5.0L 94 VIN=H C,K,G | L05 TBI 5.7L 94 VIN=K C,K,G | L35 CPI 4.3L 94 VIN=W S,T,M,L | LB4 TBI 4.3L 94 VIN=Z G,M,L,S,T,C,K | LN2 MFI 2.2L 94 VIN=4 S | L03 TBI 5.0L 95 VIN=H C,K,G | L05 TBI 5.7L 95 VIN=K C,K,G | L35 CPI 4.3L 95 VIN=W S,T,M,L | LB4 TBI 4.3L 95 VIN=Z G,M,L,S,T,C,K | PCM-6 WITH 4L60E TRANSMISSION | The 4L60E transmission can be used with the following engines | TCM USAGE:</Usage>
+    <Baud>8192</Baud>
+    <MessageId>245</MessageId>
+    <Words>0:66,1:30</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A219</Id>
+    <File>A219.DS</File>
+    <Title>DATA STREAM A219 SPECIFICATION</Title>
+    <Usage>LB4 TBI 4.3L 1994 VIN = Z C,K,G,P | L05 TBI 5.7L 1994 VIN = K C,K,G,P,W-MD | L19 TBI 7.4L 1994 VIN = N C,K,G,P | LB4 TBI 4.3L 1994 VIN = Z C,K (HD) MANUAL TRANS. | L19 TBI 7.4L 1994 VIN = N C,K (HD) MANUAL TRANS. pcm-6 | LB4 TBI 4.3L 1995 VIN = Z C,K,G,P | L05 TBI 5.7L 1995 VIN = K C,K,G,P,W-MD | L19 TBI 7.4L 1995 VIN = N C,K,G,P | LB4 TBI 4.3L 1995 VIN = Z C,K (HD) MANUAL TRANS. | L19 TBI 7.4L 1995 VIN = N C,K (HD) MANUAL TRANS. pcm-6 | PCM-6 WITH 4L80E TRANSMISSION | ENGINE USAGE:</Usage>
+    <Baud>8192</Baud>
+    <MessageId>244</MessageId>
+    <Words>0:63</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A220</Id>
+    <File>A220.DS</File>
+    <Title>DATA STREAM A220 SPECIFICATION</Title>
+    <Usage>LB4 TBI 4.3L 94 VIN = Z C,K,G,P | L05 TBI 5.7L 94 VIN = K C,K,G,P | L19 TBI 7.4L 94 VIN = N C,K,G,P | L05 TBI 5.7L 94 VIN = A MEDIUM DUTY TRUCK | LB4 TBI 4.3L 95 VIN = Z C,K,G,P | L05 TBI 5.7L 95 VIN = K C,K,G,P | L19 TBI 7.4L 95 VIN = N C,K,G,P | L05 TBI 5.7L 95 VIN = A MEDIUM DUTY TRUCK | PCM-6 WITH 4L80E TRANSMISSION | The 4L80E transmission can be used with the following engines | TCM USAGE:</Usage>
+    <Baud>8192</Baud>
+    <MessageId>245</MessageId>
+    <Words>0:65,1:56</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A221</Id>
+    <File>A221.DS</File>
+    <Title>DATA STREAM A221 SPECIFICATION</Title>
+    <Usage>3.8L SFI (L27) (VIN = L) 1994 3,4C, 2,3,4H, 4W 1,2,3U | 3.8L SFI (L67) (VIN = 1) 1994 3,4C, 2H | 3.8L SFI (L67) (VIN = 1) 1995 3G 3,4C, 2H | 3.8L SFI (L27) (VIN = L) 1995 3,4H 4W 1,2,3U | 3.8L SFI (L67) (VIN = 1) 1995 3G | 3.8L SFI (L67) (VIN = 1) 1995 3,4C, 2H</Usage>
+    <Baud>8192</Baud>
+    <MessageId>244</MessageId>
+    <Words>0:67,1:67</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A222</Id>
+    <File>A222.DS</File>
+    <Title>DATA STREAM A222 SPECIFICATION</Title>
+    <Usage>2.3L PFI DOHC LD2 (VIN=D) 1994 2,3N | 2.3L PFI OHC L40 (VIN=3) 1994 2,3,4N | 2.3L PFI DOHC LD2 (VIN=D) 1995 2,3N</Usage>
+    <Baud>8192</Baud>
+    <MessageId>244</MessageId>
+    <Words>0:63,1:30</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A223</Id>
+    <File>A223.DS</File>
+    <Title>DATA STREAM A223 SPECIFICATION</Title>
+    <Usage>5.7L SFI (LT1) (VIN = P) 1994 1Y - CAR AUTOMATIC TRANSMISSION | 5.7L SFI (LT1) (VIN = P) 1995 1Y - CAR AUTOMATIC TRANSMISSION | 5.7L MFI (LT1) (VIN = P) 1994 1B,F,Y 2F 4B 6D - CARS | 3.4L MFI (L99) (VIN = T) 1994 1B - CARS</Usage>
+    <Baud>8192</Baud>
+    <MessageId>244</MessageId>
+    <Words>0:60,1:46,2:53,4:45,5:97,6:38</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A225</Id>
+    <File>A225.DS</File>
+    <Title>DATA STREAM A225 SPECIFICATION</Title>
+    <Usage>L49 PFI 6.5L VIN = P 1994 C,K,G 4L60E/MANUAL TRANS. | L56 PFI 6.5L TURBO VIN = S 1994 C,K 4L80E | L65 PFI 6.5L TURBO VIN = F 1994 C,K,P MANUAL TRANS. | L49 PFI 6.5L VIN = P 1995 C,K,G 4L60E/MANUAL TRANS. | L56 PFI 6.5L TURBO VIN = S 1995 C,K 4L80E | L65 PFI 6.5L TURBO VIN = F 1995 C,K,P MANUAL TRANS. | PCME DIESEL | PCM USAGE: | L56 PFI 6.5L TURBO VIN = S 1994 C,K | L65 PFI 6.5L TURBO VIN = F 1994 C,K,P MANUAL TRAN.</Usage>
+    <Baud>8192</Baud>
+    <MessageId>244</MessageId>
+    <Words>0:20,1:57,2:27,3:255</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A226</Id>
+    <File>A226.DS</File>
+    <Title>DATA STREAM A226 SPECIFICATION</Title>
+    <Usage>L49 PFI 6.5L VIN = P 1994 C,K,G 4L60E/MANUAL TRANS. | L56 PFI 6.5L TURBO VIN = S 1994 C,K | L49 PFI 6.5L VIN = P 1995 C,K,G 4L60E/MANUAL TRANS. | L56 PFI 6.5L TURBO VIN = S 1995 C,K 4L80E | 4L80E DIESEL TRANS. | PCME USAGE:</Usage>
+    <Baud>8192</Baud>
+    <MessageId>245</MessageId>
+    <Words>0:59,1:58</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A227</Id>
+    <File>A227.DS</File>
+    <Title>DATA STREAM A227 SPECIFICATION</Title>
+    <Usage>3.1L SFI (L82) (VIN=M) 93 SFI-66U 3W</Usage>
+    <Baud>8192</Baud>
+    <MessageId>228</MessageId>
+    <Words />
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A228</Id>
+    <File>A228.DS</File>
+    <Title>DATA STREAM A228 SPECIFICATION</Title>
+    <Usage>4.9L SFI (L26) (VIN=B) 94 6E,K,Ksp - CAR | 4.9L SFI (L26) (VIN=B) 95 K,Ksp - CAR | DATA STREAM A229 | DIC USAGE: | 1995 3G - CAR</Usage>
+    <Baud>8192</Baud>
+    <MessageId>244</MessageId>
+    <Words>0:48</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A229</Id>
+    <File>A229.DS</File>
+    <Title>DATA STREAM A229 SPECIFICATION</Title>
+    <Usage>1995 3G - CAR</Usage>
+    <Baud>8192</Baud>
+    <MessageId>243</MessageId>
+    <Words>0:4</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A230</Id>
+    <File>A230.DS</File>
+    <Title>DATA STREAM A230 SPECIFICATION</Title>
+    <Usage>1994 4B CAR | 1994 6D CAR | 1995 4B CAR | 1995 6D CAR | HVAC USAGE: | 1994 1,4B CAR</Usage>
+    <Baud>8192</Baud>
+    <MessageId>234</MessageId>
+    <Words>0:14,1:255</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A231</Id>
+    <File>A231.DS</File>
+    <Title>DATA STREAM A231 SPECIFICATION</Title>
+    <Usage>1994 3,4C 2,3,4H CAR | 1995 3,4C 2,3,4H CAR | HVAC USAGE: | 1994 3C,H CAR | 1994 4C,H CAR | 1994 2H CAR</Usage>
+    <Baud>8192</Baud>
+    <MessageId>234</MessageId>
+    <Words>0:34</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A232</Id>
+    <File>A232.DS</File>
+    <Title>DATA STREAM A232 SPECIFICATION</Title>
+    <Usage>1995 3,4G - CAR | HVAC USAGE:</Usage>
+    <Baud>8192</Baud>
+    <MessageId>234</MessageId>
+    <Words>0:45,1:23,2:10,3:12,4:10</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A233</Id>
+    <File>A233.DS</File>
+    <Title>DATA STREAM A233 SPECIFICATION</Title>
+    <Usage>1994 2,3,4H 3,4C 3W | 1995 3,4G | 1995 2,3,4H 3,4C 3W | RAC USAGE:</Usage>
+    <Baud>8192</Baud>
+    <MessageId>235</MessageId>
+    <Words>0:7</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A234</Id>
+    <File>A234.DS</File>
+    <Title>DATA STREAM A234 SPECIFICATION</Title>
+    <Usage>1994 3C,H CAR | 1995 3C,H CAR | IPC USAGE: | DATA STREAM A235 | 1995 3G - CAR | DATA STREAM A236 | 1995 4G CAR</Usage>
+    <Baud>8192</Baud>
+    <MessageId>242</MessageId>
+    <Words>0:6,1:7,2:7,3:6,4:20,5:8</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A235</Id>
+    <File>A235.DS</File>
+    <Title>DATA STREAM A235 SPECIFICATION</Title>
+    <Usage>1995 3G - CAR</Usage>
+    <Baud>8192</Baud>
+    <MessageId>242</MessageId>
+    <Words>0:8,1:5,2:7,3:4,4:11,5:12</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A236</Id>
+    <File>A236.DS</File>
+    <Title>DATA STREAM A236 SPECIFICATION</Title>
+    <Usage>1995 4G CAR</Usage>
+    <Baud>8192</Baud>
+    <MessageId>242</MessageId>
+    <Words>0:12</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A237</Id>
+    <File>A237.DS</File>
+    <Title>DATA STREAM A237 SPECIFICATION</Title>
+    <Usage>1994 CADILLAC ELDORADO/SEVILLE (VIN = E) | 1995 CADILLAC ELDORADO/SEVILLE (VIN = E) | IPC USAGE:</Usage>
+    <Baud>8192</Baud>
+    <MessageId>242</MessageId>
+    <Words>0:42,1:10</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A239</Id>
+    <File>A239.DS</File>
+    <Title>DATA STREAM A239 SPECIFICATION</Title>
+    <Usage>1994 "Y" CAR WITH 5.7L (LT1) (VIN=P) AND 5.7L (LT5) (VIN=J) | CCM USAGE:</Usage>
+    <Baud>8192</Baud>
+    <MessageId>241</MessageId>
+    <Words>0:36,1:23</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A240</Id>
+    <File>A240.DS</File>
+    <Title>DATA STREAM A240 SPECIFICATION</Title>
+    <Usage>1994 2,3,4H 3,4C | 1995 3,4G | 1995 2,3,4H 3,4C | ABS/ASR USAGE:</Usage>
+    <Baud>8192</Baud>
+    <MessageId>249</MessageId>
+    <Words>0:7,1:4</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A241</Id>
+    <File>A241.DS</File>
+    <Title>DATA STREAM A241 SPECIFICATION</Title>
+    <Usage>CAR LINE: | 1994 1,4B 6E,K,Ksp - CARS</Usage>
+    <Baud>8192</Baud>
+    <MessageId>249</MessageId>
+    <Words>0:15,1:2,3:5,4:8</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A242</Id>
+    <File>A242.DS</File>
+    <Title>DATA STREAM A242 SPECIFICATION</Title>
+    <Usage>1993 M/L | 1994 3,4C 2,3,4H 3,4A 2,3,4N 1,2,3U 1Y | 1,2F 6E 6K,Ksp 1L 3,4W G-VAN M/L TRUCK | 1995 3,4G | 1995 1,2F 1L 3,4A 2,3,4N 1,2,3U 1Y | M,L,S,T,G TRUCK | 94' REDESIGN DERM (SIR) DRIVER OR DRIVER/PASSENGER | USAGE: | 1994 3,4C 2,3,4H 3,4A 2,3,4N 1,2,3U 1Y 1M 1R | 1W 1Z 1,2F 6E 6K 6V 1L G-VAN M/L TRUCK</Usage>
+    <Baud>8192</Baud>
+    <MessageId>250</MessageId>
+    <Words>0:42,1:6,3:6</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A243</Id>
+    <File>A243.DS</File>
+    <Title>DATA STREAM A243 SPECIFICATION</Title>
+    <Usage>3.1L PFI (L64) (VIN=W) 93 1W-CAR (VFV)</Usage>
+    <Baud>8192</Baud>
+    <MessageId>244</MessageId>
+    <Words>0:63,1:255</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A244</Id>
+    <File>A244.DS</File>
+    <Title>DATA STREAM A244 SPECIFICATION</Title>
+    <Usage>BOSCH ABS/ASR | CAR LINE: 1994 6Ksp W/L26 ENGINE</Usage>
+    <Baud>8192</Baud>
+    <MessageId>249</MessageId>
+    <Words>0:19,1:2,3:9,4:8</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A245</Id>
+    <File>A245.DS</File>
+    <Title>DATA STREAM A245 SPECIFICATION</Title>
+    <Usage>1995 1S | DELCO 6 ABS | USAGE: | 1994 1S CAR | 1995 1S CAR</Usage>
+    <Baud>8192</Baud>
+    <MessageId>249</MessageId>
+    <Words />
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A246</Id>
+    <File>A246.DS</File>
+    <Title>DATA STREAM A246 SPECIFICATION</Title>
+    <Usage>## 1994 2,3N ABS AND VES CARS | ## 1995 2,3,4N ABS AND VES CARS | 1995 1L, 4N ABS ONLY | DELCO 6 ABS/EVO | USAGE: | 1994 1,2J 1L 2,3,4N</Usage>
+    <Baud>8192</Baud>
+    <MessageId>249</MessageId>
+    <Words />
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A247</Id>
+    <File>A247.DS</File>
+    <Title>DATA STREAM A247 SPECIFICATION</Title>
+    <Usage>1995 1W ABS ONLY CARS | DELCO 6 ABS | USAGE: | 1994 1,2,3,4W 1,2,3U 3,4A</Usage>
+    <Baud>8192</Baud>
+    <MessageId>249</MessageId>
+    <Words />
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A249</Id>
+    <File>A249.DS</File>
+    <Title>DATA STREAM A249 SPECIFICATION</Title>
+    <Usage>DELCO 6 ABS | USAGE: | 1994 1,2F</Usage>
+    <Baud>8192</Baud>
+    <MessageId>249</MessageId>
+    <Words />
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A250</Id>
+    <File>A250.DS</File>
+    <Title>DATA STREAM A250 SPECIFICATION</Title>
+    <Usage>1995 1,2F ABS AND TCS ONLY CARS | DELCO 6 ABS/ASR | USAGE: | 1994 1,2F | 1995 1,2F</Usage>
+    <Baud>8192</Baud>
+    <MessageId>249</MessageId>
+    <Words />
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A251</Id>
+    <File>A251.DS</File>
+    <Title>DATA STREAM A251 SPECIFICATION</Title>
+    <Usage>DELCO 6 ABS/ASR | USAGE: | 1994 1,2,3U | 1995 1,2,3U</Usage>
+    <Baud>8192</Baud>
+    <MessageId>249</MessageId>
+    <Words />
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A252</Id>
+    <File>A252.DS</File>
+    <Title>DATA STREAM A252 SPECIFICATION</Title>
+    <Usage>1995 2,3,4H 3,4C 1,4B 6D 1W CAR | DELCO SDMA/SIR | USAGE: | 1994 1,4B 6D 1,2W CAR</Usage>
+    <Baud>8192</Baud>
+    <MessageId>250</MessageId>
+    <Words>0:28</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A253</Id>
+    <File>A253.DS</File>
+    <Title>DATA STREAM A253 SPECIFICATION</Title>
+    <Usage>4.6L SFI (L37) (VIN=9) 93 6E,K | 4.6L SFI (LD8) (VIN=Y) 93 6E | CAR LINE: | 4.6L MFI (L37) (VIN=9) 93 6E,K | 4.6L MFI (LD8) (VIN=Y) 93 6E</Usage>
+    <Baud>8192</Baud>
+    <MessageId>244</MessageId>
+    <Words>0:37,1:48,2:45,3:67,4:5,5:88</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A254</Id>
+    <File>A254.DS</File>
+    <Title>DATA STREAM A254 SPECIFICATION</Title>
+    <Usage>4.6L SFI (L37) (VIN=9) 94 6E,K,Ksp | 4.6L SFI (L37) (VIN=9) 95 6E,K | 4.6L SFI (LD8) (VIN=Y) 94 6E | 4.6L SFI (LD8) (VIN=Y) 95 6E,K,Ksp | CAR LINE: | 4.6L MFI (L37) (VIN=9) 94 6E,K,Ksp | 4.6L MFI (LD8) (VIN=Y) 94 6E | DATA STREAM A255 | 4.0L MFI (L47) (VIN=c) 95 3G</Usage>
+    <Baud>8192</Baud>
+    <MessageId>244</MessageId>
+    <Words>0:37,1:48,2:45,3:67,4:5,5:88</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A255</Id>
+    <File>A255.DS</File>
+    <Title>DATA STREAM A255 SPECIFICATION</Title>
+    <Usage>4.0L SFI (L47) (VIN=C) 95 3G</Usage>
+    <Baud>8192</Baud>
+    <MessageId>244</MessageId>
+    <Words />
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A256</Id>
+    <File>A256.DS</File>
+    <Title>DATA STREAM A256 SPECIFICATION</Title>
+    <Usage>3.1L SFI (L82) (VIN=M) 94 SFI-66U 1L</Usage>
+    <Baud>8192</Baud>
+    <MessageId>228</MessageId>
+    <Words />
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A257</Id>
+    <File>A257.DS</File>
+    <Title>DATA STREAM A257 SPECIFICATION</Title>
+    <Usage>3.4L SFI (L32) (VIN=S) 94' SFI-66U 1,2F | F-CAR WITH ELECTRONIC TRANSMISSION (4L60E)</Usage>
+    <Baud>8192</Baud>
+    <MessageId>228</MessageId>
+    <Words />
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A258</Id>
+    <File>A258.DS</File>
+    <Title>DATA STREAM A258 SPECIFICATION</Title>
+    <Usage>3.4L SFI (L32) (VIN=S) 94' SFI-66U 1,2F | F-CAR WITH MANUAL TRANSMISSION</Usage>
+    <Baud>8192</Baud>
+    <MessageId>228</MessageId>
+    <Words />
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A259</Id>
+    <File>A259.DS</File>
+    <Title>DATA STREAM A259 SPECIFICATION</Title>
+    <Usage>3.1L SFI (L82) (VIN=M) 94 SFI-66U 2,3,4N | 3.1L SFI (L82) (VIN=M) 95 SFI-66U 2,3,4N</Usage>
+    <Baud>8192</Baud>
+    <MessageId>228</MessageId>
+    <Words />
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A260</Id>
+    <File>A260.DS</File>
+    <Title>DATA STREAM A260 SPECIFICATION</Title>
+    <Usage>3.1L SFI (L82) (VIN=M) 94 SFI-66U 1,2,3,4W | 3.1L SFI (L82) (VIN=M) 95 SFI-66U 1,2,3,4W | W-CAR WITH ELECTRONIC TRANSMISSION (4T60E)</Usage>
+    <Baud>8192</Baud>
+    <MessageId>228</MessageId>
+    <Words />
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A261</Id>
+    <File>A261.DS</File>
+    <Title>DATA STREAM A261 SPECIFICATION</Title>
+    <Usage>3.1L SFI (L82) (VIN=M) 94 SFI-66U 1,2,3,4W | 3.1L SFI (L82) (VIN=M) 95 SFI-66U 1,2,3,4W | W-CAR WITH AUTO 3 SPEED TRANSMISSION</Usage>
+    <Baud>8192</Baud>
+    <MessageId>228</MessageId>
+    <Words />
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A263</Id>
+    <File>A263.DS</File>
+    <Title>DATA STREAM A263 SPECIFICATION</Title>
+    <Usage>3.1L SFI (L82) (VIN = M) 1994 3,4A | 3.1L SFI (L82) (VIN = M) 1995 3,4A</Usage>
+    <Baud>8192</Baud>
+    <MessageId>244</MessageId>
+    <Words>0:67,1:10</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A264</Id>
+    <File>A264.DS</File>
+    <Title>DATA STREAM A264 SPECIFICATION</Title>
+    <Usage>3.4L SFI (LQ1) (VIN = X) 1994 1,2,3W | 3.4L SFI (LQ1) (VIN = X) 1995 1,2,3W</Usage>
+    <Baud>8192</Baud>
+    <MessageId>244</MessageId>
+    <Words>0:67,1:10</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A265</Id>
+    <File>A265.DS</File>
+    <Title>DATA STREAM A265 SPECIFICATION</Title>
+    <Usage>LN2 MFI 2.2L 94 VIN = 4 S/T TRUCK | LN2 MFI 2.2L 95 VIN = 4 S/T TRUCK</Usage>
+    <Baud>8192</Baud>
+    <MessageId>244</MessageId>
+    <Words>0:63</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A267</Id>
+    <File>A267.DS</File>
+    <Title>DATA STREAM A267 SPECIFICATION</Title>
+    <Usage>LH6 DIESEL 6.2L (VIN=C) 93 C,K,G</Usage>
+    <Baud>8192</Baud>
+    <MessageId>244</MessageId>
+    <Words>0:59</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A268</Id>
+    <File>A268.DS</File>
+    <Title>DATA STREAM A268 SPECIFICATION</Title>
+    <Usage>L57 DIESEL 6.5L 94 VIN = Y P,G | L57 DIESEL 6.5L 95 VIN = Y P,G | TCM USAGE:</Usage>
+    <Baud>8192</Baud>
+    <MessageId>245</MessageId>
+    <Words>0:85</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A269</Id>
+    <File>A269.DS</File>
+    <Title>DATA STREAM A269 SPECIFICATION</Title>
+    <Usage>2.3L PFI OHC L40 (VIN=3) 1994 2,3,4N | 2.3L PFI DOHC H.O. LG0 (VIN=A) 1994 1L 2,3N | 2.2L PFI LN2 (VIN=4) 1994 1J,L, 3,4A | 2.2L PFI LN2 (VIN=4) 1995 1J,L,W 3,4A</Usage>
+    <Baud>8192</Baud>
+    <MessageId>244</MessageId>
+    <Words>0:63,1:30</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A273</Id>
+    <File>A273.DS</File>
+    <Title>DATA STREAM A273 SPECIFICATION</Title>
+    <Usage>5.7L SFI (LT1) (VIN = P) 1994 1,2F - CARS MANUAL TRANSMISSION | 5.7L SFI (LT1) (VIN = P) 1995 1,2F - CARS MANUAL TRANSMISSION | 5.7L MFI (LT1) (VIN = P) 1994 1,2F - CARS MANUAL TRANSMISSION</Usage>
+    <Baud>8192</Baud>
+    <MessageId>244</MessageId>
+    <Words>0:60,2:53,4:45</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A274</Id>
+    <File>A274.DS</File>
+    <Title>DATA STREAM A274 SPECIFICATION</Title>
+    <Usage>5.7L SFI (LT1) (VIN = P) 1994 1,2F - CARS AUTOMATIC TRANSMISSION | 5.7L SFI (LT1) (VIN = P) 1995 1,2F - CARS AUTOMATIC TRANSMISSION | 5.7L MFI (LT1) (VIN = P) 1994 1,2F - CARS AUTOMATIC TRANSMISSION</Usage>
+    <Baud>8192</Baud>
+    <MessageId>244</MessageId>
+    <Words>0:60,1:46,2:53,4:45,6:38</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A275</Id>
+    <File>A275.DS</File>
+    <Title>DATA STREAM A275 SPECIFICATION</Title>
+    <Usage>5.7L SFI (LT1) (VIN = P) 1994 1Y - CAR MANUAL TRANSMISSION | 5.7L SFI (LT1) (VIN = P) 1995 1Y - CAR MANUAL TRANSMISSION | 5.7L MFI (LT1) (VIN = P) 1994 1Y - CAR MANUAL TRANSMISSION</Usage>
+    <Baud>8192</Baud>
+    <MessageId>244</MessageId>
+    <Words>0:60,2:53,4:45,5:97</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A276</Id>
+    <File>A276.DS</File>
+    <Title>DATA STREAM A276 SPECIFICATION</Title>
+    <Usage>5.7L SFI (LT1) (VIN = P) 1994 1,4B 6D - CARS | 4.3L SFI (L99) (VIN = W) 1994 1B - CAR | 5.7L SFI (LT1) (VIN = P) 1995 1,4B 6D - CARS | 4.3L SFI (L99) (VIN = W) 1995 1B - CAR | 4.3L SFI (L99) (VIN = T) 1994 1B - CAR</Usage>
+    <Baud>8192</Baud>
+    <MessageId>244</MessageId>
+    <Words>0:60,1:46,2:53,4:45,6:38</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A277</Id>
+    <File>A277.DS</File>
+    <Title>DATA STREAM A277 SPECIFICATION</Title>
+    <Usage>3.1L SFI (L82) (VIN=M) 95 SFI-66U 1L</Usage>
+    <Baud>8192</Baud>
+    <MessageId>228</MessageId>
+    <Words />
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A278</Id>
+    <File>A278.DS</File>
+    <Title>DATA STREAM A278 SPECIFICATION</Title>
+    <Usage>3.4L SFI (L32) (VIN=S) 95' SFI-66U 1,2F</Usage>
+    <Baud>8192</Baud>
+    <MessageId>228</MessageId>
+    <Words />
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A280</Id>
+    <File>A280.DS</File>
+    <Title>DATA STREAM A280 SPECIFICATION</Title>
+    <Usage>3.8L SFI (L36) (VIN = K) 1995 3,4C, 2,3H, 4G</Usage>
+    <Baud>8192</Baud>
+    <MessageId>244</MessageId>
+    <Words>0:67,1:67</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A281</Id>
+    <File>A281.DS</File>
+    <Title>DATA STREAM A281 SPECIFICATION</Title>
+    <Usage>BOSCH ABS 5 | USAGE: | 1995 1,4B - CARS</Usage>
+    <Baud>8192</Baud>
+    <MessageId>249</MessageId>
+    <Words>0:15,1:2,3:5,4:8</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A283</Id>
+    <File>A283.DS</File>
+    <Title>DATA STREAM A283 SPECIFICATION</Title>
+    <Usage>DELCO 6 ABS | USAGE: | 1995 1M</Usage>
+    <Baud>8192</Baud>
+    <MessageId>249</MessageId>
+    <Words />
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A284</Id>
+    <File>A284.DS</File>
+    <Title>DATA STREAM A284 SPECIFICATION</Title>
+    <Usage>## 1995 2J ABS/TCS CARS ONLY | DELCO 6 ABS/TCS (VES DROPPED) | USAGE: | 1995 1, 2J ABS CARS</Usage>
+    <Baud>8192</Baud>
+    <MessageId>249</MessageId>
+    <Words />
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A285</Id>
+    <File>A285.DS</File>
+    <Title>DATA STREAM A285 SPECIFICATION</Title>
+    <Usage>DELCO 6 ABS/TCS (VES DROPPED) | USAGE: | 1995 2,3,4W ABS AND VES ONLY CARS</Usage>
+    <Baud>8192</Baud>
+    <MessageId>249</MessageId>
+    <Words />
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A286</Id>
+    <File>A286.DS</File>
+    <Title>DATA STREAM A286 SPECIFICATION</Title>
+    <Usage>DELCO 6 ABS | USAGE: | 1995 1,2F ABS</Usage>
+    <Baud>8192</Baud>
+    <MessageId>249</MessageId>
+    <Words />
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A287</Id>
+    <File>A287.DS</File>
+    <Title>DATA STREAM A287 SPECIFICATION</Title>
+    <Usage>BOSCH ABS/TCS | CAR LINE: 1995 6E/K/KSP CARS</Usage>
+    <Baud>8192</Baud>
+    <MessageId>249</MessageId>
+    <Words>0:19,1:2,3:9,4:8</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A288</Id>
+    <File>A288.DS</File>
+    <Title>DATA STREAM A288 SPECIFICATION</Title>
+    <Usage>BOSCH ABS/TCS | CAR LINE: 1995 Y CARS</Usage>
+    <Baud>8192</Baud>
+    <MessageId>249</MessageId>
+    <Words>0:19,1:2,3:9</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A290</Id>
+    <File>A290.DS</File>
+    <Title>DATA STREAM A290 SPECIFICATION</Title>
+    <Usage>BOSCH ABS/TCS | CAR LINE: 1995 D CARS</Usage>
+    <Baud>8192</Baud>
+    <MessageId>249</MessageId>
+    <Words>0:19,1:2,3:9</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A293</Id>
+    <File>A293.DS</File>
+    <Title>DATA STREAM A293 SPECIFICATION</Title>
+    <Usage>DELCO 6 ABS | USAGE: | 1995 3,4A 2,3,4W 1,2,3U ABS ONLY CARS</Usage>
+    <Baud>8192</Baud>
+    <MessageId>249</MessageId>
+    <Words />
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A294</Id>
+    <File>A294.DS</File>
+    <Title>DATA STREAM A294 SPECIFICATION</Title>
+    <Usage>1995 1,2J | IPC USAGE:</Usage>
+    <Baud>8192</Baud>
+    <MessageId>242</MessageId>
+    <Words>0:5,1:8,2:9</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A295</Id>
+    <File>A295.DS</File>
+    <Title>DATA STREAM A295 SPECIFICATION</Title>
+    <Usage>DELCO SDM B/SIR | USAGE: | 1995 2,3,4W</Usage>
+    <Baud>8192</Baud>
+    <MessageId>250</MessageId>
+    <Words>0:30</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A296</Id>
+    <File>A296.DS</File>
+    <Title>DATA STREAM A296 SPECIFICATION</Title>
+    <Usage>DELCO SDM E/SIR | USAGE: | 1995 6E,K,Ksp</Usage>
+    <Baud>8192</Baud>
+    <MessageId>250</MessageId>
+    <Words>0:34</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A297</Id>
+    <File>A297.DS</File>
+    <Title>DATA STREAM A297 SPECIFICATION</Title>
+    <Usage>1995 "Y" CAR WITH 5.7L (LT1) (VIN=P) AND 5.7L (LT5) (VIN=J) | CCM USAGE:</Usage>
+    <Baud>8192</Baud>
+    <MessageId>241</MessageId>
+    <Words>0:36,1:23</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A300</Id>
+    <File>A300.DS</File>
+    <Title>DATA STREAM A300 SPECIFICATION</Title>
+    <Usage>DELCO SDM AI/SIR | USAGE: | 1995 1M</Usage>
+    <Baud>8192</Baud>
+    <MessageId>250</MessageId>
+    <Words>0:31</Words>
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>A309</Id>
+    <File>A309.DS</File>
+    <Title />
+    <Usage>OBD-II VCMX-A | USAGE: 4.3L L35 VIN=W 1995 S,T TRUCKS</Usage>
+    <Baud>0</Baud>
+    <MessageId>-1</MessageId>
+    <Words />
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>ALDL</Id>
+    <File>Aldl.ds</File>
+    <Title />
+    <Usage />
+    <Baud>0</Baud>
+    <MessageId>-1</MessageId>
+    <Words />
+  </AldlStreamInfo>
+  <AldlStreamInfo>
+    <Id>RWAL</Id>
+    <File>Rwal.ds</File>
+    <Title />
+    <Usage />
+    <Baud>0</Baud>
+    <MessageId>-1</MessageId>
+    <Words />
+  </AldlStreamInfo>
+</ArrayOfAldlStreamInfo>

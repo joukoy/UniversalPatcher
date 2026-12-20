@@ -15,12 +15,16 @@ namespace UniversalPatcher
         {
             this.BaseTime = BaseTime;
             StampParts = new List<TimeStampPart>();
-            string[] tParts = AppSettings.LogImportTimeStampFormat.Split(new char[] { ',' },StringSplitOptions.RemoveEmptyEntries);
+            // The setting can be null if the import dialog has not been used
+            string fmt = AppSettings.LogImportTimeStampFormat;
+            if (string.IsNullOrWhiteSpace(fmt))
+            {
+                return;
+            }
+            string[] tParts = fmt.Split(new char[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
             for (int t = 0; t < tParts.Length; t++)
             {
-                TimeStampPart tsp;
-                tsp = (TimeStampPart)Enum.Parse(typeof(TimeStampPart), tParts[t]);
-                StampParts.Add(tsp);
+                StampParts.Add((TimeStampPart)Enum.Parse(typeof(TimeStampPart), tParts[t]));
             }
         }
         public enum TimeStampPart

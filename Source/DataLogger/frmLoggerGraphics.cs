@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -75,6 +75,9 @@ namespace UniversalPatcher
         private DispatcherTimer posTimer = new DispatcherTimer();
         private GraphSettings graphSettings;
         private int prevDataCount = 0;
+        private volatile int[] neededIdx = new int[0];
+        private HashSet<int> minMaxDone = new HashSet<int>();
+        private bool IsLiveNow { get { return LiveData && chkGetLiveData.Checked; } }
         private void frmLoggerGraphics_Load(object sender, EventArgs e)
         {
             try
@@ -191,6 +194,68 @@ namespace UniversalPatcher
                 var line = frame.GetFileLineNumber();
                 Debug.WriteLine("Error, frmLoggerGraphics line " + line + ": " + ex.Message);
             }
+        }
+        private void RefreshDemand()
+        {
+            var idx = new List<int>();
+            for (int p = 0; p < pidScalars.Count; p++)
+                if (pidScalars[p].On || pidScalars[p].Bar) idx.Add(p);
+            neededIdx = idx.ToArray();
+            if (IsLiveNow) datalogger.SetDemand(this, neededIdx);
+            else datalogger.ClearDemand(this);
+        }
+
+        // Creates the point of one pid of one row from the sample store.
+        // Value is double.MinValue when the pid has no calculated value for the row.
+        private PointData MakePoint(int p, int row)
+        {
+            double v = graphSettings.Samples.Value(p, row);
+            double scaled = v == double.MinValue ? double.MinValue : v * pidScalars[p].Scalar;
+            return new PointData(pidScalars[p].PidId, pidScalars[p].Pid, graphSettings.Samples.TimeStamp(row), v, scaled, row);
+        }
+
+        // A row for drawing: points only for the pids that are calculated (needed), the others are null.
+        private PointDataGroup BuildGroup(int row, int[] needed)
+        {
+            PointDataGroup g = new PointDataGroup(pidScalars.Count);
+            for (int n = 0; n < needed.Length; n++)
+            {
+                int p = needed[n];
+                if (p >= 0 && p < g.pointDatas.Length)
+                {
+                    g.pointDatas[p] = MakePoint(p, row);
+                }
+            }
+            return g;
+        }
+
+        // A row for the value tables: every pid is calculated from the raw row
+        // (read from the log file / live buffer on demand).
+        private PointDataGroup BuildFullGroup(int row)
+        {
+            int n = pidScalars.Count;
+            PointDataGroup g = new PointDataGroup(n);
+            LogData ld = graphSettings.Samples.GetSource(row);
+            long ts = graphSettings.Samples.TimeStamp(row);
+            for (int p = 0; p < n; p++)
+            {
+                double v = double.MinValue;
+                if (ld != null)
+                {
+                    v = ld.GetValue(p);
+                    if (IsLiveNow && (v == double.MinValue || v == double.MaxValue)) v = 0;
+                }
+                double scaled = v == double.MinValue ? double.MinValue : v * pidScalars[p].Scalar;
+                g.pointDatas[p] = new PointData(pidScalars[p].PidId, pidScalars[p].Pid, ts, v, scaled, row);
+            }
+            return g;
+        }
+
+        // Shows the progress of a long read (log file with many rows)
+        private void ReportLoadProgress(int done, int total)
+        {
+            labelDataValues.Text = "Reading log: " + (total > 0 ? (done * 100L / total) : 0).ToString() + " %";
+            labelDataValues.Refresh();
         }
 
         private void Chart1_PostPaint(object sender, ChartPaintEventArgs e)
@@ -567,7 +632,8 @@ namespace UniversalPatcher
             {
                 double xv = chart1.ChartAreas[0].CursorX.Position;
                 long xvdt = DateTime.FromOADate(chart1.ChartAreas[0].CursorX.Position).Ticks;
-                PointDataGroup pdg = graphSettings.pointDataGroups.Where(x => x.pointDatas[0].TimeStamp >= xvdt).FirstOrDefault();
+                int curRow = graphSettings.Samples.FindRow(xvdt);
+                PointDataGroup pdg = curRow < graphSettings.SampleCount ? BuildFullGroup(curRow) : null;
                 if (pdg != null)
                 {
                     DateTime dt = new DateTime((long)pdg.pointDatas[0].TimeStamp);
@@ -652,9 +718,10 @@ namespace UniversalPatcher
                         dataGridPointValues.Rows.Add();
                         dataGridPointValues.Rows[0].Cells["Pid"].Value = "Time";
                         dataGridPointValues.Rows[0].Cells["Value"].Value = dt.ToString("HH:mm:ss.ffff");
+                        PointDataGroup rowGroup = BuildFullGroup(pd.Row);
                         for (int s = 0; s < chart.Series.Count; s++)
                         {
-                            PointData pData = graphSettings.pointDataGroups[pd.Row].pointDatas[s];
+                            PointData pData = rowGroup.pointDatas[s];
                             int r = dataGridPointValues.Rows.Add();
                             if (sb.Length < 2040)
                                 sb.Append(" " + pData.PidName + ": " + pData.Value.ToString("0.00") + ",");
@@ -683,6 +750,9 @@ namespace UniversalPatcher
 
         private void FrmLoggerGraphics_FormClosing(object sender, FormClosingEventArgs e)
         {
+            LoggerDataEvents.LogDataAdded -= LogEvents_LogDataAdded;
+            datalogger.ClearDemand(this);
+            graphSettings.Samples.Clear();      // closes the log file
             SaveProfile();
             AppSettings.LoggerGraphicsInterval = (int)numDisplayInterval.Value;
             AppSettings.LoggerGraphicsShowMaxTime = (int)numShowMax.Value;
@@ -809,16 +879,23 @@ namespace UniversalPatcher
             }
         }
 
+        // Live: the selected pids of the logger
         private void ImportPidProfile()
+        {
+            ImportPidProfile(datalogger.SelectedPids);
+        }
+
+        // pids: the columns of the data, index must match LogData.Values
+        private void ImportPidProfile(IList<LogParam.PidSettings> pids)
         {
             try
             {
                 pidScalars = new List<PidScalar>();
                 chart1.Series.Clear();
                 chart2.Series.Clear();
-                for (int r = 0; r < datalogger.SelectedPids.Count; r++)
+                for (int r = 0; r < pids.Count; r++)
                 {
-                    LogParam.PidSettings pidProfile = datalogger.SelectedPids[r];
+                    LogParam.PidSettings pidProfile = pids[r];
                     LogParam.PidParameter parm = pidProfile.Parameter;
                     PidScalar ps = new PidScalar(parm.Name, parm.Id);
                     pidScalars.Add(ps);
@@ -852,17 +929,13 @@ namespace UniversalPatcher
         public void SetupLiveGraphics()
         {
             Title = "Logger Graph";
-            graphSettings.pointDataGroups = new List<PointDataGroup>();
             ImportPidProfile();
-            
+            graphSettings.Samples.ResetLive(pidScalars.Count);
+            bool all = pidScalars.Count <= 10;
+            foreach (var s in pidScalars) s.On = all;
+            UpdateLogGraphics();
             SetupGraphProperties(chart1);
             groupLiveSeconds.Enabled = true;
-/*            if (!string.IsNullOrEmpty(AppSettings.LoggerGraphicsLiveLastProfileFile) && File.Exists(Path.Combine(Application.StartupPath, "Logger", "DisplayProfiles", Path.GetFileName(AppSettings.LoggerGraphicsLiveLastProfileFile))))
-            {
-                ProfileFile = Path.Combine(Application.StartupPath, "Logger", "DisplayProfiles", Path.GetFileName(AppSettings.LoggerGraphicsLiveLastProfileFile));
-                LoadProfile();
-            }
-*/
             chkGetLiveData.Checked = true;
             loadLogfileToolStripMenuItem.Enabled = false;
             loadLastLogfileToolStripMenuItem.Enabled = false;
@@ -905,19 +978,7 @@ namespace UniversalPatcher
         {
             try
             {
-                PointDataGroup pdg = new PointDataGroup(ld.CalculatedValues.Length);
-                for (int p = 0; p < ld.Values.Length; p++)
-                {
-                    double orgVal = ld.CalculatedValues[p];
-                    if (orgVal == double.MinValue || orgVal == double.MaxValue)
-                    {
-                        orgVal = 0;
-                    }
-                    double scaledVal = orgVal * pidScalars[p].Scalar;
-                    PointData pd = new PointData(pidScalars[p].PidId, pidScalars[p].Pid, ld.TimeStamp, orgVal, scaledVal, graphSettings.SampleCount-1);
-                    pdg.pointDatas[p] = pd;
-                }
-                graphSettings.pointDataGroups.Add(pdg);
+                graphSettings.Samples.AddLive(ld.TimeStamp, ld, neededIdx);
             }
             catch (Exception ex)
             {
@@ -930,7 +991,7 @@ namespace UniversalPatcher
             }
         }
 
-        private void SetupLogGraphics(string[] header, string FileName)
+        private void SetupLogGraphics(string FileName)
         {
             pidScalars = new List<PidScalar>();
             //pidScalars.Add(new PidScalar("TimeStamp"));  
@@ -1080,14 +1141,39 @@ namespace UniversalPatcher
                     }
 
                 }
-                for (int pd = 0; pd < graphSettings.SampleCount; pd++)
+                RefreshDemand();
+                int[] needed = neededIdx;
+                // Live: drop the columns of the pids that are not shown any more (they would get gaps)
+                if (IsLiveNow) graphSettings.Samples.KeepOnly(needed);
+                // Load the values of the shown pids (file: one pass over the file, only for missing columns)
+                Cursor = Cursors.WaitCursor;
+                try
                 {
-                    for (int p = 0; p < pidScalars.Count; p++)
+                    graphSettings.Samples.EnsureColumns(needed, ReportLoadProgress);
+                }
+                finally
+                {
+                    Cursor = Cursors.Default;
+                    if (!IsLiveNow) labelDataValues.Text = "Click data point to show values";
+                }
+                if (!IsLiveNow)
+                {
+                    foreach (int p in needed)
                     {
-                        if (graphSettings.pointDataGroups[pd].pointDatas[p].Value > double.MinValue)
-                            graphSettings.pointDataGroups[pd].pointDatas[p].ScaledValue = pidScalars[p].Scalar * graphSettings.pointDataGroups[pd].pointDatas[p].Value;
+                        if (!pidScalars[p].Bar || minMaxDone.Contains(p)) continue;
+                        double min = double.MaxValue, max = double.MinValue;
+                        for (int i = 0; i < graphSettings.SampleCount; i++)
+                        {
+                            double v = graphSettings.Samples.Value(p, i);
+                            if (v == double.MinValue) continue;
+                            if (v < min) min = v;
+                            if (v > max) max = v;
+                        }
+                        if (max >= min) { pidScalars[p].Min = min; pidScalars[p].Max = max; }
+                        minMaxDone.Add(p);
                     }
                 }
+                // (scaled values are calculated when the points are created, see MakePoint)
                 dataGridSettings.DataSource = pidScalars;
                 dataGridSettings.AutoResizeColumns(DataGridViewAutoSizeColumnsMode.AllCells);
             }
@@ -1102,35 +1188,6 @@ namespace UniversalPatcher
             }
         }
 
-        private void DetectMinMax()
-        {
-            try
-            {
-                for (int i = 0; i < pidScalars.Count; i++)
-                {
-                    double min = double.MaxValue;
-                    double max = double.MinValue;
-                    for (int x = 0; x < datalogger.LogDataBuffer.Count; x++)
-                    {
-                        if (datalogger.LogDataBuffer[x].Values[i] > max)
-                            max = datalogger.LogDataBuffer[x].Values[i];
-                        if (datalogger.LogDataBuffer[x].Values[i] < min)
-                            min = datalogger.LogDataBuffer[x].Values[i];
-                    }
-                    pidScalars[i].Min = min;
-                    pidScalars[i].Max = max;
-                }
-            }
-            catch (Exception ex)
-            {
-                var st = new StackTrace(ex, true);
-                // Get the top stack frame
-                var frame = st.GetFrame(st.FrameCount - 1);
-                // Get the line number from the stack frame
-                var line = frame.GetFileLineNumber();
-                LoggerBold("Error, frmLoggerGraphics line " + line + ": " + ex.Message);
-            }
-        }
         private void ReadDataFromFile()
         {
             try
@@ -1140,19 +1197,21 @@ namespace UniversalPatcher
                     return;
                 }
                 //PlayBack = false;
-                datalogger.LoadLogFile(logFile);
-                ImportPidProfile();
-                DetectMinMax();
-                ImportLogDataBuffer();
-                if (datalogger.SelectedPids.Count > 10)
+                // The file is read with our own reader: the state of the live logger
+                // (SelectedPids, LogPids, current log file) must not change. Only the time stamps and the
+                // values of the shown pids are kept in memory (SampleStore), other values are read from the
+                // file when needed.
+                LogFileReader logReader = new LogFileReader();
+                if (!logReader.Open(logFile, txtLogSeparator.Text))
                 {
-                    chkSelectAll.Checked = false;
-                    Logger("More than 10 pids, all pids disabled by default. Select pids you want and click Apply");
+                    logReader.Dispose();
+                    return;
                 }
-                else
-                {
-                    chkSelectAll.Checked = true;
-                }
+                ImportPidProfile(logReader.Pids);
+                ImportLogDataBuffer(logReader);     // the sample store owns the reader from now on
+                if (pidScalars.Count > 10) { chkSelectAll.Checked = false; Logger("More than 10 pids, ..."); }
+                else chkSelectAll.Checked = true;
+                UpdateLogGraphics();
             }
             catch (Exception ex)
             {
@@ -1171,7 +1230,7 @@ namespace UniversalPatcher
             {
                 int startP=0;
                 int endP = graphSettings.SampleCount;
-                List<PointDataGroup> pValues = graphSettings.pointDataGroups;
+                List<PointDataGroup> pValues;
 
                 if (graphSettings.ZoomStartTime > 0)
                 {
@@ -1190,9 +1249,17 @@ namespace UniversalPatcher
                 }
                 else
                 {
-                    pValues = graphSettings.pointDataGroups;
-                    startP = graphSettings.ZoomStartPoint;
-                    endP = graphSettings.ZoomEndPoint;
+                    // Short range: create the rows of the range from the sample store
+                    int[] neededNow = neededIdx;
+                    int rowStart = graphSettings.ZoomStartPoint;
+                    int rowEnd = Math.Min(graphSettings.ZoomEndPoint, graphSettings.SampleCount);
+                    pValues = new List<PointDataGroup>(Math.Max(0, rowEnd - rowStart));
+                    for (int row = rowStart; row < rowEnd; row++)
+                    {
+                        pValues.Add(BuildGroup(row, neededNow));
+                    }
+                    startP = 0;
+                    endP = pValues.Count;
                 }
                 Stopwatch timer = new Stopwatch();
                 timer.Start();
@@ -1214,7 +1281,7 @@ namespace UniversalPatcher
                             DateTime tStamp = new DateTime((long)pd.TimeStamp);
                             string tStampStr = tStamp.ToString("HH:mm:ss.ffff");
                             point.SetValueXY(tStamp, pd.ScaledValue);
-                            point.ToolTip = string.Format("[{0}] {1}: {2}", tStampStr, pd.PidName, pd.Value);
+                            point.ToolTip = string.Format("[{0}] {1}: {2}", tStampStr, pd.PidName, pd.Value.ToString("G7"));
                             if (showPointsToolStripMenuItem.Checked)
                                 point.MarkerStyle = MarkerStyle.Circle;
                             else
@@ -1236,7 +1303,8 @@ namespace UniversalPatcher
                 PointDataGroup pdg2 = pValues[endP-1];
                 for (int r = 0; r < pdg2.pointDatas.Length; r++)
                 {
-                    UpdateVbarValue(r ,pdg2.pointDatas[r].ScaledValue);
+                    if (pdg2.pointDatas[r] != null)
+                        UpdateVbarValue(r, pdg2.pointDatas[r].ScaledValue);
                 }
                 if (tabControl1.SelectedTab == tabAdvanced)
                 {
@@ -1288,10 +1356,19 @@ namespace UniversalPatcher
                 if (prevDataCount != graphSettings.SampleCount)
                 {
                     prevDataCount = graphSettings.SampleCount;
-                    List<PointDataGroup> pValues = graphSettings.pointDataGroups;
-                    if (pValues.Count > (chart2.Width * 2))
+                    List<PointDataGroup> pValues;
+                    if (graphSettings.SampleCount > (chart2.Width * 2))
                     {
                         pValues = ResampleData(0, graphSettings.SampleCount, chart2);
+                    }
+                    else
+                    {
+                        int[] neededNow = neededIdx;
+                        pValues = new List<PointDataGroup>(graphSettings.SampleCount);
+                        for (int row = 0; row < graphSettings.SampleCount; row++)
+                        {
+                            pValues.Add(BuildGroup(row, neededNow));
+                        }
                     }
 
                     for (int r = 0; r < chart2.Series.Count; r++)
@@ -1364,13 +1441,14 @@ namespace UniversalPatcher
                 chart1.Series.Clear();
                 chart2.Series.Clear();
                 chkSelectAll.Checked = false;
-                StreamReader sr = new StreamReader(logFile);
-                string hdrLine = sr.ReadLine();
-                sr.Close();
+                if (string.IsNullOrEmpty(logFile) || !File.Exists(logFile))
+                {
+                    LoggerBold("Logfile not found: " + logFile);
+                    return;
+                }
                 AppSettings.LoggerLogSeparator = txtLogSeparator.Text;
                 AppSettings.Save();
-                string[] hdrArray = hdrLine.Split(new string[] { txtLogSeparator.Text }, StringSplitOptions.None);
-                SetupLogGraphics(hdrArray, Path.GetFileName(logFile));
+                SetupLogGraphics(Path.GetFileName(logFile));
                 groupPlayback.Enabled = true;
                 ReadDataFromFile();
                 ResetZoom(true);
@@ -1391,14 +1469,15 @@ namespace UniversalPatcher
         {
             try
             {
-                frmImportLogFile fil = new frmImportLogFile();
-                if (fil.ShowDialog() == DialogResult.OK)
+                string fName = SelectFile("Select logfile (UPX or CSV)", UpxLogFilter);
+                if (fName.Length == 0)
                 {
-                    string fName = fil.txtFileName.Text;
-                    logFile = fName;
-                    Title = "Logger Graph - " + fName;
-                    LoadLogFile();
+                    return;
                 }
+                logFile = fName;
+                LoadLogFile();
+                Title = "Logger Graph - " + fName;
+
             }
             catch (Exception ex)
             {
@@ -1621,6 +1700,7 @@ namespace UniversalPatcher
             timerDisplayData.Enabled = false;
             groupPlayback.Enabled = true;
             LoggerDataEvents.LogDataAdded -= LogEvents_LogDataAdded;
+            datalogger.ClearDemand(this);
         }
 
         public void StartLiveUpdate()
@@ -1631,6 +1711,7 @@ namespace UniversalPatcher
             timerDisplayData.Enabled = true;
             groupPlayback.Enabled = false;
             LoggerDataEvents.LogDataAdded += LogEvents_LogDataAdded;
+            RefreshDemand();
         }
 
         private void chkGetLiveData_CheckedChanged(object sender, EventArgs e)
@@ -1735,40 +1816,66 @@ namespace UniversalPatcher
                 Stopwatch timer = new Stopwatch();
                 timer.Start();
 
-                int samplesize = (int)Math.Ceiling((decimal)(EndPoint - StartPoint)/chart.Width);
+                SampleStore samples = graphSettings.Samples;
+                int total = samples.Count;      // the store can grow while we work (live mode)
+                if (total == 0 || EndPoint <= StartPoint)
+                {
+                    return retVal;
+                }
+                if (EndPoint > total)
+                {
+                    EndPoint = total;
+                }
+
+                // Local snapshot, the decoder thread or Apply can replace the array at any time
+                int[] needed = neededIdx;
+                int pidcount = pidScalars.Count;
+
+                int samplesize = (int)Math.Ceiling((decimal)(EndPoint - StartPoint) / chart.Width);
                 if (samplesize < 2)
                 {
                     Debug.WriteLine("No resampling, too small range");
-                    for (int p=StartPoint; p < EndPoint; p++)
+                    for (int p = StartPoint; p < EndPoint; p++)
                     {
-                        retVal.Add(graphSettings.pointDataGroups[p]);
+                        retVal.Add(BuildGroup(p, needed));
                     }
                     return retVal;
                 }
 
-                int pidcount = graphSettings.pointDataGroups[0].pointDatas.Length;
-                Debug.WriteLine("Resampling, samplesize: " + samplesize.ToString()+", Original range: " + (EndPoint-StartPoint).ToString()+ ", Chart width: " + chart.Width.ToString());
+                Debug.WriteLine("Resampling, samplesize: " + samplesize.ToString() + ", Original range: " + (EndPoint - StartPoint).ToString() + ", Chart width: " + chart.Width.ToString());
                 for (int pos = StartPoint; (pos + samplesize) < EndPoint; pos += samplesize)
                 {
+                    // Pids that are not shown stay null, other code checks for null.
                     PointDataGroup pdgmin = new PointDataGroup(pidcount);
                     PointDataGroup pdgmax = new PointDataGroup(pidcount);
-                    for (int pid = 0; pid < pidcount; pid++)
+
+                    // Min/max search only for the pids that are actually calculated
+                    for (int n = 0; n < needed.Length; n++)
                     {
+                        int pid = needed[n];
+                        if (pid < 0 || pid >= pidcount)
+                        {
+                            continue;
+                        }
                         double min = double.MaxValue;
                         double max = double.MinValue;
                         int minrow = -1;
                         int maxrow = -1;
                         for (int x = 0; x < samplesize; x++)
                         {
-                            PointData pd = graphSettings.pointDataGroups[pos + x].pointDatas[pid];
-                            if (pd.Value < min)
+                            double v = samples.Value(pid, pos + x);
+                            if (v == double.MinValue)
                             {
-                                min = pd.Value;
+                                continue;   // value missing or not calculated
+                            }
+                            if (v < min)
+                            {
+                                min = v;
                                 minrow = pos + x;
                             }
-                            if (pd.Value > max)
+                            if (v > max)
                             {
-                                max = pd.Value;
+                                max = v;
                                 maxrow = pos + x;
                             }
                         }
@@ -1780,17 +1887,16 @@ namespace UniversalPatcher
                         {
                             maxrow = pos;
                         }
-                        //Debug.WriteLine("pid: " + pid + ", minrow: " + minrow + ", maxrow: " + maxrow);
                         if (minrow > maxrow)
                         {
-                            //Don't mix pointorder
-                            pdgmin.pointDatas[pid] = graphSettings.pointDataGroups[maxrow].pointDatas[pid];
-                            pdgmax.pointDatas[pid] = graphSettings.pointDataGroups[minrow].pointDatas[pid];
+                            // Keep the points in time order
+                            pdgmin.pointDatas[pid] = MakePoint(pid, maxrow);
+                            pdgmax.pointDatas[pid] = MakePoint(pid, minrow);
                         }
                         else
                         {
-                            pdgmin.pointDatas[pid] = graphSettings.pointDataGroups[minrow].pointDatas[pid];
-                            pdgmax.pointDatas[pid] = graphSettings.pointDataGroups[maxrow].pointDatas[pid];
+                            pdgmin.pointDatas[pid] = MakePoint(pid, minrow);
+                            pdgmax.pointDatas[pid] = MakePoint(pid, maxrow);
                         }
                     }
                     retVal.Add(pdgmin);
@@ -1803,15 +1909,12 @@ namespace UniversalPatcher
             catch (Exception ex)
             {
                 var st = new StackTrace(ex, true);
-                // Get the top stack frame
                 var frame = st.GetFrame(st.FrameCount - 1);
-                // Get the line number from the stack frame
                 var line = frame.GetFileLineNumber();
                 LoggerBold("Error, frmLoggerGraphics line " + line + ": " + ex.Message + ", inner exception: " + ex.InnerException);
             }
             return retVal;
         }
-
         private void btnAutoscale_Click(object sender, EventArgs e)
         {
         }
@@ -1823,9 +1926,11 @@ namespace UniversalPatcher
                 double max = 0;
                 for (int p = 0; p < graphSettings.SampleCount; p++)
                 {
-                    if (Math.Abs(graphSettings.pointDataGroups[p].pointDatas[pid].Value) > max)
+                    double val = graphSettings.Samples.Value(pid, p);
+                    if (val == double.MinValue) continue;
+                    if (Math.Abs(val) > max)
                     {
-                        max = Math.Abs(graphSettings.pointDataGroups[p].pointDatas[pid].Value);
+                        max = Math.Abs(val);
                     }
                 }
                 if (max > 0)
@@ -1942,23 +2047,26 @@ namespace UniversalPatcher
             ShowSelectedRange();
 
         }
-        private void ImportLogDataBuffer()
+        private void ImportLogDataBuffer(LogFileReader logReader)
         {
             try
             {
-                graphSettings.pointDataGroups = new List<PointDataGroup>();
-                for (int i = 0; i < datalogger.LogDataBuffer.Count; i++)
+                minMaxDone.Clear();
+                // With few pids all of them are shown at first, so read their values already in this pass
+                int[] initial = new int[0];
+                if (pidScalars.Count <= 10)
                 {
-                    LogData ld = datalogger.LogDataBuffer[i];
-                    PointDataGroup pdg = new PointDataGroup(ld.CalculatedValues.Length);
-                    for (int p = 0; p < ld.Values.Length; p++)
-                    {
-                        double orgVal = ld.CalculatedValues[p];
-                        double scaledVal = orgVal;
-                        PointData pd = new PointData(pidScalars[p].PidId, pidScalars[p].Pid, ld.TimeStamp, orgVal, scaledVal, graphSettings.SampleCount - 1);
-                        pdg.pointDatas[p] = pd;
-                    }
-                    graphSettings.pointDataGroups.Add(pdg);
+                    initial = Enumerable.Range(0, pidScalars.Count).ToArray();
+                }
+                Cursor = Cursors.WaitCursor;
+                try
+                {
+                    graphSettings.Samples.LoadFile(logReader, pidScalars.Count, initial, ReportLoadProgress);
+                }
+                finally
+                {
+                    Cursor = Cursors.Default;
+                    labelDataValues.Text = "Click data point to show values";
                 }
             }
             catch (Exception ex)
@@ -2073,7 +2181,7 @@ namespace UniversalPatcher
                 SetScrollValues();
                 ShowSelectedRange(false);
 
-                DateTime dt = new DateTime((long)graphSettings.pointDataGroups[scrollPosition.Value].pointDatas[0].TimeStamp);
+                DateTime dt = new DateTime(graphSettings.Samples.TimeStamp(scrollPosition.Value));
                 ShowToolTip(dt.ToString("HH:mm:ss.ffff"));
             }
             catch (Exception ex)

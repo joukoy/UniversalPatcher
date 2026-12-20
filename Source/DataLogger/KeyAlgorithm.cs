@@ -139,7 +139,7 @@ namespace UniversalPatcher
         {
             try
             {
-                string fName = Path.Combine(Application.StartupPath, "XML", "2byte-keys.txt");
+                string fName = XmlPaths.Get("2byte-keys.txt");
                 if (!File.Exists(fName))
                 {
                     LoggerBold("KEY file missing, please download: " + Environment.NewLine +

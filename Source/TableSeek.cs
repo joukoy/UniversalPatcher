@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -8,6 +8,7 @@ using System.Windows.Forms;
 using System.Diagnostics;
 using System.Text.RegularExpressions;
 using static Helpers;
+using System.Xml.Serialization;
 
 namespace UniversalPatcher
 {
@@ -47,8 +48,8 @@ namespace UniversalPatcher
         public string RowHeaders { get; set; }
         public string ColHeaders { get; set; }
         public string Math { get; set; }
-        //public string SavingMath { get; set; }
         public Int64 Offset { get; set; }
+        public int OffsetTD { get; set; }
         public bool ConditionalOffset { get; set; }
         public bool SignedOffset { get; set; }
         public InDataType DataType { get; set; }
@@ -74,16 +75,39 @@ namespace UniversalPatcher
         public string ExtraDescription { get; set; }
         public string ExtraCategories { get; set; }
         public string ApplySearchForCount { get; set; }
+        // PowerPC small data area: "r2" or "r13". With "@ @" the two bytes are a signed displacement from the value
+        // that the startup code loads to this register (found from the bin at seek time)
+        public string BaseReg { get; set; }
+        // 68k absolute short: the two "@ @" bytes are a 16 bit address that the CPU sign extends ($A354 = $FFFFA354).
+        // Used for RAM variables: move.w ($A354).w,d0
+        public bool AbsWord { get; set; }
+        // Applied to the found address (hex, e.g. FFFFFF for the 24 bit address bus of CPU32 / 68332). Empty = none
+        public string AddressMask { get; set; }
+        // RAM variable: the found address is a RAM address (not a file address). A hit counts when the address
+        // (+ Offset) is inside RamRange ("start-end", hex, end exclusive)
+        public bool Ram { get; set; }
+        public string RamRange { get; set; }
+        // Alternative search string: used only when no earlier seek with the same Name found the table.
+        // The generator writes one when the code around the table differs so much between OS versions that one
+        // pattern can not cover all of them. Seeks with the same Name and no Fallback all add their own table.
+        public bool Fallback { get; set; }
+        public bool ShouldSerializeFallback() { return Fallback; }
+        [XmlIgnoreAttribute]
+        public string OriginFile { get; set; }
+
 
         private PcmFile PCM;
+        private Dictionary<int, uint> baseRegs;     // r2 / r13 values of the current bin, found on first use
 
-        private struct Starter
+        private class Starter
         {
-            public byte StartByte;
-            public List<uint> addresses;
+            public Starter()
+            {
+                addresses = new List<uint>();
+            }
+            public List<uint> addresses { get; set; }
         }
-        private List<Starter> starters;
-        private List<byte> startBytes;
+        private Starter[] starters = new Starter[256];
 
         public TableSeek ShallowCopy()
         {
@@ -104,7 +128,7 @@ namespace UniversalPatcher
             Max = td.Max;
             Min = td.Min;
             Name = td.TableName;
-            Offset = td.Offset;
+            OffsetTD = td.Offset;
             OutputType = td.OutputType;
             RowHeaders = td.RowHeaders;
             RowMajor = td.RowMajor;
@@ -113,6 +137,7 @@ namespace UniversalPatcher
             Units = td.Units;
             DataType = td.DataType;
             RefAddress = td.Address;
+
         }
 
         private uint SearchByteSequence(PcmFile PCM, string searchString, uint Start, uint End)
@@ -121,46 +146,60 @@ namespace UniversalPatcher
             try
             {
                 string[] searchParts = searchString.Trim().Split(' ');
-                byte[] bytes = new byte[searchParts.Length];
+                int[] searchVals = new int[searchParts.Length];
+                int[] searchMasks = new int[searchParts.Length];
 
                 int startByteInd = int.MaxValue;
+                int startbyte = -1;
 
                 for (int b = 0; b < searchParts.Length; b++)
-                {
-                    byte searchval = 0;
+                {   
+                    int searchval = -1; //Negative value for wildcard
+                    int mask = 0xFF;
                     if (searchParts[b] != "*")
                     {
-                        HexToByte(searchParts[b], out searchval);
-                        if (startByteInd == int.MaxValue)
+                        if (!ParseMaskedByte(searchParts[b], out searchval, out mask))
+                        {
+                            searchval = -1;
+                        }
+                        else if (mask == 0xFF && startByteInd == int.MaxValue)
+                        {
                             startByteInd = b;
+                            startbyte = searchval;
+                        }
                     }
-                    bytes[b] = searchval;
+                    searchVals[b] = searchval;
+                    searchMasks[b] = mask;
                 }
 
-                int ind = startBytes.IndexOf(bytes[startByteInd]);
-                if (ind < 0)
+                if (startbyte < 0 || starters[startbyte] == null)
                 {
-                    //This byte is not in list, use slower method:
-                    return Upatcher.SearchBytes(PCM, searchString, Start, End);
+                    //All wildcards / masked bytes, or this byte is not in list, use slower method
+                    return SearchMasked(PCM, searchVals, searchMasks, Start, End);
                 }
 
-                foreach (uint a in starters[ind].addresses)
+                foreach (uint a in starters[startbyte].addresses)
                 {
-                    if ((a - startByteInd) >= Start && (a - startByteInd) < End)
+                    if (a < (uint)startByteInd)
+                        continue;   //Pattern would start before the beginning of the file (unsigned underflow)
+                    addr = (uint)(a - startByteInd);
+                    if ((addr + searchParts.Length) > PCM.fsize)
                     {
-                        addr = (uint)(a - startByteInd);
+                        return uint.MaxValue;
+                    }
+                    if (addr >= End)
+                    {
+                        return uint.MaxValue;   //Addresses are ascending, nothing more to find inside the range
+                    }
+                    if (addr >= Start)
+                    {
                         bool match = true;
-                        if ((addr + searchParts.Length) > PCM.fsize)
-                            return uint.MaxValue;
                         for (uint part = 0; part < searchParts.Length; part++)
                         {
-                            if (searchParts[part] != "*")
+                            if (searchVals[part] >= 0 && (PCM.buf[addr + part] & searchMasks[part]) != searchVals[part])
                             {
-                                if (PCM.buf[addr + part] != bytes[part])
-                                {
-                                    match = false;
-                                    break;
-                                }
+                                match = false;
+                                break;
                             }
                         }
                         if (match)
@@ -170,7 +209,8 @@ namespace UniversalPatcher
 
                     }
                 }
-
+                //Not found:
+                return uint.MaxValue;
             }
             catch (Exception ex)
             {
@@ -180,6 +220,41 @@ namespace UniversalPatcher
                 // Get the line number from the stack frame
                 var line = frame.GetFileLineNumber();
                 Debug.WriteLine("Error searchBytes, line " + line + ": " + ex.Message);
+                return uint.MaxValue;
+            }
+        }
+
+        // Search string byte: "3C" = exact byte, "30/F1" = (byte & F1) == 30, used to skip register fields inside
+        // opcodes (for example move.w abs.l,Dn with any data register)
+        public static bool ParseMaskedByte(string s, out int val, out int mask)
+        {
+            val = -1;
+            mask = 0xFF;
+            int slash = s.IndexOf('/');
+            if (slash < 0)
+            {
+                return HexToInt(s, out val) && val >= 0 && val <= 0xFF;
+            }
+            int v, m;
+            if (!HexToInt(s.Substring(0, slash), out v) || !HexToInt(s.Substring(slash + 1), out m)) return false;
+            mask = m & 0xFF;
+            val = v & mask;
+            return true;
+        }
+
+        // Linear search, for patterns without an exact byte to start from
+        private uint SearchMasked(PcmFile PCM, int[] vals, int[] masks, uint Start, uint End)
+        {
+            int n = vals.Length;
+            uint last = (uint)System.Math.Min((long)End, System.Math.Max(0L, (long)PCM.fsize - n));
+            for (uint addr = Start; addr <= last && addr < End; addr++)
+            {
+                bool match = true;
+                for (int k = 0; k < n; k++)
+                {
+                    if (vals[k] >= 0 && (PCM.buf[addr + k] & masks[k]) != vals[k]) { match = false; break; }
+                }
+                if (match) return addr;
             }
             return uint.MaxValue;
         }
@@ -322,10 +397,42 @@ namespace UniversalPatcher
                         retVal.Addr = (uint)(PCM.buf[addr + locations[0]] << 8 | PCM.buf[addr + locations[1]]);
                     else
                         retVal.Addr = (uint)(PCM.buf[addr + locations[1]] << 8 | PCM.buf[addr + locations[0]]);
+                    if (tSeek.AbsWord)
+                    {
+                        retVal.Addr = unchecked((uint)(int)(short)retVal.Addr);
+                        return retVal;      //ConditionalOffset / SignedOffset are for 4 address bytes
+                    }
+                    if (!string.IsNullOrEmpty(tSeek.BaseReg))
+                    {
+                        //d(r2) / d(r13): base register value + signed displacement
+                        int reg;
+                        uint bv;
+                        if (baseRegs == null) baseRegs = BaseRegisterScanner.FindBases(PCM.buf);
+                        if (!int.TryParse(tSeek.BaseReg.Trim().TrimStart('r', 'R'), out reg) || !baseRegs.TryGetValue(reg, out bv))
+                        {
+                            retVal.Addr = uint.MaxValue;
+                            return retVal;
+                        }
+                        retVal.Addr = unchecked(bv + (uint)(int)(short)retVal.Addr);
+                        return retVal;      //ConditionalOffset / SignedOffset are for 4 address bytes
+                    }
+                }
+                else if (l == 3)
+                {
+                    //VLE PowerPC: e_lis rD,hi (only the low byte of the immediate is used, so hi < 0x100) and a following
+                    //e_lbz/e_lwz/e_add16i etc. with signed 16 bit displacement: "70 * E0 @ 30 * @ @".
+                    //Address = (hi << 16) + signed displacement
+                    int hiByte = PCM.buf[addr + locations[0]];
+                    int disp;
+                    if (tSeek.MSB)
+                        disp = (short)(PCM.buf[addr + locations[1]] << 8 | PCM.buf[addr + locations[2]]);
+                    else
+                        disp = (short)(PCM.buf[addr + locations[2]] << 8 | PCM.buf[addr + locations[1]]);
+                    retVal.Addr = unchecked((uint)((hiByte << 16) + disp));
                 }
                 else
                 {
-                    LoggerBold("Unknown address definition, must be @ @ or @ @ @ @: " + searchStr);
+                    LoggerBold("Unknown address definition, must be @ @ or @ @ @ @ or @ @ @ (VLE): " + searchStr);
                     retVal.Addr = uint.MaxValue;
                 }
 
@@ -349,29 +456,59 @@ namespace UniversalPatcher
                 var frame = st.GetFrame(st.FrameCount - 1);
                 // Get the line number from the stack frame
                 var line = frame.GetFileLineNumber();
-                Debug.WriteLine("getAddrbySearchString, line " + line + ": " + ex.Message);
+                Debug.WriteLine("TableSeek, line " + line + ": " + ex.Message);
             }
             return retVal;
         }
 
         public static List<TableSeek> LoadTableSeekFile(string fName)
         {
-            Logger(" (" + Path.GetFileName(fName) + ") ", false);
-            System.Xml.Serialization.XmlSerializer reader = new System.Xml.Serialization.XmlSerializer(typeof(List<TableSeek>));
-            System.IO.StreamReader file = new System.IO.StreamReader(fName);
-            List<TableSeek> tSeeks = (List<TableSeek>)reader.Deserialize(file);
-            file.Close();
-            return tSeeks;
+            try
+            {
+                Logger(" (" + Path.GetFileName(fName) + ") ", false);
+                System.Xml.Serialization.XmlSerializer reader = new System.Xml.Serialization.XmlSerializer(typeof(List<TableSeek>));
+                System.IO.StreamReader file = new System.IO.StreamReader(fName);
+                List<TableSeek> tSeeks = (List<TableSeek>)reader.Deserialize(file);
+                foreach(TableSeek ts in tSeeks)
+                {
+                    ts.OriginFile = fName;
+                }
+                file.Close();
+                return tSeeks;
+            }
+            catch (Exception ex)
+            {
+                var st = new StackTrace(ex, true);
+                // Get the top stack frame
+                var frame = st.GetFrame(st.FrameCount - 1);
+                // Get the line number from the stack frame
+                var line = frame.GetFileLineNumber();
+                Debug.WriteLine("TableSeek, line " + line + ": " + ex.Message);
+                return null;
+            }
+        }
+
+        // RAM seek: found address (+ Offset) must be inside RamRange. Without RamRange any address outside the bin is accepted
+        private bool InRamRange(TableSeek ts, uint addr)
+        {
+            if (addr == uint.MaxValue) return false;
+            long a = (long)addr + ts.Offset;
+            if (string.IsNullOrEmpty(ts.RamRange)) return a >= PCM.fsize;
+            string[] p = ts.RamRange.Split('-');
+            uint lo, hi;
+            if (p.Length != 2 || !HexToUint(p[0].Trim(), out lo) || !HexToUint(p[1].Trim(), out hi)) return false;
+            return a >= lo && a < hi;
         }
 
         public string SeekTables(PcmFile PCM1)
         {
             PCM = PCM1;
+            baseRegs = null;
             string retVal = "";
             try
             {
 
-                PCM.foundTables = new List<FoundTable>();
+                //PCM.foundTables = new List<FoundTable>();
 
                 //PCM.tableCategories = new List<string>();
                 //PCM.tableCategories.Add("_All");
@@ -383,99 +520,92 @@ namespace UniversalPatcher
                         PCM.tableCategories.Add("Seg-" + PCM.segmentinfos[c].Name);
                 }
 
-                string fileName = PCM.TableSeekFile;
-                if (File.Exists(fileName))
+                List<TableSeek> combined = new List<TableSeek>();
+                foreach (string fileName in PCM.GetTableSeekFiles())
                 {
-                    tableSeeks = LoadTableSeekFile(fileName);
+                    if (File.Exists(fileName))
+                        combined.AddRange(LoadTableSeekFile(fileName));
                 }
-                else
+                if (combined.Count > 0)
                 {
-                    if (PCM.Segments[0].CS1Address.StartsWith("GM-V6"))
-                    {
-                        //if (!PCM.tableCategories.Contains("Fuel")) PCM.tableCategories.Add("Fuel");
-                        tableSeeks = new List<TableSeek>();
-                        TableSeek ts = new TableSeek();
-                        FoundTable ft = new FoundTable(PCM);
+                    tableSeeks = combined;
+                }
+                if (PCM.Segments[0].CS1Address.StartsWith("GM-V6"))
+                {
+                    //if (!PCM.tableCategories.Contains("Fuel")) PCM.tableCategories.Add("Fuel");
+                    //tableSeeks = new List<TableSeek>();
+                    TableSeek ts = new TableSeek();
+                    FoundTable ft = new FoundTable(PCM);
+                    ft.Address = PCM.v6VeTable.address.ToString("X8");
+                    ft.addrInt = PCM.v6VeTable.address;
+                    ft.Rows = (byte)PCM.v6VeTable.rows;
+                    ft.Columns = 17;
+                    ft.configId = 0;
+                    ft.Name = "VE";
+                    ft.Category = "Fuel";
+                    ft.Description = "Volumetric Efficiency";
+                    PCM.foundTables.Add(ft);
 
-                        ft.Address = PCM.v6VeTable.address.ToString("X8");
-                        ft.addrInt = PCM.v6VeTable.address;
-                        ft.Rows = (byte)PCM.v6VeTable.rows;
-                        ft.Columns = 17;
-                        ft.configId = 0;
-                        ft.Name = "VE";
-                        ft.Category = "Fuel";
-                        ft.Description = "Volumetric Efficiency";
-                        PCM.foundTables.Add(ft);
-
-                        ts.Name = "VE";
-                        ts.Description = "Volumetric Efficiency";
-                        ts.DataType = InDataType.UWORD;
-                        //ts.Bits = 16;
-                        //ts.Floating = true;
-                        ts.OutputType = OutDataType.Float;
-                        ts.Decimals = 6;
-                        ts.Math = "X*0.0002441406";
-                        ts.Offset = 0;
-                        //ts.SavingMath = "X/0.0002441406";
-                        //ts.Signed = false;
-                        ts.Category = "Fuel";                            
-                        ts.ColHeaders = "RPM 0,400,800,1200,1600,2000,2400,2800,3200,3600,4000,4400,4800,5200,5600,6000,6400, 6800";
-                        if (ft.Rows == 15)
-                            ts.RowHeaders = "kpa 0,10,20,30,40,50,60,70,80,90,100,110,120,130,140";
-                        else
-                            ts.RowHeaders = "kpa 20,30,40,50,60,70,80,90,100,110,120,130,140";
-                        ts.RowMajor = false;
-                        tableSeeks.Add(ts);
-
-                        ft = new FoundTable(PCM);
-                        HexToUint(PCM.mafAddress, out ft.addrInt);
-                        ft.Address = ft.addrInt.ToString("X8");
-                        ft.Rows = 81;
-                        ft.Columns = 1;
-                        ft.configId = 1;
-                        ft.Name = "MAF";
-                        ft.Category = "Fuel";
-                        ft.Description = "Grams Per Second";
-                        PCM.foundTables.Add(ft);
-
-                        ts = new TableSeek();
-                        ts.DataType = InDataType.UWORD;
-                        //ts.Bits = 16;
-                        ts.Name = "MAF";
-                        ts.Math = "X*0.0078125";
-                        //ts.SavingMath = "X/0.0078125";
-                        //ts.Floating = true;
-                        ts.OutputType = OutDataType.Float;
-                        ts.Decimals = 4;
-                        //ts.Signed = false;
-                        ts.Category = "Fuel";
-                        ts.Units = "grams/s";
-                        ts.RowHeaders = "1500,";
-                        for (int rh = 1; rh < 82; rh++)
-                        {
-                            ts.RowHeaders += (1500 + rh * 125).ToString();
-                            if (rh < 81) ts.RowHeaders += ",";
-                        }
-                        ts.ColHeaders = "g/s";
-                        ts.Description = "Grams Per Second";
-                        ts.RowMajor = false;
-                        tableSeeks.Add(ts);
-
-                        retVal += "OK";
-                        return retVal;
-                    }
+                    ts.Name = "VE";
+                    ts.Description = "Volumetric Efficiency";
+                    ts.DataType = InDataType.UWORD;
+                    //ts.Bits = 16;
+                    //ts.Floating = true;
+                    ts.OutputType = OutDataType.Float;
+                    ts.Decimals = 6;
+                    ts.Math = "X*0.0002441406";
+                    ts.Offset = 0;
+                    //ts.SavingMath = "X/0.0002441406";
+                    //ts.Signed = false;
+                    ts.Category = "Fuel";                            
+                    ts.ColHeaders = "RPM 0,400,800,1200,1600,2000,2400,2800,3200,3600,4000,4400,4800,5200,5600,6000,6400, 6800";
+                    if (ft.Rows == 15)
+                        ts.RowHeaders = "kpa 0,10,20,30,40,50,60,70,80,90,100,110,120,130,140";
                     else
+                        ts.RowHeaders = "kpa 20,30,40,50,60,70,80,90,100,110,120,130,140";
+                    ts.RowMajor = false;
+                    tableSeeks.Add(ts);
+
+                    ft = new FoundTable(PCM);
+                    HexToUint(PCM.mafAddress, out ft.addrInt);
+                    ft.Address = ft.addrInt.ToString("X8");
+                    ft.Rows = 81;
+                    ft.Columns = 1;
+                    ft.configId = 1;
+                    ft.Name = "MAF";
+                    ft.Category = "Fuel";
+                    ft.Description = "Grams Per Second";
+                    PCM.foundTables.Add(ft);
+
+                    ts = new TableSeek();
+                    ts.DataType = InDataType.UWORD;
+                    //ts.Bits = 16;
+                    ts.Name = "MAF";
+                    ts.Math = "X*0.0078125";
+                    //ts.SavingMath = "X/0.0078125";
+                    //ts.Floating = true;
+                    ts.OutputType = OutDataType.Float;
+                    ts.Decimals = 4;
+                    //ts.Signed = false;
+                    ts.Category = "Fuel";
+                    ts.Units = "grams/s";
+                    ts.RowHeaders = "1500,";
+                    for (int rh = 1; rh < 82; rh++)
                     {
-                        tableSeeks = new List<TableSeek>();
-                        retVal += "Configuration not found: " + Path.GetFileName(fileName) + Environment.NewLine;
-                        return retVal;
+                        ts.RowHeaders += (1500 + rh * 125).ToString();
+                        if (rh < 81) ts.RowHeaders += ",";
                     }
+                    ts.ColHeaders = "g/s";
+                    ts.Description = "Grams Per Second";
+                    ts.RowMajor = false;
+                    tableSeeks.Add(ts);
+
+                    retVal += "OK";
+                    return retVal;
                 }
                 Stopwatch timer = new Stopwatch();
                 timer.Start();
 
-                startBytes = new List<byte>();
-                starters = new List<Starter>();
                 for (int s = 0; s < tableSeeks.Count; s++)
                 {
                     TableSeek ts = tableSeeks[s];
@@ -485,17 +615,19 @@ namespace UniversalPatcher
                         string modStr = Regex.Replace(ts.SearchStr, @"[kxy@#*]", "");
                         modStr = modStr.Trim();
 
-                        string[] bytelist = modStr.Split(' ');
-                        if (HexToByte(bytelist[0], out b))
+                        //First exact byte (masked bytes like 30/F1 can not start the search)
+                        string[] bytelist = modStr.Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+                        foreach (string bt in bytelist)
                         {
-                            if (!startBytes.Contains(b))
+                            if (bt.Contains("/") || bt.StartsWith("+")) continue;
+                            if (HexToByte(bt, out b))
                             {
-                                startBytes.Add(b);
-                                Starter st = new Starter();
-                                st.addresses = new List<uint>();
-                                st.StartByte = b;
-                                starters.Add(st);
+                                if (starters[b] == null)
+                                {
+                                    starters[b] = new Starter();
+                                }
                             }
+                            break;
                         }
                     }
                     if (ts.ValidationSearchStr != null && ts.ValidationSearchStr.Length > 0)
@@ -510,13 +642,9 @@ namespace UniversalPatcher
                             string[] bytelist = modStr.Split(' ');
                             if (HexToByte(bytelist[0], out b))
                             {
-                                if (!startBytes.Contains(b))
+                                if (starters[b] == null)
                                 {
-                                    startBytes.Add(b);
-                                    Starter st = new Starter();
-                                    st.addresses = new List<uint>();
-                                    st.StartByte = b;
-                                    starters.Add(st);
+                                    starters[b] = new Starter();
                                 }
                             }
                         }
@@ -525,27 +653,23 @@ namespace UniversalPatcher
 
                 for (uint addr=0; addr< PCM.buf.Length; addr++)
                 {
-                    byte b = PCM.buf[addr];
-                    int ind = startBytes.IndexOf(b);
-                    if (ind > -1)
-                        starters[ind].addresses.Add(addr);
+                    byte val = PCM.buf[addr];
+                    if (starters[val] != null)
+                        starters[val].addresses.Add(addr);
                 }
                 timer.Stop();
                 Debug.WriteLine("Starters search Time Taken: " + timer.Elapsed.TotalMilliseconds.ToString("#,##0.00 'milliseconds'"));
 
 
+                HashSet<string> foundNames = new HashSet<string>(StringComparer.OrdinalIgnoreCase);    //For Fallback seeks
                 for (int s = 0; s < tableSeeks.Count; s++)
                 {
                     TableSeek ts = tableSeeks[s];
-                    Application.DoEvents();
                     Debug.WriteLine(ts.Name + " Usehit: " + ts.UseHit);
-                    if (ts.SearchStr.Length == 0)
+                    if (ts.SearchStr == null || ts.SearchStr.Length == 0)
                         continue;   //Can't search if string is empty!
-                    for (int c = 0; c < ts.Categories.Count; c++)
-                    {
-                        //if (!PCM.tableCategories.Contains(ts.Categories[c]))
-                          //  PCM.tableCategories.Add(ts.Categories[c]);
-                    }
+                    if (ts.Fallback && ts.Name != null && foundNames.Contains(ts.Name))
+                        continue;   //Alternative search string, the table is already found
                     uint startAddr = 0;
                     uint endAddr = PCM.fsize;
                     List<Block> addrList = new List<Block>();
@@ -618,47 +742,64 @@ namespace UniversalPatcher
                         while (startAddr < PCM.fsize && wHit < wantedHitList.Count) 
                         {
                             wantedHit = wantedHitList[wHit];
+                            /*
                             char splitChr = '+';
                             if (!ts.SearchStr.Contains("+") && ts.SearchStr.Contains("-"))
                             {
                                 splitChr = '-';
                             }
-                            string[] ssParts = ts.SearchStr.Split(splitChr);     //At end of string can be +D4 +1W6 etc, for reading next address from found addr
+                            string[] ssParts = ts.SearchStr.Split(new char[] { '+', '-' });     //At end of string can be +D4 +1W6 etc, for reading next address from found addr
+                            */
+                            //At end of string can be +D4 +1W6 etc, for reading next address from found addr
+                            string[] ssParts = Regex.Split(ts.SearchStr, @"(?=[+-])");
                             Debug.WriteLine("TableSeek: Searching: " + ts.SearchStr + ", Start: " + startAddr.ToString("X") + ", end: " + endAddr.ToString("X"));                            
                             sAddr = SearchAddrBySearchString(PCM, ssParts[0], ref startAddr, endAddr, ts);
-                            for (int jump = 1; jump < ssParts.Length && (sAddr.Addr + ts.Offset) < PCM.fsize; jump++)
+                            if (!string.IsNullOrEmpty(ts.AddressMask) && sAddr.Addr != uint.MaxValue)
+                            {
+                                uint am;
+                                if (HexToUint(ts.AddressMask.Trim(), out am)) sAddr.Addr &= am;
+                            }
+                            long offset = ts.Offset;
+                            for (int jump = 1; jump < ssParts.Length && ((long)sAddr.Addr + offset) < PCM.fsize; jump++)
                             {
                                 //Read table address from address we found by searchstring
-                                string numOnly = ssParts[jump].Replace("+", "").Replace("D", "").Replace("W", "");
-                                int offset = Convert.ToInt32(numOnly);  //For first jump, use tableseek offset, for other jumps use searchstring offset
-                                if (splitChr == '-')
+                                string numOnly = ssParts[jump].Replace("+", "").Replace("-", "").Replace("D", "").Replace("W", "");
+                                offset = Convert.ToInt32(numOnly);  //For first jump, use tableseek offset, for other jumps use searchstring offset
+                                if (ssParts[jump].StartsWith("-"))
                                 {
                                     offset = offset * -1;
                                 }
-                                uint currentAddr = (uint)(sAddr.Addr + offset);
+                                long currentAddr = (long)sAddr.Addr + offset;
                                 Debug.WriteLine("seekTables: Reading new address from:" + currentAddr.ToString("X"));
                                 if (ssParts[jump].Contains("D"))
-                                    sAddr.Addr = (uint)(PCM.ReadUInt32(currentAddr));
+                                    sAddr.Addr = PCM.ReadUInt32((uint)currentAddr);
                                 else
-                                    sAddr.Addr = (uint)(PCM.ReadUInt16(currentAddr));
+                                    sAddr.Addr = PCM.ReadUInt16((uint)currentAddr);
                                 Debug.WriteLine("seekTables: New address:" + sAddr.Addr.ToString("X"));
                             }
 
-                            if ((sAddr.Addr + ts.Offset) < PCM.fsize)
+                            bool validHit = ts.Ram ? InRamRange(ts, sAddr.Addr) : ((long)sAddr.Addr + ts.Offset) < PCM.fsize;
+                            if (validHit)
                             {
                                 hit++;
                                 Debug.WriteLine("Found: " + sAddr.Addr.ToString("X") + ", Hit: " + hit.ToString() + " of " + wantedHit);
                             }
-                            if (hit == wantedHit && (sAddr.Addr + ts.Offset) < PCM.fsize)
+                            if (hit == wantedHit && (ts.Ram ? validHit : ((long)sAddr.Addr + offset) < PCM.fsize))
                             {
                                 FoundTable ft = new FoundTable(PCM);
+                                ft.OriginFile = ts.OriginFile;
                                 ft.configId = s;
                                 ft.Name = ts.Name.Replace("£", (wHit +1).ToString());
                                 ft.Description = ts.Description.Replace("£", (wHit + 1).ToString());
-                                ft.addrInt = (uint)(sAddr.Addr + ts.Offset);
+                                ft.addrInt = (uint)((long)sAddr.Addr + ts.Offset);
+                                ft.OffsetInt = ts.OffsetTD;
                                 if (ts.Category != null && ts.Category != "")
                                 {
                                     ft.Category = ts.Category;
+                                }
+                                else if (ts.Ram)
+                                {
+                                    ft.Category = "RAM";
                                 }
                                 else
                                 {
@@ -674,6 +815,7 @@ namespace UniversalPatcher
                                 else
                                     ft.Columns = sAddr.Columns;
                                 PCM.foundTables.Add(ft);
+                                if (ts.Name != null) foundNames.Add(ts.Name);
                                 wHit++;
                             }
                         }
@@ -753,9 +895,11 @@ namespace UniversalPatcher
                             {
                                 int diff = (int)(ref2 - ref1);
                                 FoundTable ft2 = new FoundTable(PCM);
+                                ft2.OriginFile = ts2.OriginFile;
                                 ft2.configId = applyId;
                                 ft2.addrInt = (uint)(ft.addrInt + diff);
                                 ft2.Name = ts2.Name;
+                                ft2.OffsetInt = ts2.OffsetTD;
                                 ft2.Description = ts2.Description;
                                 if (!string.IsNullOrEmpty(ts2.Category))
                                 {
@@ -811,6 +955,7 @@ namespace UniversalPatcher
         public string Name { get; set; }
 
         public uint addrInt;
+        public int OffsetInt;
         public string Address
         {
             get
@@ -834,11 +979,36 @@ namespace UniversalPatcher
                 }
             }
         }
+        public string Offset
+        {
+            get
+            {
+                if (OffsetInt == int.MaxValue)
+                    return "";
+                else
+                    return OffsetInt.ToString("X8");
+            }
+            set
+            {
+                if (value.Length > 0)
+                {
+                    int prevVal = OffsetInt;
+                    if (!HexToInt(value, out OffsetInt))
+                        OffsetInt = prevVal;
+                }
+                else
+                {
+                    OffsetInt = int.MaxValue;
+                }
+            }
+        }
+
         public ushort Rows { get; set; }
         public ushort Columns { get; set; }
         public int configId;
         public string Category { get; set; }
         public string Description { get; set; }
+        public string OriginFile { get; set; }
         public FoundTable ShallowCopy()
         {
             FoundTable newFt = (FoundTable)this.MemberwiseClone();

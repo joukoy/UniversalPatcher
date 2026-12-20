@@ -35,6 +35,7 @@ namespace UniversalPatcher
             this.btnApply = new System.Windows.Forms.Button();
             this.label1 = new System.Windows.Forms.Label();
             this.txtFilter = new System.Windows.Forms.TextBox();
+            this.chkOnlyCompatible = new System.Windows.Forms.CheckBox();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
             this.SuspendLayout();
             // 
@@ -98,11 +99,24 @@ namespace UniversalPatcher
             this.txtFilter.TabIndex = 5;
             this.txtFilter.TextChanged += new System.EventHandler(this.txtFilter_TextChanged);
             // 
+            // chkOnlyCompatible
+            // 
+            this.chkOnlyCompatible.AutoSize = true;
+            this.chkOnlyCompatible.Location = new System.Drawing.Point(345, 16);
+            this.chkOnlyCompatible.Name = "chkOnlyCompatible";
+            this.chkOnlyCompatible.Size = new System.Drawing.Size(160, 17);
+            this.chkOnlyCompatible.TabIndex = 6;
+            this.chkOnlyCompatible.Text = "Show only compatible tables";
+            this.chkOnlyCompatible.UseVisualStyleBackColor = true;
+            this.chkOnlyCompatible.Visible = false;
+            this.chkOnlyCompatible.CheckedChanged += new System.EventHandler(this.chkOnlyCompatible_CheckedChanged);
+            // 
             // frmTableSelector
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(800, 450);
+            this.Controls.Add(this.chkOnlyCompatible);
             this.Controls.Add(this.txtFilter);
             this.Controls.Add(this.label1);
             this.Controls.Add(this.btnApply);
@@ -126,5 +140,6 @@ namespace UniversalPatcher
         private System.Windows.Forms.Button btnApply;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.TextBox txtFilter;
+        private System.Windows.Forms.CheckBox chkOnlyCompatible;
     }
 }

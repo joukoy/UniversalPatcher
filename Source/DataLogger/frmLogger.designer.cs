@@ -31,28 +31,39 @@ namespace UniversalPatcher
         {
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmLogger));
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle5 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle6 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle16 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle17 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle18 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle7 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle8 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle9 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle10 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle11 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle12 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle13 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle14 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle15 = new System.Windows.Forms.DataGridViewCellStyle();
             this.timerShowData = new System.Windows.Forms.Timer(this.components);
             this.comboSerialPort = new System.Windows.Forms.ComboBox();
             this.tabControl1 = new System.Windows.Forms.TabControl();
             this.tabLog = new System.Windows.Forms.TabPage();
-            this.groupLogSettings = new System.Windows.Forms.GroupBox();
-            this.treeProfiles = new System.Windows.Forms.TreeView();
+            this.splitContainer3 = new System.Windows.Forms.SplitContainer();
+            this.tabControl2 = new System.Windows.Forms.TabControl();
+            this.tabLiveLogging = new System.Windows.Forms.TabPage();
+            this.label3 = new System.Windows.Forms.Label();
+            this.btnBrowseProfiles = new System.Windows.Forms.Button();
             this.imageList1 = new System.Windows.Forms.ImageList(this.components);
+            this.treeProfiles = new System.Windows.Forms.TreeView();
+            this.tabPlayback = new System.Windows.Forms.TabPage();
+            this.groupLogFiles = new System.Windows.Forms.GroupBox();
+            this.radioShowAllLogFiles = new System.Windows.Forms.RadioButton();
+            this.radioShowCsvLogFiles = new System.Windows.Forms.RadioButton();
+            this.radioShowUPXLogFiles = new System.Windows.Forms.RadioButton();
+            this.treeLogFiles = new System.Windows.Forms.TreeView();
+            this.btnBrowseLogs = new System.Windows.Forms.Button();
             this.groupPlayback = new System.Windows.Forms.GroupBox();
             this.labelTimeStamp = new System.Windows.Forms.Label();
             this.label39 = new System.Windows.Forms.Label();
@@ -60,19 +71,6 @@ namespace UniversalPatcher
             this.hScrollPlayback = new System.Windows.Forms.HScrollBar();
             this.btnPlay = new System.Windows.Forms.Button();
             this.btnPause = new System.Windows.Forms.Button();
-            this.groupBox1 = new System.Windows.Forms.GroupBox();
-            this.txtDecimalSeparator = new System.Windows.Forms.TextBox();
-            this.label37 = new System.Windows.Forms.Label();
-            this.btnDateTimeHelp = new System.Windows.Forms.Button();
-            this.txtTstampFormat = new System.Windows.Forms.TextBox();
-            this.label36 = new System.Windows.Forms.Label();
-            this.chkWriteLog = new System.Windows.Forms.CheckBox();
-            this.btnBrowsLogFolder = new System.Windows.Forms.Button();
-            this.txtLogSeparator = new System.Windows.Forms.TextBox();
-            this.label2 = new System.Windows.Forms.Label();
-            this.labelSeparator = new System.Windows.Forms.Label();
-            this.txtLogFolder = new System.Windows.Forms.TextBox();
-            this.label3 = new System.Windows.Forms.Label();
             this.dataGridLogData = new System.Windows.Forms.DataGridView();
             this.contextMenuLogDataGrid = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.removeToolStripMenuItem4 = new System.Windows.Forms.ToolStripMenuItem();
@@ -88,16 +86,6 @@ namespace UniversalPatcher
             this.label66 = new System.Windows.Forms.Label();
             this.chkWakeUp = new System.Windows.Forms.CheckBox();
             this.chkStartPeriodic = new System.Windows.Forms.CheckBox();
-            this.groupBox6 = new System.Windows.Forms.GroupBox();
-            this.btnWbInitCmds = new System.Windows.Forms.Button();
-            this.btnWBApply = new System.Windows.Forms.Button();
-            this.btnWbMoreSettings = new System.Windows.Forms.Button();
-            this.txtWBCanId = new System.Windows.Forms.TextBox();
-            this.label59 = new System.Windows.Forms.Label();
-            this.comboWBport = new System.Windows.Forms.ComboBox();
-            this.comboWBType = new System.Windows.Forms.ComboBox();
-            this.label45 = new System.Windows.Forms.Label();
-            this.label44 = new System.Windows.Forms.Label();
             this.groupProtocol = new System.Windows.Forms.GroupBox();
             this.radioLSCan = new System.Windows.Forms.RadioButton();
             this.radioHSCAN = new System.Windows.Forms.RadioButton();
@@ -119,11 +107,33 @@ namespace UniversalPatcher
             this.labelSerialport = new System.Windows.Forms.Label();
             this.label4 = new System.Windows.Forms.Label();
             this.groupAdvanced = new System.Windows.Forms.GroupBox();
+            this.groupCsvExport = new System.Windows.Forms.GroupBox();
+            this.txtDecimalSeparator = new System.Windows.Forms.TextBox();
+            this.label37 = new System.Windows.Forms.Label();
+            this.btnDateTimeHelp = new System.Windows.Forms.Button();
+            this.txtTstampFormat = new System.Windows.Forms.TextBox();
+            this.label36 = new System.Windows.Forms.Label();
+            this.txtLogSeparator = new System.Windows.Forms.TextBox();
+            this.labelSeparator = new System.Windows.Forms.Label();
+            this.txtLogFolder = new System.Windows.Forms.TextBox();
+            this.groupBox6 = new System.Windows.Forms.GroupBox();
+            this.btnWbInitCmds = new System.Windows.Forms.Button();
+            this.btnWBApply = new System.Windows.Forms.Button();
+            this.btnWbMoreSettings = new System.Windows.Forms.Button();
+            this.txtWBCanId = new System.Windows.Forms.TextBox();
+            this.label59 = new System.Windows.Forms.Label();
+            this.comboWBport = new System.Windows.Forms.ComboBox();
+            this.comboWBType = new System.Windows.Forms.ComboBox();
+            this.label45 = new System.Windows.Forms.Label();
+            this.label44 = new System.Windows.Forms.Label();
+            this.btnBrowsLogFolder = new System.Windows.Forms.Button();
+            this.label2 = new System.Windows.Forms.Label();
             this.label64 = new System.Windows.Forms.Label();
             this.numRestartLoggingAfter = new System.Windows.Forms.NumericUpDown();
             this.chkRestartLogging = new System.Windows.Forms.CheckBox();
             this.numAnalyzerNumMessages = new System.Windows.Forms.NumericUpDown();
             this.label62 = new System.Windows.Forms.Label();
+            this.chkWriteLog = new System.Windows.Forms.CheckBox();
             this.chkJ2534ServerCreateDebugLog = new System.Windows.Forms.CheckBox();
             this.btnAllSettings = new System.Windows.Forms.Button();
             this.comboStartLoggingKey = new System.Windows.Forms.ComboBox();
@@ -277,7 +287,7 @@ namespace UniversalPatcher
             this.contextMenuDtc = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.saveCSVToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.loadCSVToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.tabVPWConsole = new System.Windows.Forms.TabPage();
+            this.tabConsole = new System.Windows.Forms.TabPage();
             this.groupBox12 = new System.Windows.Forms.GroupBox();
             this.btnReloadResponseFile = new System.Windows.Forms.Button();
             this.btnSelectSimuFile = new System.Windows.Forms.Button();
@@ -304,14 +314,13 @@ namespace UniversalPatcher
             this.chkConsole4x = new System.Windows.Forms.CheckBox();
             this.label9 = new System.Windows.Forms.Label();
             this.chkConsoleTimestamps = new System.Windows.Forms.CheckBox();
-            this.tabJConsole = new System.Windows.Forms.TabPage();
-            this.vScrollBarJConsole = new System.Windows.Forms.VScrollBar();
-            this.groupBox8 = new System.Windows.Forms.GroupBox();
-            this.chkJconsoleDevTimestamps = new System.Windows.Forms.CheckBox();
-            this.chkJconsoleUsebuffer = new System.Windows.Forms.CheckBox();
-            this.chkJConsoleTimestamps = new System.Windows.Forms.CheckBox();
-            this.chkJConsoleToFile = new System.Windows.Forms.CheckBox();
-            this.chkJconsoleToScreen = new System.Windows.Forms.CheckBox();
+            this.tabJ2534 = new System.Windows.Forms.TabPage();
+            this.splitContainerJconsole = new System.Windows.Forms.SplitContainer();
+            this.groupBox4 = new System.Windows.Forms.GroupBox();
+            this.chkJConsole4x = new System.Windows.Forms.CheckBox();
+            this.labelJconsoleConnected = new System.Windows.Forms.Label();
+            this.label14 = new System.Windows.Forms.Label();
+            this.comboJ2534DLL = new System.Windows.Forms.ComboBox();
             this.groupBox7 = new System.Windows.Forms.GroupBox();
             this.btnJconsoleConfigs2 = new System.Windows.Forms.Button();
             this.btnJ2534ConnectFlags2 = new System.Windows.Forms.Button();
@@ -342,6 +351,12 @@ namespace UniversalPatcher
             this.comboJ2534Baudrate2 = new System.Windows.Forms.ComboBox();
             this.comboJ2534Protocol2 = new System.Windows.Forms.ComboBox();
             this.label33 = new System.Windows.Forms.Label();
+            this.groupBox8 = new System.Windows.Forms.GroupBox();
+            this.chkJconsoleDevTimestamps = new System.Windows.Forms.CheckBox();
+            this.chkJconsoleUsebuffer = new System.Windows.Forms.CheckBox();
+            this.chkJConsoleTimestamps = new System.Windows.Forms.CheckBox();
+            this.chkJConsoleToFile = new System.Windows.Forms.CheckBox();
+            this.chkJconsoleToScreen = new System.Windows.Forms.CheckBox();
             this.groupJ2534Options = new System.Windows.Forms.GroupBox();
             this.btnJconsoleConfigs = new System.Windows.Forms.Button();
             this.btnJ2534ConnectFlags = new System.Windows.Forms.Button();
@@ -373,21 +388,18 @@ namespace UniversalPatcher
             this.comboJ2534Baudrate = new System.Windows.Forms.ComboBox();
             this.comboJ2534Protocol = new System.Windows.Forms.ComboBox();
             this.label12 = new System.Windows.Forms.Label();
-            this.groupBox4 = new System.Windows.Forms.GroupBox();
-            this.chkJConsole4x = new System.Windows.Forms.CheckBox();
-            this.labelJconsoleConnected = new System.Windows.Forms.Label();
-            this.label14 = new System.Windows.Forms.Label();
-            this.comboJ2534DLL = new System.Windows.Forms.ComboBox();
-            this.numJConsoleScriptDelay = new System.Windows.Forms.NumericUpDown();
-            this.label20 = new System.Windows.Forms.Label();
+            this.chkShowJconsoleSettings = new System.Windows.Forms.CheckBox();
             this.richJConsole = new System.Windows.Forms.RichTextBox();
-            this.btnJconsoleStopScript = new System.Windows.Forms.Button();
+            this.vScrollBarJConsole = new System.Windows.Forms.VScrollBar();
             this.txtJConsoleSend = new System.Windows.Forms.TextBox();
             this.btnJConsoleUploadScript = new System.Windows.Forms.Button();
+            this.btnJconsoleStopScript = new System.Windows.Forms.Button();
+            this.numJConsoleScriptDelay = new System.Windows.Forms.NumericUpDown();
+            this.label20 = new System.Windows.Forms.Label();
             this.groupJConsoleProto = new System.Windows.Forms.GroupBox();
             this.radioJConsoleProto2 = new System.Windows.Forms.RadioButton();
             this.radioJConsoleProto1 = new System.Windows.Forms.RadioButton();
-            this.tabAlgoTest = new System.Windows.Forms.TabPage();
+            this.tabAlgo = new System.Windows.Forms.TabPage();
             this.groupBox5 = new System.Windows.Forms.GroupBox();
             this.radioFindNgc4 = new System.Windows.Forms.RadioButton();
             this.radioFindSbec = new System.Windows.Forms.RadioButton();
@@ -404,34 +416,36 @@ namespace UniversalPatcher
             this.radioFindKey = new System.Windows.Forms.RadioButton();
             this.labelSeed = new System.Windows.Forms.Label();
             this.txtAlgoTest = new System.Windows.Forms.TextBox();
-            this.tabCANdevices = new System.Windows.Forms.TabPage();
+            this.tabDevices = new System.Windows.Forms.TabPage();
             this.dataGridCANDevices = new System.Windows.Forms.DataGridView();
-            this.btnConnect = new System.Windows.Forms.Button();
+            this.imageListButtons = new System.Windows.Forms.ImageList(this.components);
             this.labelProgress = new System.Windows.Forms.Label();
+            this.btnConnect = new System.Windows.Forms.Button();
             this.btnStartStop = new System.Windows.Forms.Button();
             this.txtResult = new System.Windows.Forms.RichTextBox();
             this.menuStrip1 = new System.Windows.Forms.MenuStrip();
             this.fileToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.newProfileToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.loadProfileToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.saveProfileToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.saveProfileAsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.newProfileToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.showOldPIDProfileToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripSeparator1 = new System.Windows.Forms.ToolStripSeparator();
-            this.playbackLogfileToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.playbackUPXLogfileToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.exportLogDataToCSVToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.saveVPWConsoleToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.saveJConsoleToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.toolStripSeparator3 = new System.Windows.Forms.ToolStripSeparator();
-            this.createDebugLogToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.settingsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.modeToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.touristToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.basicToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.advancedToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.actionToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.clearJConsoleDataToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.clearVPWConsoleDataToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.connectDisconnectToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.filterSupportedPidsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.toolStripSeparatorAction = new System.Windows.Forms.ToolStripSeparator();
+            this.clearJConsoleDataToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.clearVPWConsoleDataToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripSeparator6 = new System.Windows.Forms.ToolStripSeparator();
             this.parseBinfileToScriptToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.parseLogfileToBinToolStripMenuItem1 = new System.Windows.Forms.ToolStripMenuItem();
@@ -460,15 +474,18 @@ namespace UniversalPatcher
             this.histogramLiveToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.histogramLogfileToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.sendControlCommandsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.serialportServerToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripSeparator2 = new System.Windows.Forms.ToolStripSeparator();
             this.patcherToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.tunerToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.launcherToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.serialportServerToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.helpToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.aboutToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.creditsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.homepageToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.toolStripSeparatorHelp = new System.Windows.Forms.ToolStripSeparator();
+            this.createDebugLogToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.toolStripSeparator3 = new System.Windows.Forms.ToolStripSeparator();
             this.splitContainer2 = new System.Windows.Forms.SplitContainer();
             this.labelConnected = new System.Windows.Forms.Label();
             this.timerSearchParams = new System.Windows.Forms.Timer(this.components);
@@ -481,33 +498,49 @@ namespace UniversalPatcher
             this.labelProtocol = new System.Windows.Forms.Label();
             this.labelAFR = new System.Windows.Forms.Label();
             this.timerAnalyzerCombined = new System.Windows.Forms.Timer(this.components);
-            this.chkLoggingStarted = new System.Windows.Forms.CheckBox();
             this.timerAnalyzer = new System.Windows.Forms.Timer(this.components);
             this.contextMenuConnectFlags = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.contextMenuConfigs = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.contextMenuConnectFlags2 = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.contextMenuConfigs2 = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.contextMenuConnectFlagsMain = new System.Windows.Forms.ContextMenuStrip(this.components);
-            this.splitContainerJconsole = new System.Windows.Forms.SplitContainer();
-            this.chkShowJconsoleSettings = new System.Windows.Forms.CheckBox();
+            this.rbLog = new System.Windows.Forms.RadioButton();
+            this.groupTabButtons = new System.Windows.Forms.GroupBox();
+            this.rbDevices = new System.Windows.Forms.RadioButton();
+            this.rbAlgo = new System.Windows.Forms.RadioButton();
+            this.rbJ2534 = new System.Windows.Forms.RadioButton();
+            this.rbConsole = new System.Windows.Forms.RadioButton();
+            this.rbDTC = new System.Windows.Forms.RadioButton();
+            this.rbAnalyzer = new System.Windows.Forms.RadioButton();
+            this.rbPidEditor = new System.Windows.Forms.RadioButton();
+            this.rbProfile = new System.Windows.Forms.RadioButton();
+            this.rbSettings = new System.Windows.Forms.RadioButton();
+            this.btnAldlImport = new System.Windows.Forms.Button();
             this.tabControl1.SuspendLayout();
             this.tabLog.SuspendLayout();
-            this.groupLogSettings.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.splitContainer3)).BeginInit();
+            this.splitContainer3.Panel1.SuspendLayout();
+            this.splitContainer3.Panel2.SuspendLayout();
+            this.splitContainer3.SuspendLayout();
+            this.tabControl2.SuspendLayout();
+            this.tabLiveLogging.SuspendLayout();
+            this.tabPlayback.SuspendLayout();
+            this.groupLogFiles.SuspendLayout();
             this.groupPlayback.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.numPlaybackSpeed)).BeginInit();
-            this.groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridLogData)).BeginInit();
             this.contextMenuLogDataGrid.SuspendLayout();
             this.tabSettings.SuspendLayout();
             this.groupPCM.SuspendLayout();
             this.groupCanParams.SuspendLayout();
-            this.groupBox6.SuspendLayout();
             this.groupProtocol.SuspendLayout();
             this.groupHWSettings.SuspendLayout();
             this.categories.SuspendLayout();
             this.j2534OptionsGroupBox.SuspendLayout();
             this.serialOptionsGroupBox.SuspendLayout();
             this.groupAdvanced.SuspendLayout();
+            this.groupCsvExport.SuspendLayout();
+            this.groupBox6.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.numRestartLoggingAfter)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numAnalyzerNumMessages)).BeginInit();
             this.groupBox10.SuspendLayout();
@@ -550,35 +583,36 @@ namespace UniversalPatcher
             this.groupDTC.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridDtcCodes)).BeginInit();
             this.contextMenuDtc.SuspendLayout();
-            this.tabVPWConsole.SuspendLayout();
+            this.tabConsole.SuspendLayout();
             this.groupBox12.SuspendLayout();
             this.groupBox11.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.numFloodByteCount)).BeginInit();
             this.groupBox3.SuspendLayout();
             this.groupBox9.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.numConsoleScriptDelay)).BeginInit();
-            this.tabJConsole.SuspendLayout();
-            this.groupBox8.SuspendLayout();
+            this.tabJ2534.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.splitContainerJconsole)).BeginInit();
+            this.splitContainerJconsole.Panel1.SuspendLayout();
+            this.splitContainerJconsole.Panel2.SuspendLayout();
+            this.splitContainerJconsole.SuspendLayout();
+            this.groupBox4.SuspendLayout();
             this.groupBox7.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.numJ2534PeriodicMsgInterval2)).BeginInit();
+            this.groupBox8.SuspendLayout();
             this.groupJ2534Options.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.numJ2534PeriodicMsgInterval)).BeginInit();
-            this.groupBox4.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.numJConsoleScriptDelay)).BeginInit();
             this.groupJConsoleProto.SuspendLayout();
-            this.tabAlgoTest.SuspendLayout();
+            this.tabAlgo.SuspendLayout();
             this.groupBox5.SuspendLayout();
-            this.tabCANdevices.SuspendLayout();
+            this.tabDevices.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridCANDevices)).BeginInit();
             this.menuStrip1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.splitContainer2)).BeginInit();
             this.splitContainer2.Panel1.SuspendLayout();
             this.splitContainer2.Panel2.SuspendLayout();
             this.splitContainer2.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.splitContainerJconsole)).BeginInit();
-            this.splitContainerJconsole.Panel1.SuspendLayout();
-            this.splitContainerJconsole.Panel2.SuspendLayout();
-            this.splitContainerJconsole.SuspendLayout();
+            this.groupTabButtons.SuspendLayout();
             this.SuspendLayout();
             // 
             // timerShowData
@@ -603,42 +637,99 @@ namespace UniversalPatcher
             this.tabControl1.Controls.Add(this.tabPidEditor);
             this.tabControl1.Controls.Add(this.tabAnalyzer);
             this.tabControl1.Controls.Add(this.tabDTC);
-            this.tabControl1.Controls.Add(this.tabVPWConsole);
-            this.tabControl1.Controls.Add(this.tabJConsole);
-            this.tabControl1.Controls.Add(this.tabAlgoTest);
-            this.tabControl1.Controls.Add(this.tabCANdevices);
+            this.tabControl1.Controls.Add(this.tabConsole);
+            this.tabControl1.Controls.Add(this.tabJ2534);
+            this.tabControl1.Controls.Add(this.tabAlgo);
+            this.tabControl1.Controls.Add(this.tabDevices);
             this.tabControl1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tabControl1.Location = new System.Drawing.Point(0, 0);
             this.tabControl1.Name = "tabControl1";
             this.tabControl1.SelectedIndex = 0;
-            this.tabControl1.Size = new System.Drawing.Size(974, 506);
+            this.tabControl1.Size = new System.Drawing.Size(1082, 497);
             this.tabControl1.TabIndex = 3;
             // 
             // tabLog
             // 
-            this.tabLog.Controls.Add(this.groupLogSettings);
-            this.tabLog.Controls.Add(this.dataGridLogData);
+            this.tabLog.Controls.Add(this.splitContainer3);
+            this.tabLog.ImageKey = "tab_log_32.png";
             this.tabLog.Location = new System.Drawing.Point(4, 22);
             this.tabLog.Name = "tabLog";
             this.tabLog.Padding = new System.Windows.Forms.Padding(3);
-            this.tabLog.Size = new System.Drawing.Size(966, 480);
+            this.tabLog.Size = new System.Drawing.Size(1074, 471);
             this.tabLog.TabIndex = 0;
             this.tabLog.Text = "Log";
             this.tabLog.UseVisualStyleBackColor = true;
             // 
-            // groupLogSettings
+            // splitContainer3
             // 
-            this.groupLogSettings.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left)));
-            this.groupLogSettings.Controls.Add(this.treeProfiles);
-            this.groupLogSettings.Controls.Add(this.groupPlayback);
-            this.groupLogSettings.Controls.Add(this.groupBox1);
-            this.groupLogSettings.Controls.Add(this.label3);
-            this.groupLogSettings.Location = new System.Drawing.Point(0, 6);
-            this.groupLogSettings.Name = "groupLogSettings";
-            this.groupLogSettings.Size = new System.Drawing.Size(438, 468);
-            this.groupLogSettings.TabIndex = 31;
-            this.groupLogSettings.TabStop = false;
+            this.splitContainer3.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.splitContainer3.Location = new System.Drawing.Point(3, 3);
+            this.splitContainer3.Name = "splitContainer3";
+            // 
+            // splitContainer3.Panel1
+            // 
+            this.splitContainer3.Panel1.Controls.Add(this.tabControl2);
+            // 
+            // splitContainer3.Panel2
+            // 
+            this.splitContainer3.Panel2.Controls.Add(this.dataGridLogData);
+            this.splitContainer3.Size = new System.Drawing.Size(1068, 465);
+            this.splitContainer3.SplitterDistance = 690;
+            this.splitContainer3.TabIndex = 39;
+            // 
+            // tabControl2
+            // 
+            this.tabControl2.Controls.Add(this.tabLiveLogging);
+            this.tabControl2.Controls.Add(this.tabPlayback);
+            this.tabControl2.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.tabControl2.Location = new System.Drawing.Point(0, 0);
+            this.tabControl2.Name = "tabControl2";
+            this.tabControl2.SelectedIndex = 0;
+            this.tabControl2.Size = new System.Drawing.Size(690, 465);
+            this.tabControl2.TabIndex = 38;
+            // 
+            // tabLiveLogging
+            // 
+            this.tabLiveLogging.Controls.Add(this.label3);
+            this.tabLiveLogging.Controls.Add(this.btnBrowseProfiles);
+            this.tabLiveLogging.Controls.Add(this.treeProfiles);
+            this.tabLiveLogging.Location = new System.Drawing.Point(4, 22);
+            this.tabLiveLogging.Name = "tabLiveLogging";
+            this.tabLiveLogging.Padding = new System.Windows.Forms.Padding(3);
+            this.tabLiveLogging.Size = new System.Drawing.Size(682, 439);
+            this.tabLiveLogging.TabIndex = 0;
+            this.tabLiveLogging.Text = "Live";
+            this.tabLiveLogging.UseVisualStyleBackColor = true;
+            // 
+            // label3
+            // 
+            this.label3.AutoSize = true;
+            this.label3.Location = new System.Drawing.Point(0, 3);
+            this.label3.Name = "label3";
+            this.label3.Size = new System.Drawing.Size(39, 13);
+            this.label3.TabIndex = 30;
+            this.label3.Text = "Profile:";
+            // 
+            // btnBrowseProfiles
+            // 
+            this.btnBrowseProfiles.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnBrowseProfiles.ImageKey = "explorer.ico";
+            this.btnBrowseProfiles.ImageList = this.imageList1;
+            this.btnBrowseProfiles.Location = new System.Drawing.Point(649, 3);
+            this.btnBrowseProfiles.Name = "btnBrowseProfiles";
+            this.btnBrowseProfiles.Size = new System.Drawing.Size(30, 22);
+            this.btnBrowseProfiles.TabIndex = 36;
+            this.btnBrowseProfiles.UseVisualStyleBackColor = true;
+            this.btnBrowseProfiles.Click += new System.EventHandler(this.btnBrowseProfiles_Click);
+            // 
+            // imageList1
+            // 
+            this.imageList1.ImageStream = ((System.Windows.Forms.ImageListStreamer)(resources.GetObject("imageList1.ImageStream")));
+            this.imageList1.TransparentColor = System.Drawing.Color.Transparent;
+            this.imageList1.Images.SetKeyName(0, "category.ico");
+            this.imageList1.Images.SetKeyName(1, "explorer.ico");
+            this.imageList1.Images.SetKeyName(2, "Modify.ico");
+            this.imageList1.Images.SetKeyName(3, "speedo.ico");
             // 
             // treeProfiles
             // 
@@ -648,19 +739,104 @@ namespace UniversalPatcher
             this.treeProfiles.HideSelection = false;
             this.treeProfiles.ImageIndex = 0;
             this.treeProfiles.ImageList = this.imageList1;
-            this.treeProfiles.Location = new System.Drawing.Point(14, 136);
+            this.treeProfiles.Location = new System.Drawing.Point(0, 31);
             this.treeProfiles.Name = "treeProfiles";
             this.treeProfiles.SelectedImageIndex = 0;
-            this.treeProfiles.Size = new System.Drawing.Size(413, 232);
+            this.treeProfiles.Size = new System.Drawing.Size(682, 408);
             this.treeProfiles.TabIndex = 32;
             // 
-            // imageList1
+            // tabPlayback
             // 
-            this.imageList1.ImageStream = ((System.Windows.Forms.ImageListStreamer)(resources.GetObject("imageList1.ImageStream")));
-            this.imageList1.TransparentColor = System.Drawing.Color.Transparent;
-            this.imageList1.Images.SetKeyName(0, "category.ico");
-            this.imageList1.Images.SetKeyName(1, "explorer.ico");
-            this.imageList1.Images.SetKeyName(2, "Modify.ico");
+            this.tabPlayback.Controls.Add(this.groupLogFiles);
+            this.tabPlayback.Controls.Add(this.groupPlayback);
+            this.tabPlayback.Location = new System.Drawing.Point(4, 22);
+            this.tabPlayback.Name = "tabPlayback";
+            this.tabPlayback.Padding = new System.Windows.Forms.Padding(3);
+            this.tabPlayback.Size = new System.Drawing.Size(682, 439);
+            this.tabPlayback.TabIndex = 1;
+            this.tabPlayback.Text = "Playback";
+            this.tabPlayback.UseVisualStyleBackColor = true;
+            // 
+            // groupLogFiles
+            // 
+            this.groupLogFiles.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.groupLogFiles.Controls.Add(this.radioShowAllLogFiles);
+            this.groupLogFiles.Controls.Add(this.radioShowCsvLogFiles);
+            this.groupLogFiles.Controls.Add(this.radioShowUPXLogFiles);
+            this.groupLogFiles.Controls.Add(this.treeLogFiles);
+            this.groupLogFiles.Controls.Add(this.btnBrowseLogs);
+            this.groupLogFiles.Location = new System.Drawing.Point(0, 0);
+            this.groupLogFiles.Name = "groupLogFiles";
+            this.groupLogFiles.Size = new System.Drawing.Size(676, 350);
+            this.groupLogFiles.TabIndex = 37;
+            this.groupLogFiles.TabStop = false;
+            this.groupLogFiles.Text = "Logfiles";
+            // 
+            // radioShowAllLogFiles
+            // 
+            this.radioShowAllLogFiles.AutoSize = true;
+            this.radioShowAllLogFiles.Location = new System.Drawing.Point(158, 10);
+            this.radioShowAllLogFiles.Name = "radioShowAllLogFiles";
+            this.radioShowAllLogFiles.Size = new System.Drawing.Size(36, 17);
+            this.radioShowAllLogFiles.TabIndex = 38;
+            this.radioShowAllLogFiles.TabStop = true;
+            this.radioShowAllLogFiles.Text = "All";
+            this.radioShowAllLogFiles.UseVisualStyleBackColor = true;
+            this.radioShowAllLogFiles.CheckedChanged += new System.EventHandler(this.radioShowAllLogFiles_CheckedChanged);
+            // 
+            // radioShowCsvLogFiles
+            // 
+            this.radioShowCsvLogFiles.AutoSize = true;
+            this.radioShowCsvLogFiles.Location = new System.Drawing.Point(106, 10);
+            this.radioShowCsvLogFiles.Name = "radioShowCsvLogFiles";
+            this.radioShowCsvLogFiles.Size = new System.Drawing.Size(46, 17);
+            this.radioShowCsvLogFiles.TabIndex = 37;
+            this.radioShowCsvLogFiles.TabStop = true;
+            this.radioShowCsvLogFiles.Text = "CSV";
+            this.radioShowCsvLogFiles.UseVisualStyleBackColor = true;
+            this.radioShowCsvLogFiles.CheckedChanged += new System.EventHandler(this.radioShowCsvLogFiles_CheckedChanged);
+            // 
+            // radioShowUPXLogFiles
+            // 
+            this.radioShowUPXLogFiles.AutoSize = true;
+            this.radioShowUPXLogFiles.Checked = true;
+            this.radioShowUPXLogFiles.Location = new System.Drawing.Point(53, 10);
+            this.radioShowUPXLogFiles.Name = "radioShowUPXLogFiles";
+            this.radioShowUPXLogFiles.Size = new System.Drawing.Size(47, 17);
+            this.radioShowUPXLogFiles.TabIndex = 36;
+            this.radioShowUPXLogFiles.TabStop = true;
+            this.radioShowUPXLogFiles.Text = "UPX";
+            this.radioShowUPXLogFiles.UseVisualStyleBackColor = true;
+            this.radioShowUPXLogFiles.CheckedChanged += new System.EventHandler(this.radioShowUPXLogFiles_CheckedChanged);
+            // 
+            // treeLogFiles
+            // 
+            this.treeLogFiles.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.treeLogFiles.HideSelection = false;
+            this.treeLogFiles.ImageIndex = 0;
+            this.treeLogFiles.ImageList = this.imageList1;
+            this.treeLogFiles.Location = new System.Drawing.Point(1, 32);
+            this.treeLogFiles.Name = "treeLogFiles";
+            this.treeLogFiles.SelectedImageIndex = 0;
+            this.treeLogFiles.Size = new System.Drawing.Size(675, 312);
+            this.treeLogFiles.TabIndex = 34;
+            this.treeLogFiles.AfterSelect += new System.Windows.Forms.TreeViewEventHandler(this.treeLogFiles_AfterSelect_1);
+            // 
+            // btnBrowseLogs
+            // 
+            this.btnBrowseLogs.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnBrowseLogs.ImageKey = "explorer.ico";
+            this.btnBrowseLogs.ImageList = this.imageList1;
+            this.btnBrowseLogs.Location = new System.Drawing.Point(643, 7);
+            this.btnBrowseLogs.Name = "btnBrowseLogs";
+            this.btnBrowseLogs.Size = new System.Drawing.Size(30, 22);
+            this.btnBrowseLogs.TabIndex = 35;
+            this.btnBrowseLogs.UseVisualStyleBackColor = true;
+            this.btnBrowseLogs.Click += new System.EventHandler(this.btnBrowseLogs_Click);
             // 
             // groupPlayback
             // 
@@ -672,9 +848,9 @@ namespace UniversalPatcher
             this.groupPlayback.Controls.Add(this.hScrollPlayback);
             this.groupPlayback.Controls.Add(this.btnPlay);
             this.groupPlayback.Controls.Add(this.btnPause);
-            this.groupPlayback.Location = new System.Drawing.Point(10, 374);
+            this.groupPlayback.Location = new System.Drawing.Point(1, 356);
             this.groupPlayback.Name = "groupPlayback";
-            this.groupPlayback.Size = new System.Drawing.Size(417, 83);
+            this.groupPlayback.Size = new System.Drawing.Size(675, 83);
             this.groupPlayback.TabIndex = 31;
             this.groupPlayback.TabStop = false;
             this.groupPlayback.Text = "Playback";
@@ -751,172 +927,38 @@ namespace UniversalPatcher
             this.btnPause.UseVisualStyleBackColor = true;
             this.btnPause.Click += new System.EventHandler(this.btnPause_Click);
             // 
-            // groupBox1
-            // 
-            this.groupBox1.Controls.Add(this.txtDecimalSeparator);
-            this.groupBox1.Controls.Add(this.label37);
-            this.groupBox1.Controls.Add(this.btnDateTimeHelp);
-            this.groupBox1.Controls.Add(this.txtTstampFormat);
-            this.groupBox1.Controls.Add(this.label36);
-            this.groupBox1.Controls.Add(this.chkWriteLog);
-            this.groupBox1.Controls.Add(this.btnBrowsLogFolder);
-            this.groupBox1.Controls.Add(this.txtLogSeparator);
-            this.groupBox1.Controls.Add(this.label2);
-            this.groupBox1.Controls.Add(this.labelSeparator);
-            this.groupBox1.Controls.Add(this.txtLogFolder);
-            this.groupBox1.Location = new System.Drawing.Point(6, 8);
-            this.groupBox1.Name = "groupBox1";
-            this.groupBox1.Size = new System.Drawing.Size(421, 102);
-            this.groupBox1.TabIndex = 15;
-            this.groupBox1.TabStop = false;
-            this.groupBox1.Text = "Logfile";
-            // 
-            // txtDecimalSeparator
-            // 
-            this.txtDecimalSeparator.Location = new System.Drawing.Point(57, 71);
-            this.txtDecimalSeparator.Name = "txtDecimalSeparator";
-            this.txtDecimalSeparator.Size = new System.Drawing.Size(30, 20);
-            this.txtDecimalSeparator.TabIndex = 31;
-            this.txtDecimalSeparator.Text = ";";
-            // 
-            // label37
-            // 
-            this.label37.AutoSize = true;
-            this.label37.Location = new System.Drawing.Point(6, 74);
-            this.label37.Name = "label37";
-            this.label37.Size = new System.Drawing.Size(48, 13);
-            this.label37.TabIndex = 18;
-            this.label37.Text = "Decimal:";
-            // 
-            // btnDateTimeHelp
-            // 
-            this.btnDateTimeHelp.Location = new System.Drawing.Point(384, 69);
-            this.btnDateTimeHelp.Name = "btnDateTimeHelp";
-            this.btnDateTimeHelp.Size = new System.Drawing.Size(30, 21);
-            this.btnDateTimeHelp.TabIndex = 17;
-            this.btnDateTimeHelp.Text = "?";
-            this.btnDateTimeHelp.UseVisualStyleBackColor = true;
-            this.btnDateTimeHelp.Click += new System.EventHandler(this.btnDateTimeHelp_Click);
-            // 
-            // txtTstampFormat
-            // 
-            this.txtTstampFormat.Location = new System.Drawing.Point(286, 71);
-            this.txtTstampFormat.Name = "txtTstampFormat";
-            this.txtTstampFormat.Size = new System.Drawing.Size(90, 20);
-            this.txtTstampFormat.TabIndex = 16;
-            // 
-            // label36
-            // 
-            this.label36.AutoSize = true;
-            this.label36.Location = new System.Drawing.Point(187, 75);
-            this.label36.Name = "label36";
-            this.label36.Size = new System.Drawing.Size(93, 13);
-            this.label36.TabIndex = 15;
-            this.label36.Text = "Timestamp format:";
-            // 
-            // chkWriteLog
-            // 
-            this.chkWriteLog.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.chkWriteLog.AutoSize = true;
-            this.chkWriteLog.Checked = true;
-            this.chkWriteLog.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.chkWriteLog.Location = new System.Drawing.Point(346, 17);
-            this.chkWriteLog.Name = "chkWriteLog";
-            this.chkWriteLog.Size = new System.Drawing.Size(68, 17);
-            this.chkWriteLog.TabIndex = 9;
-            this.chkWriteLog.Text = "Write log";
-            this.chkWriteLog.UseVisualStyleBackColor = true;
-            // 
-            // btnBrowsLogFolder
-            // 
-            this.btnBrowsLogFolder.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnBrowsLogFolder.Location = new System.Drawing.Point(382, 40);
-            this.btnBrowsLogFolder.Name = "btnBrowsLogFolder";
-            this.btnBrowsLogFolder.Size = new System.Drawing.Size(33, 23);
-            this.btnBrowsLogFolder.TabIndex = 12;
-            this.btnBrowsLogFolder.Text = "...";
-            this.btnBrowsLogFolder.UseVisualStyleBackColor = true;
-            this.btnBrowsLogFolder.Click += new System.EventHandler(this.btnBrowsLogFolder_Click);
-            // 
-            // txtLogSeparator
-            // 
-            this.txtLogSeparator.Location = new System.Drawing.Point(144, 71);
-            this.txtLogSeparator.Name = "txtLogSeparator";
-            this.txtLogSeparator.Size = new System.Drawing.Size(30, 20);
-            this.txtLogSeparator.TabIndex = 14;
-            this.txtLogSeparator.Text = ",";
-            this.txtLogSeparator.TextChanged += new System.EventHandler(this.txtLogSeparator_TextChanged);
-            // 
-            // label2
-            // 
-            this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(6, 26);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(54, 13);
-            this.label2.TabIndex = 11;
-            this.label2.Text = "Logfolder:";
-            // 
-            // labelSeparator
-            // 
-            this.labelSeparator.AutoSize = true;
-            this.labelSeparator.Location = new System.Drawing.Point(93, 74);
-            this.labelSeparator.Name = "labelSeparator";
-            this.labelSeparator.Size = new System.Drawing.Size(45, 13);
-            this.labelSeparator.TabIndex = 13;
-            this.labelSeparator.Text = "Column:";
-            // 
-            // txtLogFolder
-            // 
-            this.txtLogFolder.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.txtLogFolder.Location = new System.Drawing.Point(6, 42);
-            this.txtLogFolder.Name = "txtLogFolder";
-            this.txtLogFolder.Size = new System.Drawing.Size(370, 20);
-            this.txtLogFolder.TabIndex = 10;
-            // 
-            // label3
-            // 
-            this.label3.AutoSize = true;
-            this.label3.Location = new System.Drawing.Point(6, 113);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(39, 13);
-            this.label3.TabIndex = 30;
-            this.label3.Text = "Profile:";
-            // 
             // dataGridLogData
             // 
-            this.dataGridLogData.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle1.BackColor = System.Drawing.SystemColors.Control;
-            dataGridViewCellStyle1.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle1.ForeColor = System.Drawing.SystemColors.WindowText;
-            dataGridViewCellStyle1.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle1.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dataGridLogData.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+            dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle4.BackColor = System.Drawing.SystemColors.Control;
+            dataGridViewCellStyle4.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle4.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle4.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle4.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle4.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dataGridLogData.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle4;
             this.dataGridLogData.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dataGridLogData.ContextMenuStrip = this.contextMenuLogDataGrid;
-            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle2.BackColor = System.Drawing.SystemColors.Window;
-            dataGridViewCellStyle2.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle2.ForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle2.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle2.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.dataGridLogData.DefaultCellStyle = dataGridViewCellStyle2;
-            this.dataGridLogData.Location = new System.Drawing.Point(443, 3);
+            dataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle5.BackColor = System.Drawing.SystemColors.Window;
+            dataGridViewCellStyle5.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle5.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle5.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle5.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle5.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dataGridLogData.DefaultCellStyle = dataGridViewCellStyle5;
+            this.dataGridLogData.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.dataGridLogData.Location = new System.Drawing.Point(0, 0);
             this.dataGridLogData.Name = "dataGridLogData";
-            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle3.BackColor = System.Drawing.SystemColors.Control;
-            dataGridViewCellStyle3.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle3.ForeColor = System.Drawing.SystemColors.WindowText;
-            dataGridViewCellStyle3.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle3.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dataGridLogData.RowHeadersDefaultCellStyle = dataGridViewCellStyle3;
-            this.dataGridLogData.Size = new System.Drawing.Size(517, 473);
+            dataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle6.BackColor = System.Drawing.SystemColors.Control;
+            dataGridViewCellStyle6.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle6.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle6.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle6.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle6.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dataGridLogData.RowHeadersDefaultCellStyle = dataGridViewCellStyle6;
+            this.dataGridLogData.Size = new System.Drawing.Size(374, 465);
             this.dataGridLogData.TabIndex = 8;
             this.dataGridLogData.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridLogData_CellContentClick);
             // 
@@ -938,13 +980,13 @@ namespace UniversalPatcher
             // 
             this.tabSettings.Controls.Add(this.groupPCM);
             this.tabSettings.Controls.Add(this.groupCanParams);
-            this.tabSettings.Controls.Add(this.groupBox6);
             this.tabSettings.Controls.Add(this.groupProtocol);
             this.tabSettings.Controls.Add(this.groupHWSettings);
             this.tabSettings.Controls.Add(this.groupAdvanced);
+            this.tabSettings.ImageKey = "tab_settings_32.png";
             this.tabSettings.Location = new System.Drawing.Point(4, 22);
             this.tabSettings.Name = "tabSettings";
-            this.tabSettings.Size = new System.Drawing.Size(966, 480);
+            this.tabSettings.Size = new System.Drawing.Size(1074, 471);
             this.tabSettings.TabIndex = 3;
             this.tabSettings.Text = "Settings";
             this.tabSettings.UseVisualStyleBackColor = true;
@@ -1061,105 +1103,6 @@ namespace UniversalPatcher
             this.chkStartPeriodic.TabIndex = 5;
             this.chkStartPeriodic.Text = "Start periodic message";
             this.chkStartPeriodic.UseVisualStyleBackColor = true;
-            // 
-            // groupBox6
-            // 
-            this.groupBox6.Controls.Add(this.btnWbInitCmds);
-            this.groupBox6.Controls.Add(this.btnWBApply);
-            this.groupBox6.Controls.Add(this.btnWbMoreSettings);
-            this.groupBox6.Controls.Add(this.txtWBCanId);
-            this.groupBox6.Controls.Add(this.label59);
-            this.groupBox6.Controls.Add(this.comboWBport);
-            this.groupBox6.Controls.Add(this.comboWBType);
-            this.groupBox6.Controls.Add(this.label45);
-            this.groupBox6.Controls.Add(this.label44);
-            this.groupBox6.Location = new System.Drawing.Point(375, 338);
-            this.groupBox6.Name = "groupBox6";
-            this.groupBox6.Size = new System.Drawing.Size(335, 126);
-            this.groupBox6.TabIndex = 37;
-            this.groupBox6.TabStop = false;
-            this.groupBox6.Text = "Serial WB";
-            // 
-            // btnWbInitCmds
-            // 
-            this.btnWbInitCmds.Location = new System.Drawing.Point(20, 98);
-            this.btnWbInitCmds.Name = "btnWbInitCmds";
-            this.btnWbInitCmds.Size = new System.Drawing.Size(81, 21);
-            this.btnWbInitCmds.TabIndex = 9;
-            this.btnWbInitCmds.Text = "Init cmds";
-            this.btnWbInitCmds.UseVisualStyleBackColor = true;
-            this.btnWbInitCmds.Click += new System.EventHandler(this.btnWbInitCmds_Click);
-            // 
-            // btnWBApply
-            // 
-            this.btnWBApply.Location = new System.Drawing.Point(251, 98);
-            this.btnWBApply.Name = "btnWBApply";
-            this.btnWBApply.Size = new System.Drawing.Size(81, 21);
-            this.btnWBApply.TabIndex = 8;
-            this.btnWBApply.Text = "Apply";
-            this.btnWBApply.UseVisualStyleBackColor = true;
-            this.btnWBApply.Click += new System.EventHandler(this.btnWBApply_Click);
-            // 
-            // btnWbMoreSettings
-            // 
-            this.btnWbMoreSettings.Location = new System.Drawing.Point(164, 97);
-            this.btnWbMoreSettings.Name = "btnWbMoreSettings";
-            this.btnWbMoreSettings.Size = new System.Drawing.Size(81, 21);
-            this.btnWbMoreSettings.TabIndex = 7;
-            this.btnWbMoreSettings.Text = "More settings";
-            this.btnWbMoreSettings.UseVisualStyleBackColor = true;
-            this.btnWbMoreSettings.Click += new System.EventHandler(this.btnWbMoreSettings_Click);
-            // 
-            // txtWBCanId
-            // 
-            this.txtWBCanId.Enabled = false;
-            this.txtWBCanId.Location = new System.Drawing.Point(84, 68);
-            this.txtWBCanId.Name = "txtWBCanId";
-            this.txtWBCanId.Size = new System.Drawing.Size(66, 20);
-            this.txtWBCanId.TabIndex = 6;
-            // 
-            // label59
-            // 
-            this.label59.AutoSize = true;
-            this.label59.Location = new System.Drawing.Point(16, 71);
-            this.label59.Name = "label59";
-            this.label59.Size = new System.Drawing.Size(43, 13);
-            this.label59.TabIndex = 5;
-            this.label59.Text = "CAN id:";
-            // 
-            // comboWBport
-            // 
-            this.comboWBport.FormattingEnabled = true;
-            this.comboWBport.Location = new System.Drawing.Point(85, 41);
-            this.comboWBport.Name = "comboWBport";
-            this.comboWBport.Size = new System.Drawing.Size(244, 21);
-            this.comboWBport.TabIndex = 4;
-            // 
-            // comboWBType
-            // 
-            this.comboWBType.FormattingEnabled = true;
-            this.comboWBType.Location = new System.Drawing.Point(85, 17);
-            this.comboWBType.Name = "comboWBType";
-            this.comboWBType.Size = new System.Drawing.Size(244, 21);
-            this.comboWBType.TabIndex = 3;
-            // 
-            // label45
-            // 
-            this.label45.AutoSize = true;
-            this.label45.Location = new System.Drawing.Point(16, 44);
-            this.label45.Name = "label45";
-            this.label45.Size = new System.Drawing.Size(29, 13);
-            this.label45.TabIndex = 1;
-            this.label45.Text = "Port:";
-            // 
-            // label44
-            // 
-            this.label44.AutoSize = true;
-            this.label44.Location = new System.Drawing.Point(16, 20);
-            this.label44.Name = "label44";
-            this.label44.Size = new System.Drawing.Size(34, 13);
-            this.label44.TabIndex = 0;
-            this.label44.Text = "Type:";
             // 
             // groupProtocol
             // 
@@ -1386,11 +1329,17 @@ namespace UniversalPatcher
             // 
             // groupAdvanced
             // 
+            this.groupAdvanced.Controls.Add(this.groupCsvExport);
+            this.groupAdvanced.Controls.Add(this.txtLogFolder);
+            this.groupAdvanced.Controls.Add(this.groupBox6);
+            this.groupAdvanced.Controls.Add(this.btnBrowsLogFolder);
+            this.groupAdvanced.Controls.Add(this.label2);
             this.groupAdvanced.Controls.Add(this.label64);
             this.groupAdvanced.Controls.Add(this.numRestartLoggingAfter);
             this.groupAdvanced.Controls.Add(this.chkRestartLogging);
             this.groupAdvanced.Controls.Add(this.numAnalyzerNumMessages);
             this.groupAdvanced.Controls.Add(this.label62);
+            this.groupAdvanced.Controls.Add(this.chkWriteLog);
             this.groupAdvanced.Controls.Add(this.chkJ2534ServerCreateDebugLog);
             this.groupAdvanced.Controls.Add(this.btnAllSettings);
             this.groupAdvanced.Controls.Add(this.comboStartLoggingKey);
@@ -1410,11 +1359,217 @@ namespace UniversalPatcher
             this.groupAdvanced.Controls.Add(this.comboResponseMode);
             this.groupAdvanced.Location = new System.Drawing.Point(375, 4);
             this.groupAdvanced.Name = "groupAdvanced";
-            this.groupAdvanced.Size = new System.Drawing.Size(335, 328);
+            this.groupAdvanced.Size = new System.Drawing.Size(690, 473);
             this.groupAdvanced.TabIndex = 34;
             this.groupAdvanced.TabStop = false;
             this.groupAdvanced.Text = "Advanced settings";
             this.groupAdvanced.Enter += new System.EventHandler(this.groupAdvanced_Enter);
+            // 
+            // groupCsvExport
+            // 
+            this.groupCsvExport.Controls.Add(this.txtDecimalSeparator);
+            this.groupCsvExport.Controls.Add(this.label37);
+            this.groupCsvExport.Controls.Add(this.btnDateTimeHelp);
+            this.groupCsvExport.Controls.Add(this.txtTstampFormat);
+            this.groupCsvExport.Controls.Add(this.label36);
+            this.groupCsvExport.Controls.Add(this.txtLogSeparator);
+            this.groupCsvExport.Controls.Add(this.labelSeparator);
+            this.groupCsvExport.Location = new System.Drawing.Point(9, 379);
+            this.groupCsvExport.Name = "groupCsvExport";
+            this.groupCsvExport.Size = new System.Drawing.Size(313, 82);
+            this.groupCsvExport.TabIndex = 15;
+            this.groupCsvExport.TabStop = false;
+            this.groupCsvExport.Text = "CSV export";
+            // 
+            // txtDecimalSeparator
+            // 
+            this.txtDecimalSeparator.Location = new System.Drawing.Point(57, 19);
+            this.txtDecimalSeparator.Name = "txtDecimalSeparator";
+            this.txtDecimalSeparator.Size = new System.Drawing.Size(30, 20);
+            this.txtDecimalSeparator.TabIndex = 31;
+            this.txtDecimalSeparator.Text = ".";
+            // 
+            // label37
+            // 
+            this.label37.AutoSize = true;
+            this.label37.Location = new System.Drawing.Point(6, 22);
+            this.label37.Name = "label37";
+            this.label37.Size = new System.Drawing.Size(48, 13);
+            this.label37.TabIndex = 18;
+            this.label37.Text = "Decimal:";
+            // 
+            // btnDateTimeHelp
+            // 
+            this.btnDateTimeHelp.Location = new System.Drawing.Point(201, 52);
+            this.btnDateTimeHelp.Name = "btnDateTimeHelp";
+            this.btnDateTimeHelp.Size = new System.Drawing.Size(30, 21);
+            this.btnDateTimeHelp.TabIndex = 17;
+            this.btnDateTimeHelp.Text = "?";
+            this.btnDateTimeHelp.UseVisualStyleBackColor = true;
+            this.btnDateTimeHelp.Click += new System.EventHandler(this.btnDateTimeHelp_Click);
+            // 
+            // txtTstampFormat
+            // 
+            this.txtTstampFormat.Location = new System.Drawing.Point(103, 54);
+            this.txtTstampFormat.Name = "txtTstampFormat";
+            this.txtTstampFormat.Size = new System.Drawing.Size(90, 20);
+            this.txtTstampFormat.TabIndex = 16;
+            // 
+            // label36
+            // 
+            this.label36.AutoSize = true;
+            this.label36.Location = new System.Drawing.Point(4, 58);
+            this.label36.Name = "label36";
+            this.label36.Size = new System.Drawing.Size(93, 13);
+            this.label36.TabIndex = 15;
+            this.label36.Text = "Timestamp format:";
+            // 
+            // txtLogSeparator
+            // 
+            this.txtLogSeparator.Location = new System.Drawing.Point(144, 19);
+            this.txtLogSeparator.Name = "txtLogSeparator";
+            this.txtLogSeparator.Size = new System.Drawing.Size(30, 20);
+            this.txtLogSeparator.TabIndex = 14;
+            this.txtLogSeparator.Text = ",";
+            this.txtLogSeparator.TextChanged += new System.EventHandler(this.txtLogSeparator_TextChanged);
+            // 
+            // labelSeparator
+            // 
+            this.labelSeparator.AutoSize = true;
+            this.labelSeparator.Location = new System.Drawing.Point(93, 22);
+            this.labelSeparator.Name = "labelSeparator";
+            this.labelSeparator.Size = new System.Drawing.Size(45, 13);
+            this.labelSeparator.TabIndex = 13;
+            this.labelSeparator.Text = "Column:";
+            // 
+            // txtLogFolder
+            // 
+            this.txtLogFolder.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.txtLogFolder.Location = new System.Drawing.Point(9, 154);
+            this.txtLogFolder.Name = "txtLogFolder";
+            this.txtLogFolder.Size = new System.Drawing.Size(313, 20);
+            this.txtLogFolder.TabIndex = 10;
+            this.txtLogFolder.TextChanged += new System.EventHandler(this.txtLogFolder_TextChanged);
+            // 
+            // groupBox6
+            // 
+            this.groupBox6.Controls.Add(this.btnWbInitCmds);
+            this.groupBox6.Controls.Add(this.btnWBApply);
+            this.groupBox6.Controls.Add(this.btnWbMoreSettings);
+            this.groupBox6.Controls.Add(this.txtWBCanId);
+            this.groupBox6.Controls.Add(this.label59);
+            this.groupBox6.Controls.Add(this.comboWBport);
+            this.groupBox6.Controls.Add(this.comboWBType);
+            this.groupBox6.Controls.Add(this.label45);
+            this.groupBox6.Controls.Add(this.label44);
+            this.groupBox6.Location = new System.Drawing.Point(340, 11);
+            this.groupBox6.Name = "groupBox6";
+            this.groupBox6.Size = new System.Drawing.Size(335, 126);
+            this.groupBox6.TabIndex = 37;
+            this.groupBox6.TabStop = false;
+            this.groupBox6.Text = "Serial WB";
+            // 
+            // btnWbInitCmds
+            // 
+            this.btnWbInitCmds.Location = new System.Drawing.Point(20, 98);
+            this.btnWbInitCmds.Name = "btnWbInitCmds";
+            this.btnWbInitCmds.Size = new System.Drawing.Size(81, 21);
+            this.btnWbInitCmds.TabIndex = 9;
+            this.btnWbInitCmds.Text = "Init cmds";
+            this.btnWbInitCmds.UseVisualStyleBackColor = true;
+            this.btnWbInitCmds.Click += new System.EventHandler(this.btnWbInitCmds_Click);
+            // 
+            // btnWBApply
+            // 
+            this.btnWBApply.Location = new System.Drawing.Point(251, 98);
+            this.btnWBApply.Name = "btnWBApply";
+            this.btnWBApply.Size = new System.Drawing.Size(81, 21);
+            this.btnWBApply.TabIndex = 8;
+            this.btnWBApply.Text = "Apply";
+            this.btnWBApply.UseVisualStyleBackColor = true;
+            this.btnWBApply.Click += new System.EventHandler(this.btnWBApply_Click);
+            // 
+            // btnWbMoreSettings
+            // 
+            this.btnWbMoreSettings.Location = new System.Drawing.Point(164, 97);
+            this.btnWbMoreSettings.Name = "btnWbMoreSettings";
+            this.btnWbMoreSettings.Size = new System.Drawing.Size(81, 21);
+            this.btnWbMoreSettings.TabIndex = 7;
+            this.btnWbMoreSettings.Text = "More settings";
+            this.btnWbMoreSettings.UseVisualStyleBackColor = true;
+            this.btnWbMoreSettings.Click += new System.EventHandler(this.btnWbMoreSettings_Click);
+            // 
+            // txtWBCanId
+            // 
+            this.txtWBCanId.Enabled = false;
+            this.txtWBCanId.Location = new System.Drawing.Point(84, 68);
+            this.txtWBCanId.Name = "txtWBCanId";
+            this.txtWBCanId.Size = new System.Drawing.Size(66, 20);
+            this.txtWBCanId.TabIndex = 6;
+            // 
+            // label59
+            // 
+            this.label59.AutoSize = true;
+            this.label59.Location = new System.Drawing.Point(16, 71);
+            this.label59.Name = "label59";
+            this.label59.Size = new System.Drawing.Size(43, 13);
+            this.label59.TabIndex = 5;
+            this.label59.Text = "CAN id:";
+            // 
+            // comboWBport
+            // 
+            this.comboWBport.FormattingEnabled = true;
+            this.comboWBport.Location = new System.Drawing.Point(85, 41);
+            this.comboWBport.Name = "comboWBport";
+            this.comboWBport.Size = new System.Drawing.Size(244, 21);
+            this.comboWBport.TabIndex = 4;
+            // 
+            // comboWBType
+            // 
+            this.comboWBType.FormattingEnabled = true;
+            this.comboWBType.Location = new System.Drawing.Point(85, 17);
+            this.comboWBType.Name = "comboWBType";
+            this.comboWBType.Size = new System.Drawing.Size(244, 21);
+            this.comboWBType.TabIndex = 3;
+            // 
+            // label45
+            // 
+            this.label45.AutoSize = true;
+            this.label45.Location = new System.Drawing.Point(16, 44);
+            this.label45.Name = "label45";
+            this.label45.Size = new System.Drawing.Size(29, 13);
+            this.label45.TabIndex = 1;
+            this.label45.Text = "Port:";
+            // 
+            // label44
+            // 
+            this.label44.AutoSize = true;
+            this.label44.Location = new System.Drawing.Point(16, 20);
+            this.label44.Name = "label44";
+            this.label44.Size = new System.Drawing.Size(34, 13);
+            this.label44.TabIndex = 0;
+            this.label44.Text = "Type:";
+            // 
+            // btnBrowsLogFolder
+            // 
+            this.btnBrowsLogFolder.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnBrowsLogFolder.Location = new System.Drawing.Point(289, 128);
+            this.btnBrowsLogFolder.Name = "btnBrowsLogFolder";
+            this.btnBrowsLogFolder.Size = new System.Drawing.Size(33, 23);
+            this.btnBrowsLogFolder.TabIndex = 12;
+            this.btnBrowsLogFolder.Text = "...";
+            this.btnBrowsLogFolder.UseVisualStyleBackColor = true;
+            this.btnBrowsLogFolder.Click += new System.EventHandler(this.btnBrowsLogFolder_Click);
+            // 
+            // label2
+            // 
+            this.label2.AutoSize = true;
+            this.label2.Location = new System.Drawing.Point(8, 138);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(54, 13);
+            this.label2.TabIndex = 11;
+            this.label2.Text = "Logfolder:";
             // 
             // label64
             // 
@@ -1459,8 +1614,7 @@ namespace UniversalPatcher
             // 
             // numAnalyzerNumMessages
             // 
-            this.numAnalyzerNumMessages.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.numAnalyzerNumMessages.Location = new System.Drawing.Point(262, 208);
+            this.numAnalyzerNumMessages.Location = new System.Drawing.Point(262, 268);
             this.numAnalyzerNumMessages.Maximum = new decimal(new int[] {
             100000,
             0,
@@ -1483,13 +1637,24 @@ namespace UniversalPatcher
             // 
             // label62
             // 
-            this.label62.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.label62.AutoSize = true;
-            this.label62.Location = new System.Drawing.Point(6, 210);
+            this.label62.Location = new System.Drawing.Point(6, 273);
             this.label62.Name = "label62";
             this.label62.Size = new System.Drawing.Size(165, 13);
             this.label62.TabIndex = 11;
             this.label62.Text = "Analyzer/idle: Messages/request:";
+            // 
+            // chkWriteLog
+            // 
+            this.chkWriteLog.AutoSize = true;
+            this.chkWriteLog.Checked = true;
+            this.chkWriteLog.CheckState = System.Windows.Forms.CheckState.Checked;
+            this.chkWriteLog.Location = new System.Drawing.Point(9, 118);
+            this.chkWriteLog.Name = "chkWriteLog";
+            this.chkWriteLog.Size = new System.Drawing.Size(68, 17);
+            this.chkWriteLog.TabIndex = 9;
+            this.chkWriteLog.Text = "Write log";
+            this.chkWriteLog.UseVisualStyleBackColor = true;
             // 
             // chkJ2534ServerCreateDebugLog
             // 
@@ -1504,7 +1669,7 @@ namespace UniversalPatcher
             // 
             // btnAllSettings
             // 
-            this.btnAllSettings.Location = new System.Drawing.Point(247, 236);
+            this.btnAllSettings.Location = new System.Drawing.Point(247, 294);
             this.btnAllSettings.Name = "btnAllSettings";
             this.btnAllSettings.Size = new System.Drawing.Size(75, 23);
             this.btnAllSettings.TabIndex = 49;
@@ -1515,7 +1680,7 @@ namespace UniversalPatcher
             // comboStartLoggingKey
             // 
             this.comboStartLoggingKey.FormattingEnabled = true;
-            this.comboStartLoggingKey.Location = new System.Drawing.Point(155, 121);
+            this.comboStartLoggingKey.Location = new System.Drawing.Point(155, 179);
             this.comboStartLoggingKey.Name = "comboStartLoggingKey";
             this.comboStartLoggingKey.Size = new System.Drawing.Size(167, 21);
             this.comboStartLoggingKey.TabIndex = 48;
@@ -1524,7 +1689,7 @@ namespace UniversalPatcher
             // label58
             // 
             this.label58.AutoSize = true;
-            this.label58.Location = new System.Drawing.Point(6, 124);
+            this.label58.Location = new System.Drawing.Point(6, 182);
             this.label58.Name = "label58";
             this.label58.Size = new System.Drawing.Size(136, 13);
             this.label58.TabIndex = 47;
@@ -1536,7 +1701,7 @@ namespace UniversalPatcher
             this.groupBox10.Controls.Add(this.numRetryTimes);
             this.groupBox10.Controls.Add(this.label35);
             this.groupBox10.Controls.Add(this.label34);
-            this.groupBox10.Location = new System.Drawing.Point(9, 265);
+            this.groupBox10.Location = new System.Drawing.Point(9, 323);
             this.groupBox10.Name = "groupBox10";
             this.groupBox10.Size = new System.Drawing.Size(313, 50);
             this.groupBox10.TabIndex = 35;
@@ -1604,7 +1769,7 @@ namespace UniversalPatcher
             // 
             // btnStartIdleTraffic
             // 
-            this.btnStartIdleTraffic.Location = new System.Drawing.Point(221, 178);
+            this.btnStartIdleTraffic.Location = new System.Drawing.Point(221, 236);
             this.btnStartIdleTraffic.Name = "btnStartIdleTraffic";
             this.btnStartIdleTraffic.Size = new System.Drawing.Size(101, 26);
             this.btnStartIdleTraffic.TabIndex = 45;
@@ -1614,7 +1779,7 @@ namespace UniversalPatcher
             // 
             // numIdleTrafficInterval
             // 
-            this.numIdleTrafficInterval.Location = new System.Drawing.Point(155, 180);
+            this.numIdleTrafficInterval.Location = new System.Drawing.Point(155, 238);
             this.numIdleTrafficInterval.Maximum = new decimal(new int[] {
             100000000,
             0,
@@ -1632,7 +1797,7 @@ namespace UniversalPatcher
             // label21
             // 
             this.label21.AutoSize = true;
-            this.label21.Location = new System.Drawing.Point(6, 182);
+            this.label21.Location = new System.Drawing.Point(6, 240);
             this.label21.Name = "label21";
             this.label21.Size = new System.Drawing.Size(115, 13);
             this.label21.TabIndex = 43;
@@ -1640,7 +1805,7 @@ namespace UniversalPatcher
             // 
             // btnTimeouts
             // 
-            this.btnTimeouts.Location = new System.Drawing.Point(155, 236);
+            this.btnTimeouts.Location = new System.Drawing.Point(155, 294);
             this.btnTimeouts.Name = "btnTimeouts";
             this.btnTimeouts.Size = new System.Drawing.Size(75, 23);
             this.btnTimeouts.TabIndex = 40;
@@ -1710,7 +1875,7 @@ namespace UniversalPatcher
             // labelResponseMode
             // 
             this.labelResponseMode.AutoSize = true;
-            this.labelResponseMode.Location = new System.Drawing.Point(6, 151);
+            this.labelResponseMode.Location = new System.Drawing.Point(6, 209);
             this.labelResponseMode.Name = "labelResponseMode";
             this.labelResponseMode.Size = new System.Drawing.Size(88, 13);
             this.labelResponseMode.TabIndex = 24;
@@ -1719,7 +1884,7 @@ namespace UniversalPatcher
             // comboResponseMode
             // 
             this.comboResponseMode.FormattingEnabled = true;
-            this.comboResponseMode.Location = new System.Drawing.Point(155, 148);
+            this.comboResponseMode.Location = new System.Drawing.Point(155, 206);
             this.comboResponseMode.Name = "comboResponseMode";
             this.comboResponseMode.Size = new System.Drawing.Size(167, 21);
             this.comboResponseMode.TabIndex = 23;
@@ -1728,9 +1893,10 @@ namespace UniversalPatcher
             // tabProfile
             // 
             this.tabProfile.Controls.Add(this.splitContainer1);
+            this.tabProfile.ImageKey = "tab_profile_32.png";
             this.tabProfile.Location = new System.Drawing.Point(4, 22);
             this.tabProfile.Name = "tabProfile";
-            this.tabProfile.Size = new System.Drawing.Size(966, 480);
+            this.tabProfile.Size = new System.Drawing.Size(1074, 471);
             this.tabProfile.TabIndex = 2;
             this.tabProfile.Text = "Profile";
             this.tabProfile.UseVisualStyleBackColor = true;
@@ -1743,6 +1909,7 @@ namespace UniversalPatcher
             // 
             // splitContainer1.Panel1
             // 
+            this.splitContainer1.Panel1.Controls.Add(this.btnAldlImport);
             this.splitContainer1.Panel1.Controls.Add(this.btnProfileRefresh);
             this.splitContainer1.Panel1.Controls.Add(this.groupDetectSupportedPids);
             this.splitContainer1.Panel1.Controls.Add(this.btnPidProfileImportDbc);
@@ -1760,14 +1927,14 @@ namespace UniversalPatcher
             // 
             this.splitContainer1.Panel2.Controls.Add(this.dataGridSelectedPids);
             this.splitContainer1.Panel2.Controls.Add(this.label46);
-            this.splitContainer1.Size = new System.Drawing.Size(966, 480);
-            this.splitContainer1.SplitterDistance = 620;
+            this.splitContainer1.Size = new System.Drawing.Size(1074, 471);
+            this.splitContainer1.SplitterDistance = 688;
             this.splitContainer1.TabIndex = 41;
             // 
             // btnProfileRefresh
             // 
             this.btnProfileRefresh.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnProfileRefresh.Location = new System.Drawing.Point(467, 26);
+            this.btnProfileRefresh.Location = new System.Drawing.Point(535, 26);
             this.btnProfileRefresh.Name = "btnProfileRefresh";
             this.btnProfileRefresh.Size = new System.Drawing.Size(141, 23);
             this.btnProfileRefresh.TabIndex = 47;
@@ -1828,7 +1995,7 @@ namespace UniversalPatcher
             // btnPidProfileImportDbc
             // 
             this.btnPidProfileImportDbc.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnPidProfileImportDbc.Location = new System.Drawing.Point(466, 438);
+            this.btnPidProfileImportDbc.Location = new System.Drawing.Point(535, 393);
             this.btnPidProfileImportDbc.Name = "btnPidProfileImportDbc";
             this.btnPidProfileImportDbc.Size = new System.Drawing.Size(142, 23);
             this.btnPidProfileImportDbc.TabIndex = 44;
@@ -1840,7 +2007,7 @@ namespace UniversalPatcher
             // 
             this.chkContinuousPidTest.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.chkContinuousPidTest.AutoSize = true;
-            this.chkContinuousPidTest.Location = new System.Drawing.Point(467, 390);
+            this.chkContinuousPidTest.Location = new System.Drawing.Point(535, 370);
             this.chkContinuousPidTest.Name = "chkContinuousPidTest";
             this.chkContinuousPidTest.Size = new System.Drawing.Size(113, 17);
             this.chkContinuousPidTest.TabIndex = 43;
@@ -1851,7 +2018,7 @@ namespace UniversalPatcher
             // btnTestMasterlistPids
             // 
             this.btnTestMasterlistPids.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnTestMasterlistPids.Location = new System.Drawing.Point(467, 303);
+            this.btnTestMasterlistPids.Location = new System.Drawing.Point(535, 283);
             this.btnTestMasterlistPids.Name = "btnTestMasterlistPids";
             this.btnTestMasterlistPids.Size = new System.Drawing.Size(142, 23);
             this.btnTestMasterlistPids.TabIndex = 42;
@@ -1862,7 +2029,7 @@ namespace UniversalPatcher
             // btnTestEnabledPids
             // 
             this.btnTestEnabledPids.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnTestEnabledPids.Location = new System.Drawing.Point(467, 361);
+            this.btnTestEnabledPids.Location = new System.Drawing.Point(535, 341);
             this.btnTestEnabledPids.Name = "btnTestEnabledPids";
             this.btnTestEnabledPids.Size = new System.Drawing.Size(142, 23);
             this.btnTestEnabledPids.TabIndex = 41;
@@ -1881,7 +2048,7 @@ namespace UniversalPatcher
             this.groupBox2.Controls.Add(this.btnSaveProfile);
             this.groupBox2.Controls.Add(this.label41);
             this.groupBox2.Controls.Add(this.comboProfilePlatform);
-            this.groupBox2.Location = new System.Drawing.Point(463, 64);
+            this.groupBox2.Location = new System.Drawing.Point(531, 64);
             this.groupBox2.Name = "groupBox2";
             this.groupBox2.Size = new System.Drawing.Size(153, 213);
             this.groupBox2.TabIndex = 41;
@@ -1967,38 +2134,38 @@ namespace UniversalPatcher
             this.dataGridProfile.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle4.BackColor = System.Drawing.SystemColors.Control;
-            dataGridViewCellStyle4.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle4.ForeColor = System.Drawing.SystemColors.WindowText;
-            dataGridViewCellStyle4.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle4.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle4.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dataGridProfile.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle4;
+            dataGridViewCellStyle16.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle16.BackColor = System.Drawing.SystemColors.Control;
+            dataGridViewCellStyle16.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle16.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle16.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle16.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle16.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dataGridProfile.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle16;
             this.dataGridProfile.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dataGridProfile.ContextMenuStrip = this.contextMenuProfile;
-            dataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle5.BackColor = System.Drawing.SystemColors.Window;
-            dataGridViewCellStyle5.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle5.ForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle5.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle5.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle5.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.dataGridProfile.DefaultCellStyle = dataGridViewCellStyle5;
+            dataGridViewCellStyle17.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle17.BackColor = System.Drawing.SystemColors.Window;
+            dataGridViewCellStyle17.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle17.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle17.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle17.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle17.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dataGridProfile.DefaultCellStyle = dataGridViewCellStyle17;
             this.dataGridProfile.EditMode = System.Windows.Forms.DataGridViewEditMode.EditOnEnter;
             this.dataGridProfile.Location = new System.Drawing.Point(0, 64);
             this.dataGridProfile.Name = "dataGridProfile";
-            dataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle6.BackColor = System.Drawing.SystemColors.Control;
-            dataGridViewCellStyle6.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle6.ForeColor = System.Drawing.SystemColors.WindowText;
-            dataGridViewCellStyle6.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle6.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle6.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dataGridProfile.RowHeadersDefaultCellStyle = dataGridViewCellStyle6;
+            dataGridViewCellStyle18.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle18.BackColor = System.Drawing.SystemColors.Control;
+            dataGridViewCellStyle18.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle18.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle18.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle18.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle18.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dataGridProfile.RowHeadersDefaultCellStyle = dataGridViewCellStyle18;
             this.dataGridProfile.RowHeadersWidthSizeMode = System.Windows.Forms.DataGridViewRowHeadersWidthSizeMode.DisableResizing;
             this.dataGridProfile.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect;
-            this.dataGridProfile.Size = new System.Drawing.Size(457, 416);
+            this.dataGridProfile.Size = new System.Drawing.Size(525, 407);
             this.dataGridProfile.TabIndex = 1;
             // 
             // contextMenuProfile
@@ -2018,7 +2185,7 @@ namespace UniversalPatcher
             // btnQueryPid
             // 
             this.btnQueryPid.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnQueryPid.Location = new System.Drawing.Point(467, 332);
+            this.btnQueryPid.Location = new System.Drawing.Point(535, 312);
             this.btnQueryPid.Name = "btnQueryPid";
             this.btnQueryPid.Size = new System.Drawing.Size(142, 23);
             this.btnQueryPid.TabIndex = 4;
@@ -2067,7 +2234,7 @@ namespace UniversalPatcher
             this.dataGridSelectedPids.ContextMenuStrip = this.contextMenuEnabledPids;
             this.dataGridSelectedPids.Location = new System.Drawing.Point(2, 31);
             this.dataGridSelectedPids.Name = "dataGridSelectedPids";
-            this.dataGridSelectedPids.Size = new System.Drawing.Size(336, 446);
+            this.dataGridSelectedPids.Size = new System.Drawing.Size(376, 437);
             this.dataGridSelectedPids.TabIndex = 40;
             // 
             // contextMenuEnabledPids
@@ -2096,9 +2263,10 @@ namespace UniversalPatcher
             // tabPidEditor
             // 
             this.tabPidEditor.Controls.Add(this.splitContainerProfile2);
+            this.tabPidEditor.ImageKey = "tab_pideditor_32.png";
             this.tabPidEditor.Location = new System.Drawing.Point(4, 22);
             this.tabPidEditor.Name = "tabPidEditor";
-            this.tabPidEditor.Size = new System.Drawing.Size(966, 480);
+            this.tabPidEditor.Size = new System.Drawing.Size(1074, 471);
             this.tabPidEditor.TabIndex = 10;
             this.tabPidEditor.Text = "PID Editor";
             this.tabPidEditor.UseVisualStyleBackColor = true;
@@ -2137,8 +2305,8 @@ namespace UniversalPatcher
             this.splitContainerProfile2.Panel2.Controls.Add(this.label47);
             this.splitContainerProfile2.Panel2.Controls.Add(this.labelProfilePids);
             this.splitContainerProfile2.Panel2.Controls.Add(this.dataGridViewPidEditorPids);
-            this.splitContainerProfile2.Size = new System.Drawing.Size(966, 480);
-            this.splitContainerProfile2.SplitterDistance = 496;
+            this.splitContainerProfile2.Size = new System.Drawing.Size(1074, 471);
+            this.splitContainerProfile2.SplitterDistance = 551;
             this.splitContainerProfile2.TabIndex = 1;
             // 
             // chkPidEditorProfileOnly
@@ -2205,7 +2373,7 @@ namespace UniversalPatcher
             this.dataGridViewPidEditor.EditMode = System.Windows.Forms.DataGridViewEditMode.EditOnEnter;
             this.dataGridViewPidEditor.Location = new System.Drawing.Point(0, 32);
             this.dataGridViewPidEditor.Name = "dataGridViewPidEditor";
-            this.dataGridViewPidEditor.Size = new System.Drawing.Size(496, 448);
+            this.dataGridViewPidEditor.Size = new System.Drawing.Size(551, 439);
             this.dataGridViewPidEditor.TabIndex = 0;
             // 
             // contextMenuPidEditor
@@ -2302,7 +2470,7 @@ namespace UniversalPatcher
             // btnPidEditorImportDBC
             // 
             this.btnPidEditorImportDBC.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnPidEditorImportDBC.Location = new System.Drawing.Point(361, 427);
+            this.btnPidEditorImportDBC.Location = new System.Drawing.Point(414, 427);
             this.btnPidEditorImportDBC.Name = "btnPidEditorImportDBC";
             this.btnPidEditorImportDBC.Size = new System.Drawing.Size(99, 23);
             this.btnPidEditorImportDBC.TabIndex = 21;
@@ -2430,7 +2598,7 @@ namespace UniversalPatcher
             this.groupConversion.Controls.Add(this.numConversionBitIndex);
             this.groupConversion.Location = new System.Drawing.Point(6, 217);
             this.groupConversion.Name = "groupConversion";
-            this.groupConversion.Size = new System.Drawing.Size(457, 85);
+            this.groupConversion.Size = new System.Drawing.Size(510, 85);
             this.groupConversion.TabIndex = 9;
             this.groupConversion.TabStop = false;
             this.groupConversion.Text = "Conversion";
@@ -2570,7 +2738,7 @@ namespace UniversalPatcher
             this.dataGridViewPidEditorConversions.EditMode = System.Windows.Forms.DataGridViewEditMode.EditOnEnter;
             this.dataGridViewPidEditorConversions.Location = new System.Drawing.Point(4, 111);
             this.dataGridViewPidEditorConversions.Name = "dataGridViewPidEditorConversions";
-            this.dataGridViewPidEditorConversions.Size = new System.Drawing.Size(459, 100);
+            this.dataGridViewPidEditorConversions.Size = new System.Drawing.Size(512, 100);
             this.dataGridViewPidEditorConversions.TabIndex = 5;
             this.dataGridViewPidEditorConversions.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridViewPidEditorConversions_CellContentClick);
             // 
@@ -2624,7 +2792,7 @@ namespace UniversalPatcher
             this.dataGridViewPidEditorPids.EditMode = System.Windows.Forms.DataGridViewEditMode.EditOnEnter;
             this.dataGridViewPidEditorPids.Location = new System.Drawing.Point(2, 321);
             this.dataGridViewPidEditorPids.Name = "dataGridViewPidEditorPids";
-            this.dataGridViewPidEditorPids.Size = new System.Drawing.Size(459, 100);
+            this.dataGridViewPidEditorPids.Size = new System.Drawing.Size(512, 100);
             this.dataGridViewPidEditorPids.TabIndex = 0;
             this.dataGridViewPidEditorPids.Visible = false;
             // 
@@ -2660,9 +2828,10 @@ namespace UniversalPatcher
             this.tabAnalyzer.Controls.Add(this.btnAnalyzerSaveCsv);
             this.tabAnalyzer.Controls.Add(this.btnClearAnalyzerGrid);
             this.tabAnalyzer.Controls.Add(this.chkHideHeartBeat);
+            this.tabAnalyzer.ImageKey = "tab_analyzer_32.png";
             this.tabAnalyzer.Location = new System.Drawing.Point(4, 22);
             this.tabAnalyzer.Name = "tabAnalyzer";
-            this.tabAnalyzer.Size = new System.Drawing.Size(966, 480);
+            this.tabAnalyzer.Size = new System.Drawing.Size(1074, 471);
             this.tabAnalyzer.TabIndex = 4;
             this.tabAnalyzer.Text = "Analyzer";
             this.tabAnalyzer.UseVisualStyleBackColor = true;
@@ -2671,7 +2840,7 @@ namespace UniversalPatcher
             // 
             this.labelPassivePidValues.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.labelPassivePidValues.AutoSize = true;
-            this.labelPassivePidValues.Location = new System.Drawing.Point(604, 16);
+            this.labelPassivePidValues.Location = new System.Drawing.Point(712, 16);
             this.labelPassivePidValues.Name = "labelPassivePidValues";
             this.labelPassivePidValues.Size = new System.Drawing.Size(98, 13);
             this.labelPassivePidValues.TabIndex = 1;
@@ -2693,8 +2862,8 @@ namespace UniversalPatcher
             // splitAnalyzer.Panel2
             // 
             this.splitAnalyzer.Panel2.Controls.Add(this.dataGridPassivePidValues);
-            this.splitAnalyzer.Size = new System.Drawing.Size(967, 445);
-            this.splitAnalyzer.SplitterDistance = 441;
+            this.splitAnalyzer.Size = new System.Drawing.Size(1075, 436);
+            this.splitAnalyzer.SplitterDistance = 487;
             this.splitAnalyzer.TabIndex = 14;
             // 
             // dataGridAnalyzer
@@ -2702,37 +2871,37 @@ namespace UniversalPatcher
             this.dataGridAnalyzer.AllowUserToAddRows = false;
             this.dataGridAnalyzer.AllowUserToDeleteRows = false;
             this.dataGridAnalyzer.AllowUserToOrderColumns = true;
-            dataGridViewCellStyle7.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle7.BackColor = System.Drawing.SystemColors.Control;
-            dataGridViewCellStyle7.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle7.ForeColor = System.Drawing.SystemColors.WindowText;
-            dataGridViewCellStyle7.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle7.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle7.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dataGridAnalyzer.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle7;
+            dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle1.BackColor = System.Drawing.SystemColors.Control;
+            dataGridViewCellStyle1.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle1.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle1.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle1.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dataGridAnalyzer.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             this.dataGridAnalyzer.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dataGridAnalyzer.ContextMenuStrip = this.contextMenuAnalyzer;
-            dataGridViewCellStyle8.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle8.BackColor = System.Drawing.SystemColors.Window;
-            dataGridViewCellStyle8.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle8.ForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle8.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle8.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle8.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.dataGridAnalyzer.DefaultCellStyle = dataGridViewCellStyle8;
+            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = System.Drawing.SystemColors.Window;
+            dataGridViewCellStyle2.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle2.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle2.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle2.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dataGridAnalyzer.DefaultCellStyle = dataGridViewCellStyle2;
             this.dataGridAnalyzer.Dock = System.Windows.Forms.DockStyle.Fill;
             this.dataGridAnalyzer.EditMode = System.Windows.Forms.DataGridViewEditMode.EditOnEnter;
             this.dataGridAnalyzer.Location = new System.Drawing.Point(0, 0);
             this.dataGridAnalyzer.Name = "dataGridAnalyzer";
-            dataGridViewCellStyle9.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle9.BackColor = System.Drawing.SystemColors.Control;
-            dataGridViewCellStyle9.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle9.ForeColor = System.Drawing.SystemColors.WindowText;
-            dataGridViewCellStyle9.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle9.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle9.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dataGridAnalyzer.RowHeadersDefaultCellStyle = dataGridViewCellStyle9;
-            this.dataGridAnalyzer.Size = new System.Drawing.Size(441, 445);
+            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle3.BackColor = System.Drawing.SystemColors.Control;
+            dataGridViewCellStyle3.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle3.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle3.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle3.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dataGridAnalyzer.RowHeadersDefaultCellStyle = dataGridViewCellStyle3;
+            this.dataGridAnalyzer.Size = new System.Drawing.Size(487, 436);
             this.dataGridAnalyzer.TabIndex = 3;
             // 
             // contextMenuAnalyzer
@@ -2765,7 +2934,7 @@ namespace UniversalPatcher
             this.dataGridPassivePidValues.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dataGridPassivePidValues.Location = new System.Drawing.Point(0, 0);
             this.dataGridPassivePidValues.Name = "dataGridPassivePidValues";
-            this.dataGridPassivePidValues.Size = new System.Drawing.Size(521, 445);
+            this.dataGridPassivePidValues.Size = new System.Drawing.Size(583, 436);
             this.dataGridPassivePidValues.TabIndex = 0;
             // 
             // chkCombinePids
@@ -2773,7 +2942,7 @@ namespace UniversalPatcher
             this.chkCombinePids.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.chkCombinePids.AutoSize = true;
             this.chkCombinePids.Enabled = false;
-            this.chkCombinePids.Location = new System.Drawing.Point(720, 8);
+            this.chkCombinePids.Location = new System.Drawing.Point(828, 8);
             this.chkCombinePids.Name = "chkCombinePids";
             this.chkCombinePids.Size = new System.Drawing.Size(108, 17);
             this.chkCombinePids.TabIndex = 9;
@@ -2784,7 +2953,7 @@ namespace UniversalPatcher
             // btnStartStopAnalyzer
             // 
             this.btnStartStopAnalyzer.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnStartStopAnalyzer.Location = new System.Drawing.Point(831, 3);
+            this.btnStartStopAnalyzer.Location = new System.Drawing.Point(939, 3);
             this.btnStartStopAnalyzer.Name = "btnStartStopAnalyzer";
             this.btnStartStopAnalyzer.Size = new System.Drawing.Size(127, 23);
             this.btnStartStopAnalyzer.TabIndex = 8;
@@ -2838,9 +3007,10 @@ namespace UniversalPatcher
             // 
             this.tabDTC.Controls.Add(this.groupDTC);
             this.tabDTC.Controls.Add(this.dataGridDtcCodes);
+            this.tabDTC.ImageKey = "tab_dtc_32.png";
             this.tabDTC.Location = new System.Drawing.Point(4, 22);
             this.tabDTC.Name = "tabDTC";
-            this.tabDTC.Size = new System.Drawing.Size(966, 480);
+            this.tabDTC.Size = new System.Drawing.Size(1074, 471);
             this.tabDTC.TabIndex = 5;
             this.tabDTC.Text = "DTC";
             this.tabDTC.UseVisualStyleBackColor = true;
@@ -3048,14 +3218,14 @@ namespace UniversalPatcher
             this.dataGridDtcCodes.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            dataGridViewCellStyle10.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle10.BackColor = System.Drawing.SystemColors.Control;
-            dataGridViewCellStyle10.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle10.ForeColor = System.Drawing.SystemColors.WindowText;
-            dataGridViewCellStyle10.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle10.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle10.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dataGridDtcCodes.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle10;
+            dataGridViewCellStyle7.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle7.BackColor = System.Drawing.SystemColors.Control;
+            dataGridViewCellStyle7.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle7.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle7.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle7.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle7.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dataGridDtcCodes.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle7;
             this.dataGridDtcCodes.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dataGridDtcCodes.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.Module,
@@ -3065,25 +3235,25 @@ namespace UniversalPatcher
             this.Conversion,
             this.Scaling});
             this.dataGridDtcCodes.ContextMenuStrip = this.contextMenuDtc;
-            dataGridViewCellStyle11.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle11.BackColor = System.Drawing.SystemColors.Window;
-            dataGridViewCellStyle11.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle11.ForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle11.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle11.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle11.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.dataGridDtcCodes.DefaultCellStyle = dataGridViewCellStyle11;
+            dataGridViewCellStyle8.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle8.BackColor = System.Drawing.SystemColors.Window;
+            dataGridViewCellStyle8.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle8.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle8.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle8.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle8.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dataGridDtcCodes.DefaultCellStyle = dataGridViewCellStyle8;
             this.dataGridDtcCodes.Location = new System.Drawing.Point(208, 0);
             this.dataGridDtcCodes.Name = "dataGridDtcCodes";
-            dataGridViewCellStyle12.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle12.BackColor = System.Drawing.SystemColors.Control;
-            dataGridViewCellStyle12.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle12.ForeColor = System.Drawing.SystemColors.WindowText;
-            dataGridViewCellStyle12.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle12.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle12.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dataGridDtcCodes.RowHeadersDefaultCellStyle = dataGridViewCellStyle12;
-            this.dataGridDtcCodes.Size = new System.Drawing.Size(754, 478);
+            dataGridViewCellStyle9.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle9.BackColor = System.Drawing.SystemColors.Control;
+            dataGridViewCellStyle9.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle9.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle9.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle9.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle9.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dataGridDtcCodes.RowHeadersDefaultCellStyle = dataGridViewCellStyle9;
+            this.dataGridDtcCodes.Size = new System.Drawing.Size(862, 469);
             this.dataGridDtcCodes.TabIndex = 7;
             // 
             // Module
@@ -3140,20 +3310,21 @@ namespace UniversalPatcher
             this.loadCSVToolStripMenuItem.Text = "Load CSV";
             this.loadCSVToolStripMenuItem.Click += new System.EventHandler(this.loadCSVToolStripMenuItem_Click);
             // 
-            // tabVPWConsole
+            // tabConsole
             // 
-            this.tabVPWConsole.Controls.Add(this.groupBox12);
-            this.tabVPWConsole.Controls.Add(this.groupBox11);
-            this.tabVPWConsole.Controls.Add(this.vScrollBarVpwConsole);
-            this.tabVPWConsole.Controls.Add(this.richVPWmessages);
-            this.tabVPWConsole.Controls.Add(this.txtSendBus);
-            this.tabVPWConsole.Controls.Add(this.groupBox3);
-            this.tabVPWConsole.Location = new System.Drawing.Point(4, 22);
-            this.tabVPWConsole.Name = "tabVPWConsole";
-            this.tabVPWConsole.Size = new System.Drawing.Size(966, 480);
-            this.tabVPWConsole.TabIndex = 6;
-            this.tabVPWConsole.Text = "VPW Console";
-            this.tabVPWConsole.UseVisualStyleBackColor = true;
+            this.tabConsole.Controls.Add(this.groupBox12);
+            this.tabConsole.Controls.Add(this.groupBox11);
+            this.tabConsole.Controls.Add(this.vScrollBarVpwConsole);
+            this.tabConsole.Controls.Add(this.richVPWmessages);
+            this.tabConsole.Controls.Add(this.txtSendBus);
+            this.tabConsole.Controls.Add(this.groupBox3);
+            this.tabConsole.ImageKey = "tab_console_32.png";
+            this.tabConsole.Location = new System.Drawing.Point(4, 22);
+            this.tabConsole.Name = "tabConsole";
+            this.tabConsole.Size = new System.Drawing.Size(1074, 471);
+            this.tabConsole.TabIndex = 6;
+            this.tabConsole.Text = "Console";
+            this.tabConsole.UseVisualStyleBackColor = true;
             // 
             // groupBox12
             // 
@@ -3290,9 +3461,9 @@ namespace UniversalPatcher
             this.vScrollBarVpwConsole.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.vScrollBarVpwConsole.LargeChange = 1;
-            this.vScrollBarVpwConsole.Location = new System.Drawing.Point(940, 3);
+            this.vScrollBarVpwConsole.Location = new System.Drawing.Point(1048, 3);
             this.vScrollBarVpwConsole.Name = "vScrollBarVpwConsole";
-            this.vScrollBarVpwConsole.Size = new System.Drawing.Size(21, 447);
+            this.vScrollBarVpwConsole.Size = new System.Drawing.Size(21, 438);
             this.vScrollBarVpwConsole.TabIndex = 37;
             this.vScrollBarVpwConsole.Scroll += new System.Windows.Forms.ScrollEventHandler(this.vScrollBarVpwConsole_Scroll);
             // 
@@ -3307,7 +3478,7 @@ namespace UniversalPatcher
             this.richVPWmessages.Location = new System.Drawing.Point(154, 3);
             this.richVPWmessages.Name = "richVPWmessages";
             this.richVPWmessages.ScrollBars = System.Windows.Forms.RichTextBoxScrollBars.Vertical;
-            this.richVPWmessages.Size = new System.Drawing.Size(783, 447);
+            this.richVPWmessages.Size = new System.Drawing.Size(891, 438);
             this.richVPWmessages.TabIndex = 2;
             this.richVPWmessages.Text = "";
             this.richVPWmessages.WordWrap = false;
@@ -3316,9 +3487,9 @@ namespace UniversalPatcher
             // 
             this.txtSendBus.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.txtSendBus.Location = new System.Drawing.Point(154, 453);
+            this.txtSendBus.Location = new System.Drawing.Point(154, 444);
             this.txtSendBus.Name = "txtSendBus";
-            this.txtSendBus.Size = new System.Drawing.Size(807, 20);
+            this.txtSendBus.Size = new System.Drawing.Size(915, 20);
             this.txtSendBus.TabIndex = 1;
             this.txtSendBus.TextChanged += new System.EventHandler(this.txtSendBus_TextChanged);
             // 
@@ -3463,98 +3634,101 @@ namespace UniversalPatcher
             this.chkConsoleTimestamps.UseVisualStyleBackColor = true;
             this.chkConsoleTimestamps.CheckedChanged += new System.EventHandler(this.chkConsoleTimestamps_CheckedChanged);
             // 
-            // tabJConsole
+            // tabJ2534
             // 
-            this.tabJConsole.Controls.Add(this.splitContainerJconsole);
-            this.tabJConsole.Location = new System.Drawing.Point(4, 22);
-            this.tabJConsole.Margin = new System.Windows.Forms.Padding(2);
-            this.tabJConsole.Name = "tabJConsole";
-            this.tabJConsole.Size = new System.Drawing.Size(966, 480);
-            this.tabJConsole.TabIndex = 7;
-            this.tabJConsole.Text = "J-Console";
-            this.tabJConsole.UseVisualStyleBackColor = true;
+            this.tabJ2534.Controls.Add(this.splitContainerJconsole);
+            this.tabJ2534.ImageKey = "tab_console_32.png";
+            this.tabJ2534.Location = new System.Drawing.Point(4, 22);
+            this.tabJ2534.Margin = new System.Windows.Forms.Padding(2);
+            this.tabJ2534.Name = "tabJ2534";
+            this.tabJ2534.Size = new System.Drawing.Size(1074, 471);
+            this.tabJ2534.TabIndex = 7;
+            this.tabJ2534.Text = "J2534";
+            this.tabJ2534.UseVisualStyleBackColor = true;
             // 
-            // vScrollBarJConsole
+            // splitContainerJconsole
             // 
-            this.vScrollBarJConsole.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.vScrollBarJConsole.LargeChange = 1;
-            this.vScrollBarJConsole.Location = new System.Drawing.Point(483, 3);
-            this.vScrollBarJConsole.Name = "vScrollBarJConsole";
-            this.vScrollBarJConsole.Size = new System.Drawing.Size(19, 401);
-            this.vScrollBarJConsole.TabIndex = 54;
-            this.vScrollBarJConsole.Scroll += new System.Windows.Forms.ScrollEventHandler(this.vScrollBarJConsole_Scroll);
+            this.splitContainerJconsole.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.splitContainerJconsole.Location = new System.Drawing.Point(0, 0);
+            this.splitContainerJconsole.Name = "splitContainerJconsole";
             // 
-            // groupBox8
+            // splitContainerJconsole.Panel1
             // 
-            this.groupBox8.Controls.Add(this.chkJconsoleDevTimestamps);
-            this.groupBox8.Controls.Add(this.chkJconsoleUsebuffer);
-            this.groupBox8.Controls.Add(this.chkJConsoleTimestamps);
-            this.groupBox8.Controls.Add(this.chkJConsoleToFile);
-            this.groupBox8.Controls.Add(this.chkJconsoleToScreen);
-            this.groupBox8.Location = new System.Drawing.Point(317, 11);
-            this.groupBox8.Name = "groupBox8";
-            this.groupBox8.Size = new System.Drawing.Size(128, 84);
-            this.groupBox8.TabIndex = 53;
-            this.groupBox8.TabStop = false;
-            this.groupBox8.Text = "Destination";
+            this.splitContainerJconsole.Panel1.Controls.Add(this.groupBox4);
+            this.splitContainerJconsole.Panel1.Controls.Add(this.groupBox7);
+            this.splitContainerJconsole.Panel1.Controls.Add(this.groupBox8);
+            this.splitContainerJconsole.Panel1.Controls.Add(this.groupJ2534Options);
             // 
-            // chkJconsoleDevTimestamps
+            // splitContainerJconsole.Panel2
             // 
-            this.chkJconsoleDevTimestamps.AutoSize = true;
-            this.chkJconsoleDevTimestamps.Location = new System.Drawing.Point(11, 65);
-            this.chkJconsoleDevTimestamps.Name = "chkJconsoleDevTimestamps";
-            this.chkJconsoleDevTimestamps.Size = new System.Drawing.Size(115, 17);
-            this.chkJconsoleDevTimestamps.TabIndex = 39;
-            this.chkJconsoleDevTimestamps.Text = "Device timestamps";
-            this.chkJconsoleDevTimestamps.UseVisualStyleBackColor = true;
-            this.chkJconsoleDevTimestamps.CheckedChanged += new System.EventHandler(this.chkJconsoleDevTimestamps_CheckedChanged);
+            this.splitContainerJconsole.Panel2.Controls.Add(this.chkShowJconsoleSettings);
+            this.splitContainerJconsole.Panel2.Controls.Add(this.richJConsole);
+            this.splitContainerJconsole.Panel2.Controls.Add(this.vScrollBarJConsole);
+            this.splitContainerJconsole.Panel2.Controls.Add(this.txtJConsoleSend);
+            this.splitContainerJconsole.Panel2.Controls.Add(this.btnJConsoleUploadScript);
+            this.splitContainerJconsole.Panel2.Controls.Add(this.btnJconsoleStopScript);
+            this.splitContainerJconsole.Panel2.Controls.Add(this.numJConsoleScriptDelay);
+            this.splitContainerJconsole.Panel2.Controls.Add(this.label20);
+            this.splitContainerJconsole.Panel2.Controls.Add(this.groupJConsoleProto);
+            this.splitContainerJconsole.Size = new System.Drawing.Size(1074, 471);
+            this.splitContainerJconsole.SplitterDistance = 510;
+            this.splitContainerJconsole.TabIndex = 55;
             // 
-            // chkJconsoleUsebuffer
+            // groupBox4
             // 
-            this.chkJconsoleUsebuffer.AutoSize = true;
-            this.chkJconsoleUsebuffer.Location = new System.Drawing.Point(11, 32);
-            this.chkJconsoleUsebuffer.Name = "chkJconsoleUsebuffer";
-            this.chkJconsoleUsebuffer.Size = new System.Drawing.Size(66, 17);
-            this.chkJconsoleUsebuffer.TabIndex = 2;
-            this.chkJconsoleUsebuffer.Text = "Buffered";
-            this.chkJconsoleUsebuffer.UseVisualStyleBackColor = true;
-            this.chkJconsoleUsebuffer.CheckedChanged += new System.EventHandler(this.chkJconsoleUsebuffer_CheckedChanged);
+            this.groupBox4.Controls.Add(this.chkJConsole4x);
+            this.groupBox4.Controls.Add(this.labelJconsoleConnected);
+            this.groupBox4.Controls.Add(this.label14);
+            this.groupBox4.Controls.Add(this.comboJ2534DLL);
+            this.groupBox4.Location = new System.Drawing.Point(9, 11);
+            this.groupBox4.Name = "groupBox4";
+            this.groupBox4.Size = new System.Drawing.Size(302, 84);
+            this.groupBox4.TabIndex = 51;
+            this.groupBox4.TabStop = false;
+            this.groupBox4.Text = "J-Console";
             // 
-            // chkJConsoleTimestamps
+            // chkJConsole4x
             // 
-            this.chkJConsoleTimestamps.AutoSize = true;
-            this.chkJConsoleTimestamps.Location = new System.Drawing.Point(11, 49);
-            this.chkJConsoleTimestamps.Name = "chkJConsoleTimestamps";
-            this.chkJConsoleTimestamps.Size = new System.Drawing.Size(82, 17);
-            this.chkJConsoleTimestamps.TabIndex = 38;
-            this.chkJConsoleTimestamps.Text = "Timestamps";
-            this.chkJConsoleTimestamps.UseVisualStyleBackColor = true;
-            this.chkJConsoleTimestamps.CheckedChanged += new System.EventHandler(this.chkJConsoleTimestamps_CheckedChanged);
+            this.chkJConsole4x.AutoSize = true;
+            this.chkJConsole4x.Checked = true;
+            this.chkJConsole4x.CheckState = System.Windows.Forms.CheckState.Checked;
+            this.chkJConsole4x.Location = new System.Drawing.Point(9, 46);
+            this.chkJConsole4x.Name = "chkJConsole4x";
+            this.chkJConsole4x.Size = new System.Drawing.Size(73, 17);
+            this.chkJConsole4x.TabIndex = 42;
+            this.chkJConsole4x.Text = "Enable 4x";
+            this.chkJConsole4x.UseVisualStyleBackColor = true;
+            this.chkJConsole4x.CheckedChanged += new System.EventHandler(this.chkJConsole4x_CheckedChanged);
             // 
-            // chkJConsoleToFile
+            // labelJconsoleConnected
             // 
-            this.chkJConsoleToFile.AutoSize = true;
-            this.chkJConsoleToFile.Location = new System.Drawing.Point(76, 16);
-            this.chkJConsoleToFile.Name = "chkJConsoleToFile";
-            this.chkJConsoleToFile.Size = new System.Drawing.Size(42, 17);
-            this.chkJConsoleToFile.TabIndex = 1;
-            this.chkJConsoleToFile.Text = "File";
-            this.chkJConsoleToFile.UseVisualStyleBackColor = true;
-            this.chkJConsoleToFile.CheckedChanged += new System.EventHandler(this.chkJConsoleToFile_CheckedChanged);
+            this.labelJconsoleConnected.AutoSize = true;
+            this.labelJconsoleConnected.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.labelJconsoleConnected.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.labelJconsoleConnected.Location = new System.Drawing.Point(160, 46);
+            this.labelJconsoleConnected.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.labelJconsoleConnected.Name = "labelJconsoleConnected";
+            this.labelJconsoleConnected.Size = new System.Drawing.Size(109, 22);
+            this.labelJconsoleConnected.TabIndex = 45;
+            this.labelJconsoleConnected.Text = "Disconnected";
             // 
-            // chkJconsoleToScreen
+            // label14
             // 
-            this.chkJconsoleToScreen.AutoSize = true;
-            this.chkJconsoleToScreen.Checked = true;
-            this.chkJconsoleToScreen.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.chkJconsoleToScreen.Location = new System.Drawing.Point(11, 16);
-            this.chkJconsoleToScreen.Name = "chkJconsoleToScreen";
-            this.chkJconsoleToScreen.Size = new System.Drawing.Size(60, 17);
-            this.chkJconsoleToScreen.TabIndex = 0;
-            this.chkJconsoleToScreen.Text = "Screen";
-            this.chkJconsoleToScreen.UseVisualStyleBackColor = true;
-            this.chkJconsoleToScreen.CheckedChanged += new System.EventHandler(this.chkJconsoleToScreen_CheckedChanged);
+            this.label14.AutoSize = true;
+            this.label14.Location = new System.Drawing.Point(6, 25);
+            this.label14.Name = "label14";
+            this.label14.Size = new System.Drawing.Size(68, 13);
+            this.label14.TabIndex = 51;
+            this.label14.Text = "&Device Type";
+            // 
+            // comboJ2534DLL
+            // 
+            this.comboJ2534DLL.FormattingEnabled = true;
+            this.comboJ2534DLL.Location = new System.Drawing.Point(80, 19);
+            this.comboJ2534DLL.Name = "comboJ2534DLL";
+            this.comboJ2534DLL.Size = new System.Drawing.Size(189, 21);
+            this.comboJ2534DLL.TabIndex = 52;
+            this.comboJ2534DLL.SelectedIndexChanged += new System.EventHandler(this.comboJ2534DLL_SelectedIndexChanged);
             // 
             // groupBox7
             // 
@@ -3872,6 +4046,77 @@ namespace UniversalPatcher
             this.label33.Size = new System.Drawing.Size(53, 13);
             this.label33.TabIndex = 47;
             this.label33.Text = "Baudrate:";
+            // 
+            // groupBox8
+            // 
+            this.groupBox8.Controls.Add(this.chkJconsoleDevTimestamps);
+            this.groupBox8.Controls.Add(this.chkJconsoleUsebuffer);
+            this.groupBox8.Controls.Add(this.chkJConsoleTimestamps);
+            this.groupBox8.Controls.Add(this.chkJConsoleToFile);
+            this.groupBox8.Controls.Add(this.chkJconsoleToScreen);
+            this.groupBox8.Location = new System.Drawing.Point(317, 11);
+            this.groupBox8.Name = "groupBox8";
+            this.groupBox8.Size = new System.Drawing.Size(128, 84);
+            this.groupBox8.TabIndex = 53;
+            this.groupBox8.TabStop = false;
+            this.groupBox8.Text = "Destination";
+            // 
+            // chkJconsoleDevTimestamps
+            // 
+            this.chkJconsoleDevTimestamps.AutoSize = true;
+            this.chkJconsoleDevTimestamps.Location = new System.Drawing.Point(11, 65);
+            this.chkJconsoleDevTimestamps.Name = "chkJconsoleDevTimestamps";
+            this.chkJconsoleDevTimestamps.Size = new System.Drawing.Size(115, 17);
+            this.chkJconsoleDevTimestamps.TabIndex = 39;
+            this.chkJconsoleDevTimestamps.Text = "Device timestamps";
+            this.chkJconsoleDevTimestamps.UseVisualStyleBackColor = true;
+            this.chkJconsoleDevTimestamps.CheckedChanged += new System.EventHandler(this.chkJconsoleDevTimestamps_CheckedChanged);
+            // 
+            // chkJconsoleUsebuffer
+            // 
+            this.chkJconsoleUsebuffer.AutoSize = true;
+            this.chkJconsoleUsebuffer.Location = new System.Drawing.Point(11, 32);
+            this.chkJconsoleUsebuffer.Name = "chkJconsoleUsebuffer";
+            this.chkJconsoleUsebuffer.Size = new System.Drawing.Size(66, 17);
+            this.chkJconsoleUsebuffer.TabIndex = 2;
+            this.chkJconsoleUsebuffer.Text = "Buffered";
+            this.chkJconsoleUsebuffer.UseVisualStyleBackColor = true;
+            this.chkJconsoleUsebuffer.CheckedChanged += new System.EventHandler(this.chkJconsoleUsebuffer_CheckedChanged);
+            // 
+            // chkJConsoleTimestamps
+            // 
+            this.chkJConsoleTimestamps.AutoSize = true;
+            this.chkJConsoleTimestamps.Location = new System.Drawing.Point(11, 49);
+            this.chkJConsoleTimestamps.Name = "chkJConsoleTimestamps";
+            this.chkJConsoleTimestamps.Size = new System.Drawing.Size(82, 17);
+            this.chkJConsoleTimestamps.TabIndex = 38;
+            this.chkJConsoleTimestamps.Text = "Timestamps";
+            this.chkJConsoleTimestamps.UseVisualStyleBackColor = true;
+            this.chkJConsoleTimestamps.CheckedChanged += new System.EventHandler(this.chkJConsoleTimestamps_CheckedChanged);
+            // 
+            // chkJConsoleToFile
+            // 
+            this.chkJConsoleToFile.AutoSize = true;
+            this.chkJConsoleToFile.Location = new System.Drawing.Point(76, 16);
+            this.chkJConsoleToFile.Name = "chkJConsoleToFile";
+            this.chkJConsoleToFile.Size = new System.Drawing.Size(42, 17);
+            this.chkJConsoleToFile.TabIndex = 1;
+            this.chkJConsoleToFile.Text = "File";
+            this.chkJConsoleToFile.UseVisualStyleBackColor = true;
+            this.chkJConsoleToFile.CheckedChanged += new System.EventHandler(this.chkJConsoleToFile_CheckedChanged);
+            // 
+            // chkJconsoleToScreen
+            // 
+            this.chkJconsoleToScreen.AutoSize = true;
+            this.chkJconsoleToScreen.Checked = true;
+            this.chkJconsoleToScreen.CheckState = System.Windows.Forms.CheckState.Checked;
+            this.chkJconsoleToScreen.Location = new System.Drawing.Point(11, 16);
+            this.chkJconsoleToScreen.Name = "chkJconsoleToScreen";
+            this.chkJconsoleToScreen.Size = new System.Drawing.Size(60, 17);
+            this.chkJconsoleToScreen.TabIndex = 0;
+            this.chkJconsoleToScreen.Text = "Screen";
+            this.chkJconsoleToScreen.UseVisualStyleBackColor = true;
+            this.chkJconsoleToScreen.CheckedChanged += new System.EventHandler(this.chkJconsoleToScreen_CheckedChanged);
             // 
             // groupJ2534Options
             // 
@@ -4199,66 +4444,84 @@ namespace UniversalPatcher
             this.label12.TabIndex = 47;
             this.label12.Text = "Baudrate:";
             // 
-            // groupBox4
+            // chkShowJconsoleSettings
             // 
-            this.groupBox4.Controls.Add(this.chkJConsole4x);
-            this.groupBox4.Controls.Add(this.labelJconsoleConnected);
-            this.groupBox4.Controls.Add(this.label14);
-            this.groupBox4.Controls.Add(this.comboJ2534DLL);
-            this.groupBox4.Location = new System.Drawing.Point(9, 11);
-            this.groupBox4.Name = "groupBox4";
-            this.groupBox4.Size = new System.Drawing.Size(302, 84);
-            this.groupBox4.TabIndex = 51;
-            this.groupBox4.TabStop = false;
-            this.groupBox4.Text = "J-Console";
+            this.chkShowJconsoleSettings.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.chkShowJconsoleSettings.AutoSize = true;
+            this.chkShowJconsoleSettings.Checked = true;
+            this.chkShowJconsoleSettings.CheckState = System.Windows.Forms.CheckState.Checked;
+            this.chkShowJconsoleSettings.Location = new System.Drawing.Point(10, 452);
+            this.chkShowJconsoleSettings.Name = "chkShowJconsoleSettings";
+            this.chkShowJconsoleSettings.Size = new System.Drawing.Size(92, 17);
+            this.chkShowJconsoleSettings.TabIndex = 55;
+            this.chkShowJconsoleSettings.Text = "Show settings";
+            this.chkShowJconsoleSettings.UseVisualStyleBackColor = true;
+            this.chkShowJconsoleSettings.CheckedChanged += new System.EventHandler(this.chkShowJconsoleSettings_CheckedChanged);
             // 
-            // chkJConsole4x
+            // richJConsole
             // 
-            this.chkJConsole4x.AutoSize = true;
-            this.chkJConsole4x.Checked = true;
-            this.chkJConsole4x.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.chkJConsole4x.Location = new System.Drawing.Point(9, 46);
-            this.chkJConsole4x.Name = "chkJConsole4x";
-            this.chkJConsole4x.Size = new System.Drawing.Size(73, 17);
-            this.chkJConsole4x.TabIndex = 42;
-            this.chkJConsole4x.Text = "Enable 4x";
-            this.chkJConsole4x.UseVisualStyleBackColor = true;
-            this.chkJConsole4x.CheckedChanged += new System.EventHandler(this.chkJConsole4x_CheckedChanged);
+            this.richJConsole.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.richJConsole.Font = new System.Drawing.Font("Courier New", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.richJConsole.HideSelection = false;
+            this.richJConsole.Location = new System.Drawing.Point(3, 3);
+            this.richJConsole.Name = "richJConsole";
+            this.richJConsole.ScrollBars = System.Windows.Forms.RichTextBoxScrollBars.Vertical;
+            this.richJConsole.Size = new System.Drawing.Size(535, 392);
+            this.richJConsole.TabIndex = 3;
+            this.richJConsole.Text = "";
+            this.richJConsole.WordWrap = false;
             // 
-            // labelJconsoleConnected
+            // vScrollBarJConsole
             // 
-            this.labelJconsoleConnected.AutoSize = true;
-            this.labelJconsoleConnected.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.labelJconsoleConnected.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.labelJconsoleConnected.Location = new System.Drawing.Point(160, 46);
-            this.labelJconsoleConnected.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.labelJconsoleConnected.Name = "labelJconsoleConnected";
-            this.labelJconsoleConnected.Size = new System.Drawing.Size(109, 22);
-            this.labelJconsoleConnected.TabIndex = 45;
-            this.labelJconsoleConnected.Text = "Disconnected";
+            this.vScrollBarJConsole.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.vScrollBarJConsole.LargeChange = 1;
+            this.vScrollBarJConsole.Location = new System.Drawing.Point(541, 3);
+            this.vScrollBarJConsole.Name = "vScrollBarJConsole";
+            this.vScrollBarJConsole.Size = new System.Drawing.Size(19, 392);
+            this.vScrollBarJConsole.TabIndex = 54;
+            this.vScrollBarJConsole.Scroll += new System.Windows.Forms.ScrollEventHandler(this.vScrollBarJConsole_Scroll);
             // 
-            // label14
+            // txtJConsoleSend
             // 
-            this.label14.AutoSize = true;
-            this.label14.Location = new System.Drawing.Point(6, 25);
-            this.label14.Name = "label14";
-            this.label14.Size = new System.Drawing.Size(68, 13);
-            this.label14.TabIndex = 51;
-            this.label14.Text = "&Device Type";
+            this.txtJConsoleSend.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.txtJConsoleSend.Location = new System.Drawing.Point(2, 399);
+            this.txtJConsoleSend.Margin = new System.Windows.Forms.Padding(2);
+            this.txtJConsoleSend.Name = "txtJConsoleSend";
+            this.txtJConsoleSend.Size = new System.Drawing.Size(535, 20);
+            this.txtJConsoleSend.TabIndex = 0;
+            this.txtJConsoleSend.TextChanged += new System.EventHandler(this.txtJConsoleSend_TextChanged);
             // 
-            // comboJ2534DLL
+            // btnJConsoleUploadScript
             // 
-            this.comboJ2534DLL.FormattingEnabled = true;
-            this.comboJ2534DLL.Location = new System.Drawing.Point(80, 19);
-            this.comboJ2534DLL.Name = "comboJ2534DLL";
-            this.comboJ2534DLL.Size = new System.Drawing.Size(189, 21);
-            this.comboJ2534DLL.TabIndex = 52;
-            this.comboJ2534DLL.SelectedIndexChanged += new System.EventHandler(this.comboJ2534DLL_SelectedIndexChanged);
+            this.btnJConsoleUploadScript.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.btnJConsoleUploadScript.Location = new System.Drawing.Point(10, 423);
+            this.btnJConsoleUploadScript.Name = "btnJConsoleUploadScript";
+            this.btnJConsoleUploadScript.Size = new System.Drawing.Size(82, 24);
+            this.btnJConsoleUploadScript.TabIndex = 0;
+            this.btnJConsoleUploadScript.Text = "Upload script";
+            this.btnJConsoleUploadScript.UseVisualStyleBackColor = true;
+            this.btnJConsoleUploadScript.Click += new System.EventHandler(this.btnJConsoleUploadScript_Click);
+            // 
+            // btnJconsoleStopScript
+            // 
+            this.btnJconsoleStopScript.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.btnJconsoleStopScript.Enabled = false;
+            this.btnJconsoleStopScript.Location = new System.Drawing.Point(98, 424);
+            this.btnJconsoleStopScript.Name = "btnJconsoleStopScript";
+            this.btnJconsoleStopScript.Size = new System.Drawing.Size(81, 23);
+            this.btnJconsoleStopScript.TabIndex = 46;
+            this.btnJconsoleStopScript.Text = "Stop Script";
+            this.btnJconsoleStopScript.UseVisualStyleBackColor = true;
+            this.btnJconsoleStopScript.Click += new System.EventHandler(this.btnStopJScript_Click);
             // 
             // numJConsoleScriptDelay
             // 
             this.numJConsoleScriptDelay.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.numJConsoleScriptDelay.Location = new System.Drawing.Point(316, 444);
+            this.numJConsoleScriptDelay.Location = new System.Drawing.Point(316, 435);
             this.numJConsoleScriptDelay.Maximum = new decimal(new int[] {
             10000,
             0,
@@ -4273,60 +4536,11 @@ namespace UniversalPatcher
             // 
             this.label20.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.label20.AutoSize = true;
-            this.label20.Location = new System.Drawing.Point(226, 446);
+            this.label20.Location = new System.Drawing.Point(226, 437);
             this.label20.Name = "label20";
             this.label20.Size = new System.Drawing.Size(84, 13);
             this.label20.TabIndex = 41;
             this.label20.Text = "Script delay (ms)";
-            // 
-            // richJConsole
-            // 
-            this.richJConsole.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.richJConsole.Font = new System.Drawing.Font("Courier New", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.richJConsole.HideSelection = false;
-            this.richJConsole.Location = new System.Drawing.Point(3, 3);
-            this.richJConsole.Name = "richJConsole";
-            this.richJConsole.ScrollBars = System.Windows.Forms.RichTextBoxScrollBars.Vertical;
-            this.richJConsole.Size = new System.Drawing.Size(477, 401);
-            this.richJConsole.TabIndex = 3;
-            this.richJConsole.Text = "";
-            this.richJConsole.WordWrap = false;
-            // 
-            // btnJconsoleStopScript
-            // 
-            this.btnJconsoleStopScript.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.btnJconsoleStopScript.Enabled = false;
-            this.btnJconsoleStopScript.Location = new System.Drawing.Point(98, 433);
-            this.btnJconsoleStopScript.Name = "btnJconsoleStopScript";
-            this.btnJconsoleStopScript.Size = new System.Drawing.Size(81, 23);
-            this.btnJconsoleStopScript.TabIndex = 46;
-            this.btnJconsoleStopScript.Text = "Stop Script";
-            this.btnJconsoleStopScript.UseVisualStyleBackColor = true;
-            this.btnJconsoleStopScript.Click += new System.EventHandler(this.btnStopJScript_Click);
-            // 
-            // txtJConsoleSend
-            // 
-            this.txtJConsoleSend.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.txtJConsoleSend.Location = new System.Drawing.Point(2, 408);
-            this.txtJConsoleSend.Margin = new System.Windows.Forms.Padding(2);
-            this.txtJConsoleSend.Name = "txtJConsoleSend";
-            this.txtJConsoleSend.Size = new System.Drawing.Size(477, 20);
-            this.txtJConsoleSend.TabIndex = 0;
-            this.txtJConsoleSend.TextChanged += new System.EventHandler(this.txtJConsoleSend_TextChanged);
-            // 
-            // btnJConsoleUploadScript
-            // 
-            this.btnJConsoleUploadScript.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.btnJConsoleUploadScript.Location = new System.Drawing.Point(10, 432);
-            this.btnJConsoleUploadScript.Name = "btnJConsoleUploadScript";
-            this.btnJConsoleUploadScript.Size = new System.Drawing.Size(82, 24);
-            this.btnJConsoleUploadScript.TabIndex = 0;
-            this.btnJConsoleUploadScript.Text = "Upload script";
-            this.btnJConsoleUploadScript.UseVisualStyleBackColor = true;
-            this.btnJConsoleUploadScript.Click += new System.EventHandler(this.btnJConsoleUploadScript_Click);
             // 
             // groupJConsoleProto
             // 
@@ -4334,7 +4548,7 @@ namespace UniversalPatcher
             this.groupJConsoleProto.Controls.Add(this.radioJConsoleProto2);
             this.groupJConsoleProto.Controls.Add(this.radioJConsoleProto1);
             this.groupJConsoleProto.Enabled = false;
-            this.groupJConsoleProto.Location = new System.Drawing.Point(384, 432);
+            this.groupJConsoleProto.Location = new System.Drawing.Point(384, 423);
             this.groupJConsoleProto.Name = "groupJConsoleProto";
             this.groupJConsoleProto.Size = new System.Drawing.Size(94, 43);
             this.groupJConsoleProto.TabIndex = 47;
@@ -4365,16 +4579,17 @@ namespace UniversalPatcher
             this.radioJConsoleProto1.UseVisualStyleBackColor = true;
             this.radioJConsoleProto1.CheckedChanged += new System.EventHandler(this.radioJConsoleProto1_CheckedChanged);
             // 
-            // tabAlgoTest
+            // tabAlgo
             // 
-            this.tabAlgoTest.Controls.Add(this.groupBox5);
-            this.tabAlgoTest.Controls.Add(this.txtAlgoTest);
-            this.tabAlgoTest.Location = new System.Drawing.Point(4, 22);
-            this.tabAlgoTest.Name = "tabAlgoTest";
-            this.tabAlgoTest.Size = new System.Drawing.Size(966, 480);
-            this.tabAlgoTest.TabIndex = 8;
-            this.tabAlgoTest.Text = "AlgoTest";
-            this.tabAlgoTest.UseVisualStyleBackColor = true;
+            this.tabAlgo.Controls.Add(this.groupBox5);
+            this.tabAlgo.Controls.Add(this.txtAlgoTest);
+            this.tabAlgo.ImageKey = "tab_algotest_32.png";
+            this.tabAlgo.Location = new System.Drawing.Point(4, 22);
+            this.tabAlgo.Name = "tabAlgo";
+            this.tabAlgo.Size = new System.Drawing.Size(1074, 471);
+            this.tabAlgo.TabIndex = 8;
+            this.tabAlgo.Text = "Algo";
+            this.tabAlgo.UseVisualStyleBackColor = true;
             // 
             // groupBox5
             // 
@@ -4551,61 +4766,82 @@ namespace UniversalPatcher
             this.txtAlgoTest.Multiline = true;
             this.txtAlgoTest.Name = "txtAlgoTest";
             this.txtAlgoTest.ScrollBars = System.Windows.Forms.ScrollBars.Both;
-            this.txtAlgoTest.Size = new System.Drawing.Size(787, 477);
+            this.txtAlgoTest.Size = new System.Drawing.Size(895, 468);
             this.txtAlgoTest.TabIndex = 4;
             // 
-            // tabCANdevices
+            // tabDevices
             // 
-            this.tabCANdevices.Controls.Add(this.dataGridCANDevices);
-            this.tabCANdevices.Location = new System.Drawing.Point(4, 22);
-            this.tabCANdevices.Name = "tabCANdevices";
-            this.tabCANdevices.Size = new System.Drawing.Size(966, 480);
-            this.tabCANdevices.TabIndex = 9;
-            this.tabCANdevices.Text = "Devices";
-            this.tabCANdevices.UseVisualStyleBackColor = true;
+            this.tabDevices.Controls.Add(this.dataGridCANDevices);
+            this.tabDevices.ImageKey = "tab_devices_32.png";
+            this.tabDevices.Location = new System.Drawing.Point(4, 22);
+            this.tabDevices.Name = "tabDevices";
+            this.tabDevices.Size = new System.Drawing.Size(1074, 471);
+            this.tabDevices.TabIndex = 9;
+            this.tabDevices.Text = "Devices";
+            this.tabDevices.UseVisualStyleBackColor = true;
             // 
             // dataGridCANDevices
             // 
-            dataGridViewCellStyle13.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle13.BackColor = System.Drawing.SystemColors.Control;
-            dataGridViewCellStyle13.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle13.ForeColor = System.Drawing.SystemColors.WindowText;
-            dataGridViewCellStyle13.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle13.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle13.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dataGridCANDevices.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle13;
+            dataGridViewCellStyle10.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle10.BackColor = System.Drawing.SystemColors.Control;
+            dataGridViewCellStyle10.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle10.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle10.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle10.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle10.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dataGridCANDevices.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle10;
             this.dataGridCANDevices.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridViewCellStyle14.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle14.BackColor = System.Drawing.SystemColors.Window;
-            dataGridViewCellStyle14.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle14.ForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle14.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle14.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle14.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.dataGridCANDevices.DefaultCellStyle = dataGridViewCellStyle14;
+            dataGridViewCellStyle11.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle11.BackColor = System.Drawing.SystemColors.Window;
+            dataGridViewCellStyle11.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle11.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle11.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle11.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle11.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dataGridCANDevices.DefaultCellStyle = dataGridViewCellStyle11;
             this.dataGridCANDevices.Dock = System.Windows.Forms.DockStyle.Fill;
             this.dataGridCANDevices.Location = new System.Drawing.Point(0, 0);
             this.dataGridCANDevices.Name = "dataGridCANDevices";
-            dataGridViewCellStyle15.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle15.BackColor = System.Drawing.SystemColors.Control;
-            dataGridViewCellStyle15.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle15.ForeColor = System.Drawing.SystemColors.WindowText;
-            dataGridViewCellStyle15.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle15.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle15.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dataGridCANDevices.RowHeadersDefaultCellStyle = dataGridViewCellStyle15;
-            this.dataGridCANDevices.Size = new System.Drawing.Size(966, 480);
+            dataGridViewCellStyle12.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle12.BackColor = System.Drawing.SystemColors.Control;
+            dataGridViewCellStyle12.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle12.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle12.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle12.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle12.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dataGridCANDevices.RowHeadersDefaultCellStyle = dataGridViewCellStyle12;
+            this.dataGridCANDevices.Size = new System.Drawing.Size(1074, 471);
             this.dataGridCANDevices.TabIndex = 0;
             // 
-            // btnConnect
+            // imageListButtons
             // 
-            this.btnConnect.Location = new System.Drawing.Point(12, 24);
-            this.btnConnect.Name = "btnConnect";
-            this.btnConnect.Size = new System.Drawing.Size(89, 32);
-            this.btnConnect.TabIndex = 23;
-            this.btnConnect.Text = "Connect";
-            this.btnConnect.UseVisualStyleBackColor = true;
-            this.btnConnect.Click += new System.EventHandler(this.btnConnect2_Click);
+            this.imageListButtons.ImageStream = ((System.Windows.Forms.ImageListStreamer)(resources.GetObject("imageListButtons.ImageStream")));
+            this.imageListButtons.TransparentColor = System.Drawing.Color.Transparent;
+            this.imageListButtons.Images.SetKeyName(0, "connect_busy_32.png");
+            this.imageListButtons.Images.SetKeyName(1, "connect_connected_32.png");
+            this.imageListButtons.Images.SetKeyName(2, "connect_disconnected_32.png");
+            this.imageListButtons.Images.SetKeyName(3, "log_start_32.png");
+            this.imageListButtons.Images.SetKeyName(4, "log_stop_32.png");
+            this.imageListButtons.Images.SetKeyName(5, "tab_algo_32.png");
+            this.imageListButtons.Images.SetKeyName(6, "tab_algo_selected_32.png");
+            this.imageListButtons.Images.SetKeyName(7, "tab_analyzer_32.png");
+            this.imageListButtons.Images.SetKeyName(8, "tab_analyzer_selected_32.png");
+            this.imageListButtons.Images.SetKeyName(9, "tab_console_32.png");
+            this.imageListButtons.Images.SetKeyName(10, "tab_console_selected_32.png");
+            this.imageListButtons.Images.SetKeyName(11, "tab_devices_32.png");
+            this.imageListButtons.Images.SetKeyName(12, "tab_devices_selected_32.png");
+            this.imageListButtons.Images.SetKeyName(13, "tab_dtc_32.png");
+            this.imageListButtons.Images.SetKeyName(14, "tab_dtc_selected_32.png");
+            this.imageListButtons.Images.SetKeyName(15, "tab_j2534_32.png");
+            this.imageListButtons.Images.SetKeyName(16, "tab_j2534_selected_32.png");
+            this.imageListButtons.Images.SetKeyName(17, "tab_log_32.png");
+            this.imageListButtons.Images.SetKeyName(18, "tab_log_selected_32.png");
+            this.imageListButtons.Images.SetKeyName(19, "tab_pideditor_32.png");
+            this.imageListButtons.Images.SetKeyName(20, "tab_pideditor_selected_32.png");
+            this.imageListButtons.Images.SetKeyName(21, "tab_profile_32.png");
+            this.imageListButtons.Images.SetKeyName(22, "tab_profile_selected_32.png");
+            this.imageListButtons.Images.SetKeyName(23, "tab_settings_32.png");
+            this.imageListButtons.Images.SetKeyName(24, "tab_settings_selected_32.png");
             // 
             // labelProgress
             // 
@@ -4613,19 +4849,37 @@ namespace UniversalPatcher
             | System.Windows.Forms.AnchorStyles.Right)));
             this.labelProgress.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.labelProgress.Font = new System.Drawing.Font("Courier New", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.labelProgress.Location = new System.Drawing.Point(569, 26);
+            this.labelProgress.Location = new System.Drawing.Point(228, 24);
             this.labelProgress.Name = "labelProgress";
-            this.labelProgress.Size = new System.Drawing.Size(408, 57);
+            this.labelProgress.Size = new System.Drawing.Size(371, 42);
             this.labelProgress.TabIndex = 22;
             this.labelProgress.Text = "idle";
             // 
+            // btnConnect
+            // 
+            this.btnConnect.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnConnect.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnConnect.ImageKey = "connect_disconnected_32.png";
+            this.btnConnect.ImageList = this.imageListButtons;
+            this.btnConnect.Location = new System.Drawing.Point(3, 24);
+            this.btnConnect.Name = "btnConnect";
+            this.btnConnect.Size = new System.Drawing.Size(108, 42);
+            this.btnConnect.TabIndex = 23;
+            this.btnConnect.Text = "Connect";
+            this.btnConnect.UseVisualStyleBackColor = true;
+            this.btnConnect.Click += new System.EventHandler(this.btnConnect_Click);
+            // 
             // btnStartStop
             // 
-            this.btnStartStop.Location = new System.Drawing.Point(116, 24);
+            this.btnStartStop.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnStartStop.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnStartStop.ImageKey = "log_start_32.png";
+            this.btnStartStop.ImageList = this.imageListButtons;
+            this.btnStartStop.Location = new System.Drawing.Point(117, 24);
             this.btnStartStop.Name = "btnStartStop";
-            this.btnStartStop.Size = new System.Drawing.Size(447, 32);
+            this.btnStartStop.Size = new System.Drawing.Size(105, 42);
             this.btnStartStop.TabIndex = 5;
-            this.btnStartStop.Text = "Start Logging";
+            this.btnStartStop.Text = "Start";
             this.btnStartStop.UseVisualStyleBackColor = true;
             this.btnStartStop.Click += new System.EventHandler(this.btnStartStop_Click);
             // 
@@ -4636,7 +4890,7 @@ namespace UniversalPatcher
             this.txtResult.HideSelection = false;
             this.txtResult.Location = new System.Drawing.Point(0, 0);
             this.txtResult.Name = "txtResult";
-            this.txtResult.Size = new System.Drawing.Size(974, 135);
+            this.txtResult.Size = new System.Drawing.Size(1082, 134);
             this.txtResult.TabIndex = 6;
             this.txtResult.Text = "";
             // 
@@ -4645,12 +4899,13 @@ namespace UniversalPatcher
             this.menuStrip1.ImageScalingSize = new System.Drawing.Size(20, 20);
             this.menuStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.fileToolStripMenuItem,
+            this.settingsToolStripMenuItem,
             this.actionToolStripMenuItem,
             this.toolsToolStripMenuItem,
             this.helpToolStripMenuItem});
             this.menuStrip1.Location = new System.Drawing.Point(0, 0);
             this.menuStrip1.Name = "menuStrip1";
-            this.menuStrip1.Size = new System.Drawing.Size(980, 24);
+            this.menuStrip1.Size = new System.Drawing.Size(1088, 24);
             this.menuStrip1.TabIndex = 4;
             this.menuStrip1.Text = "menuStrip1";
             this.menuStrip1.ItemClicked += new System.Windows.Forms.ToolStripItemClickedEventHandler(this.menuStrip1_ItemClicked);
@@ -4658,94 +4913,100 @@ namespace UniversalPatcher
             // fileToolStripMenuItem
             // 
             this.fileToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.newProfileToolStripMenuItem,
             this.loadProfileToolStripMenuItem,
             this.saveProfileToolStripMenuItem,
             this.saveProfileAsToolStripMenuItem,
-            this.newProfileToolStripMenuItem,
             this.showOldPIDProfileToolStripMenuItem,
             this.toolStripSeparator1,
-            this.playbackLogfileToolStripMenuItem,
+            this.playbackUPXLogfileToolStripMenuItem,
+            this.exportLogDataToCSVToolStripMenuItem,
             this.saveVPWConsoleToolStripMenuItem,
-            this.saveJConsoleToolStripMenuItem,
-            this.toolStripSeparator3,
-            this.createDebugLogToolStripMenuItem,
-            this.modeToolStripMenuItem});
+            this.saveJConsoleToolStripMenuItem});
             this.fileToolStripMenuItem.Name = "fileToolStripMenuItem";
             this.fileToolStripMenuItem.Size = new System.Drawing.Size(37, 20);
             this.fileToolStripMenuItem.Text = "&File";
             // 
+            // newProfileToolStripMenuItem
+            // 
+            this.newProfileToolStripMenuItem.Name = "newProfileToolStripMenuItem";
+            this.newProfileToolStripMenuItem.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.N)));
+            this.newProfileToolStripMenuItem.Size = new System.Drawing.Size(230, 22);
+            this.newProfileToolStripMenuItem.Text = "New profile";
+            this.newProfileToolStripMenuItem.Click += new System.EventHandler(this.newProfileToolStripMenuItem_Click);
+            // 
             // loadProfileToolStripMenuItem
             // 
             this.loadProfileToolStripMenuItem.Name = "loadProfileToolStripMenuItem";
-            this.loadProfileToolStripMenuItem.Size = new System.Drawing.Size(181, 22);
-            this.loadProfileToolStripMenuItem.Text = "Load profile";
+            this.loadProfileToolStripMenuItem.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.O)));
+            this.loadProfileToolStripMenuItem.Size = new System.Drawing.Size(230, 22);
+            this.loadProfileToolStripMenuItem.Text = "Load profile...";
             this.loadProfileToolStripMenuItem.Click += new System.EventHandler(this.loadProfileToolStripMenuItem_Click);
             // 
             // saveProfileToolStripMenuItem
             // 
             this.saveProfileToolStripMenuItem.Name = "saveProfileToolStripMenuItem";
-            this.saveProfileToolStripMenuItem.Size = new System.Drawing.Size(181, 22);
+            this.saveProfileToolStripMenuItem.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.S)));
+            this.saveProfileToolStripMenuItem.Size = new System.Drawing.Size(230, 22);
             this.saveProfileToolStripMenuItem.Text = "Save profile";
             this.saveProfileToolStripMenuItem.Click += new System.EventHandler(this.saveProfileToolStripMenuItem_Click);
             // 
             // saveProfileAsToolStripMenuItem
             // 
             this.saveProfileAsToolStripMenuItem.Name = "saveProfileAsToolStripMenuItem";
-            this.saveProfileAsToolStripMenuItem.Size = new System.Drawing.Size(181, 22);
+            this.saveProfileAsToolStripMenuItem.ShortcutKeys = ((System.Windows.Forms.Keys)(((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Shift) 
+            | System.Windows.Forms.Keys.S)));
+            this.saveProfileAsToolStripMenuItem.Size = new System.Drawing.Size(230, 22);
             this.saveProfileAsToolStripMenuItem.Text = "Save profile as...";
             this.saveProfileAsToolStripMenuItem.Click += new System.EventHandler(this.saveProfileAsToolStripMenuItem_Click);
-            // 
-            // newProfileToolStripMenuItem
-            // 
-            this.newProfileToolStripMenuItem.Name = "newProfileToolStripMenuItem";
-            this.newProfileToolStripMenuItem.Size = new System.Drawing.Size(181, 22);
-            this.newProfileToolStripMenuItem.Text = "New profile";
-            this.newProfileToolStripMenuItem.Click += new System.EventHandler(this.newProfileToolStripMenuItem_Click);
             // 
             // showOldPIDProfileToolStripMenuItem
             // 
             this.showOldPIDProfileToolStripMenuItem.Name = "showOldPIDProfileToolStripMenuItem";
-            this.showOldPIDProfileToolStripMenuItem.Size = new System.Drawing.Size(181, 22);
-            this.showOldPIDProfileToolStripMenuItem.Text = "Show old PID profile";
+            this.showOldPIDProfileToolStripMenuItem.Size = new System.Drawing.Size(230, 22);
+            this.showOldPIDProfileToolStripMenuItem.Text = "Import old PID profile...";
             this.showOldPIDProfileToolStripMenuItem.Click += new System.EventHandler(this.showOldPIDProfileToolStripMenuItem_Click);
             // 
             // toolStripSeparator1
             // 
             this.toolStripSeparator1.Name = "toolStripSeparator1";
-            this.toolStripSeparator1.Size = new System.Drawing.Size(178, 6);
+            this.toolStripSeparator1.Size = new System.Drawing.Size(227, 6);
             // 
-            // playbackLogfileToolStripMenuItem
+            // playbackUPXLogfileToolStripMenuItem
             // 
-            this.playbackLogfileToolStripMenuItem.Name = "playbackLogfileToolStripMenuItem";
-            this.playbackLogfileToolStripMenuItem.Size = new System.Drawing.Size(181, 22);
-            this.playbackLogfileToolStripMenuItem.Text = "Playback logfile";
-            this.playbackLogfileToolStripMenuItem.Click += new System.EventHandler(this.playbackLogfileToolStripMenuItem_Click);
+            this.playbackUPXLogfileToolStripMenuItem.Name = "playbackUPXLogfileToolStripMenuItem";
+            this.playbackUPXLogfileToolStripMenuItem.Size = new System.Drawing.Size(230, 22);
+            this.playbackUPXLogfileToolStripMenuItem.Text = "Playback logfile...";
+            this.playbackUPXLogfileToolStripMenuItem.Click += new System.EventHandler(this.playbackUPXLogfileToolStripMenuItem_Click);
+            // 
+            // exportLogDataToCSVToolStripMenuItem
+            // 
+            this.exportLogDataToCSVToolStripMenuItem.Name = "exportLogDataToCSVToolStripMenuItem";
+            this.exportLogDataToCSVToolStripMenuItem.Size = new System.Drawing.Size(230, 22);
+            this.exportLogDataToCSVToolStripMenuItem.Text = "Export log data to CSV...";
+            this.exportLogDataToCSVToolStripMenuItem.Click += new System.EventHandler(this.exportLogDataToCSVToolStripMenuItem_Click);
             // 
             // saveVPWConsoleToolStripMenuItem
             // 
             this.saveVPWConsoleToolStripMenuItem.Name = "saveVPWConsoleToolStripMenuItem";
-            this.saveVPWConsoleToolStripMenuItem.Size = new System.Drawing.Size(181, 22);
-            this.saveVPWConsoleToolStripMenuItem.Text = "Save VPW Console";
+            this.saveVPWConsoleToolStripMenuItem.Size = new System.Drawing.Size(230, 22);
+            this.saveVPWConsoleToolStripMenuItem.Text = "Save Console...";
             this.saveVPWConsoleToolStripMenuItem.Click += new System.EventHandler(this.saveVPWConsoleToolStripMenuItem_Click);
             // 
             // saveJConsoleToolStripMenuItem
             // 
             this.saveJConsoleToolStripMenuItem.Name = "saveJConsoleToolStripMenuItem";
-            this.saveJConsoleToolStripMenuItem.Size = new System.Drawing.Size(181, 22);
-            this.saveJConsoleToolStripMenuItem.Text = "Save J-Console";
+            this.saveJConsoleToolStripMenuItem.Size = new System.Drawing.Size(230, 22);
+            this.saveJConsoleToolStripMenuItem.Text = "Save J-Console...";
             this.saveJConsoleToolStripMenuItem.Click += new System.EventHandler(this.saveJConsoleToolStripMenuItem_Click);
             // 
-            // toolStripSeparator3
+            // settingsToolStripMenuItem
             // 
-            this.toolStripSeparator3.Name = "toolStripSeparator3";
-            this.toolStripSeparator3.Size = new System.Drawing.Size(178, 6);
-            // 
-            // createDebugLogToolStripMenuItem
-            // 
-            this.createDebugLogToolStripMenuItem.Name = "createDebugLogToolStripMenuItem";
-            this.createDebugLogToolStripMenuItem.Size = new System.Drawing.Size(181, 22);
-            this.createDebugLogToolStripMenuItem.Text = "Create debug log...";
-            this.createDebugLogToolStripMenuItem.Click += new System.EventHandler(this.createDebugLogToolStripMenuItem_Click);
+            this.settingsToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.modeToolStripMenuItem});
+            this.settingsToolStripMenuItem.Name = "settingsToolStripMenuItem";
+            this.settingsToolStripMenuItem.Size = new System.Drawing.Size(61, 20);
+            this.settingsToolStripMenuItem.Text = "&Settings";
             // 
             // modeToolStripMenuItem
             // 
@@ -4754,7 +5015,7 @@ namespace UniversalPatcher
             this.basicToolStripMenuItem,
             this.advancedToolStripMenuItem});
             this.modeToolStripMenuItem.Name = "modeToolStripMenuItem";
-            this.modeToolStripMenuItem.Size = new System.Drawing.Size(181, 22);
+            this.modeToolStripMenuItem.Size = new System.Drawing.Size(105, 22);
             this.modeToolStripMenuItem.Text = "Mode";
             // 
             // touristToolStripMenuItem
@@ -4781,10 +5042,11 @@ namespace UniversalPatcher
             // actionToolStripMenuItem
             // 
             this.actionToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.clearJConsoleDataToolStripMenuItem,
-            this.clearVPWConsoleDataToolStripMenuItem,
             this.connectDisconnectToolStripMenuItem,
             this.filterSupportedPidsToolStripMenuItem,
+            this.toolStripSeparatorAction,
+            this.clearJConsoleDataToolStripMenuItem,
+            this.clearVPWConsoleDataToolStripMenuItem,
             this.toolStripSeparator6,
             this.parseBinfileToScriptToolStripMenuItem,
             this.parseLogfileToBinToolStripMenuItem1,
@@ -4796,44 +5058,49 @@ namespace UniversalPatcher
             this.actionToolStripMenuItem.Size = new System.Drawing.Size(54, 20);
             this.actionToolStripMenuItem.Text = "Action";
             // 
-            // clearJConsoleDataToolStripMenuItem
-            // 
-            this.clearJConsoleDataToolStripMenuItem.Name = "clearJConsoleDataToolStripMenuItem";
-            this.clearJConsoleDataToolStripMenuItem.Size = new System.Drawing.Size(267, 22);
-            this.clearJConsoleDataToolStripMenuItem.Text = "Clear J-Console data";
-            this.clearJConsoleDataToolStripMenuItem.Click += new System.EventHandler(this.clearJConsoleDataToolStripMenuItem_Click);
-            // 
-            // clearVPWConsoleDataToolStripMenuItem
-            // 
-            this.clearVPWConsoleDataToolStripMenuItem.Name = "clearVPWConsoleDataToolStripMenuItem";
-            this.clearVPWConsoleDataToolStripMenuItem.Size = new System.Drawing.Size(267, 22);
-            this.clearVPWConsoleDataToolStripMenuItem.Text = "Clear VPW-Console data";
-            this.clearVPWConsoleDataToolStripMenuItem.Click += new System.EventHandler(this.clearVPWConsoleDataToolStripMenuItem_Click);
-            // 
             // connectDisconnectToolStripMenuItem
             // 
             this.connectDisconnectToolStripMenuItem.Name = "connectDisconnectToolStripMenuItem";
-            this.connectDisconnectToolStripMenuItem.Size = new System.Drawing.Size(267, 22);
+            this.connectDisconnectToolStripMenuItem.Size = new System.Drawing.Size(264, 22);
             this.connectDisconnectToolStripMenuItem.Text = "Connect/Disconnect";
             this.connectDisconnectToolStripMenuItem.Click += new System.EventHandler(this.connectDisconnectToolStripMenuItem_Click);
             // 
             // filterSupportedPidsToolStripMenuItem
             // 
             this.filterSupportedPidsToolStripMenuItem.Name = "filterSupportedPidsToolStripMenuItem";
-            this.filterSupportedPidsToolStripMenuItem.Size = new System.Drawing.Size(267, 22);
-            this.filterSupportedPidsToolStripMenuItem.Text = "Filter pids by BIN file";
+            this.filterSupportedPidsToolStripMenuItem.Size = new System.Drawing.Size(264, 22);
+            this.filterSupportedPidsToolStripMenuItem.Text = "Filter PIDs by BIN file...";
             this.filterSupportedPidsToolStripMenuItem.Click += new System.EventHandler(this.filterSupportedPidsToolStripMenuItem_Click);
+            // 
+            // toolStripSeparatorAction
+            // 
+            this.toolStripSeparatorAction.Name = "toolStripSeparatorAction";
+            this.toolStripSeparatorAction.Size = new System.Drawing.Size(261, 6);
+            // 
+            // clearJConsoleDataToolStripMenuItem
+            // 
+            this.clearJConsoleDataToolStripMenuItem.Name = "clearJConsoleDataToolStripMenuItem";
+            this.clearJConsoleDataToolStripMenuItem.Size = new System.Drawing.Size(264, 22);
+            this.clearJConsoleDataToolStripMenuItem.Text = "Clear J-Console data";
+            this.clearJConsoleDataToolStripMenuItem.Click += new System.EventHandler(this.clearJConsoleDataToolStripMenuItem_Click);
+            // 
+            // clearVPWConsoleDataToolStripMenuItem
+            // 
+            this.clearVPWConsoleDataToolStripMenuItem.Name = "clearVPWConsoleDataToolStripMenuItem";
+            this.clearVPWConsoleDataToolStripMenuItem.Size = new System.Drawing.Size(264, 22);
+            this.clearVPWConsoleDataToolStripMenuItem.Text = "Clear VPW-Console data";
+            this.clearVPWConsoleDataToolStripMenuItem.Click += new System.EventHandler(this.clearVPWConsoleDataToolStripMenuItem_Click);
             // 
             // toolStripSeparator6
             // 
             this.toolStripSeparator6.Name = "toolStripSeparator6";
-            this.toolStripSeparator6.Size = new System.Drawing.Size(264, 6);
+            this.toolStripSeparator6.Size = new System.Drawing.Size(261, 6);
             // 
             // parseBinfileToScriptToolStripMenuItem
             // 
             this.parseBinfileToScriptToolStripMenuItem.Name = "parseBinfileToScriptToolStripMenuItem";
-            this.parseBinfileToScriptToolStripMenuItem.Size = new System.Drawing.Size(267, 22);
-            this.parseBinfileToScriptToolStripMenuItem.Text = "Parse binfile to script";
+            this.parseBinfileToScriptToolStripMenuItem.Size = new System.Drawing.Size(264, 22);
+            this.parseBinfileToScriptToolStripMenuItem.Text = "Parse binfile to script...";
             this.parseBinfileToScriptToolStripMenuItem.Click += new System.EventHandler(this.parseBinfileToScriptToolStripMenuItem_Click);
             // 
             // parseLogfileToBinToolStripMenuItem1
@@ -4847,7 +5114,7 @@ namespace UniversalPatcher
             this.parseCAN78LogfileToBinToolStripMenuItem,
             this.parseKline23LogfileToBinToolStripMenuItem});
             this.parseLogfileToBinToolStripMenuItem1.Name = "parseLogfileToBinToolStripMenuItem1";
-            this.parseLogfileToBinToolStripMenuItem1.Size = new System.Drawing.Size(267, 22);
+            this.parseLogfileToBinToolStripMenuItem1.Size = new System.Drawing.Size(264, 22);
             this.parseLogfileToBinToolStripMenuItem1.Text = "Parse logfile to bin";
             this.parseLogfileToBinToolStripMenuItem1.Click += new System.EventHandler(this.parseLogfileToBinToolStripMenuItem1_Click);
             // 
@@ -4911,7 +5178,7 @@ namespace UniversalPatcher
             this.parseCAN78LogToBinToolStripMenuItem,
             this.parseKline23LogToBinToolStripMenuItem});
             this.parseVPWConsoleLogToBinToolStripMenuItem.Name = "parseVPWConsoleLogToBinToolStripMenuItem";
-            this.parseVPWConsoleLogToBinToolStripMenuItem.Size = new System.Drawing.Size(267, 22);
+            this.parseVPWConsoleLogToBinToolStripMenuItem.Size = new System.Drawing.Size(264, 22);
             this.parseVPWConsoleLogToBinToolStripMenuItem.Text = "Parse console log to bin";
             // 
             // customizableParserToolStripMenuItem1
@@ -4966,21 +5233,21 @@ namespace UniversalPatcher
             // toolStripSeparator7
             // 
             this.toolStripSeparator7.Name = "toolStripSeparator7";
-            this.toolStripSeparator7.Size = new System.Drawing.Size(264, 6);
+            this.toolStripSeparator7.Size = new System.Drawing.Size(261, 6);
             // 
             // queryCANDevicesToolStripMenuItem
             // 
             this.queryCANDevicesToolStripMenuItem.Name = "queryCANDevicesToolStripMenuItem";
-            this.queryCANDevicesToolStripMenuItem.Size = new System.Drawing.Size(267, 22);
-            this.queryCANDevicesToolStripMenuItem.Text = "Query All Devices (JConsole)";
+            this.queryCANDevicesToolStripMenuItem.Size = new System.Drawing.Size(264, 22);
+            this.queryCANDevicesToolStripMenuItem.Text = "Query all devices (J-Console)";
             this.queryCANDevicesToolStripMenuItem.Click += new System.EventHandler(this.queryCANDevicesToolStripMenuItem_Click);
             // 
             // queryCANDevicesMainConnectionToolStripMenuItem
             // 
             this.queryCANDevicesMainConnectionToolStripMenuItem.Enabled = false;
             this.queryCANDevicesMainConnectionToolStripMenuItem.Name = "queryCANDevicesMainConnectionToolStripMenuItem";
-            this.queryCANDevicesMainConnectionToolStripMenuItem.Size = new System.Drawing.Size(267, 22);
-            this.queryCANDevicesMainConnectionToolStripMenuItem.Text = "Query All Devices (Main connection)";
+            this.queryCANDevicesMainConnectionToolStripMenuItem.Size = new System.Drawing.Size(264, 22);
+            this.queryCANDevicesMainConnectionToolStripMenuItem.Text = "Query all devices (main connection)";
             this.queryCANDevicesMainConnectionToolStripMenuItem.Click += new System.EventHandler(this.queryCANDevicesMainConnectionToolStripMenuItem_Click);
             // 
             // toolsToolStripMenuItem
@@ -4992,11 +5259,11 @@ namespace UniversalPatcher
             this.histogramLiveToolStripMenuItem,
             this.histogramLogfileToolStripMenuItem,
             this.sendControlCommandsToolStripMenuItem,
+            this.serialportServerToolStripMenuItem,
             this.toolStripSeparator2,
             this.patcherToolStripMenuItem,
             this.tunerToolStripMenuItem,
-            this.launcherToolStripMenuItem,
-            this.serialportServerToolStripMenuItem});
+            this.launcherToolStripMenuItem});
             this.toolsToolStripMenuItem.Name = "toolsToolStripMenuItem";
             this.toolsToolStripMenuItem.Size = new System.Drawing.Size(46, 20);
             this.toolsToolStripMenuItem.Text = "Tools";
@@ -5004,84 +5271,86 @@ namespace UniversalPatcher
             // dashboardToolStripMenuItem
             // 
             this.dashboardToolStripMenuItem.Name = "dashboardToolStripMenuItem";
-            this.dashboardToolStripMenuItem.Size = new System.Drawing.Size(208, 22);
+            this.dashboardToolStripMenuItem.Size = new System.Drawing.Size(204, 22);
             this.dashboardToolStripMenuItem.Text = "Dashboard";
             this.dashboardToolStripMenuItem.Click += new System.EventHandler(this.dashboardToolStripMenuItem_Click);
             // 
             // graphicsToolStripMenuItem
             // 
             this.graphicsToolStripMenuItem.Name = "graphicsToolStripMenuItem";
-            this.graphicsToolStripMenuItem.Size = new System.Drawing.Size(208, 22);
-            this.graphicsToolStripMenuItem.Text = "Graphics Live";
+            this.graphicsToolStripMenuItem.Size = new System.Drawing.Size(204, 22);
+            this.graphicsToolStripMenuItem.Text = "Graphics live";
             this.graphicsToolStripMenuItem.Click += new System.EventHandler(this.graphicsToolStripMenuItem_Click);
             // 
             // graphicsLogfileToolStripMenuItem
             // 
             this.graphicsLogfileToolStripMenuItem.Name = "graphicsLogfileToolStripMenuItem";
-            this.graphicsLogfileToolStripMenuItem.Size = new System.Drawing.Size(208, 22);
-            this.graphicsLogfileToolStripMenuItem.Text = "Graphics Logfile";
+            this.graphicsLogfileToolStripMenuItem.Size = new System.Drawing.Size(204, 22);
+            this.graphicsLogfileToolStripMenuItem.Text = "Graphics logfile";
             this.graphicsLogfileToolStripMenuItem.Click += new System.EventHandler(this.graphicsLogfileToolStripMenuItem_Click);
             // 
             // histogramLiveToolStripMenuItem
             // 
             this.histogramLiveToolStripMenuItem.Name = "histogramLiveToolStripMenuItem";
-            this.histogramLiveToolStripMenuItem.Size = new System.Drawing.Size(208, 22);
-            this.histogramLiveToolStripMenuItem.Text = "Histogram Live";
+            this.histogramLiveToolStripMenuItem.Size = new System.Drawing.Size(204, 22);
+            this.histogramLiveToolStripMenuItem.Text = "Histogram live";
             this.histogramLiveToolStripMenuItem.Click += new System.EventHandler(this.histogramLiveToolStripMenuItem_Click);
             // 
             // histogramLogfileToolStripMenuItem
             // 
             this.histogramLogfileToolStripMenuItem.Name = "histogramLogfileToolStripMenuItem";
-            this.histogramLogfileToolStripMenuItem.Size = new System.Drawing.Size(208, 22);
-            this.histogramLogfileToolStripMenuItem.Text = "Histogram Logfile";
+            this.histogramLogfileToolStripMenuItem.Size = new System.Drawing.Size(204, 22);
+            this.histogramLogfileToolStripMenuItem.Text = "Histogram logfile";
             this.histogramLogfileToolStripMenuItem.Click += new System.EventHandler(this.histogramLogfileToolStripMenuItem_Click);
             // 
             // sendControlCommandsToolStripMenuItem
             // 
             this.sendControlCommandsToolStripMenuItem.Name = "sendControlCommandsToolStripMenuItem";
-            this.sendControlCommandsToolStripMenuItem.Size = new System.Drawing.Size(208, 22);
-            this.sendControlCommandsToolStripMenuItem.Text = "Send Control Commands";
+            this.sendControlCommandsToolStripMenuItem.Size = new System.Drawing.Size(204, 22);
+            this.sendControlCommandsToolStripMenuItem.Text = "Send control commands";
             this.sendControlCommandsToolStripMenuItem.Click += new System.EventHandler(this.sendControlCommandsToolStripMenuItem_Click);
+            // 
+            // serialportServerToolStripMenuItem
+            // 
+            this.serialportServerToolStripMenuItem.Name = "serialportServerToolStripMenuItem";
+            this.serialportServerToolStripMenuItem.Size = new System.Drawing.Size(204, 22);
+            this.serialportServerToolStripMenuItem.Text = "Serial port server";
+            this.serialportServerToolStripMenuItem.Click += new System.EventHandler(this.serialportServerToolStripMenuItem_Click);
             // 
             // toolStripSeparator2
             // 
             this.toolStripSeparator2.Name = "toolStripSeparator2";
-            this.toolStripSeparator2.Size = new System.Drawing.Size(205, 6);
+            this.toolStripSeparator2.Size = new System.Drawing.Size(201, 6);
             // 
             // patcherToolStripMenuItem
             // 
             this.patcherToolStripMenuItem.Name = "patcherToolStripMenuItem";
-            this.patcherToolStripMenuItem.Size = new System.Drawing.Size(208, 22);
+            this.patcherToolStripMenuItem.Size = new System.Drawing.Size(204, 22);
             this.patcherToolStripMenuItem.Text = "Patcher";
             this.patcherToolStripMenuItem.Click += new System.EventHandler(this.patcherToolStripMenuItem_Click);
             // 
             // tunerToolStripMenuItem
             // 
             this.tunerToolStripMenuItem.Name = "tunerToolStripMenuItem";
-            this.tunerToolStripMenuItem.Size = new System.Drawing.Size(208, 22);
+            this.tunerToolStripMenuItem.Size = new System.Drawing.Size(204, 22);
             this.tunerToolStripMenuItem.Text = "Tuner";
             this.tunerToolStripMenuItem.Click += new System.EventHandler(this.tunerToolStripMenuItem_Click);
             // 
             // launcherToolStripMenuItem
             // 
             this.launcherToolStripMenuItem.Name = "launcherToolStripMenuItem";
-            this.launcherToolStripMenuItem.Size = new System.Drawing.Size(208, 22);
+            this.launcherToolStripMenuItem.Size = new System.Drawing.Size(204, 22);
             this.launcherToolStripMenuItem.Text = "Launcher";
             this.launcherToolStripMenuItem.Click += new System.EventHandler(this.launcherToolStripMenuItem_Click);
-            // 
-            // serialportServerToolStripMenuItem
-            // 
-            this.serialportServerToolStripMenuItem.Name = "serialportServerToolStripMenuItem";
-            this.serialportServerToolStripMenuItem.Size = new System.Drawing.Size(208, 22);
-            this.serialportServerToolStripMenuItem.Text = "Serialport Server";
-            this.serialportServerToolStripMenuItem.Click += new System.EventHandler(this.serialportServerToolStripMenuItem_Click);
             // 
             // helpToolStripMenuItem
             // 
             this.helpToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.aboutToolStripMenuItem,
             this.creditsToolStripMenuItem,
-            this.homepageToolStripMenuItem});
+            this.homepageToolStripMenuItem,
+            this.toolStripSeparatorHelp,
+            this.createDebugLogToolStripMenuItem});
             this.helpToolStripMenuItem.Name = "helpToolStripMenuItem";
             this.helpToolStripMenuItem.Size = new System.Drawing.Size(44, 20);
             this.helpToolStripMenuItem.Text = "Help";
@@ -5089,30 +5358,47 @@ namespace UniversalPatcher
             // aboutToolStripMenuItem
             // 
             this.aboutToolStripMenuItem.Name = "aboutToolStripMenuItem";
-            this.aboutToolStripMenuItem.Size = new System.Drawing.Size(133, 22);
+            this.aboutToolStripMenuItem.Size = new System.Drawing.Size(174, 22);
             this.aboutToolStripMenuItem.Text = "About";
             this.aboutToolStripMenuItem.Click += new System.EventHandler(this.aboutToolStripMenuItem_Click);
             // 
             // creditsToolStripMenuItem
             // 
             this.creditsToolStripMenuItem.Name = "creditsToolStripMenuItem";
-            this.creditsToolStripMenuItem.Size = new System.Drawing.Size(133, 22);
+            this.creditsToolStripMenuItem.Size = new System.Drawing.Size(174, 22);
             this.creditsToolStripMenuItem.Text = "Credits";
             this.creditsToolStripMenuItem.Click += new System.EventHandler(this.creditsToolStripMenuItem_Click);
             // 
             // homepageToolStripMenuItem
             // 
             this.homepageToolStripMenuItem.Name = "homepageToolStripMenuItem";
-            this.homepageToolStripMenuItem.Size = new System.Drawing.Size(133, 22);
+            this.homepageToolStripMenuItem.Size = new System.Drawing.Size(174, 22);
             this.homepageToolStripMenuItem.Text = "Homepage";
             this.homepageToolStripMenuItem.Click += new System.EventHandler(this.homepageToolStripMenuItem_Click);
+            // 
+            // toolStripSeparatorHelp
+            // 
+            this.toolStripSeparatorHelp.Name = "toolStripSeparatorHelp";
+            this.toolStripSeparatorHelp.Size = new System.Drawing.Size(171, 6);
+            // 
+            // createDebugLogToolStripMenuItem
+            // 
+            this.createDebugLogToolStripMenuItem.Name = "createDebugLogToolStripMenuItem";
+            this.createDebugLogToolStripMenuItem.Size = new System.Drawing.Size(174, 22);
+            this.createDebugLogToolStripMenuItem.Text = "Create debug log...";
+            this.createDebugLogToolStripMenuItem.Click += new System.EventHandler(this.createDebugLogToolStripMenuItem_Click);
+            // 
+            // toolStripSeparator3
+            // 
+            this.toolStripSeparator3.Name = "toolStripSeparator3";
+            this.toolStripSeparator3.Size = new System.Drawing.Size(189, 6);
             // 
             // splitContainer2
             // 
             this.splitContainer2.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.splitContainer2.Location = new System.Drawing.Point(3, 62);
+            this.splitContainer2.Location = new System.Drawing.Point(3, 72);
             this.splitContainer2.Name = "splitContainer2";
             this.splitContainer2.Orientation = System.Windows.Forms.Orientation.Horizontal;
             // 
@@ -5123,8 +5409,8 @@ namespace UniversalPatcher
             // splitContainer2.Panel2
             // 
             this.splitContainer2.Panel2.Controls.Add(this.txtResult);
-            this.splitContainer2.Size = new System.Drawing.Size(974, 645);
-            this.splitContainer2.SplitterDistance = 506;
+            this.splitContainer2.Size = new System.Drawing.Size(1082, 635);
+            this.splitContainer2.SplitterDistance = 497;
             this.splitContainer2.TabIndex = 5;
             // 
             // labelConnected
@@ -5196,16 +5482,6 @@ namespace UniversalPatcher
             this.timerAnalyzerCombined.Interval = 300;
             this.timerAnalyzerCombined.Tick += new System.EventHandler(this.timerAnalyzerCombined_Tick);
             // 
-            // chkLoggingStarted
-            // 
-            this.chkLoggingStarted.AutoSize = true;
-            this.chkLoggingStarted.Enabled = false;
-            this.chkLoggingStarted.Location = new System.Drawing.Point(123, 34);
-            this.chkLoggingStarted.Name = "chkLoggingStarted";
-            this.chkLoggingStarted.Size = new System.Drawing.Size(15, 14);
-            this.chkLoggingStarted.TabIndex = 27;
-            this.chkLoggingStarted.UseVisualStyleBackColor = true;
-            // 
             // timerAnalyzer
             // 
             this.timerAnalyzer.Interval = 300;
@@ -5237,58 +5513,220 @@ namespace UniversalPatcher
             this.contextMenuConnectFlagsMain.Name = "contextMenuConnectFlagsMain";
             this.contextMenuConnectFlagsMain.Size = new System.Drawing.Size(61, 4);
             // 
-            // splitContainerJconsole
+            // rbLog
             // 
-            this.splitContainerJconsole.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.splitContainerJconsole.Location = new System.Drawing.Point(0, 0);
-            this.splitContainerJconsole.Name = "splitContainerJconsole";
+            this.rbLog.Appearance = System.Windows.Forms.Appearance.Button;
+            this.rbLog.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.rbLog.Font = new System.Drawing.Font("Segoe UI", 6.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.rbLog.ForeColor = System.Drawing.SystemColors.ControlText;
+            this.rbLog.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
+            this.rbLog.ImageKey = "tab_log_32.png";
+            this.rbLog.ImageList = this.imageListButtons;
+            this.rbLog.Location = new System.Drawing.Point(6, 6);
+            this.rbLog.Name = "rbLog";
+            this.rbLog.Size = new System.Drawing.Size(44, 42);
+            this.rbLog.TabIndex = 30;
+            this.rbLog.TabStop = true;
+            this.rbLog.Text = "Log";
+            this.rbLog.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
+            this.rbLog.UseVisualStyleBackColor = true;
             // 
-            // splitContainerJconsole.Panel1
+            // groupTabButtons
             // 
-            this.splitContainerJconsole.Panel1.Controls.Add(this.groupBox4);
-            this.splitContainerJconsole.Panel1.Controls.Add(this.groupBox7);
-            this.splitContainerJconsole.Panel1.Controls.Add(this.groupBox8);
-            this.splitContainerJconsole.Panel1.Controls.Add(this.groupJ2534Options);
+            this.groupTabButtons.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.groupTabButtons.Controls.Add(this.rbDevices);
+            this.groupTabButtons.Controls.Add(this.rbAlgo);
+            this.groupTabButtons.Controls.Add(this.rbJ2534);
+            this.groupTabButtons.Controls.Add(this.rbConsole);
+            this.groupTabButtons.Controls.Add(this.rbDTC);
+            this.groupTabButtons.Controls.Add(this.rbAnalyzer);
+            this.groupTabButtons.Controls.Add(this.rbPidEditor);
+            this.groupTabButtons.Controls.Add(this.rbProfile);
+            this.groupTabButtons.Controls.Add(this.rbSettings);
+            this.groupTabButtons.Controls.Add(this.rbLog);
+            this.groupTabButtons.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.groupTabButtons.ForeColor = System.Drawing.SystemColors.Control;
+            this.groupTabButtons.Location = new System.Drawing.Point(605, 19);
+            this.groupTabButtons.Name = "groupTabButtons";
+            this.groupTabButtons.Size = new System.Drawing.Size(480, 54);
+            this.groupTabButtons.TabIndex = 31;
+            this.groupTabButtons.TabStop = false;
             // 
-            // splitContainerJconsole.Panel2
+            // rbDevices
             // 
-            this.splitContainerJconsole.Panel2.Controls.Add(this.chkShowJconsoleSettings);
-            this.splitContainerJconsole.Panel2.Controls.Add(this.richJConsole);
-            this.splitContainerJconsole.Panel2.Controls.Add(this.vScrollBarJConsole);
-            this.splitContainerJconsole.Panel2.Controls.Add(this.txtJConsoleSend);
-            this.splitContainerJconsole.Panel2.Controls.Add(this.btnJConsoleUploadScript);
-            this.splitContainerJconsole.Panel2.Controls.Add(this.btnJconsoleStopScript);
-            this.splitContainerJconsole.Panel2.Controls.Add(this.numJConsoleScriptDelay);
-            this.splitContainerJconsole.Panel2.Controls.Add(this.label20);
-            this.splitContainerJconsole.Panel2.Controls.Add(this.groupJConsoleProto);
-            this.splitContainerJconsole.Size = new System.Drawing.Size(966, 480);
-            this.splitContainerJconsole.SplitterDistance = 460;
-            this.splitContainerJconsole.TabIndex = 55;
+            this.rbDevices.Appearance = System.Windows.Forms.Appearance.Button;
+            this.rbDevices.Font = new System.Drawing.Font("Segoe UI", 6.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.rbDevices.ForeColor = System.Drawing.SystemColors.ControlText;
+            this.rbDevices.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
+            this.rbDevices.ImageKey = "tab_log_32.png";
+            this.rbDevices.ImageList = this.imageListButtons;
+            this.rbDevices.Location = new System.Drawing.Point(421, 6);
+            this.rbDevices.Name = "rbDevices";
+            this.rbDevices.Size = new System.Drawing.Size(58, 42);
+            this.rbDevices.TabIndex = 39;
+            this.rbDevices.TabStop = true;
+            this.rbDevices.Text = "Devices";
+            this.rbDevices.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
+            this.rbDevices.UseVisualStyleBackColor = true;
             // 
-            // chkShowJconsoleSettings
+            // rbAlgo
             // 
-            this.chkShowJconsoleSettings.AutoSize = true;
-            this.chkShowJconsoleSettings.Checked = true;
-            this.chkShowJconsoleSettings.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.chkShowJconsoleSettings.Location = new System.Drawing.Point(10, 460);
-            this.chkShowJconsoleSettings.Name = "chkShowJconsoleSettings";
-            this.chkShowJconsoleSettings.Size = new System.Drawing.Size(92, 17);
-            this.chkShowJconsoleSettings.TabIndex = 55;
-            this.chkShowJconsoleSettings.Text = "Show settings";
-            this.chkShowJconsoleSettings.UseVisualStyleBackColor = true;
-            this.chkShowJconsoleSettings.CheckedChanged += new System.EventHandler(this.chkShowJconsoleSettings_CheckedChanged);
+            this.rbAlgo.Appearance = System.Windows.Forms.Appearance.Button;
+            this.rbAlgo.Font = new System.Drawing.Font("Segoe UI", 6.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.rbAlgo.ForeColor = System.Drawing.SystemColors.ControlText;
+            this.rbAlgo.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
+            this.rbAlgo.ImageKey = "tab_log_32.png";
+            this.rbAlgo.ImageList = this.imageListButtons;
+            this.rbAlgo.Location = new System.Drawing.Point(376, 6);
+            this.rbAlgo.Name = "rbAlgo";
+            this.rbAlgo.Size = new System.Drawing.Size(44, 42);
+            this.rbAlgo.TabIndex = 38;
+            this.rbAlgo.TabStop = true;
+            this.rbAlgo.Text = "Algo";
+            this.rbAlgo.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
+            this.rbAlgo.UseVisualStyleBackColor = true;
+            // 
+            // rbJ2534
+            // 
+            this.rbJ2534.Appearance = System.Windows.Forms.Appearance.Button;
+            this.rbJ2534.Font = new System.Drawing.Font("Segoe UI", 6.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.rbJ2534.ForeColor = System.Drawing.SystemColors.ControlText;
+            this.rbJ2534.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
+            this.rbJ2534.ImageKey = "tab_log_32.png";
+            this.rbJ2534.ImageList = this.imageListButtons;
+            this.rbJ2534.Location = new System.Drawing.Point(332, 6);
+            this.rbJ2534.Name = "rbJ2534";
+            this.rbJ2534.Size = new System.Drawing.Size(44, 42);
+            this.rbJ2534.TabIndex = 37;
+            this.rbJ2534.TabStop = true;
+            this.rbJ2534.Text = "J2534";
+            this.rbJ2534.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
+            this.rbJ2534.UseVisualStyleBackColor = true;
+            // 
+            // rbConsole
+            // 
+            this.rbConsole.Appearance = System.Windows.Forms.Appearance.Button;
+            this.rbConsole.Font = new System.Drawing.Font("Segoe UI", 6.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.rbConsole.ForeColor = System.Drawing.SystemColors.ControlText;
+            this.rbConsole.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
+            this.rbConsole.ImageKey = "tab_log_32.png";
+            this.rbConsole.ImageList = this.imageListButtons;
+            this.rbConsole.Location = new System.Drawing.Point(288, 6);
+            this.rbConsole.Name = "rbConsole";
+            this.rbConsole.Size = new System.Drawing.Size(50, 42);
+            this.rbConsole.TabIndex = 36;
+            this.rbConsole.TabStop = true;
+            this.rbConsole.Text = "Console";
+            this.rbConsole.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
+            this.rbConsole.UseVisualStyleBackColor = true;
+            // 
+            // rbDTC
+            // 
+            this.rbDTC.Appearance = System.Windows.Forms.Appearance.Button;
+            this.rbDTC.Font = new System.Drawing.Font("Segoe UI", 6.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.rbDTC.ForeColor = System.Drawing.SystemColors.ControlText;
+            this.rbDTC.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
+            this.rbDTC.ImageKey = "tab_log_32.png";
+            this.rbDTC.ImageList = this.imageListButtons;
+            this.rbDTC.Location = new System.Drawing.Point(244, 6);
+            this.rbDTC.Name = "rbDTC";
+            this.rbDTC.Size = new System.Drawing.Size(44, 42);
+            this.rbDTC.TabIndex = 35;
+            this.rbDTC.TabStop = true;
+            this.rbDTC.Text = "DTC";
+            this.rbDTC.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
+            this.rbDTC.UseVisualStyleBackColor = true;
+            // 
+            // rbAnalyzer
+            // 
+            this.rbAnalyzer.Appearance = System.Windows.Forms.Appearance.Button;
+            this.rbAnalyzer.Font = new System.Drawing.Font("Segoe UI", 6.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.rbAnalyzer.ForeColor = System.Drawing.SystemColors.ControlText;
+            this.rbAnalyzer.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
+            this.rbAnalyzer.ImageKey = "tab_log_32.png";
+            this.rbAnalyzer.ImageList = this.imageListButtons;
+            this.rbAnalyzer.Location = new System.Drawing.Point(191, 6);
+            this.rbAnalyzer.Name = "rbAnalyzer";
+            this.rbAnalyzer.Size = new System.Drawing.Size(53, 42);
+            this.rbAnalyzer.TabIndex = 34;
+            this.rbAnalyzer.TabStop = true;
+            this.rbAnalyzer.Text = "Analyzer";
+            this.rbAnalyzer.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
+            this.rbAnalyzer.UseVisualStyleBackColor = true;
+            // 
+            // rbPidEditor
+            // 
+            this.rbPidEditor.Appearance = System.Windows.Forms.Appearance.Button;
+            this.rbPidEditor.Font = new System.Drawing.Font("Segoe UI", 6.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.rbPidEditor.ForeColor = System.Drawing.SystemColors.ControlText;
+            this.rbPidEditor.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
+            this.rbPidEditor.ImageKey = "tab_log_32.png";
+            this.rbPidEditor.ImageList = this.imageListButtons;
+            this.rbPidEditor.Location = new System.Drawing.Point(137, 6);
+            this.rbPidEditor.Name = "rbPidEditor";
+            this.rbPidEditor.Size = new System.Drawing.Size(58, 42);
+            this.rbPidEditor.TabIndex = 33;
+            this.rbPidEditor.TabStop = true;
+            this.rbPidEditor.Text = "PidEditor";
+            this.rbPidEditor.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
+            this.rbPidEditor.UseVisualStyleBackColor = true;
+            // 
+            // rbProfile
+            // 
+            this.rbProfile.Appearance = System.Windows.Forms.Appearance.Button;
+            this.rbProfile.Font = new System.Drawing.Font("Segoe UI", 6.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.rbProfile.ForeColor = System.Drawing.SystemColors.ControlText;
+            this.rbProfile.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
+            this.rbProfile.ImageKey = "tab_profile_32.png";
+            this.rbProfile.ImageList = this.imageListButtons;
+            this.rbProfile.Location = new System.Drawing.Point(97, 6);
+            this.rbProfile.Name = "rbProfile";
+            this.rbProfile.Size = new System.Drawing.Size(40, 42);
+            this.rbProfile.TabIndex = 32;
+            this.rbProfile.TabStop = true;
+            this.rbProfile.Text = "Profile";
+            this.rbProfile.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
+            this.rbProfile.UseVisualStyleBackColor = true;
+            // 
+            // rbSettings
+            // 
+            this.rbSettings.Appearance = System.Windows.Forms.Appearance.Button;
+            this.rbSettings.Font = new System.Drawing.Font("Segoe UI", 6.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.rbSettings.ForeColor = System.Drawing.SystemColors.ControlText;
+            this.rbSettings.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
+            this.rbSettings.ImageKey = "tab_settings_32.png";
+            this.rbSettings.ImageList = this.imageListButtons;
+            this.rbSettings.Location = new System.Drawing.Point(50, 6);
+            this.rbSettings.Name = "rbSettings";
+            this.rbSettings.Size = new System.Drawing.Size(47, 42);
+            this.rbSettings.TabIndex = 31;
+            this.rbSettings.TabStop = true;
+            this.rbSettings.Text = "Settings";
+            this.rbSettings.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
+            this.rbSettings.UseVisualStyleBackColor = true;
+            // 
+            // btnAldlImport
+            // 
+            this.btnAldlImport.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnAldlImport.Location = new System.Drawing.Point(535, 422);
+            this.btnAldlImport.Name = "btnAldlImport";
+            this.btnAldlImport.Size = new System.Drawing.Size(142, 23);
+            this.btnAldlImport.TabIndex = 48;
+            this.btnAldlImport.Text = "Import ALDL ->";
+            this.btnAldlImport.UseVisualStyleBackColor = true;
+            this.btnAldlImport.Click += new System.EventHandler(this.btnAldlImport_Click);
             // 
             // frmLogger
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(980, 708);
-            this.Controls.Add(this.chkLoggingStarted);
+            this.ClientSize = new System.Drawing.Size(1088, 708);
+            this.Controls.Add(this.groupTabButtons);
+            this.Controls.Add(this.labelProgress);
             this.Controls.Add(this.labelAFR);
             this.Controls.Add(this.labelProtocol);
             this.Controls.Add(this.btnConnect);
             this.Controls.Add(this.labelConnected);
-            this.Controls.Add(this.labelProgress);
             this.Controls.Add(this.splitContainer2);
             this.Controls.Add(this.menuStrip1);
             this.Controls.Add(this.btnStartStop);
@@ -5299,13 +5737,19 @@ namespace UniversalPatcher
             this.Load += new System.EventHandler(this.frmLogger_Load);
             this.tabControl1.ResumeLayout(false);
             this.tabLog.ResumeLayout(false);
-            this.groupLogSettings.ResumeLayout(false);
-            this.groupLogSettings.PerformLayout();
+            this.splitContainer3.Panel1.ResumeLayout(false);
+            this.splitContainer3.Panel2.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.splitContainer3)).EndInit();
+            this.splitContainer3.ResumeLayout(false);
+            this.tabControl2.ResumeLayout(false);
+            this.tabLiveLogging.ResumeLayout(false);
+            this.tabLiveLogging.PerformLayout();
+            this.tabPlayback.ResumeLayout(false);
+            this.groupLogFiles.ResumeLayout(false);
+            this.groupLogFiles.PerformLayout();
             this.groupPlayback.ResumeLayout(false);
             this.groupPlayback.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.numPlaybackSpeed)).EndInit();
-            this.groupBox1.ResumeLayout(false);
-            this.groupBox1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridLogData)).EndInit();
             this.contextMenuLogDataGrid.ResumeLayout(false);
             this.tabSettings.ResumeLayout(false);
@@ -5313,8 +5757,6 @@ namespace UniversalPatcher
             this.groupPCM.PerformLayout();
             this.groupCanParams.ResumeLayout(false);
             this.groupCanParams.PerformLayout();
-            this.groupBox6.ResumeLayout(false);
-            this.groupBox6.PerformLayout();
             this.groupProtocol.ResumeLayout(false);
             this.groupProtocol.PerformLayout();
             this.groupHWSettings.ResumeLayout(false);
@@ -5326,6 +5768,10 @@ namespace UniversalPatcher
             this.serialOptionsGroupBox.PerformLayout();
             this.groupAdvanced.ResumeLayout(false);
             this.groupAdvanced.PerformLayout();
+            this.groupCsvExport.ResumeLayout(false);
+            this.groupCsvExport.PerformLayout();
+            this.groupBox6.ResumeLayout(false);
+            this.groupBox6.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.numRestartLoggingAfter)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.numAnalyzerNumMessages)).EndInit();
             this.groupBox10.ResumeLayout(false);
@@ -5378,8 +5824,8 @@ namespace UniversalPatcher
             this.groupDTC.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridDtcCodes)).EndInit();
             this.contextMenuDtc.ResumeLayout(false);
-            this.tabVPWConsole.ResumeLayout(false);
-            this.tabVPWConsole.PerformLayout();
+            this.tabConsole.ResumeLayout(false);
+            this.tabConsole.PerformLayout();
             this.groupBox12.ResumeLayout(false);
             this.groupBox12.PerformLayout();
             this.groupBox11.ResumeLayout(false);
@@ -5390,25 +5836,30 @@ namespace UniversalPatcher
             this.groupBox9.ResumeLayout(false);
             this.groupBox9.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.numConsoleScriptDelay)).EndInit();
-            this.tabJConsole.ResumeLayout(false);
-            this.groupBox8.ResumeLayout(false);
-            this.groupBox8.PerformLayout();
+            this.tabJ2534.ResumeLayout(false);
+            this.splitContainerJconsole.Panel1.ResumeLayout(false);
+            this.splitContainerJconsole.Panel2.ResumeLayout(false);
+            this.splitContainerJconsole.Panel2.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.splitContainerJconsole)).EndInit();
+            this.splitContainerJconsole.ResumeLayout(false);
+            this.groupBox4.ResumeLayout(false);
+            this.groupBox4.PerformLayout();
             this.groupBox7.ResumeLayout(false);
             this.groupBox7.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.numJ2534PeriodicMsgInterval2)).EndInit();
+            this.groupBox8.ResumeLayout(false);
+            this.groupBox8.PerformLayout();
             this.groupJ2534Options.ResumeLayout(false);
             this.groupJ2534Options.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.numJ2534PeriodicMsgInterval)).EndInit();
-            this.groupBox4.ResumeLayout(false);
-            this.groupBox4.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.numJConsoleScriptDelay)).EndInit();
             this.groupJConsoleProto.ResumeLayout(false);
             this.groupJConsoleProto.PerformLayout();
-            this.tabAlgoTest.ResumeLayout(false);
-            this.tabAlgoTest.PerformLayout();
+            this.tabAlgo.ResumeLayout(false);
+            this.tabAlgo.PerformLayout();
             this.groupBox5.ResumeLayout(false);
             this.groupBox5.PerformLayout();
-            this.tabCANdevices.ResumeLayout(false);
+            this.tabDevices.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.dataGridCANDevices)).EndInit();
             this.menuStrip1.ResumeLayout(false);
             this.menuStrip1.PerformLayout();
@@ -5416,11 +5867,7 @@ namespace UniversalPatcher
             this.splitContainer2.Panel2.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.splitContainer2)).EndInit();
             this.splitContainer2.ResumeLayout(false);
-            this.splitContainerJconsole.Panel1.ResumeLayout(false);
-            this.splitContainerJconsole.Panel2.ResumeLayout(false);
-            this.splitContainerJconsole.Panel2.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.splitContainerJconsole)).EndInit();
-            this.splitContainerJconsole.ResumeLayout(false);
+            this.groupTabButtons.ResumeLayout(false);
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -5435,6 +5882,9 @@ namespace UniversalPatcher
         private System.Windows.Forms.Label labelSerialport;
         private System.Windows.Forms.MenuStrip menuStrip1;
         private System.Windows.Forms.ToolStripMenuItem fileToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem settingsToolStripMenuItem;
+        private System.Windows.Forms.ToolStripSeparator toolStripSeparatorHelp;
+        private System.Windows.Forms.ToolStripSeparator toolStripSeparatorAction;
         private System.Windows.Forms.ToolStripMenuItem loadProfileToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem saveProfileToolStripMenuItem;
         private System.Windows.Forms.DataGridView dataGridProfile;
@@ -5448,7 +5898,7 @@ namespace UniversalPatcher
         private System.Windows.Forms.TextBox txtLogFolder;
         private System.Windows.Forms.TextBox txtLogSeparator;
         private System.Windows.Forms.Label labelSeparator;
-        private System.Windows.Forms.GroupBox groupBox1;
+        private System.Windows.Forms.GroupBox groupCsvExport;
         private System.Windows.Forms.ComboBox comboSerialDeviceType;
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.GroupBox j2534OptionsGroupBox;
@@ -5464,7 +5914,6 @@ namespace UniversalPatcher
         private System.Windows.Forms.CheckBox chkReverseSlotNumbers;
         private System.Windows.Forms.TabPage tabSettings;
         private System.Windows.Forms.Label label3;
-        private System.Windows.Forms.GroupBox groupLogSettings;
         private System.Windows.Forms.GroupBox groupAdvanced;
         private System.Windows.Forms.TabPage tabAnalyzer;
         private System.Windows.Forms.Label label7;
@@ -5502,7 +5951,7 @@ namespace UniversalPatcher
         private System.Windows.Forms.ToolStripMenuItem aboutToolStripMenuItem;
         private System.Windows.Forms.Button btnSaveAnalyzerMsgs;
         private System.Windows.Forms.CheckBox chkConsoleTimestamps;
-        private System.Windows.Forms.TabPage tabVPWConsole;
+        private System.Windows.Forms.TabPage tabConsole;
         private System.Windows.Forms.Button btnConsoleLoadScript;
         private System.Windows.Forms.Button btnDtcCustom;
         private System.Windows.Forms.Label label6;
@@ -5535,7 +5984,7 @@ namespace UniversalPatcher
         private System.Windows.Forms.Label label19;
         private System.Windows.Forms.TextBox txtJ2534PeriodicMsg;
         private System.Windows.Forms.Label label18;
-        private System.Windows.Forms.TabPage tabJConsole;
+        private System.Windows.Forms.TabPage tabJ2534;
         private System.Windows.Forms.RichTextBox richJConsole;
         private System.Windows.Forms.TextBox txtJConsoleSend;
         private System.Windows.Forms.GroupBox groupBox4;
@@ -5548,7 +5997,7 @@ namespace UniversalPatcher
         private System.Windows.Forms.Label labelJconsoleConnected;
         private System.Windows.Forms.Button btnJconsoleStopScript;
         private System.Windows.Forms.Button btnStopScript;
-        private System.Windows.Forms.TabPage tabAlgoTest;
+        private System.Windows.Forms.TabPage tabAlgo;
         private System.Windows.Forms.Button btnAlgoTest;
         private System.Windows.Forms.TextBox txtAlgoTest;
         private System.Windows.Forms.TextBox txtSeed;
@@ -5606,10 +6055,9 @@ namespace UniversalPatcher
         private System.Windows.Forms.ToolStripMenuItem queryCANDevicesToolStripMenuItem;
         private System.Windows.Forms.Timer timerKeepBusQuiet;
         private System.Windows.Forms.Timer timerWaitCANQuery;
-        private System.Windows.Forms.TabPage tabCANdevices;
+        private System.Windows.Forms.TabPage tabDevices;
         private System.Windows.Forms.DataGridView dataGridCANDevices;
         private System.Windows.Forms.ToolStripSeparator toolStripSeparator1;
-        private System.Windows.Forms.ToolStripMenuItem playbackLogfileToolStripMenuItem;
         private System.Windows.Forms.GroupBox groupPlayback;
         private System.Windows.Forms.Label label39;
         private System.Windows.Forms.NumericUpDown numPlaybackSpeed;
@@ -5810,7 +6258,6 @@ namespace UniversalPatcher
         private System.Windows.Forms.Label label64;
         private System.Windows.Forms.NumericUpDown numRestartLoggingAfter;
         private System.Windows.Forms.CheckBox chkRestartLogging;
-        private System.Windows.Forms.CheckBox chkLoggingStarted;
         private System.Windows.Forms.Timer timerAnalyzer;
         private System.Windows.Forms.TextBox txtWBCanId;
         private System.Windows.Forms.Label label59;
@@ -5871,6 +6318,32 @@ namespace UniversalPatcher
         private System.Windows.Forms.ToolStripSeparator toolStripSeparator7;
         private System.Windows.Forms.SplitContainer splitContainerJconsole;
         private System.Windows.Forms.CheckBox chkShowJconsoleSettings;
+        private System.Windows.Forms.ToolStripMenuItem playbackUPXLogfileToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem exportLogDataToCSVToolStripMenuItem;
+        private System.Windows.Forms.TreeView treeLogFiles;
+        private System.Windows.Forms.Button btnBrowseLogs;
+        private System.Windows.Forms.Button btnBrowseProfiles;
+        private System.Windows.Forms.GroupBox groupLogFiles;
+        private System.Windows.Forms.RadioButton radioShowAllLogFiles;
+        private System.Windows.Forms.RadioButton radioShowCsvLogFiles;
+        private System.Windows.Forms.RadioButton radioShowUPXLogFiles;
+        private System.Windows.Forms.TabControl tabControl2;
+        private System.Windows.Forms.TabPage tabLiveLogging;
+        private System.Windows.Forms.TabPage tabPlayback;
+        private System.Windows.Forms.ImageList imageListButtons;
+        private System.Windows.Forms.RadioButton rbLog;
+        private System.Windows.Forms.GroupBox groupTabButtons;
+        private System.Windows.Forms.RadioButton rbProfile;
+        private System.Windows.Forms.RadioButton rbSettings;
+        private System.Windows.Forms.RadioButton rbDevices;
+        private System.Windows.Forms.RadioButton rbJ2534;
+        private System.Windows.Forms.RadioButton rbConsole;
+        private System.Windows.Forms.RadioButton rbDTC;
+        private System.Windows.Forms.RadioButton rbAnalyzer;
+        private System.Windows.Forms.RadioButton rbPidEditor;
+        private System.Windows.Forms.RadioButton rbAlgo;
+        private System.Windows.Forms.SplitContainer splitContainer3;
+        private System.Windows.Forms.Button btnAldlImport;
     }
 }
 

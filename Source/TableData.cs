@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -10,6 +10,7 @@ using System.Diagnostics;
 using static Helpers;
 using System.ComponentModel;
 using System.Xml.Serialization;
+using System.IO;
 
 namespace UniversalPatcher
 {
@@ -59,10 +60,11 @@ namespace UniversalPatcher
         {
             get
             {
-                if (OutputType == OutDataType.Bitmap)
+/*                if (OutputType == OutDataType.Bitmap)
                 {
                     DataType = InDataType.UBYTE;
                 }
+*/                
                 if (_guid == Guid.Empty)
                 {
                     _guid = Guid.NewGuid();
@@ -117,7 +119,7 @@ namespace UniversalPatcher
                 {
                     if (HexToUint(value.Replace("0x", ""), out UInt32 newVal))
                     {
-                        extraoffset = (int)(newVal - StartAddressNoExtra());
+                        extraoffset = (int)((long)newVal - StartAddressNoExtra());
                     }
                 }
             }
@@ -157,16 +159,55 @@ namespace UniversalPatcher
         public double Min { get; set; }
         public double Max { get; set; }
         public ushort Decimals { get; set; }
+
+        //Metric/imperial display conversion (UnitConversion.cs). Methods, so nothing extra is serialized.
+        /// <summary>Unit text shown in the Tuner: converted unit, or Units as defined.</summary>
+        public string DisplayUnitText()
+        {
+            DisplayConversion dc = UnitConverter.For(this);
+            return dc != null ? dc.DisplayText : (Units ?? "");
+        }
+        public double DisplayMin()
+        {
+            return DisplayLimit(Min);
+        }
+        public double DisplayMax()
+        {
+            return DisplayLimit(Max);
+        }
+        /// <summary>Decimals for display: more when converting to a smaller unit (kPa -> psi).</summary>
+        public ushort DisplayDecimals()
+        {
+            DisplayConversion dc = UnitConverter.For(this);
+            if (dc == null)
+                return Decimals;
+            return (ushort)(Decimals + dc.ExtraDecimals);
+        }
+        private double DisplayLimit(double v)
+        {
+            DisplayConversion dc = UnitConverter.For(this);
+            if (dc == null || double.IsNaN(v) || v <= double.MinValue / 2 || v >= double.MaxValue / 2)
+                return v;
+            return System.Math.Round(dc.ToDisplay(v), 6);
+        }
         //public bool Signed;
         //public bool Floating;
         public ushort Columns { get; set; }
         public ushort Rows { get; set; }
-        public ushort MajorStride { get; set; }
-        public ushort MinorStride { get; set; }
+        public short MajorStride { get; set; }
+        public short MinorStride { get; set; }
         public Byte_Order ByteOrder { get; set; }
         public string BitMask { get; set; }
         public bool RowMajor { get; set; }
         public string Origin { get; set; }
+        [XmlIgnoreAttribute]
+        [Browsable(false)]
+        [Bindable(false)]
+        public string originfile { get; set; }
+
+        [XmlIgnoreAttribute]
+        public string OriginFile { get { return Path.GetFileName(originfile); } }
+
         public string Values { get; set; }
         public string ColumnHeaders { get; set; }
         public string RowHeaders { get; set; }
@@ -280,53 +321,75 @@ namespace UniversalPatcher
 
         public uint StartAddress()
         {
-            return (uint)(addrInt + Offset + extraoffset);
+            if (addrInt == uint.MaxValue) return uint.MaxValue;
+
+            // Calculate using 64 bit address
+            long calculated = (long)addrInt + Offset + extraoffset;
+            return (uint)calculated;
         }
         public uint StartAddressNoExtra()
         {
-            return (uint)(addrInt + Offset);
+            if (addrInt == uint.MaxValue) return uint.MaxValue;
+
+            // Calculate using 64 bit address
+            long calculated = (long)addrInt + Offset;
+            return (uint)calculated;
         }
 
         public uint EndAddress()
         {
-            return (uint)(addrInt + Offset + extraoffset + Size() - 1);
+            if (addrInt == uint.MaxValue) return uint.MaxValue;
+
+            // Calculate using 64 bit address
+            long calculated = (long)addrInt + Offset + extraoffset + Size() - 1;
+            return (uint)calculated;
         }
         public uint EndAddressNoExtra()
         {
-            return (uint)(addrInt + Offset + Size() - 1);
+            if (addrInt == uint.MaxValue) return uint.MaxValue;
+
+            // Calculate using 64 bit address
+            long calculated = (long)addrInt + Offset + Size() - 1;
+            return (uint)calculated;
         }
 
-        // Returns the per-element step in bytes (TunerPro major stride).
-        public int EffectiveElementStride()
+        // Byte offset of a cell from StartAddress (TunerPro stride semantics, ported from sub_469D50)
+        public int CellOffset(int row, int col)
         {
-            return MajorStride > ElementSize() ? MajorStride : ElementSize();
+            int elemSize = ElementSize();
+            int major = MajorStride == 0 ? elemSize : System.Math.Abs((int)MajorStride);
+            int lineLen = RowMajor ? Columns : Rows;
+            int lines = RowMajor ? Rows : Columns;
+            int line = RowMajor ? row : col;
+            int pos = RowMajor ? col : row;
+            if (MajorStride < 0) pos = lineLen - 1 - pos;
+            if (MinorStride < 0) line = lines - 1 - line;
+            int gap = System.Math.Abs(MinorStride - elemSize);
+            if (System.Math.Abs((int)MinorStride) < gap) gap = System.Math.Abs((int)MinorStride);
+            return line * ((lineLen - 1) * major + elemSize + gap) + pos * major;
         }
 
-        //Extra bytes after every column (if columnmajor) or after every row (if rowmajor)
-        public int EffectiveMinorStride()
+        public int CellOffset(int index)
         {
-            if (MinorStride < EffectiveElementStride())
-            {
-                return 0;
-            }
-            else
-            {
-                return MinorStride - EffectiveElementStride();
-            }
+            int lineLen = RowMajor ? Columns : Rows;
+            if (lineLen < 1) lineLen = 1;
+            if (RowMajor) return CellOffset(index / lineLen, index % lineLen);
+            else return CellOffset(index % lineLen, index / lineLen);
         }
+
+        public uint CellAddress(int row, int col) { return (uint)(StartAddress() + CellOffset(row, col)); }
+        public uint CellAddress(int index) { return (uint)(StartAddress() + CellOffset(index)); }
+
         public int Size()
         {
-            //return Rows * Columns * ElementSize();
-            if (RowMajor)
-            {
-                return (Rows * EffectiveElementStride() + MinorStride) * Columns;
-            }
-            else
-            {
-                return (Columns * EffectiveElementStride() + MinorStride) * Rows;
-            }
+            if (Rows < 1 || Columns < 1) return 0;
+            if (OutputType == OutDataType.Bitmap) return (Elements() + 7) / 8;
+            int maxOffset = System.Math.Max(
+                System.Math.Max(CellOffset(0, 0), CellOffset(Rows - 1, 0)),
+                System.Math.Max(CellOffset(0, Columns - 1), CellOffset(Rows - 1, Columns - 1)));
+            return maxOffset + ElementSize();
         }
-        
+
         public int ElementSize()
         {
             return GetElementSize(DataType);
@@ -389,14 +452,11 @@ namespace UniversalPatcher
             FoundTable ft = PCM.foundTables[tId];
 
             addrInt = ft.addrInt;
-            //Address = ft.Address;
+            Offset = ft.OffsetInt;
             Category = ft.Category;
             OutputType = tSeek.OutputType;
-            //Floating = tSeek.Floating;
-            //ElementSize = (byte)(tSeek.Bits / 8);
             DataType = tSeek.DataType;
             Math = tSeek.Math;
-            //SavingMath = tSeek.SavingMath;
             OS = PCM.OS;
             RowMajor = tSeek.RowMajor;
             Rows = ft.Rows;
@@ -404,11 +464,11 @@ namespace UniversalPatcher
             ColumnHeaders = tSeek.ColHeaders;
             RowHeaders = tSeek.RowHeaders;
             Decimals = tSeek.Decimals;
-            //Signed = tSeek.Signed;
             TableDescription = tSeek.Description;
             TableName = ft.Name;
             Units = tSeek.Units;
             Origin = "seek";
+            originfile = tSeek.OriginFile;
             Values = tSeek.Values;
             Min = tSeek.Min;
             Max = tSeek.Max;
@@ -416,9 +476,6 @@ namespace UniversalPatcher
             ExtraCategories = tSeek.ExtraCategories;
             ExtraDescription = tSeek.ExtraDescription;
             ExtraTableName = tSeek.ExtraTableName;
-
-            //if (!PCM.tableCategories.Contains(Category))
-              //  PCM.tableCategories.Add(Category);
         }
 
         public void ImportDTC(PcmFile PCM, ref List<TableData> tdList, bool primary)
@@ -481,6 +538,8 @@ namespace UniversalPatcher
                 {
                     //dtcTd.Values = "Enum: 0:Enabled,1:Disabled";
                     //dtcTd.TableName = "DTC-P10.Status";
+                    dtcTd.TableDescription = "Malfunction indicator [enable DTC=checked[1], disable DTC=unchecked[0]";
+                    dtcTd.DataType = InDataType.UBYTE;
                     dtcTd.Units = "Boolean";
                     dtcTd.Math = "DTC.DTC_Enable";
                     dtcTd.OutputType = OutDataType.Bitmap;
@@ -517,85 +576,93 @@ namespace UniversalPatcher
 
                 if (!PCM.dtcCombined)
                 {
-                    dtcTd = new TableData();
+                    TableData milTd = new TableData();
                     if (primary)
-                        dtcTd.TableName = "DTC.MIL_Enable";
+                        milTd.TableName = "DTC.MIL_Enable";
                     else
-                        dtcTd.TableName = "DTC2.MIL_Enable";
-                    dtcTd.addrInt = dtc.milAddrInt;
-                    dtcTd.Category = "DTC";
-                    dtcTd.Origin = "seek";
+                        milTd.TableName = "DTC2.MIL_Enable";
+                    milTd.addrInt = dtc.milAddrInt;
+                    milTd.Category = "DTC";
+                    milTd.Origin = "seek";
                     //td.ColumnHeaders = "MIL";
-                    dtcTd.Columns = 1;
-                    dtcTd.OutputType = OutDataType.Flag;
-                    dtcTd.Decimals = 0;
-                    dtcTd.DataType = InDataType.UBYTE;
-                    if (PCM.dtcCodes[0].P10)
-                        dtcTd.Math = "DTC.MIL_Enable";
+                    milTd.Columns = 1;
+                    milTd.OutputType = OutDataType.Flag;
+                    milTd.Decimals = 0;
+                    if (dtcCodes[0].P10)
+                    {
+                        milTd.DataType = InDataType.UBYTE;
+                        milTd.OutputType = OutDataType.Bitmap;
+                    }
                     else
-                        dtcTd.Math = "X";
-                    dtcTd.OS = PCM.OS;
-                    dtcTd.Max = 1;
-                    dtcTd.Units = "Boolean";
-                    dtcTd.ColumnHeaders = " ";
-                    dtcTd.RowHeaders += rHeader;
-                    dtcTd.Rows = (ushort)dtcCodes.Count;
+                    {
+                        milTd.DataType = InDataType.UBYTE;
+                    }
+                    if (PCM.dtcCodes[0].P10)
+                        milTd.Math = "DTC.MIL_Enable";
+                    else
+                        milTd.Math = "X";
+                    milTd.OS = PCM.OS;
+                    milTd.Max = 1;
+                    milTd.Units = "Boolean";
+                    milTd.ColumnHeaders = " ";
+                    milTd.RowHeaders += rHeader;
+                    milTd.Rows = (ushort)dtcCodes.Count;
                     //dtcTd.SavingMath = "X";
                     //td.Signed = false;
-                    dtcTd.TableDescription = "0 = No MIL (Lamp always off) 1 = MIL (Lamp may be commanded on by PCM)";
+                    milTd.TableDescription = "0 = No MIL (Lamp always off) 1 = MIL (Lamp may be commanded on by PCM)";
                     //td.Values = "Enum: 0:No MIL (Lamp always off),1:MIL (Lamp may be commanded on by PCM)";
-                    tdList.Insert(1, dtcTd);
+                    tdList.Insert(1, milTd);
                 }
                 if (dtcCodes[0].P10)
                 {
-                    dtcTd = new TableData();
+                    TableData typeTd = new TableData();
                     //dtcTd.TableName = "DTC-P10.Type";
-                    dtcTd.TableName = "DTC.Type";
-                    dtcTd.addrInt = dtc.TypeAddrInt;
-                    dtcTd.Category = "DTC";
-                    dtcTd.Origin = "seek";
+                    typeTd.TableName = "DTC.Type";
+                    typeTd.addrInt = dtc.TypeAddrInt;
+                    typeTd.Category = "DTC";
+                    typeTd.Origin = "seek";
                     //td.ColumnHeaders = "MIL";
-                    dtcTd.Columns = 1;
-                    dtcTd.OutputType = OutDataType.Bitmap;
-                    dtcTd.Decimals = 0;
-                    dtcTd.DataType = InDataType.UBYTE;
-                    dtcTd.Math = "DTC.Type";
-                    dtcTd.OS = PCM.OS;
-                    dtcTd.Max = 1;
-                    dtcTd.ColumnHeaders = " ";
-                    dtcTd.RowHeaders += rHeader;
-                    dtcTd.Rows = (ushort)dtcCodes.Count;
-                    dtcTd.Values = "Enum: 0:TypeA,1:TypeB";
+                    typeTd.Columns = 1;
+                    typeTd.OutputType = OutDataType.Bitmap;
+                    typeTd.Decimals = 0;
+                    typeTd.DataType = InDataType.UBYTE;
+                    typeTd.Math = "DTC.Type";
+                    typeTd.OS = PCM.OS;
+                    typeTd.Max = 1;
+                    typeTd.ColumnHeaders = " ";
+                    typeTd.RowHeaders += rHeader;
+                    typeTd.Rows = (ushort)dtcCodes.Count;
+                    typeTd.Values = "Enum: 0:TypeA,1:TypeB";
                     //dtcTd.SavingMath = "X";
                     //td.Signed = false;
-                    dtcTd.TableDescription = "0 = No MIL (Lamp always off) 1 = MIL (Lamp may be commanded on by PCM)";
+                    typeTd.TableDescription = "Diagnostic type [typeA=non emission related, typeB=emission related]";
                     //td.Values = "Enum: 0:No MIL (Lamp always off),1:MIL (Lamp may be commanded on by PCM)";
-                    tdList.Insert(2, dtcTd);
+                    tdList.Insert(2, typeTd);
 
                     //TypeX
-                    dtcTd = new TableData();
-                    dtcTd.TableName = "DTC.TypeX";
-                    dtcTd.addrInt = dtc.TypeXAddrInt;
-                    dtcTd.Category = "DTC";
-                    dtcTd.Origin = "seek";
+                    TableData typeXTd = new TableData();
+                    typeXTd.TableName = "DTC.TypeX";
+                    typeXTd.addrInt = dtc.TypeXAddrInt;
+                    typeXTd.Category = "DTC";
+                    typeXTd.Origin = "seek";
                     //td.ColumnHeaders = "MIL";
-                    dtcTd.Columns = 1;
-                    dtcTd.OutputType = OutDataType.Bitmap;
-                    dtcTd.Decimals = 0;
-                    dtcTd.DataType = InDataType.UBYTE;
-                    dtcTd.Math = "DTC.TypeX";
-                    dtcTd.OS = PCM.OS;
-                    dtcTd.Max = 1;
-                    dtcTd.ColumnHeaders = " ";
-                    dtcTd.RowHeaders += rHeader;
-                    dtcTd.Rows = (ushort)dtcCodes.Count;
-                    dtcTd.Units = "boolean";
+                    typeXTd.Columns = 1;
+                    typeXTd.OutputType = OutDataType.Bitmap;
+                    typeXTd.Decimals = 0;
+                    typeXTd.DataType = InDataType.UBYTE;
+                    typeXTd.Math = "DTC.TypeX";
+                    typeXTd.OS = PCM.OS;
+                    typeXTd.Max = 1;
+                    typeXTd.ColumnHeaders = " ";
+                    typeXTd.RowHeaders += rHeader;
+                    typeXTd.Rows = (ushort)dtcCodes.Count;
+                    typeXTd.Units = "boolean";
                     //dtcTd.Values = "Enum: 0:Non TypeX,1:TypeX";
                     //dtcTd.SavingMath = "X";
                     //td.Signed = false;
-                    dtcTd.TableDescription = "Type X";
+                    typeXTd.TableDescription = "Diagnostic class2 failure report[TypeX [checked=1]=no report if failed], [nonTypeX [uncheckd= 0] = report if failed]";
                     //td.Values = "Enum: 0:No MIL (Lamp always off),1:MIL (Lamp may be commanded on by PCM)";
-                    tdList.Insert(3, dtcTd);
+                    tdList.Insert(3, typeXTd);
 
                 }
 

@@ -228,9 +228,7 @@ namespace UniversalPatcher
                         string fileName = frmF.listFiles.CheckedItems[i].Tag.ToString();
                         PcmFile newPCM = new PcmFile(fileName, true, "");
                         LoggerBold(fileName);
-                        newPCM.AutoLoadTunerConfig();
-                        if (PCM.seekTablesImported && !newPCM.seekTablesImported)
-                            newPCM.ImportSeekTables();
+                        newPCM.AutoLoadTunerConfig(false);
                         SelectPCM sPCM = new SelectPCM();
                         sPCM.pcmFile = newPCM;
                         SearchTargetTables(sPCM.pcmFile, tableTds, false);

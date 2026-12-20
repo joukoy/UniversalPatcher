@@ -1,0 +1,343 @@
+<?xml version="1.0"?>
+<ArrayOfTableData xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <TableData>
+    <addrInt>52940</addrInt>
+    <TableName>DTC.DTC_Enable</TableName>
+    <ExtraTableName />
+    <Category>DTC</Category>
+    <guid>740f70d6-ed77-4995-91f9-624f7c607f9a</guid>
+    <OS>12221087</OS>
+    <DispUnits>Undefined</DispUnits>
+    <Address>0000CECC</Address>
+    <Offset>0</Offset>
+    <ExtraOffset>0</ExtraOffset>
+    <DataType>UBYTE</DataType>
+    <Math>DTC.DTC_Enable</Math>
+    <Units>Boolean</Units>
+    <OutputType>Bitmap</OutputType>
+    <Min>0</Min>
+    <Max>1</Max>
+    <Decimals>0</Decimals>
+    <Columns>1</Columns>
+    <Rows>144</Rows>
+    <MajorStride>0</MajorStride>
+    <MinorStride>0</MinorStride>
+    <ByteOrder>PlatformOrder</ByteOrder>
+    <BitMask />
+    <RowMajor>true</RowMajor>
+    <Origin>seek</Origin>
+    <Values />
+    <ColumnHeaders> </ColumnHeaders>
+    <RowHeaders>U1300,U1301,P0201,P0202,P0203,P0204,P1137,P1138,U1000,U1016,U1040,U1041,U1064,P0105,P0107,P0108,P0462,P0112,P0113,P0117,P0118,P1574,P0122,P0123,P0125,P0131,P0132,P0133,P0134,P1133,P0137,P0138,P0140,P0141,P0171,P0172,P1171,P0177,P0178,P0179,P0182,P0183,P0217,P0218,P0300,P0325,P0336,P0341,P0340,P1336,P1380,P1381,P0401,P0404,P1404,P0405,P0420,P0440,P0410,P1441,P0442,P0446,P0452,P0453,P0461,P0480,P0481,P0502,P0503,P0506,P0507,P1520,P0530,P0562,P0563,P0601,P0602,U1096,P0463,P1621,P1599,P1640,P1650,P1626,P1629,P1630,P1631,P1632,P0621,P0622,P0130,P0128,P0704,P0705,P0711,P0712,P0713,P0717,P0716,P0719,P0724,P0730,P0740,P0741,P0742,P0748,P0751,P0753,P0756,P0758,P0785,P1810,P1811,P1860,P1870,P1887,P0571,P0604,P0606,P1120,P1125,P1220,P1221,P1275,P1271,P1280,P1523,P1680,P1681,P1514,P1515,P1635,P1639,P1516,P1517,P1518,P1662,P0567,P0568,P1610,P1611,P1612,P1613,P1614</RowHeaders>
+    <TableDescription>Malfunction indicator [enable DTC=checked[1], disable DTC=unchecked[0]</TableDescription>
+    <ExtraDescription />
+    <HideFromTree>false</HideFromTree>
+    <CompatibleOS />
+  </TableData>
+  <TableData>
+    <addrInt>52994</addrInt>
+    <TableName>DTC.MIL_Enable</TableName>
+    <ExtraTableName />
+    <Category>DTC</Category>
+    <guid>c3b37ebf-2292-4724-8f8b-be7391209d07</guid>
+    <OS>12221087</OS>
+    <DispUnits>Undefined</DispUnits>
+    <Address>0000CF02</Address>
+    <Offset>0</Offset>
+    <ExtraOffset>0</ExtraOffset>
+    <DataType>UBYTE</DataType>
+    <Math>DTC.MIL_Enable</Math>
+    <Units>Boolean</Units>
+    <OutputType>Bitmap</OutputType>
+    <Min>0</Min>
+    <Max>1</Max>
+    <Decimals>0</Decimals>
+    <Columns>1</Columns>
+    <Rows>144</Rows>
+    <MajorStride>0</MajorStride>
+    <MinorStride>0</MinorStride>
+    <ByteOrder>PlatformOrder</ByteOrder>
+    <BitMask />
+    <RowMajor>true</RowMajor>
+    <Origin>seek</Origin>
+    <Values />
+    <ColumnHeaders> </ColumnHeaders>
+    <RowHeaders>U1300,U1301,P0201,P0202,P0203,P0204,P1137,P1138,U1000,U1016,U1040,U1041,U1064,P0105,P0107,P0108,P0462,P0112,P0113,P0117,P0118,P1574,P0122,P0123,P0125,P0131,P0132,P0133,P0134,P1133,P0137,P0138,P0140,P0141,P0171,P0172,P1171,P0177,P0178,P0179,P0182,P0183,P0217,P0218,P0300,P0325,P0336,P0341,P0340,P1336,P1380,P1381,P0401,P0404,P1404,P0405,P0420,P0440,P0410,P1441,P0442,P0446,P0452,P0453,P0461,P0480,P0481,P0502,P0503,P0506,P0507,P1520,P0530,P0562,P0563,P0601,P0602,U1096,P0463,P1621,P1599,P1640,P1650,P1626,P1629,P1630,P1631,P1632,P0621,P0622,P0130,P0128,P0704,P0705,P0711,P0712,P0713,P0717,P0716,P0719,P0724,P0730,P0740,P0741,P0742,P0748,P0751,P0753,P0756,P0758,P0785,P1810,P1811,P1860,P1870,P1887,P0571,P0604,P0606,P1120,P1125,P1220,P1221,P1275,P1271,P1280,P1523,P1680,P1681,P1514,P1515,P1635,P1639,P1516,P1517,P1518,P1662,P0567,P0568,P1610,P1611,P1612,P1613,P1614</RowHeaders>
+    <TableDescription>0 = No MIL (Lamp always off) 1 = MIL (Lamp may be commanded on by PCM)</TableDescription>
+    <ExtraDescription />
+    <HideFromTree>false</HideFromTree>
+    <CompatibleOS />
+  </TableData>
+  <TableData>
+    <addrInt>52958</addrInt>
+    <TableName>DTC.Type</TableName>
+    <ExtraTableName />
+    <Category>DTC</Category>
+    <guid>bf25f41c-7a5c-4036-aa67-f2ef9cb1b36f</guid>
+    <OS>12221087</OS>
+    <DispUnits>Undefined</DispUnits>
+    <Address>0000CEDE</Address>
+    <Offset>0</Offset>
+    <ExtraOffset>0</ExtraOffset>
+    <DataType>UBYTE</DataType>
+    <Math>DTC.Type</Math>
+    <Units />
+    <OutputType>Bitmap</OutputType>
+    <Min>0</Min>
+    <Max>1</Max>
+    <Decimals>0</Decimals>
+    <Columns>1</Columns>
+    <Rows>144</Rows>
+    <MajorStride>0</MajorStride>
+    <MinorStride>0</MinorStride>
+    <ByteOrder>PlatformOrder</ByteOrder>
+    <BitMask />
+    <RowMajor>true</RowMajor>
+    <Origin>seek</Origin>
+    <Values>Enum: 0:TypeA,1:TypeB</Values>
+    <ColumnHeaders> </ColumnHeaders>
+    <RowHeaders>U1300,U1301,P0201,P0202,P0203,P0204,P1137,P1138,U1000,U1016,U1040,U1041,U1064,P0105,P0107,P0108,P0462,P0112,P0113,P0117,P0118,P1574,P0122,P0123,P0125,P0131,P0132,P0133,P0134,P1133,P0137,P0138,P0140,P0141,P0171,P0172,P1171,P0177,P0178,P0179,P0182,P0183,P0217,P0218,P0300,P0325,P0336,P0341,P0340,P1336,P1380,P1381,P0401,P0404,P1404,P0405,P0420,P0440,P0410,P1441,P0442,P0446,P0452,P0453,P0461,P0480,P0481,P0502,P0503,P0506,P0507,P1520,P0530,P0562,P0563,P0601,P0602,U1096,P0463,P1621,P1599,P1640,P1650,P1626,P1629,P1630,P1631,P1632,P0621,P0622,P0130,P0128,P0704,P0705,P0711,P0712,P0713,P0717,P0716,P0719,P0724,P0730,P0740,P0741,P0742,P0748,P0751,P0753,P0756,P0758,P0785,P1810,P1811,P1860,P1870,P1887,P0571,P0604,P0606,P1120,P1125,P1220,P1221,P1275,P1271,P1280,P1523,P1680,P1681,P1514,P1515,P1635,P1639,P1516,P1517,P1518,P1662,P0567,P0568,P1610,P1611,P1612,P1613,P1614</RowHeaders>
+    <TableDescription>Diagnostic type [typeA=non emission related, typeB=emission related]</TableDescription>
+    <ExtraDescription />
+    <HideFromTree>false</HideFromTree>
+    <CompatibleOS />
+  </TableData>
+  <TableData>
+    <addrInt>52976</addrInt>
+    <TableName>DTC.TypeX</TableName>
+    <ExtraTableName />
+    <Category>DTC</Category>
+    <guid>43b19261-c72a-48b9-9ac6-2aad7d733023</guid>
+    <OS>12221087</OS>
+    <DispUnits>Undefined</DispUnits>
+    <Address>0000CEF0</Address>
+    <Offset>0</Offset>
+    <ExtraOffset>0</ExtraOffset>
+    <DataType>UBYTE</DataType>
+    <Math>DTC.TypeX</Math>
+    <Units>boolean</Units>
+    <OutputType>Bitmap</OutputType>
+    <Min>0</Min>
+    <Max>1</Max>
+    <Decimals>0</Decimals>
+    <Columns>1</Columns>
+    <Rows>144</Rows>
+    <MajorStride>0</MajorStride>
+    <MinorStride>0</MinorStride>
+    <ByteOrder>PlatformOrder</ByteOrder>
+    <BitMask />
+    <RowMajor>true</RowMajor>
+    <Origin>seek</Origin>
+    <Values />
+    <ColumnHeaders> </ColumnHeaders>
+    <RowHeaders>U1300,U1301,P0201,P0202,P0203,P0204,P1137,P1138,U1000,U1016,U1040,U1041,U1064,P0105,P0107,P0108,P0462,P0112,P0113,P0117,P0118,P1574,P0122,P0123,P0125,P0131,P0132,P0133,P0134,P1133,P0137,P0138,P0140,P0141,P0171,P0172,P1171,P0177,P0178,P0179,P0182,P0183,P0217,P0218,P0300,P0325,P0336,P0341,P0340,P1336,P1380,P1381,P0401,P0404,P1404,P0405,P0420,P0440,P0410,P1441,P0442,P0446,P0452,P0453,P0461,P0480,P0481,P0502,P0503,P0506,P0507,P1520,P0530,P0562,P0563,P0601,P0602,U1096,P0463,P1621,P1599,P1640,P1650,P1626,P1629,P1630,P1631,P1632,P0621,P0622,P0130,P0128,P0704,P0705,P0711,P0712,P0713,P0717,P0716,P0719,P0724,P0730,P0740,P0741,P0742,P0748,P0751,P0753,P0756,P0758,P0785,P1810,P1811,P1860,P1870,P1887,P0571,P0604,P0606,P1120,P1125,P1220,P1221,P1275,P1271,P1280,P1523,P1680,P1681,P1514,P1515,P1635,P1639,P1516,P1517,P1518,P1662,P0567,P0568,P1610,P1611,P1612,P1613,P1614</RowHeaders>
+    <TableDescription>Diagnostic class2 failure report[TypeX [checked=1]=no report if failed], [nonTypeX [uncheckd= 0] = report if failed]</TableDescription>
+    <ExtraDescription />
+    <HideFromTree>false</HideFromTree>
+    <CompatibleOS />
+  </TableData>
+  <TableData>
+    <addrInt>52976</addrInt>
+    <TableName>DTC Enable/Disable</TableName>
+    <ExtraTableName />
+    <Category>Engine Diag</Category>
+    <guid>78daa89b-2564-4da7-ad59-f3accde48c86</guid>
+    <OS>12221087</OS>
+    <DispUnits>Undefined</DispUnits>
+    <Address>0000CEF0</Address>
+    <Offset>0</Offset>
+    <ExtraOffset>0</ExtraOffset>
+    <DataType>UBYTE</DataType>
+    <Math>X</Math>
+    <Units />
+    <OutputType>Bitmap</OutputType>
+    <Min>0</Min>
+    <Max>1</Max>
+    <Decimals>0</Decimals>
+    <Columns>1</Columns>
+    <Rows>144</Rows>
+    <MajorStride>0</MajorStride>
+    <MinorStride>0</MinorStride>
+    <ByteOrder>PlatformOrder</ByteOrder>
+    <BitMask />
+    <RowMajor>false</RowMajor>
+    <Origin>xml</Origin>
+    <Values>Enum: 0:Disable,1:Enable</Values>
+    <ColumnHeaders />
+    <RowHeaders>U1300,U1301,P0201,P0202,P0203,P0204,P1137,P1138,U1000,U1016,U1040,U1041,U1064,P0105,P0107,P0108,P0462,P0112,P0113,P0117,P0118,P1574,P0122,P0123,P0125,P0131,P0132,P0133,P0134,P1133,P0137,P0138,P0140,P0141,P0171,P0172,P1171,P0177,P0178,P0179,P0182,P0183,P0217,P0218,P0300,P0325,P0336,P0341,P0340,P1336,P1380,P1381,P0401,P0404,P1404,P0405,P0420,P0440,P0410,P1441,P0442,P0446,P0452,P0453,P0461,P0480,P0481,P0502,P0503,P0506,P0507,P1520,P0530,P0562,P0563,P0601,P0602,U1096,P0463,P1621,P1599,P1640,P1650,P1626,P1629,P1630,P1631,P1632,P0621,P0622,P0130,P0128,P0704,P0705,P0711,P0712,P0713,P0717,P0716,P0719,P0724,P0730,P0740,P0741,P0742,P0748,P0751,P0753,P0756,P0758,P0785,P1810,P1811,P1860,P1870,P1887,P0571,P0604,P0606,P1120,P1125,P1220,P1221,P1275,P1271,P1280,P1523,P1680,P1681,P1514,P1515,P1635,P1639,P1516,P1517,P1518,P1662,P0567,P0568,P1610,P1611,P1612,P1613,P1614</RowHeaders>
+    <TableDescription />
+    <ExtraDescription />
+    <HideFromTree>false</HideFromTree>
+    <CompatibleOS />
+  </TableData>
+  <TableData>
+    <addrInt>52994</addrInt>
+    <TableName>Mil Enable/Disable</TableName>
+    <ExtraTableName />
+    <Category>Engine Diag</Category>
+    <guid>c5b73cd2-db36-4e5e-b2cb-039cdb4c3b2b</guid>
+    <OS>12221087</OS>
+    <DispUnits>Undefined</DispUnits>
+    <Address>0000CF02</Address>
+    <Offset>0</Offset>
+    <ExtraOffset>0</ExtraOffset>
+    <DataType>UBYTE</DataType>
+    <Math>X</Math>
+    <Units />
+    <OutputType>Bitmap</OutputType>
+    <Min>0</Min>
+    <Max>1</Max>
+    <Decimals>0</Decimals>
+    <Columns>1</Columns>
+    <Rows>144</Rows>
+    <MajorStride>0</MajorStride>
+    <MinorStride>0</MinorStride>
+    <ByteOrder>PlatformOrder</ByteOrder>
+    <BitMask />
+    <RowMajor>false</RowMajor>
+    <Origin>xml</Origin>
+    <Values>Enum: 0:Disable,1:Enable</Values>
+    <ColumnHeaders />
+    <RowHeaders>U1300,U1301,P0201,P0202,P0203,P0204,P1137,P1138,U1000,U1016,U1040,U1041,U1064,P0105,P0107,P0108,P0462,P0112,P0113,P0117,P0118,P1574,P0122,P0123,P0125,P0131,P0132,P0133,P0134,P1133,P0137,P0138,P0140,P0141,P0171,P0172,P1171,P0177,P0178,P0179,P0182,P0183,P0217,P0218,P0300,P0325,P0336,P0341,P0340,P1336,P1380,P1381,P0401,P0404,P1404,P0405,P0420,P0440,P0410,P1441,P0442,P0446,P0452,P0453,P0461,P0480,P0481,P0502,P0503,P0506,P0507,P1520,P0530,P0562,P0563,P0601,P0602,U1096,P0463,P1621,P1599,P1640,P1650,P1626,P1629,P1630,P1631,P1632,P0621,P0622,P0130,P0128,P0704,P0705,P0711,P0712,P0713,P0717,P0716,P0719,P0724,P0730,P0740,P0741,P0742,P0748,P0751,P0753,P0756,P0758,P0785,P1810,P1811,P1860,P1870,P1887,P0571,P0604,P0606,P1120,P1125,P1220,P1221,P1275,P1271,P1280,P1523,P1680,P1681,P1514,P1515,P1635,P1639,P1516,P1517,P1518,P1662,P0567,P0568,P1610,P1611,P1612,P1613,P1614</RowHeaders>
+    <TableDescription />
+    <ExtraDescription />
+    <HideFromTree>false</HideFromTree>
+    <CompatibleOS />
+  </TableData>
+  <TableData>
+    <addrInt>52958</addrInt>
+    <TableName>Emission Fault Type</TableName>
+    <ExtraTableName />
+    <Category>Engine Diag</Category>
+    <guid>6a81a85c-32bd-4821-b9ed-46006035c9a1</guid>
+    <OS>12221087</OS>
+    <DispUnits>Undefined</DispUnits>
+    <Address>0000CEDE</Address>
+    <Offset>0</Offset>
+    <ExtraOffset>0</ExtraOffset>
+    <DataType>UBYTE</DataType>
+    <Math>X</Math>
+    <Units />
+    <OutputType>Bitmap</OutputType>
+    <Min>0</Min>
+    <Max>1</Max>
+    <Decimals>0</Decimals>
+    <Columns>1</Columns>
+    <Rows>144</Rows>
+    <MajorStride>0</MajorStride>
+    <MinorStride>0</MinorStride>
+    <ByteOrder>PlatformOrder</ByteOrder>
+    <BitMask />
+    <RowMajor>false</RowMajor>
+    <Origin>xml</Origin>
+    <Values>Enum: 0:1 Trip Emissions Related,1:2 Trips Emissions Related</Values>
+    <ColumnHeaders />
+    <RowHeaders>U1300,U1301,P0201,P0202,P0203,P0204,P1137,P1138,U1000,U1016,U1040,U1041,U1064,P0105,P0107,P0108,P0462,P0112,P0113,P0117,P0118,P1574,P0122,P0123,P0125,P0131,P0132,P0133,P0134,P1133,P0137,P0138,P0140,P0141,P0171,P0172,P1171,P0177,P0178,P0179,P0182,P0183,P0217,P0218,P0300,P0325,P0336,P0341,P0340,P1336,P1380,P1381,P0401,P0404,P1404,P0405,P0420,P0440,P0410,P1441,P0442,P0446,P0452,P0453,P0461,P0480,P0481,P0502,P0503,P0506,P0507,P1520,P0530,P0562,P0563,P0601,P0602,U1096,P0463,P1621,P1599,P1640,P1650,P1626,P1629,P1630,P1631,P1632,P0621,P0622,P0130,P0128,P0704,P0705,P0711,P0712,P0713,P0717,P0716,P0719,P0724,P0730,P0740,P0741,P0742,P0748,P0751,P0753,P0756,P0758,P0785,P1810,P1811,P1860,P1870,P1887,P0571,P0604,P0606,P1120,P1125,P1220,P1221,P1275,P1271,P1280,P1523,P1680,P1681,P1514,P1515,P1635,P1639,P1516,P1517,P1518,P1662,P0567,P0568,P1610,P1611,P1612,P1613,P1614</RowHeaders>
+    <TableDescription />
+    <ExtraDescription />
+    <HideFromTree>false</HideFromTree>
+    <CompatibleOS />
+  </TableData>
+  <TableData>
+    <addrInt>57602</addrInt>
+    <TableName>Platform Options 1</TableName>
+    <ExtraTableName />
+    <Category />
+    <guid>91ffa3df-acbc-43cb-b047-fbeb74fef17a</guid>
+    <OS>12221087</OS>
+    <DispUnits>Undefined</DispUnits>
+    <Address>0000E102</Address>
+    <Offset>0</Offset>
+    <ExtraOffset>0</ExtraOffset>
+    <DataType>UBYTE</DataType>
+    <Math>X</Math>
+    <Units />
+    <OutputType>Bitmap</OutputType>
+    <Min>0</Min>
+    <Max>0</Max>
+    <Decimals>0</Decimals>
+    <Columns>1</Columns>
+    <Rows>8</Rows>
+    <MajorStride>0</MajorStride>
+    <MinorStride>0</MinorStride>
+    <ByteOrder>PlatformOrder</ByteOrder>
+    <BitMask />
+    <RowMajor>false</RowMajor>
+    <Origin>xml</Origin>
+    <Values>Enum: 0:Disable,1:Enable</Values>
+    <ColumnHeaders>Value</ColumnHeaders>
+    <RowHeaders>Electric Fan 	,VATS 2,VATS 1,NA,NA,NA,NA,NA</RowHeaders>
+    <TableDescription />
+    <ExtraDescription />
+    <HideFromTree>false</HideFromTree>
+    <CompatibleOS />
+  </TableData>
+  <TableData>
+    <addrInt>24597</addrInt>
+    <TableName>VIN</TableName>
+    <ExtraTableName />
+    <Category>Calibration Info</Category>
+    <guid>9216522e-010d-44e8-9366-32100be23d82</guid>
+    <OS>12221087</OS>
+    <DispUnits>Undefined</DispUnits>
+    <Address>00006015</Address>
+    <Offset>0</Offset>
+    <ExtraOffset>0</ExtraOffset>
+    <DataType>UBYTE</DataType>
+    <Math>X</Math>
+    <Units>VIN char</Units>
+    <OutputType>Hex</OutputType>
+    <Min>48</Min>
+    <Max>90</Max>
+    <Decimals>0</Decimals>
+    <Columns>17</Columns>
+    <Rows>1</Rows>
+    <MajorStride>0</MajorStride>
+    <MinorStride>0</MinorStride>
+    <ByteOrder>PlatformOrder</ByteOrder>
+    <BitMask />
+    <RowMajor>false</RowMajor>
+    <Origin>xml</Origin>
+    <Values />
+    <ColumnHeaders>1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17</ColumnHeaders>
+    <RowHeaders>VIN</RowHeaders>
+    <TableDescription />
+    <ExtraDescription />
+    <HideFromTree>false</HideFromTree>
+    <CompatibleOS />
+  </TableData>
+  <TableData>
+    <addrInt>24580</addrInt>
+    <TableName>PCM Serial Number</TableName>
+    <ExtraTableName />
+    <Category>Calibration Info</Category>
+    <guid>3f6ec9d8-c787-4cf5-82e4-99262042c9e1</guid>
+    <OS>12221087</OS>
+    <DispUnits>Undefined</DispUnits>
+    <Address>00006004</Address>
+    <Offset>0</Offset>
+    <ExtraOffset>0</ExtraOffset>
+    <DataType>UBYTE</DataType>
+    <Math>X</Math>
+    <Units>Char</Units>
+    <OutputType>Hex</OutputType>
+    <Min>48</Min>
+    <Max>90</Max>
+    <Decimals>0</Decimals>
+    <Columns>12</Columns>
+    <Rows>1</Rows>
+    <MajorStride>0</MajorStride>
+    <MinorStride>0</MinorStride>
+    <ByteOrder>PlatformOrder</ByteOrder>
+    <BitMask />
+    <RowMajor>false</RowMajor>
+    <Origin>xml</Origin>
+    <Values />
+    <ColumnHeaders>1,2,3,4,5,6,7,8,9,10,11,12</ColumnHeaders>
+    <RowHeaders>PCM Serial Number</RowHeaders>
+    <TableDescription />
+    <ExtraDescription />
+    <HideFromTree>false</HideFromTree>
+    <CompatibleOS />
+  </TableData>
+</ArrayOfTableData>

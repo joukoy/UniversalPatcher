@@ -13,6 +13,8 @@ namespace UniversalPatcher
 {
     public partial class frmMoreSettings : Form
     {
+        private ToolTip toolTipUnits = new ToolTip();
+
         public frmMoreSettings()
         {
             InitializeComponent();
@@ -30,6 +32,11 @@ namespace UniversalPatcher
             AppSettings.TunerShowUnitsImperial = chkDisplayImperial.Checked;
             AppSettings.TunerShowUnitsMetric = chkDisplayMetric.Checked;
             AppSettings.TunerShowUnitsUndefined = chkDisplayUndefined.Checked;
+            if (comboUnitSystem.SelectedIndex >= 0 && (int)AppSettings.TunerUnitSystem != comboUnitSystem.SelectedIndex)
+            {
+                AppSettings.TunerUnitSystem = (UnitSystemSelection)comboUnitSystem.SelectedIndex;
+                UnitConverter.ClearCache();     //Tables opened from now on use the new units
+            }
             AppSettings.SplashShowTime = (int)numSplashTime.Value;
             AppSettings.xdfImportUseTableName = chkXdfUseTableName.Checked;
             AppSettings.FlashApp = txtFlashApp.Text;
@@ -58,6 +65,16 @@ namespace UniversalPatcher
             chkDisplayImperial.Checked = AppSettings.TunerShowUnitsImperial;
             chkDisplayMetric.Checked = AppSettings.TunerShowUnitsMetric;
             chkDisplayUndefined.Checked = AppSettings.TunerShowUnitsUndefined;
+            toolTipUnits.SetToolTip(chkDisplayUndefined, "Show tables by their DispUnits tag");
+            toolTipUnits.SetToolTip(chkDisplayImperial, "Show tables by their DispUnits tag");
+            toolTipUnits.SetToolTip(chkDisplayMetric, "Show tables by their DispUnits tag");
+            comboUnitSystem.Items.Clear();
+            comboUnitSystem.Items.Add("Native (as defined)");     //Order = UnitSystemSelection
+            comboUnitSystem.Items.Add("Metric");
+            comboUnitSystem.Items.Add("Imperial");
+            comboUnitSystem.SelectedIndex = Math.Max(0, Math.Min(2, (int)AppSettings.TunerUnitSystem));
+            toolTipUnits.SetToolTip(comboUnitSystem, "Values, units, limits and axis headers are converted for display.\n" +
+                "Definitions keep their own units. Applies to tables opened after the change.\nRules: XML\\Common\\UnitSystems.xml");
             numSplashTime.Value = AppSettings.SplashShowTime;
             chkXdfUseTableName.Checked = AppSettings.xdfImportUseTableName;
             txtFlashApp.Text = AppSettings.FlashApp;

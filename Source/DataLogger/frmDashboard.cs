@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -280,7 +280,7 @@ namespace UniversalPatcher
             LoadSettings();
         }
 
-        public void ShowValue(LogParam.PidSettings pidProfile)
+        public void ShowValue(LogParam.PidSettings pidProfile, bool Query)
         {
             List<UpGauge> gauges = Gauges.Where(X => X.PidName == pidProfile.Parameter.Name).ToList();
             if (gauges == null)
@@ -292,7 +292,9 @@ namespace UniversalPatcher
             {
                 if (gauge.Type == UpGauge.GaugeType.Analog)
                 {
-                    double val = parm.GetCalculatedValue(pidProfile, !datalogger.LogRunning);
+                    // Never query the device from the display timer (useQuery = false): the timer fires
+                    // inside Application.DoEvents() while logging is starting and would disturb the pid setup.
+                    double val = parm.GetCalculatedValue(pidProfile, Query);
                     if (val > int.MinValue)
                     {
                         gauge.Gauge.Speed = val;
@@ -330,20 +332,54 @@ namespace UniversalPatcher
             SaveGauges(null);
         }
 
+        private bool displayBusy = false;
         private void timerDisplay_Tick(object sender, EventArgs e)
         {
+            // Re-entrancy guard: the logger calls Application.DoEvents(), which can deliver a new tick
+            // while the previous one is still running.
+            if (displayBusy)
+            {
+                return;
+            }
+            displayBusy = true;
             try
             {
-                if (datalogger.slothandler == null || datalogger.slothandler.LastPidValues == null)
+                // Show values only while logging is running. LogRunning is set after StartLogging()
+                // has finished, so the pid setup is never touched by the dashboard.
+                if (!datalogger.LogRunning || datalogger.slothandler == null || datalogger.slothandler.LastPidValues == null)
                 {
                     return;
                 }
-                foreach (LogParam.PidSettings pidProfile in datalogger.SelectedPids)
+                foreach (LogParam.PidSettings pidProfile in datalogger.SelectedPids.ToArray())
                 {
-                    ShowValue(pidProfile);
+                    ShowValue(pidProfile, false);
                 }
             }
-            catch { };
+            catch { }
+            finally
+            {
+                displayBusy = false;
+            }
+        }
+
+        private void btnTest_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                foreach (LogParam.PidSettings pidProfile in datalogger.SelectedPids.ToArray())
+                {
+                    ShowValue(pidProfile,true);
+                }
+            }
+            catch (Exception ex)
+            {
+                var st = new StackTrace(ex, true);
+                // Get the top stack frame
+                var frame = st.GetFrame(st.FrameCount - 1);
+                // Get the line number from the stack frame
+                var line = frame.GetFileLineNumber();
+                LoggerBold("Error, frmDashboard line " + line + ": " + ex.Message);
+            }
         }
     }
 }

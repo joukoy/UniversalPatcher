@@ -137,7 +137,7 @@ namespace UniversalPatcher
         public  VisSettings   vis2;
         private CopyColors    leftColors  = CopyColors.Generate;
         private CopyColors    rightColors = CopyColors.Generate;
-        private bool          SelectionModified = false;
+        //private bool          SelectionModified = false;
 
         private Color[] colors =
         {
@@ -324,7 +324,7 @@ namespace UniversalPatcher
             //if (!SelectionModified) return;
             if (visDst == null) { GetSelectedTables(false); return; }
 
-            SelectionModified = false;
+            //SelectionModified = false;
             try
             {
                 List<uint> srcAddrs   = hvSrc.GetSelectedAddresses();
@@ -1017,7 +1017,7 @@ namespace UniversalPatcher
                 TableData newTd = new TableData { addrInt = (uint)Start };
                 newTd.Rows    = (ushort)(End - Start > 0 ? End - Start : 1);
                 newTd.Columns = 1;
-                frmTdEditor fte = new frmTdEditor { td = newTd };
+                frmTdEditor fte = new frmTdEditor(newTd,vis1.PCM.tableDatas );
                 fte.LoadTd();
                 if (fte.ShowDialog() == DialogResult.OK) { vis1.PCM.tableDatas.Add(newTd); ShowTables(selectedByte); }
                 fte.Dispose();
@@ -1036,7 +1036,7 @@ namespace UniversalPatcher
                 TableData newTd = new TableData { addrInt = (uint)Start };
                 newTd.Rows    = (ushort)(End - Start > 0 ? End - Start : 1);
                 newTd.Columns = 1;
-                frmTdEditor fte = new frmTdEditor { td = newTd };
+                frmTdEditor fte = new frmTdEditor(newTd, vis2.PCM.tableDatas);
                 fte.LoadTd();
                 if (fte.ShowDialog() == DialogResult.OK) { vis2.PCM.tableDatas.Add(newTd); ShowTables(selectedByte); }
                 fte.Dispose();

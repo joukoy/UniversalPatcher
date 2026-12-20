@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Windows.Forms;
@@ -10,6 +10,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Threading;
 using System.IO.Ports;
+using System.Reflection;
 using static Upatcher;
 using static Helpers;
 using static LoggerUtils;
@@ -66,6 +67,8 @@ namespace UniversalPatcher
         private frmLoggerGraphics GraphicsForm;
         private frmHistogram HstForm;
         private ToolTip ScrollTip = new ToolTip();
+        // Log file opened for playback / export. Has its own row index, the logger is not involved.
+        private LogFileReader playbackReader;
         public PcmFile PCM;
         private string CurrentPortName;
         private string jConsoleFilters;
@@ -100,6 +103,15 @@ namespace UniversalPatcher
         private bool floodTestActive = false;
         private Simulator simu;
         private string simuFile;
+        private static readonly Color TopBarBack = Color.FromArgb(240, 242, 245);
+        private static readonly Color Accent = Color.FromArgb(0, 120, 215);
+        private static readonly Color IconGray = Color.FromArgb(60, 64, 70);
+        private static readonly Color ColDisconnected = Color.FromArgb(253, 226, 226);
+        private static readonly Color ColDisconnectedFg = Color.FromArgb(160, 30, 30);
+        private static readonly Color ColConnected = Color.FromArgb(46, 125, 50);
+        private static readonly Color ColBusy = Color.FromArgb(255, 193, 7);
+        private static readonly Color ColIdle = Color.FromArgb(225, 228, 232);
+        private static readonly Color ColLogging = Color.FromArgb(198, 40, 40);
 
         [DllImport("user32.dll")]
         public static extern bool LockWindowUpdate(IntPtr hWndLock);
@@ -149,6 +161,19 @@ namespace UniversalPatcher
         const int SB_LINEUP = 0;
         //private uint WM_VSCROLL = 0x115;
 
+        private enum ConnStatus
+        {
+            Disconnected,
+            Busy,
+            Connected
+        }
+        private enum LogStatus
+        {
+            Idle,
+            Busy,
+            Logging
+        }
+
         public class LogText
         {
             public LogText() { }
@@ -197,15 +222,20 @@ namespace UniversalPatcher
         private int lastLogRowCount = 0;
         public List<LogText> jconsolelogTexts;
         private int jconsolelastLogRowCount = 0;
-        private Queue<LogText> consoleLogQueue = new Queue<LogText>();
-        private Queue<LogText> jconsoleLogQueue = new Queue<LogText>();
+        // ConcurrentQueue: filled from device receive thread, emptied by UI timer
+        private System.Collections.Concurrent.ConcurrentQueue<LogText> consoleLogQueue = new System.Collections.Concurrent.ConcurrentQueue<LogText>();
+        private System.Collections.Concurrent.ConcurrentQueue<LogText> jconsoleLogQueue = new System.Collections.Concurrent.ConcurrentQueue<LogText>();
+        // Max characters kept in console RichTextBoxes in unbuffered mode (they get slower when text grows)
+        private const int MaxConsoleChars = 2000000;
         private Queue<Analyzer.AnalyzerData> analyzedRows = new Queue<Analyzer.AnalyzerData>();
         ContextMenuStrip rtcMenu = new ContextMenuStrip();
-
+        private ConnStatus ConnectionStatus;
+        private LogStatus LoggingStatus;
         private void frmLogger_Load(object sender, EventArgs e)
         {
             frmlogger = this;
             SetWorkingMode();
+            SetupButtons();
             this.KeyUp += FrmLogger_KeyUp;
             logTexts = new List<LogText>();
             jconsolelogTexts = new List<LogText>();
@@ -262,7 +292,9 @@ namespace UniversalPatcher
             Application.DoEvents();
             comboBaudRate.DataSource = SupportedBaudRates;
             LoadSettings();
-            btnStartStop.Text = "Start logging (" + comboStartLoggingKey.Text + ")";
+            SetConnectionStatus(ConnStatus.Disconnected);
+            SetLoggingStatus(LogStatus.Idle);
+
             initPcmResponses();
             SetupPidEditor();
 
@@ -272,6 +304,7 @@ namespace UniversalPatcher
                 LoadProfile(profileFile);
             }
             LoadProfileList();
+            LoadLogList();
             //tabPidEditor.Enter += TabPidEditor_Enter;
             //ReloadPidParams(true, true);
 
@@ -330,6 +363,139 @@ namespace UniversalPatcher
                 mi.Click += rtcMenu_Click;
                 rtcMenu.Items.Add(mi);
             }
+            rbLog.Checked = true;
+            AddAldlImportButton();
+        }
+
+        // "Import ALDL ->" below "Import DBC ->": logger parameters from an ALDL datastream definition (.DS)
+        private void AddAldlImportButton()
+        {
+            try
+            {
+                /*
+                Button btn = new Button
+                {
+                    Text = "Import ALDL ->",
+                    Size = btnPidProfileImportDbc.Size,
+                    Anchor = btnPidProfileImportDbc.Anchor,
+                    Location = new Point(btnPidProfileImportDbc.Left, btnPidProfileImportDbc.Bottom + 6),
+                    UseVisualStyleBackColor = true
+                };
+                btn.Click += btnPidProfileImportAldl_Click;
+                btnPidProfileImportDbc.Parent.Controls.Add(btn);
+                */
+                // Tools -> ALDL datastreams: .DS library, match with the loaded bin, TunerPro .adx export
+                ToolStripMenuItem mi = new ToolStripMenuItem("ALDL datastreams, TunerPro .adx export...");
+                mi.ToolTipText = "Datastream (.DS) library: find the datastream of the loaded bin, export a TunerPro .adx from it";
+                mi.Click += (s, e) =>
+                {
+                    try
+                    {
+                        AldlLibrary.Select(this, PCM != null ? PCM.buf : null, PCM != null && !string.IsNullOrEmpty(PCM.FileName) ? Path.GetFileName(PCM.FileName) : null, false);
+                    }
+                    catch (Exception ex)
+                    {
+                        LoggerBold("ALDL datastreams: " + ex.Message);
+                    }
+                };
+                toolsToolStripMenuItem.DropDownItems.Add(mi);
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine("AddAldlImportButton: " + ex.Message);
+            }
+        }
+
+        private void SetupButtons()
+        {
+            for (int i=0;i<tabControl1.TabPages.Count;i++)
+            {
+                foreach (RadioButton rb in groupTabButtons.Controls)
+                {
+                    if ("tab" + rb.Text == tabControl1.TabPages[i].Name)
+                    {
+                        rb.CheckedChanged += Rb_CheckedChanged;
+                        rb.Tag = tabControl1.TabPages[i];
+                        rb.ForeColor = rb.Checked ? Color.White : IconGray;
+                        rb.ImageKey = "tab_" + rb.Text + (rb.Checked ? "_selected" : "") + "_32.png";
+                        rb.BackColor = rb.Checked ? Accent : TopBarBack;
+                        rb.FlatStyle = FlatStyle.Flat;
+                        rb.FlatAppearance.BorderSize = 0;
+                        break;
+                    }
+                }
+            }
+            //Classic trick: flat buttons with 1px item height => header strip disappears
+            tabControl1.Appearance = TabAppearance.FlatButtons;
+            tabControl1.ItemSize = new Size(0, 1);
+            tabControl1.SizeMode = TabSizeMode.Fixed;
+
+        }
+
+        private void SetLoggingStatus(LogStatus Status)
+        {
+            LogStatus prevStatus = LoggingStatus;
+            LoggingStatus = Status;
+            switch (Status)
+            {
+                case LogStatus.Idle:
+                    btnStartStop.BackColor = ColIdle;
+                    btnStartStop.ForeColor = Accent;
+                    btnStartStop.Text = "Start (" + comboStartLoggingKey.Text + ")";
+                    btnStartStop.ImageKey = "log_start_32.png";
+                    if (prevStatus != LogStatus.Idle)
+                        labelProgress.Text = "Logging stopped";
+                    break;
+                case LogStatus.Busy:
+                    btnStartStop.BackColor = ColBusy;
+                    btnStartStop.ImageKey = "";
+                    break;
+                case LogStatus.Logging:
+                    btnStartStop.Text = "Stop (" + comboStartLoggingKey.Text + ")";
+                    labelProgress.Text = "Logging started";
+                    btnStartStop.BackColor = ColLogging;
+                    btnStartStop.ForeColor = IconGray;
+                    btnStartStop.ImageKey = "log_stop_32.png";
+                    break;
+            }
+        }
+
+        private void SetConnectionStatus(ConnStatus Status)
+        {
+            ConnectionStatus = Status;
+            switch (Status)
+            {
+                case ConnStatus.Disconnected:
+                    btnConnect.BackColor = ColDisconnected;
+                    btnConnect.ForeColor = ColDisconnectedFg;
+                    labelConnected.BackColor = ColDisconnected;
+                    labelConnected.ForeColor = ColDisconnectedFg;
+                    btnConnect.ImageKey = "connect_disconnected_32.png";
+                    btnConnect.Text = "Connect";
+                    break;
+                case ConnStatus.Busy:
+                    btnConnect.BackColor = ColBusy;
+                    labelConnected.BackColor = ColBusy;
+                    btnConnect.ImageKey = "connect_busy_32.png";
+                    break;
+                case ConnStatus.Connected:
+                    btnConnect.BackColor = ColConnected;
+                    labelConnected.BackColor = ColConnected;
+                    btnConnect.ForeColor = Color.White;
+                    labelConnected.ForeColor = Color.White;
+                    btnConnect.ImageKey = "connect_connected_32.png";
+                    btnConnect.Text = "Disconnect";
+                    break;
+            }
+        }
+        private void Rb_CheckedChanged(object sender, EventArgs e)
+        {
+            RadioButton rb = (RadioButton)sender;
+            TabPage tb = (TabPage)rb.Tag;
+            tabControl1.SelectedTab = tb;
+            rb.ForeColor = rb.Checked? Color.White: IconGray;
+            rb.ImageKey = "tab_" + rb.Text + (rb.Checked ? "_selected" : "") + "_32.png";
+            rb.BackColor = rb.Checked ? Accent : TopBarBack;
         }
 
         private void ConnectFlagsMain_Click(object sender, EventArgs e)
@@ -1834,6 +2000,86 @@ namespace UniversalPatcher
             treeProfiles.AfterSelect += TreeProfiles_AfterSelect;
             UpdateComboProfileFileNames();
         }
+        private string FormatFileSize(long bytes)
+        {
+            string[] units = { "B", "kB", "MB", "GB", "TB" };
+            double size = bytes;
+            int unit = 0;
+            while (size >= 1024 && unit < units.Length - 1)
+            {
+                size /= 1024;
+                unit++;
+            }
+            // tavuille ei desimaaleja, muille yksi
+            return unit == 0 ? bytes + " B" : size.ToString("0.#") + " " + units[unit];
+        }
+        private void LoadLogList()
+        {
+            treeLogFiles.AfterSelect -= TreeLogFiles_AfterSelect;
+            try
+            {
+                string LogPath = txtLogFolder.Text;
+
+                treeLogFiles.Nodes.Clear();
+                DirectoryInfo dirs = new DirectoryInfo(LogPath);
+                DirectoryInfo[] dInfo = dirs.GetDirectories("*.*", SearchOption.AllDirectories);
+                foreach (DirectoryInfo di in dInfo.Where(X => X.Parent.FullName == LogPath))
+                {
+                    TreeNode tn = treeLogFiles.Nodes.Add(di.Name);
+                    tn.Tag = di.FullName;
+                    tn.SelectedImageKey = "explorer.ico";
+                    tn.ImageKey = "category.ico";
+                    AddSubNodes(dInfo, tn);
+                }
+
+                DirectoryInfo d = new DirectoryInfo(LogPath);
+                FileInfo[] Files;
+                Files = d.GetFiles("*.*");
+                foreach (FileInfo file in Files)
+                {
+                    if (file.Name.ToLower().StartsWith("j2534-server"))
+                    {
+                        continue;
+                    }
+                    if (radioShowCsvLogFiles.Checked && file.Extension.ToLower() != ".csv")
+                    {
+                        continue;
+                    }
+                    if (radioShowUPXLogFiles.Checked && file.Extension.ToLower() != ".upxlog")
+                    {
+                        continue;
+                    }
+
+                    TreeNode fTn = treeLogFiles.Nodes.Add(file.Name + " [" + FormatFileSize(file.Length) + "]");
+                    fTn.Tag = file.FullName;
+                    fTn.ImageKey = "speedo.ico";
+                    fTn.SelectedImageKey = "speedo.ico";
+                    if (file.FullName == profileFile)
+                    {
+                        treeLogFiles.SelectedNode = fTn;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                var st = new StackTrace(ex, true);
+                // Get the top stack frame
+                var frame = st.GetFrame(st.FrameCount - 1);
+                // Get the line number from the stack frame
+                var line = frame.GetFileLineNumber();
+                Debug.WriteLine("Error, frmLogger line " + line + ": " + ex.Message);
+            }
+            treeLogFiles.AfterSelect += TreeLogFiles_AfterSelect;
+        }
+
+        private void TreeLogFiles_AfterSelect(object sender, TreeViewEventArgs e)
+        {
+            string fName = (string)e.Node.Tag;
+            if (File.Exists(fName))
+            {
+                LoadLogfile(fName);
+            }
+        }
 
         private void SerialPortService_PortsChanged(object sender, PortsChangedArgs e)
         {
@@ -2324,6 +2570,7 @@ namespace UniversalPatcher
                 comboSerialDeviceType.Items.Add(ElmDevice.DeviceType);
                 comboSerialDeviceType.Items.Add(JetDevice.DeviceType);
                 comboSerialDeviceType.Items.Add(OBDXProDevice.DeviceType);
+                comboSerialDeviceType.Items.Add(AldlDevice.DeviceType);
                 //comboSerialDeviceType.Items.Add(UPX_OBD.DeviceType);
 
                 comboSerialDeviceType.Text = AppSettings.LoggerSerialDeviceType;
@@ -2662,8 +2909,13 @@ namespace UniversalPatcher
                     }
                 }
                 Debug.WriteLine("Closing frmLogger");
+                if (playbackReader != null)
+                {
+                    playbackReader.Dispose();
+                    playbackReader = null;
+                }
                 WB.Discard();
-                if (datalogger != null && MainConnection.ObdDevice != null)
+                if (datalogger != null && MainConnection != null && MainConnection.ObdDevice != null)
                 {
                     if (datalogger.Receiver != null)
                     {
@@ -2711,7 +2963,7 @@ namespace UniversalPatcher
 
         private void RestartLogging(bool Reconnect)
         {
-            if (chkLoggingStarted.Checked)
+            if (LoggingStatus == LogStatus.Logging)
             {
                 timerShowData.Enabled = false;
                 datalogger.StopLogging();
@@ -2742,7 +2994,7 @@ namespace UniversalPatcher
                 }
                 if (!datalogger.LogRunning)
                 {
-                    if (chkRestartLogging.Checked && chkLoggingStarted.Checked)
+                    if (chkRestartLogging.Checked && LoggingStatus == LogStatus.Logging)
                     {
                         if (DisconnectTime == DateTime.MaxValue)
                         {
@@ -2763,8 +3015,8 @@ namespace UniversalPatcher
                     }
                     return;
                 }
-                string[] LastCalcValues;
-                LastCalcValues = datalogger.LastCalculatedStringValues;
+                string[] LastCalcValues = new string[datalogger.LastLogData.Values.Length];
+                Array.Copy(datalogger.LastLogData.CalculatedStringValues, LastCalcValues, LastCalcValues.Length);
                 for (int row=0; row< LastCalcValues.Length;row++)
                 {
                     dataGridLogData.Rows[row].Cells["Value"].Value = LastCalcValues[row];
@@ -3086,6 +3338,7 @@ namespace UniversalPatcher
             try
             {
                 Logger("Stopping, wait...");
+                SetLoggingStatus(LogStatus.Busy);
                 if (GraphicsForm != null && GraphicsForm.Visible)
                 {
                     GraphicsForm.StopLiveUpdate();
@@ -3097,17 +3350,21 @@ namespace UniversalPatcher
                 //btnTestMasterlistPids.Enabled = true;
                 Application.DoEvents();
                 datalogger.StopLogging();
-                btnStartStop.Text = "Start logging (" + comboStartLoggingKey.Text + ")";
-                labelProgress.Text = "Logging stopped";
-                chkLoggingStarted.Checked = false;
-                groupLogSettings.Enabled = true;
+                //groupLogSettings.Enabled = true;
                 groupDTC.Enabled = true;
-                hScrollPlayback.Maximum = datalogger.LogDataBuffer.Count;
+                // The log that was just written can be played back at once (profile of the logger stays as it is)
+                if (datalogger.writelog && !string.IsNullOrEmpty(datalogger.CurrentLogfile) && File.Exists(datalogger.CurrentLogfile))
+                {
+                    OpenPlaybackReader(datalogger.CurrentLogfile, null);
+                }
+                hScrollPlayback.Maximum = playbackReader != null ? playbackReader.RowCount : 0;
                 //btnGetVINCode.Enabled = true;
                 if (!disconnect && StartReceiver)
                 {
                     datalogger.Receiver.StartReceiveLoop(MainConnection.ObdDevice, MainConnection.port, false,datalogger.AnalyzerRunning);
-                }               
+                }
+                LoadLogList();
+                SetLoggingStatus(LogStatus.Idle);
             }
             catch (Exception ex)
             {
@@ -3184,6 +3441,11 @@ namespace UniversalPatcher
                     MainConn.PortType = iPortType.Serial;
                     MainConn.SerialportDeviceType = comboSerialDeviceType.Text;
                     MainConn.BaudRate = Convert.ToInt32(comboBaudRate.Text);
+                    if (comboSerialDeviceType.Text == AldlDevice.DeviceType)
+                    {
+                        MainConn.LoggingProto = LoggingProtocol.ALDL;     // GM OBD1 ALDL 8192 baud
+                        MainConn.BaudRate = 8192;
+                    }
                     if (radioTCPIP.Checked)
                     {
                         MainConn.PortType = iPortType.TcpIP;
@@ -3244,6 +3506,7 @@ namespace UniversalPatcher
                     MainConnection = ObdConn;
                 }
                 Logger("Connecting ("+MainConnection.LoggingProto.ToString()+")...");
+                SetConnectionStatus(ConnStatus.Busy);
                 Application.DoEvents();
                 if (serialRadioButton.Checked)
                 {
@@ -3335,7 +3598,7 @@ namespace UniversalPatcher
                     labelConnected.Text = "Connected";
                 }
                 Logger("Connected");
-                btnConnect.Text = "Disconnect";
+                SetConnectionStatus(ConnStatus.Connected);
                 datalogger.Connected = true;
                 SaveSettings();
                 if (StartReceiver)
@@ -3682,9 +3945,11 @@ namespace UniversalPatcher
 
         private bool StartLogging(bool TestPids)
         {
+            bool started = false;
             try
             {
                 Logger("Start logging...");
+                SetLoggingStatus(LogStatus.Busy);
                 DisconnectTime = DateTime.MaxValue;
                 AppSettings.LoggerTimestampFormat = txtTstampFormat.Text;
                 AppSettings.LoggerDecimalSeparator = txtDecimalSeparator.Text;
@@ -3735,7 +4000,7 @@ namespace UniversalPatcher
                         datalogger.SelectedPids.Remove(pidSettings);
                     }
 */                }
-                if (TestPids)
+                if (TestPids && MainConnection.LoggingProto != LoggingProtocol.ALDL)
                 {
                     string bakProfiles = Path.Combine(Application.StartupPath, "Logger", "Profiles", "Bak");
                     if (!Directory.Exists(bakProfiles))
@@ -3765,33 +4030,23 @@ namespace UniversalPatcher
                 if (chkWriteLog.Checked)
                 {
                     datalogger.LogStartTime = DateTime.Now;
-                    logfilename = Path.Combine(txtLogFolder.Text, "log-" + DateTime.Now.ToString("yyyy-MM-dd-HH-mm.ss") + ".csv");
+                    logfilename = Path.Combine(txtLogFolder.Text, "log-" + DateTime.Now.ToString("yyyy-MM-dd-HH-mm.ss") + ".upxlog");
                     AppSettings.LoggerLastLogfile = logfilename;
                     if (!datalogger.CreateLog(logfilename))
                     {
                         return false;
                     }
                 }
-                if (datalogger.StartLogging())
+                if (!datalogger.StartLogging())
                 {
-                    timerShowData.Enabled = true;
-                    btnStartStop.Text = "Stop logging (" + comboStartLoggingKey.Text + ")";
-                    chkLoggingStarted.Checked = true;
-                    groupLogSettings.Enabled = false;
-                    //btnGetVINCode.Enabled = false;
-                    datalogger.LogRunning = true;
-                    dataGridSelectedPids.Columns["Value"].Visible = true;
-                    if (MainConnection.ObdDevice.LogDeviceType == LoggingDevType.Elm)
-                    {
-                        //groupDTC.Enabled = false;
-                    }
-                    AppSettings.Save();
+                    return false;   //Cleanup in finally
                 }
-                else
-                {
-                    datalogger.LogRunning = false;
-                    groupLogSettings.Enabled = true;
-                }
+                timerShowData.Enabled = true;
+                datalogger.LogRunning = true;
+                dataGridSelectedPids.Columns["Value"].Visible = true;
+                AppSettings.Save();
+                started = true;
+                SetLoggingStatus(LogStatus.Logging);
                 return true;
             }
             catch (Exception ex)
@@ -3799,23 +4054,65 @@ namespace UniversalPatcher
                 LoggerBold(ex.Message);
                 return false;
             }
+            finally
+            {
+                if (!started)
+                {
+                    StartLoggingFailedCleanup();
+                }
+            }
+        }
+
+        /// <summary>
+        /// Logging start failed at some step: return to Idle state, so next Start click starts logging again
+        /// (earlier status was left to Busy/Logging and first click only "stopped" it).
+        /// </summary>
+        private void StartLoggingFailedCleanup()
+        {
+            try
+            {
+                timerShowData.Enabled = false;
+                datalogger.LogRunning = false;
+                datalogger.CloseLog();
+                if (GraphicsForm != null && GraphicsForm.Visible)
+                {
+                    GraphicsForm.StopLiveUpdate();
+                }
+                chkContinuousPidTest.Enabled = true;
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine("StartLoggingFailedCleanup: " + ex.Message);
+            }
+            SetLoggingStatus(LogStatus.Idle);
+            labelProgress.Text = "Logging start failed";
         }
 
         private void StartStopLogging()
         {
             btnStartStop.Enabled = false;
-            if (chkLoggingStarted.Checked)
+            try
             {
-                StopLogging(false, true);
-            }
-            else
-            {
-                if (!StartLogging(chkTestPidCompatibility.Checked))
+                if (LoggingStatus != LogStatus.Idle)
                 {
-                    datalogger.Receiver.StartReceiveLoop(MainConnection.ObdDevice, MainConnection.port, false, datalogger.AnalyzerRunning);
+                    StopLogging(false, true);
+                }
+                else
+                {
+                    if (!StartLogging(chkTestPidCompatibility.Checked) && datalogger.Receiver != null && MainConnection != null && MainConnection.ObdDevice != null)
+                    {
+                        datalogger.Receiver.StartReceiveLoop(MainConnection.ObdDevice, MainConnection.port, false, datalogger.AnalyzerRunning);
+                    }
                 }
             }
-            btnStartStop.Enabled = true;
+            catch (Exception ex)
+            {
+                LoggerBold(ex.Message);
+            }
+            finally
+            {
+                btnStartStop.Enabled = true;
+            }
 
         }
         private void btnStartStop_Click(object sender, EventArgs e)
@@ -3842,6 +4139,8 @@ namespace UniversalPatcher
                 if (path.Length == 0)
                     return;
                 txtLogFolder.Text = path;
+                AppSettings.LoggerLogFolder = path;
+                AppSettings.Save();
             }
             catch (Exception ex)
             {
@@ -4161,14 +4460,18 @@ namespace UniversalPatcher
                     comboFilterByOS.Text = PCM.OS;
                     comboProfilePlatform.Text = PCM.configFile;
                 }
+                /*
                 if (datalogger.Connected)
                 {
                     labelConnected.Text = "Connected - OS: " + PCM.OS;
+                    labelConnected.BackColor = ColConnected;
                 }
                 else
                 {
                     labelConnected.Text = "Disconnected - OS: " + PCM.OS;
+                    labelConnected.BackColor = ColIdle;
                 }
+                */
             }
             catch (Exception ex)
             {
@@ -4426,7 +4729,7 @@ namespace UniversalPatcher
             try
             {
                 Logger("Disconnecting...", false);
-                btnConnect.Text = "Connect";
+                SetConnectionStatus(ConnStatus.Busy);
                 timerDeviceStatus.Enabled = false;
                 chkVpwToFile.Checked = false;
                 if (StopScript)
@@ -4468,6 +4771,7 @@ namespace UniversalPatcher
                 {
                     groupProtocol.Enabled = true;
                 }
+                SetConnectionStatus(ConnStatus.Disconnected);
                 Logger(" [Done]");
             }
             catch (Exception ex)
@@ -4505,21 +4809,6 @@ namespace UniversalPatcher
             btnJConsoleConnectSecondProtocol.Enabled = false;
         }
 
-        private void btnConnect_Click(object sender, EventArgs e)
-        {
-            btnConnect.Enabled = false;
-            btnConnect.Enabled = false;
-            if (datalogger.Connected)
-            {
-                Disconnect(true);
-            }
-            else
-            {
-                Connect(null,true,true, null);
-            }
-            btnConnect.Enabled = true;
-            btnConnect.Enabled = true;
-        }
 
         private void chkDtcAllModules_CheckedChanged(object sender, EventArgs e)
         {
@@ -4813,7 +5102,7 @@ namespace UniversalPatcher
             }
         }
 
-        private void btnConnect2_Click(object sender, EventArgs e)
+        private void btnConnect_Click(object sender, EventArgs e)
         {
             btnConnect.Enabled = false;
             btnConnect.Enabled = false;
@@ -5679,49 +5968,11 @@ namespace UniversalPatcher
 
         }
 
-        private void playbackLogfileToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-            try
-            {
-                //string fName = SelectFile("Select Log file", CsvFilter);
-                //if (string.IsNullOrEmpty(fName))
-                //return;
-                frmImportLogFile fil = new frmImportLogFile();
-                if (fil.ShowDialog() == DialogResult.OK)
-                {
-                    string fName = fil.txtFileName.Text;
-                    AppSettings.LoggerTimestampFormat = txtTstampFormat.Text;
-                    AppSettings.LoggerDecimalSeparator = txtDecimalSeparator.Text;
-                    AppSettings.LoggerLogSeparator = txtLogSeparator.Text;
-                    AppSettings.Save();
-                    profileFile = "";
-                    datalogger.LoadLogFile(fName);
-                    SetupLogDataGrid();
-                    hScrollPlayback.Maximum = datalogger.LogDataBuffer.Count;
-                    UpdateProfile();
-                }
-                fil.Dispose();
-
-            }
-            catch (Exception ex)
-            {
-                var st = new StackTrace(ex, true);
-                // Get the top stack frame
-                var frame = st.GetFrame(st.FrameCount - 1);
-                // Get the line number from the stack frame
-                var line = frame.GetFileLineNumber();
-                Debug.WriteLine("Error, loadLogfileToolStripMenuItem_Click line " + line + ": " + ex.Message);
-            }
-        }
-
         private void SetPlaybackSpeed()
         {
-            if (datalogger.LogDataBuffer != null && datalogger.LogDataBuffer.Count > 2)
+            if (playbackReader != null)
             {
-                DateTime t1 = new DateTime((long)datalogger.LogDataBuffer[1].TimeStamp);
-                DateTime t2 = new DateTime((long)datalogger.LogDataBuffer[2].TimeStamp);
-                TimeSpan step = t2.Subtract(t1);
-                int ival = (int)((decimal)step.TotalMilliseconds / numPlaybackSpeed.Value);
+                int ival = (int)((decimal)playbackReader.StepTime.TotalMilliseconds / numPlaybackSpeed.Value);
                 if (ival == 0)
                 {
                     ival = 1;
@@ -5732,21 +5983,14 @@ namespace UniversalPatcher
 
         private void btnPlay_Click(object sender, EventArgs e)
         {
-            if (datalogger.LogDataBuffer == null || datalogger.LogDataBuffer.Count == 0)
+            if (playbackReader == null || playbackReader.RowCount == 0)
             {
                 Logger("Empty buffer");
                 return;
             }
-            hScrollPlayback.Maximum = datalogger.LogDataBuffer.Count;
+            hScrollPlayback.Maximum = playbackReader.RowCount;
             SetPlaybackSpeed();
             timerPlayback.Enabled = true;
-            /*
-            if (GraphicsForm != null && GraphicsForm.Visible)
-            {
-                GraphicsForm.SetupPlayBack();
-                GraphicsForm.StartLiveUpdate(true);
-            }
-            */
         }
 
         private void btnPause_Click(object sender, EventArgs e)
@@ -5762,7 +6006,6 @@ namespace UniversalPatcher
         {
             try
             {
-                hScrollPlayback.Value++;
                 if (hScrollPlayback.Value == hScrollPlayback.Maximum)
                 {
                     timerPlayback.Enabled = false;
@@ -5772,6 +6015,7 @@ namespace UniversalPatcher
                     }
                     return;
                 }
+                hScrollPlayback.Value++;
                 PlayBack();
             }
             catch (Exception ex)
@@ -5789,11 +6033,15 @@ namespace UniversalPatcher
         {
             try
             {
-                if (hScrollPlayback.Value >= datalogger.LogDataBuffer.Count)
+                if (playbackReader == null || hScrollPlayback.Value >= playbackReader.RowCount)
                 {
                     return;
                 }
-                LogData ld = datalogger.LogDataBuffer[hScrollPlayback.Value];
+                LogData ld = playbackReader.ReadNext();
+                if (ld == null)
+                {
+                    return;
+                }
                 LoggerDataEvents.Add(ld);
                 //LastCalcValues = datalogger.slothandler.CalculatePidValues(datalogger.slothandler.LastPidValues);
                 for (int row = 0; row < ld.Values.Length && row < dataGridLogData.Rows.Count; row++)
@@ -5822,8 +6070,13 @@ namespace UniversalPatcher
                 {
                     GraphicsForm.UpdateLogGraphics();
                 }
+                if (playbackReader == null || hScrollPlayback.Value >= playbackReader.RowCount)
+                {
+                    return;
+                }
+                LogData ld = playbackReader.ReadRow(hScrollPlayback.Value);
                 PlayBack();
-                DateTime dt = new DateTime((long)datalogger.LogDataBuffer[hScrollPlayback.Value].TimeStamp);
+                DateTime dt = new DateTime(ld.TimeStamp);
                 ShowToolTip(dt.ToString("HH:mm:ss.ffff"));
             }
             catch (Exception ex)
@@ -6389,6 +6642,49 @@ namespace UniversalPatcher
 
         }
 
+        /// <summary>
+        /// Move queued console texts to RichTextBox. Consecutive texts with same color are appended
+        /// with one AppendText call. Old text is removed when the box grows over MaxConsoleChars.
+        /// </summary>
+        private void AppendQueueToRichBox(System.Collections.Concurrent.ConcurrentQueue<LogText> queue, RichTextBox rtb, string lineEnd)
+        {
+            if (queue.IsEmpty)
+                return;
+            StringBuilder run = new StringBuilder();
+            Color runColor = Color.Empty;
+            LogText lt;
+            while (queue.TryDequeue(out lt))
+            {
+                if (run.Length > 0 && lt.color != runColor)
+                {
+                    rtb.SelectionColor = runColor;
+                    rtb.AppendText(run.ToString());
+                    run.Clear();
+                }
+                runColor = lt.color;
+                run.Append(lt.Txt);
+                run.Append(lineEnd);
+            }
+            if (run.Length > 0)
+            {
+                rtb.SelectionColor = runColor;
+                rtb.AppendText(run.ToString());
+            }
+            if (rtb.TextLength > MaxConsoleChars)
+            {
+                // Remove oldest lines, keep about half of the maximum
+                int line = rtb.GetLineFromCharIndex(rtb.TextLength - MaxConsoleChars / 2);
+                int cut = rtb.GetFirstCharIndexFromLine(line);
+                if (cut > 0)
+                {
+                    rtb.Select(0, cut);
+                    rtb.SelectedText = "";
+                    rtb.Select(rtb.TextLength, 0);
+                    rtb.ScrollToCaret();
+                }
+            }
+        }
+
         private void timerShowLogTxt_Tick(object sender, EventArgs e)
         {
             try
@@ -6403,13 +6699,7 @@ namespace UniversalPatcher
                 }
                 if (chkVpwToScreen.Checked && chkVpwBuffered.Checked == false)
                 {
-                    while (consoleLogQueue.Count > 0)
-                    {
-                        LogText lt = consoleLogQueue.Dequeue();
-                        richVPWmessages.SelectionColor = lt.color;
-                        richVPWmessages.AppendText(lt.Txt + Environment.NewLine);
-                    }
-                    Application.DoEvents();
+                    AppendQueueToRichBox(consoleLogQueue, richVPWmessages, Environment.NewLine);
                     return;
                 }
                 if (lastLogRowCount == logTexts.Count || chkVpwToScreen.Checked == false)
@@ -6435,7 +6725,7 @@ namespace UniversalPatcher
                     vScrollBarVpwConsole.Value = logTexts.Count - displayableLines;
                 }
                 lastLogRowCount = logTexts.Count;
-                Application.DoEvents();
+                //Application.DoEvents(); not needed in timer tick
             }
             catch (Exception ex)
             {
@@ -6498,13 +6788,7 @@ namespace UniversalPatcher
             {
                 if (chkJconsoleToScreen.Checked && chkJconsoleUsebuffer.Checked == false)
                 {
-                    while (jconsoleLogQueue.Count > 0)
-                    {
-                        LogText lt = jconsoleLogQueue.Dequeue();
-                        richJConsole.SelectionColor = lt.color;
-                        richJConsole.AppendText(lt.Txt);
-                    }
-                    Application.DoEvents();
+                    AppendQueueToRichBox(jconsoleLogQueue, richJConsole, "");
                     return;
                 }
 
@@ -6530,7 +6814,7 @@ namespace UniversalPatcher
                     vScrollBarJConsole.Value = jconsolelogTexts.Count - displayableLines;
                 }
                 jconsolelastLogRowCount = jconsolelogTexts.Count;
-                Application.DoEvents();
+                //Application.DoEvents(); not needed in timer tick
             }
             catch (Exception ex)
             {
@@ -7615,9 +7899,9 @@ namespace UniversalPatcher
         {
             AppSettings.LoggerStartKey = (Keys)Enum.Parse(typeof(Keys), comboStartLoggingKey.Text);
             if (datalogger.LogRunning)
-                btnStartStop.Text = "Stop logging (" + comboStartLoggingKey.Text + ")";
+                btnStartStop.Text = "Stop (" + comboStartLoggingKey.Text + ")";
             else
-                btnStartStop.Text = "Start logging (" + comboStartLoggingKey.Text + ")";
+                btnStartStop.Text = "Start (" + comboStartLoggingKey.Text + ")";
         }
 
         private void SelectPlatform_Category(string fName)
@@ -7772,21 +8056,21 @@ namespace UniversalPatcher
                     {
                         tabControl1.Controls.Remove(tabAnalyzer);
                     }
-                    if (tabControl1.Contains(tabVPWConsole))
+                    if (tabControl1.Contains(tabConsole))
                     {
-                        tabControl1.Controls.Remove(tabVPWConsole);
+                        tabControl1.Controls.Remove(tabConsole);
                     }
-                    if (tabControl1.Contains(tabJConsole))
+                    if (tabControl1.Contains(tabJ2534))
                     {
-                        tabControl1.Controls.Remove(tabJConsole);
+                        tabControl1.Controls.Remove(tabJ2534);
                     }
-                    if (tabControl1.Contains(tabAlgoTest))
+                    if (tabControl1.Contains(tabAlgo))
                     {
-                        tabControl1.Controls.Remove(tabAlgoTest);
+                        tabControl1.Controls.Remove(tabAlgo);
                     }
-                    if (tabControl1.Contains(tabCANdevices))
+                    if (tabControl1.Contains(tabDevices))
                     {
-                        tabControl1.Controls.Remove(tabCANdevices);
+                        tabControl1.Controls.Remove(tabDevices);
                     }
                     if (tabControl1.Contains(tabPidEditor))
                     {
@@ -7802,7 +8086,7 @@ namespace UniversalPatcher
                     touristToolStripMenuItem.Checked = true;
                     basicToolStripMenuItem.Checked = false;
                     advancedToolStripMenuItem.Checked = false;
-                    playbackLogfileToolStripMenuItem.Visible = false;
+                    playbackUPXLogfileToolStripMenuItem.Visible = false;
                     saveVPWConsoleToolStripMenuItem.Visible = false;
                     saveJConsoleToolStripMenuItem.Visible = false;
                     sendControlCommandsToolStripMenuItem.Visible = false;
@@ -7813,21 +8097,21 @@ namespace UniversalPatcher
                     {
                         tabControl1.Controls.Remove(tabAnalyzer);
                     }
-                    if (tabControl1.Contains(tabVPWConsole))
+                    if (tabControl1.Contains(tabConsole))
                     {
-                        tabControl1.Controls.Remove(tabVPWConsole);
+                        tabControl1.Controls.Remove(tabConsole);
                     }
-                    if (tabControl1.Contains(tabJConsole))
+                    if (tabControl1.Contains(tabJ2534))
                     {
-                        tabControl1.Controls.Remove(tabJConsole);
+                        tabControl1.Controls.Remove(tabJ2534);
                     }
-                    if (tabControl1.Contains(tabAlgoTest))
+                    if (tabControl1.Contains(tabAlgo))
                     {
-                        tabControl1.Controls.Remove(tabAlgoTest);
+                        tabControl1.Controls.Remove(tabAlgo);
                     }
-                    if (tabControl1.Contains(tabCANdevices))
+                    if (tabControl1.Contains(tabDevices))
                     {
-                        tabControl1.Controls.Remove(tabCANdevices);
+                        tabControl1.Controls.Remove(tabDevices);
                     }
                     if (tabControl1.Contains(tabPidEditor))
                     {
@@ -7843,7 +8127,7 @@ namespace UniversalPatcher
                     touristToolStripMenuItem.Checked = false;
                     basicToolStripMenuItem.Checked = true;
                     advancedToolStripMenuItem.Checked = false;
-                    playbackLogfileToolStripMenuItem.Visible = false;
+                    playbackUPXLogfileToolStripMenuItem.Visible = false;
                     saveVPWConsoleToolStripMenuItem.Visible = false;
                     saveJConsoleToolStripMenuItem.Visible = false;
                     sendControlCommandsToolStripMenuItem.Visible = false;
@@ -7862,21 +8146,21 @@ namespace UniversalPatcher
                     {
                         tabControl1.Controls.Add(tabDTC);
                     }
-                    if (!tabControl1.Contains(tabVPWConsole))
+                    if (!tabControl1.Contains(tabConsole))
                     {
-                        tabControl1.Controls.Add(tabVPWConsole);
+                        tabControl1.Controls.Add(tabConsole);
                     }
-                    if (!tabControl1.Contains(tabJConsole))
+                    if (!tabControl1.Contains(tabJ2534))
                     {
-                        tabControl1.Controls.Add(tabJConsole);
+                        tabControl1.Controls.Add(tabJ2534);
                     }
-                    if (!tabControl1.Contains(tabAlgoTest))
+                    if (!tabControl1.Contains(tabAlgo))
                     {
-                        tabControl1.Controls.Add(tabAlgoTest);
+                        tabControl1.Controls.Add(tabAlgo);
                     }
-                    if (!tabControl1.Contains(tabCANdevices))
+                    if (!tabControl1.Contains(tabDevices))
                     {
-                        tabControl1.Controls.Add(tabCANdevices);
+                        tabControl1.Controls.Add(tabDevices);
                     }
                     groupAdvanced.Visible = true;
                     groupPlayback.Visible = true;
@@ -7884,7 +8168,7 @@ namespace UniversalPatcher
                     touristToolStripMenuItem.Checked = false;
                     basicToolStripMenuItem.Checked = false;
                     advancedToolStripMenuItem.Checked = true;
-                    playbackLogfileToolStripMenuItem.Visible = true;
+                    playbackUPXLogfileToolStripMenuItem.Visible = true;
                     saveVPWConsoleToolStripMenuItem.Visible = true;
                     saveJConsoleToolStripMenuItem.Visible = true;
                     sendControlCommandsToolStripMenuItem.Visible = true;
@@ -8740,7 +9024,7 @@ namespace UniversalPatcher
 
         private void btnWbInitCmds_Click(object sender, EventArgs e)
         {
-            string wbInitFile = Path.Combine(Application.StartupPath, "XML", "wbinit.txt");
+            string wbInitFile = XmlPaths.Get("wbinit.txt");
             try
             {
                 System.Diagnostics.Process.Start(wbInitFile);
@@ -9195,6 +9479,194 @@ namespace UniversalPatcher
         private void chkShowJconsoleSettings_CheckedChanged(object sender, EventArgs e)
         {
             splitContainerJconsole.Panel1Collapsed = !chkShowJconsoleSettings.Checked;
+        }
+
+        // Opens a logfile (UPX or CSV) for playback/export with its own reader.
+        // csvSeparator is used only for CSV files (null is fine for UPX logfiles).
+        // Returns false if the file can not be used. The profile of the logger is not changed.
+        private bool OpenPlaybackReader(string fName, string csvSeparator)
+        {
+            LogFileReader reader = new LogFileReader();
+            if (!reader.Open(fName, csvSeparator))
+            {
+                reader.Dispose();
+                return false;
+            }
+            if (playbackReader != null)
+            {
+                playbackReader.Dispose();
+            }
+            playbackReader = reader;
+            return true;
+        }
+
+        private void LoadLogfile(string fName)
+        {
+            profileFile = "";
+            if (datalogger.LogRunning)
+            {
+                LoggerBold("Stop logging before loading a logfile");
+                return;
+            }
+            if (!OpenPlaybackReader(fName, txtLogSeparator.Text))
+            {
+                return;
+            }
+            // Playback feeds the dashboard and the live graph through LoggerDataEvents. They use the pids of
+            // the logger, so for playback the logger gets the profile of the log: the selected pids first,
+            // then the hidden sub-pids (same order as in LogPids while logging).
+            datalogger.SelectedPids = playbackReader.Pids.Take(playbackReader.SelectedCount).ToList();
+            datalogger.LogPids = playbackReader.Pids;
+            SetupLogDataGrid();
+            hScrollPlayback.Maximum = playbackReader.RowCount;
+            hScrollPlayback.Value = 0;
+            playbackReader.Seek(0);
+            UpdateProfile();
+
+        }
+        private void playbackUPXLogfileToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            string fName = SelectFile("Select UPX logFile", UpxLogFilter);
+            if (fName.Length == 0)
+            {
+                return;
+            }
+            LoadLogfile(fName);
+
+        }
+
+        private void exportLogDataToCSVToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            // Convert the log that is open for playback, or the log that was written last
+            string logFile = playbackReader != null ? playbackReader.FileName : datalogger.CurrentLogfile;
+            if (string.IsNullOrEmpty(logFile) || !File.Exists(logFile))
+            {
+                logFile = SelectFile("Select UPX logFile", UpxLogFilter);
+                if (string.IsNullOrEmpty(logFile)) return;
+            }
+            string csvFile = SelectSaveFile(CsvFilter);
+            if (string.IsNullOrEmpty(csvFile)) return;
+            datalogger.WriteLogToCsv(logFile, csvFile);
+        }
+
+        private void btnBrowseLogs_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                Process.Start("explorer.exe", txtLogFolder.Text);
+            }
+            catch (Exception ex)
+            {
+                var st = new StackTrace(ex, true);
+                // Get the top stack frame
+                var frame = st.GetFrame(st.FrameCount - 1);
+                // Get the line number from the stack frame
+                var line = frame.GetFileLineNumber();
+                chkFloodActive.Checked = false;
+                LoggerBold("Error, frmLogger line " + line + ": " + ex.Message);
+            }
+        }
+
+        private void btnBrowseProfiles_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                string ProfilePath = Path.Combine(Application.StartupPath, "Logger", "Profiles");
+                Process.Start("explorer.exe", ProfilePath);
+            }
+            catch (Exception ex)
+            {
+                var st = new StackTrace(ex, true);
+                // Get the top stack frame
+                var frame = st.GetFrame(st.FrameCount - 1);
+                // Get the line number from the stack frame
+                var line = frame.GetFileLineNumber();
+                chkFloodActive.Checked = false;
+                LoggerBold("Error, frmLogger line " + line + ": " + ex.Message);
+            }
+
+        }
+
+        private void treeLogFiles_AfterSelect_1(object sender, TreeViewEventArgs e)
+        {
+
+        }
+
+        private void radioShowAllLogFiles_CheckedChanged(object sender, EventArgs e)
+        {
+            if (radioShowAllLogFiles.Checked)
+            {
+                LoadLogList();
+            }
+        }
+
+        private void radioShowUPXLogFiles_CheckedChanged(object sender, EventArgs e)
+        {
+            if (radioShowUPXLogFiles.Checked)
+            {
+                LoadLogList();
+            }
+        }
+
+        private void radioShowCsvLogFiles_CheckedChanged(object sender, EventArgs e)
+        {
+            if (radioShowCsvLogFiles.Checked)
+            {
+                LoadLogList();
+            }
+        }
+
+        private void txtLogFolder_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnAldlImport_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                byte[] buf = PCM != null ? PCM.buf : null;
+                string binName = PCM != null && !string.IsNullOrEmpty(PCM.FileName) ? Path.GetFileName(PCM.FileName) : null;
+                string dsFile = AldlLibrary.Select(this, buf, binName, true);
+                if (dsFile == null)
+                {
+                    return;
+                }
+                List<string> log = new List<string>();
+                List<LogParam.PidParameter> parms = AldlLibrary.CreateLogParams(dsFile, buf, log);
+                foreach (string l in log)
+                {
+                    Logger(l);
+                }
+                if (parms.Count == 0)
+                {
+                    LoggerBold("No parameters in " + Path.GetFileName(dsFile));
+                    return;
+                }
+                List<LogParam.PidParameter> sel = AldlLibrary.SelectLogParams(this, parms, "ALDL parameters: " + Path.GetFileName(dsFile));
+                if (sel == null || sel.Count == 0)
+                {
+                    return;
+                }
+                foreach (LogParam.PidParameter p in sel)
+                {
+                    LogParam.PidParameter parm = FindParmFromMasterList(p);
+                    if (datalogger.SelectedPids.Any(X => ReferenceEquals(X.Parameter, parm)))
+                    {
+                        continue;
+                    }
+                    LogParam.PidSettings pidSettings = new LogParam.PidSettings(parm);
+                    datalogger.SelectedPids.Add(pidSettings);
+                    AddPidToSelectedPidGrid(pidSettings);
+                }
+                Logger(sel.Count + " ALDL parameters added. Use device \"" + AldlDevice.DeviceType + "\" for logging");
+                SetProfileDirty(true, true);
+            }
+            catch (Exception ex)
+            {
+                LoggerBold("Import ALDL: " + ex.Message);
+            }
+
         }
     }
 }

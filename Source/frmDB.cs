@@ -307,7 +307,7 @@ namespace UniversalPatcher
                 if (comboTable.Text == "cvn")
                 {
                     List<CVN> stockList = new List<CVN>(); ;
-                    string defFile = Path.Combine(Application.StartupPath, "XML", "stockcvn.xml");
+                    string defFile = XmlPaths.Get("stockcvn.xml");
                     string StockCVNFile = SelectFile("Select Stock CVN file", XmlFilter, defFile);
                     if (StockCVNFile.Length > 0 && File.Exists(StockCVNFile))
                     {
@@ -354,7 +354,7 @@ namespace UniversalPatcher
                 else
                 {
                     List<ReferenceCvn> refList = new List<ReferenceCvn>(); ;
-                    string defFile = Path.Combine(Application.StartupPath, "XML", "reference-cvn.xml");
+                    string defFile = XmlPaths.Get("reference-cvn.xml");
                     string refCVNFile = SelectFile("Select refrence CVN file", XmlFilter, defFile);
                     if (refCVNFile.Length > 0 && File.Exists(refCVNFile))
                     {

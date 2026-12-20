@@ -830,4 +830,63 @@ Patches by antus / pcmhacking:
 - Support for BCM addresses, for example "@A010:2[*2+0*2+1]", read address pair from A010, multiply start address by 2, add 0, multiply end address by 2, add 1
 - PCMHammer 2.0.0
 
+0.23.08
+- Bug fixes for P08/P10 DTC handling
+- Tuner: Improvements for tableseek to Tabledata import
 
+0.23.09
+- DTC search for blackbox
+
+0.23.10
+Tuner: Fixed bug, bitmap tables displaying wrong values
+
+0.23.11
+Tuner: Fixed more bugs with bitmaps
+Tuner: Added tools for table config's header setup
+
+0.23.12
+Tableseek: Added new property: OffsetTD => Offset in TableData
+Tuner: Added warning for editing table with address < 0x10
+
+0.23.13
+Patches by antus / pcmhacking: 
+-Update BlackBox XDF Stride settings
+-update XDF import and export to correctly match tunerpro
+
+0.23.14
+- Added tableseek for P12
+ * P12/P12b definitions based on the XDF provided by LSx Hunter at https://lsxhunter.com/p12/ and converted to tableseek by Claude/Antus
+- Logger: Performance improvements. Don't keep data in memory, calculate values only in demand
+- Logger: New log file format: profile included in file. Saving raw values, not calculated.
+
+0.23.15
+- Logger: Fixes for Serial WB & Passive pid handling
+
+0.23.16 
+- Added support for PcmHammer PHZ files by Antus
+- Added missing files for P12 support
+Optimizations & features by Claude:
+- Logger: Fixes & improvements for Graphics & Histogram
+- Logger: Added import for CSV log files (old log format)
+- Added user selection for tuner config & tableseek files, if multiple versions available
+- Tuner: Optimization for Table reference search and Tableseek
+
+0.23.17
+- Logger: Optimization
+- Logger: Fixed bugs in dashboard
+- XML folder reorganization, Subfolders for all platforms
+- UI modifications and cleanup
+- Menus unified across Tuner, Patcher and Logger: Mode moved to Settings, debug log to Help, Ctrl+O/S shortcuts
+- Tuner: Recent files, tablelist load/save moved to Tablelist menu, Xml menu merged into Tools
+
+0.23.18
+Updates by Claude:
+- Tuner: Added Tableseek generator
+- Tuner: Switch between BIN files using Ctrl+tab or Ctrl + 1..9
+- Tuner: Added support to close BIN files
+- Tuner: Optimization
+- Logger: Optimization 
+- Tuner: Support for new file formats: CAL, TUN and OLS
+- Documentation, PDF files by Claude: "UniversalPatcher – Feature reference.pdf" and "UniversalPatcher Tuner & Logger – User guide.pdf"
+- Tuner: Dynamically convert units to metric or imperial (user selectable)
+- Logger: Added 8192 baud ALDL logging

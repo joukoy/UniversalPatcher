@@ -347,6 +347,24 @@ namespace UniversalPatcher
             }
             return parameterElement;
         }
+
+        public static XElement PidsToXml(List<LogParam.PidSettings> Pids)
+        {
+            XElement xml = new XElement("PidParams");
+            foreach (LogParam.PidSettings pidSettings in Pids)
+            {
+                XElement parameterElement = ParameterToXml(pidSettings.Parameter);
+                XElement profileElement = new XElement("PidProfile");
+                if (pidSettings.Parameter.Type == LogParam.DefineBy.Math)
+                {
+                    AddPidsToXml(pidSettings.Parameter, ref xml);
+                }
+                profileElement.SetAttributeValue("Units", pidSettings.Units.Units);
+                parameterElement.Add(profileElement);
+                xml.Add(parameterElement);
+            }
+            return xml;
+        }
         public static void SaveParamfile(string fName)
         {
             try
@@ -374,7 +392,6 @@ namespace UniversalPatcher
                 LoggerBold("Error, LogParamFile line " + line + ": " + ex.Message);
             }
         }
-
         private static void AddPidsToXml(LogParam.PidParameter parm, ref XElement xml)
         {
             foreach (LogParam.PidParameter pidParm in parm.GetLinkedPids())
@@ -503,6 +520,28 @@ namespace UniversalPatcher
                 }
             }
             return parm;
+        }
+
+        public static List<LogParam.PidSettings> XmlDataToPids(string xmldata)
+        {
+            List<LogParam.PidSettings> pids = new List<LogParam.PidSettings>();
+            XDocument xml = XDocument.Parse(xmldata);
+            bool saveModifiedProfile = false;
+            foreach (XElement parameterElement in xml.Element("PidParams").Elements("Parameter"))
+            {
+                LogParam.PidParameter parm = XmlToParameter(parameterElement);
+                parm = FindParamFromMasterList(parm, ref saveModifiedProfile);
+                if (parameterElement.Elements("PidProfile") != null)
+                {
+                    LogParam.PidSettings pidSettings = new LogParam.PidSettings(parm);
+                    foreach (XElement profileElement in parameterElement.Elements("PidProfile"))
+                    {
+                        pidSettings.Units = parm.Conversions.Where(X => X.Units == profileElement.Attribute("Units").Value).FirstOrDefault();
+                    }
+                    pids.Add(pidSettings);
+                }
+            }
+            return pids;
         }
 
         public static List<LogParam.PidSettings> LoadProfile(string fName)

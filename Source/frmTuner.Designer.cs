@@ -42,17 +42,20 @@ namespace UniversalPatcher
             this.menuStrip1 = new System.Windows.Forms.MenuStrip();
             this.fileToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.loadBINToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.openMultipleBINToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.openCompareBINToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.recentFilesToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.toolStripSeparator9 = new System.Windows.Forms.ToolStripSeparator();
             this.saveBINToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.saveBinAsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.saveAllBINFilesToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.openMultipleBINToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.openCompareBINToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.toolStripSeparator7 = new System.Windows.Forms.ToolStripSeparator();
+            this.currentFileToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.reloadFileFromDiskToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.createProgramShortcutsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.modeToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.touristToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.basicToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.advancedToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.toolStripSeparatorFileSession = new System.Windows.Forms.ToolStripSeparator();
+            this.closeBINToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.closeLoadedBINToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.closeAllBINsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.sessionToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.archiveSessionToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.archiveSessionWithCommentsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -63,9 +66,13 @@ namespace UniversalPatcher
             this.saveSessionToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.saveSessionAsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.restoreArchivedSessionToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.toolStripSeparator7 = new System.Windows.Forms.ToolStripSeparator();
-            this.createDebugLogToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.settingsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.modeToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.touristToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.basicToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.advancedToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.createProgramShortcutsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.toolStripSeparatorSettingsMode = new System.Windows.Forms.ToolStripSeparator();
             this.caseSensitiveFilteringToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.disableConfigAutoloadToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.disableMultitableToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -81,6 +88,12 @@ namespace UniversalPatcher
             this.showTablesWithEmptyAddressToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.treeviewSettingsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.unitsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.displayedUnitsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.unitsNativeToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.unitsMetricToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.unitsImperialToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.toolStripSeparatorUnits = new System.Windows.Forms.ToolStripSeparator();
+            this.editUnitConversionsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripSeparator8 = new System.Windows.Forms.ToolStripSeparator();
             this.sortColumnsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.saveColumnsPresetAsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -93,10 +106,23 @@ namespace UniversalPatcher
             this.toolStripSeparator4 = new System.Windows.Forms.ToolStripSeparator();
             this.mapExtraOffsetButtonsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.enableExtraoffsetButtonsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.currentFileToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.tableListToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.newToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.renameTablelistToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.clearTableToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.deleteTablelistToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.toolStripSeparator5 = new System.Windows.Forms.ToolStripSeparator();
+            this.loadXMLToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.loadTablelistxmlTableseekImportToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.saveXMLToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.saveXMLAsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.saveExtraOffsetTablelistAsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.toolStripSeparatorTablelist = new System.Windows.Forms.ToolStripSeparator();
             this.utilitiesToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.exportToolStripMenuItem1 = new System.Windows.Forms.ToolStripMenuItem();
+            this.cSVToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.xDFnewToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.xMLGeneratorExportToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.importToolStripMenuItem1 = new System.Windows.Forms.ToolStripMenuItem();
             this.dTCToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.tableSeekToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -108,46 +134,40 @@ namespace UniversalPatcher
             this.sGMToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.intelHEXToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.motorolaSrecordToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.exportToolStripMenuItem1 = new System.Windows.Forms.ToolStripMenuItem();
-            this.cSVToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.xDFnewToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.xMLGeneratorExportToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.findDifferencesToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.selectFileToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.findDifferencesHEXToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.selectFileToolStripMenuItem1 = new System.Windows.Forms.ToolStripMenuItem();
-            this.editTableSeekToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.massModifyTableListsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.massModifyTableListsSelectFilesToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.renameDuplicateTablenamesToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.histogramToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.showOffsetVisualizerToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.undoRedoToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.toolStripSeparator6 = new System.Windows.Forms.ToolStripSeparator();
-            this.applyPatchToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.launcherToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.loggerToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.patcherToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.readWritePCMToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.swapSegmentsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.xmlToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.loadXMLToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.loadTablelistxmlTableseekImportToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.loadTablelistnewToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.saveXMLToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.saveXMLAsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.saveExtraOffsetTablelistAsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.clearTableToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.renameTablelistToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.toolStripSeparator5 = new System.Windows.Forms.ToolStripSeparator();
+            this.toolStripSeparatorTableDefinitions = new System.Windows.Forms.ToolStripSeparator();
             this.addNewTableToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.updateAddressesByOSToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.swapTablenameExtratablenameToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.undeleteTableconfigToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.originToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.allToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.applyPatchToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.detectCPUToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.editTableSeekToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.generateTableseekToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.readWritePCMToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.renameDuplicateTablenamesToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.histogramToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.showOffsetVisualizerToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.swapSegmentsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.massModifyTableListsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.massModifyTableListsSelectFilesToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.undoRedoToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.toolStripSeparator6 = new System.Windows.Forms.ToolStripSeparator();
+            this.launcherToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.loggerToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.patcherToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.helpToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.aboutToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.creditsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.homepageToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.toolStripSeparatorHelp = new System.Windows.Forms.ToolStripSeparator();
+            this.createDebugLogToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.revToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.fwdToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.contextMenuStrip1 = new System.Windows.Forms.ContextMenuStrip(this.components);
@@ -248,8 +268,6 @@ namespace UniversalPatcher
             this.contextMenuTrashBin = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.restoreToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.timerFilter = new System.Windows.Forms.Timer(this.components);
-            this.label2 = new System.Windows.Forms.Label();
-            this.labelTableName = new System.Windows.Forms.Label();
             this.labelBy = new System.Windows.Forms.Label();
             this.contextMenuStripTree = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.openInNewWindowToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -290,6 +308,7 @@ namespace UniversalPatcher
             this.btnCollapse = new System.Windows.Forms.Button();
             this.btnExpand = new System.Windows.Forms.Button();
             this.btnCollapseTree = new System.Windows.Forms.Button();
+            this.btnOriginFilter = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
             this.menuStrip1.SuspendLayout();
             this.contextMenuStrip1.SuspendLayout();
@@ -352,7 +371,7 @@ namespace UniversalPatcher
             this.dataGridView1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.dataGridView1.Location = new System.Drawing.Point(0, 0);
             this.dataGridView1.Name = "dataGridView1";
-            this.dataGridView1.Size = new System.Drawing.Size(570, 395);
+            this.dataGridView1.Size = new System.Drawing.Size(570, 390);
             this.dataGridView1.TabIndex = 0;
             this.dataGridView1.CellMouseClick += new System.Windows.Forms.DataGridViewCellMouseEventHandler(this.dataGridView1_CellMouseClick);
             this.dataGridView1.CellMouseDoubleClick += new System.Windows.Forms.DataGridViewCellMouseEventHandler(this.dataGridView1_CellMouseDoubleClick);
@@ -365,9 +384,9 @@ namespace UniversalPatcher
             // 
             // txtFilter
             // 
-            this.txtFilter.Location = new System.Drawing.Point(50, 34);
+            this.txtFilter.Location = new System.Drawing.Point(41, 28);
             this.txtFilter.Name = "txtFilter";
-            this.txtFilter.Size = new System.Drawing.Size(107, 20);
+            this.txtFilter.Size = new System.Drawing.Size(108, 20);
             this.txtFilter.TabIndex = 14;
             this.txtFilter.TextChanged += new System.EventHandler(this.txtFilter_TextChanged);
             // 
@@ -375,7 +394,7 @@ namespace UniversalPatcher
             // 
             this.comboTableCategory.DropDownWidth = 300;
             this.comboTableCategory.FormattingEnabled = true;
-            this.comboTableCategory.Location = new System.Drawing.Point(375, 34);
+            this.comboTableCategory.Location = new System.Drawing.Point(365, 28);
             this.comboTableCategory.Name = "comboTableCategory";
             this.comboTableCategory.Size = new System.Drawing.Size(133, 21);
             this.comboTableCategory.TabIndex = 13;
@@ -383,7 +402,7 @@ namespace UniversalPatcher
             // labelCategory
             // 
             this.labelCategory.AutoSize = true;
-            this.labelCategory.Location = new System.Drawing.Point(317, 38);
+            this.labelCategory.Location = new System.Drawing.Point(309, 31);
             this.labelCategory.Name = "labelCategory";
             this.labelCategory.Size = new System.Drawing.Size(52, 13);
             this.labelCategory.TabIndex = 12;
@@ -395,10 +414,8 @@ namespace UniversalPatcher
             this.menuStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.fileToolStripMenuItem,
             this.settingsToolStripMenuItem,
-            this.currentFileToolStripMenuItem,
             this.tableListToolStripMenuItem,
             this.utilitiesToolStripMenuItem,
-            this.xmlToolStripMenuItem,
             this.helpToolStripMenuItem,
             this.revToolStripMenuItem,
             this.fwdToolStripMenuItem});
@@ -413,17 +430,21 @@ namespace UniversalPatcher
             // 
             this.fileToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.loadBINToolStripMenuItem,
+            this.openMultipleBINToolStripMenuItem,
+            this.openCompareBINToolStripMenuItem,
+            this.recentFilesToolStripMenuItem,
+            this.toolStripSeparator9,
             this.saveBINToolStripMenuItem,
             this.saveBinAsToolStripMenuItem,
             this.saveAllBINFilesToolStripMenuItem,
-            this.openMultipleBINToolStripMenuItem,
-            this.openCompareBINToolStripMenuItem,
-            this.reloadFileFromDiskToolStripMenuItem,
-            this.createProgramShortcutsToolStripMenuItem,
-            this.modeToolStripMenuItem,
-            this.sessionToolStripMenuItem,
             this.toolStripSeparator7,
-            this.createDebugLogToolStripMenuItem});
+            this.currentFileToolStripMenuItem,
+            this.reloadFileFromDiskToolStripMenuItem,
+            this.closeBINToolStripMenuItem,
+            this.closeLoadedBINToolStripMenuItem,
+            this.closeAllBINsToolStripMenuItem,
+            this.toolStripSeparatorFileSession,
+            this.sessionToolStripMenuItem});
             this.fileToolStripMenuItem.Name = "fileToolStripMenuItem";
             this.fileToolStripMenuItem.Size = new System.Drawing.Size(37, 20);
             this.fileToolStripMenuItem.Text = "&File";
@@ -431,89 +452,105 @@ namespace UniversalPatcher
             // loadBINToolStripMenuItem
             // 
             this.loadBINToolStripMenuItem.Name = "loadBINToolStripMenuItem";
-            this.loadBINToolStripMenuItem.Size = new System.Drawing.Size(209, 22);
-            this.loadBINToolStripMenuItem.Text = "Open BIN";
+            this.loadBINToolStripMenuItem.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.O)));
+            this.loadBINToolStripMenuItem.Size = new System.Drawing.Size(217, 22);
+            this.loadBINToolStripMenuItem.Text = "&Open BIN...";
             this.loadBINToolStripMenuItem.Click += new System.EventHandler(this.loadBINToolStripMenuItem_Click);
+            // 
+            // openMultipleBINToolStripMenuItem
+            // 
+            this.openMultipleBINToolStripMenuItem.Name = "openMultipleBINToolStripMenuItem";
+            this.openMultipleBINToolStripMenuItem.Size = new System.Drawing.Size(217, 22);
+            this.openMultipleBINToolStripMenuItem.Text = "Open multiple BIN...";
+            this.openMultipleBINToolStripMenuItem.Click += new System.EventHandler(this.openMultipleBINToolStripMenuItem_Click);
+            // 
+            // openCompareBINToolStripMenuItem
+            // 
+            this.openCompareBINToolStripMenuItem.Name = "openCompareBINToolStripMenuItem";
+            this.openCompareBINToolStripMenuItem.Size = new System.Drawing.Size(217, 22);
+            this.openCompareBINToolStripMenuItem.Text = "Open BIN for compare...";
+            this.openCompareBINToolStripMenuItem.Click += new System.EventHandler(this.openCompareBINToolStripMenuItem_Click);
+            // 
+            // recentFilesToolStripMenuItem
+            // 
+            this.recentFilesToolStripMenuItem.Name = "recentFilesToolStripMenuItem";
+            this.recentFilesToolStripMenuItem.Size = new System.Drawing.Size(217, 22);
+            this.recentFilesToolStripMenuItem.Text = "Recent files";
+            this.recentFilesToolStripMenuItem.DropDownOpening += new System.EventHandler(this.recentFilesToolStripMenuItem_DropDownOpening);
+            // 
+            // toolStripSeparator9
+            // 
+            this.toolStripSeparator9.Name = "toolStripSeparator9";
+            this.toolStripSeparator9.Size = new System.Drawing.Size(214, 6);
             // 
             // saveBINToolStripMenuItem
             // 
             this.saveBINToolStripMenuItem.Name = "saveBINToolStripMenuItem";
-            this.saveBINToolStripMenuItem.Size = new System.Drawing.Size(209, 22);
+            this.saveBINToolStripMenuItem.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.S)));
+            this.saveBINToolStripMenuItem.Size = new System.Drawing.Size(217, 22);
             this.saveBINToolStripMenuItem.Text = "&Save BIN";
             this.saveBINToolStripMenuItem.Click += new System.EventHandler(this.saveBINToolStripMenuItem_Click);
             // 
             // saveBinAsToolStripMenuItem
             // 
             this.saveBinAsToolStripMenuItem.Name = "saveBinAsToolStripMenuItem";
-            this.saveBinAsToolStripMenuItem.Size = new System.Drawing.Size(209, 22);
+            this.saveBinAsToolStripMenuItem.ShortcutKeys = ((System.Windows.Forms.Keys)(((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Shift) 
+            | System.Windows.Forms.Keys.S)));
+            this.saveBinAsToolStripMenuItem.Size = new System.Drawing.Size(217, 22);
             this.saveBinAsToolStripMenuItem.Text = "Save BIN &As...";
             this.saveBinAsToolStripMenuItem.Click += new System.EventHandler(this.saveBinAsToolStripMenuItem_Click);
             // 
             // saveAllBINFilesToolStripMenuItem
             // 
             this.saveAllBINFilesToolStripMenuItem.Name = "saveAllBINFilesToolStripMenuItem";
-            this.saveAllBINFilesToolStripMenuItem.Size = new System.Drawing.Size(209, 22);
-            this.saveAllBINFilesToolStripMenuItem.Text = "Save All BIN files";
+            this.saveAllBINFilesToolStripMenuItem.Size = new System.Drawing.Size(217, 22);
+            this.saveAllBINFilesToolStripMenuItem.Text = "Save all BIN files";
             this.saveAllBINFilesToolStripMenuItem.Click += new System.EventHandler(this.saveAllBINFilesToolStripMenuItem_Click);
             // 
-            // openMultipleBINToolStripMenuItem
+            // toolStripSeparator7
             // 
-            this.openMultipleBINToolStripMenuItem.Name = "openMultipleBINToolStripMenuItem";
-            this.openMultipleBINToolStripMenuItem.Size = new System.Drawing.Size(209, 22);
-            this.openMultipleBINToolStripMenuItem.Text = "Open multiple BIN";
-            this.openMultipleBINToolStripMenuItem.Click += new System.EventHandler(this.openMultipleBINToolStripMenuItem_Click);
+            this.toolStripSeparator7.Name = "toolStripSeparator7";
+            this.toolStripSeparator7.Size = new System.Drawing.Size(214, 6);
             // 
-            // openCompareBINToolStripMenuItem
+            // currentFileToolStripMenuItem
             // 
-            this.openCompareBINToolStripMenuItem.Name = "openCompareBINToolStripMenuItem";
-            this.openCompareBINToolStripMenuItem.Size = new System.Drawing.Size(209, 22);
-            this.openCompareBINToolStripMenuItem.Text = "Open Compare BIN";
-            this.openCompareBINToolStripMenuItem.Click += new System.EventHandler(this.openCompareBINToolStripMenuItem_Click);
+            this.currentFileToolStripMenuItem.Name = "currentFileToolStripMenuItem";
+            this.currentFileToolStripMenuItem.Size = new System.Drawing.Size(217, 22);
+            this.currentFileToolStripMenuItem.Text = "Switch to loaded BIN";
             // 
             // reloadFileFromDiskToolStripMenuItem
             // 
             this.reloadFileFromDiskToolStripMenuItem.Name = "reloadFileFromDiskToolStripMenuItem";
-            this.reloadFileFromDiskToolStripMenuItem.Size = new System.Drawing.Size(209, 22);
+            this.reloadFileFromDiskToolStripMenuItem.Size = new System.Drawing.Size(217, 22);
             this.reloadFileFromDiskToolStripMenuItem.Text = "Reload file from disk";
             this.reloadFileFromDiskToolStripMenuItem.Click += new System.EventHandler(this.reloadFileFromDiskToolStripMenuItem_Click);
             // 
-            // createProgramShortcutsToolStripMenuItem
+            // closeBINToolStripMenuItem
             // 
-            this.createProgramShortcutsToolStripMenuItem.Name = "createProgramShortcutsToolStripMenuItem";
-            this.createProgramShortcutsToolStripMenuItem.Size = new System.Drawing.Size(209, 22);
-            this.createProgramShortcutsToolStripMenuItem.Text = "Create program shortcuts";
-            this.createProgramShortcutsToolStripMenuItem.Click += new System.EventHandler(this.createProgramShortcutsToolStripMenuItem_Click);
+            this.closeBINToolStripMenuItem.Name = "closeBINToolStripMenuItem";
+            this.closeBINToolStripMenuItem.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.F4)));
+            this.closeBINToolStripMenuItem.Size = new System.Drawing.Size(217, 22);
+            this.closeBINToolStripMenuItem.Text = "&Close BIN";
+            this.closeBINToolStripMenuItem.Click += new System.EventHandler(this.closeBINToolStripMenuItem_Click);
             // 
-            // modeToolStripMenuItem
+            // closeLoadedBINToolStripMenuItem
             // 
-            this.modeToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.touristToolStripMenuItem,
-            this.basicToolStripMenuItem,
-            this.advancedToolStripMenuItem});
-            this.modeToolStripMenuItem.Name = "modeToolStripMenuItem";
-            this.modeToolStripMenuItem.Size = new System.Drawing.Size(209, 22);
-            this.modeToolStripMenuItem.Text = "Mode";
+            this.closeLoadedBINToolStripMenuItem.Name = "closeLoadedBINToolStripMenuItem";
+            this.closeLoadedBINToolStripMenuItem.Size = new System.Drawing.Size(217, 22);
+            this.closeLoadedBINToolStripMenuItem.Text = "Close loaded BIN";
+            this.closeLoadedBINToolStripMenuItem.DropDownOpening += new System.EventHandler(this.closeLoadedBINToolStripMenuItem_DropDownOpening);
             // 
-            // touristToolStripMenuItem
+            // closeAllBINsToolStripMenuItem
             // 
-            this.touristToolStripMenuItem.Name = "touristToolStripMenuItem";
-            this.touristToolStripMenuItem.Size = new System.Drawing.Size(127, 22);
-            this.touristToolStripMenuItem.Text = "Tourist";
-            this.touristToolStripMenuItem.Click += new System.EventHandler(this.touristToolStripMenuItem_Click);
+            this.closeAllBINsToolStripMenuItem.Name = "closeAllBINsToolStripMenuItem";
+            this.closeAllBINsToolStripMenuItem.Size = new System.Drawing.Size(217, 22);
+            this.closeAllBINsToolStripMenuItem.Text = "Close all BINs";
+            this.closeAllBINsToolStripMenuItem.Click += new System.EventHandler(this.closeAllBINsToolStripMenuItem_Click);
             // 
-            // basicToolStripMenuItem
+            // toolStripSeparatorFileSession
             // 
-            this.basicToolStripMenuItem.Name = "basicToolStripMenuItem";
-            this.basicToolStripMenuItem.Size = new System.Drawing.Size(127, 22);
-            this.basicToolStripMenuItem.Text = "Basic";
-            this.basicToolStripMenuItem.Click += new System.EventHandler(this.basicToolStripMenuItem_Click);
-            // 
-            // advancedToolStripMenuItem
-            // 
-            this.advancedToolStripMenuItem.Name = "advancedToolStripMenuItem";
-            this.advancedToolStripMenuItem.Size = new System.Drawing.Size(127, 22);
-            this.advancedToolStripMenuItem.Text = "Advanced";
-            this.advancedToolStripMenuItem.Click += new System.EventHandler(this.advancedToolStripMenuItem_Click);
+            this.toolStripSeparatorFileSession.Name = "toolStripSeparatorFileSession";
+            this.toolStripSeparatorFileSession.Size = new System.Drawing.Size(214, 6);
             // 
             // sessionToolStripMenuItem
             // 
@@ -528,7 +565,7 @@ namespace UniversalPatcher
             this.saveSessionAsToolStripMenuItem,
             this.restoreArchivedSessionToolStripMenuItem});
             this.sessionToolStripMenuItem.Name = "sessionToolStripMenuItem";
-            this.sessionToolStripMenuItem.Size = new System.Drawing.Size(209, 22);
+            this.sessionToolStripMenuItem.Size = new System.Drawing.Size(217, 22);
             this.sessionToolStripMenuItem.Text = "Session";
             // 
             // archiveSessionToolStripMenuItem
@@ -594,21 +631,12 @@ namespace UniversalPatcher
             this.restoreArchivedSessionToolStripMenuItem.Text = "Restore archived session";
             this.restoreArchivedSessionToolStripMenuItem.Click += new System.EventHandler(this.restoreArchivedSessionToolStripMenuItem_Click);
             // 
-            // toolStripSeparator7
-            // 
-            this.toolStripSeparator7.Name = "toolStripSeparator7";
-            this.toolStripSeparator7.Size = new System.Drawing.Size(206, 6);
-            // 
-            // createDebugLogToolStripMenuItem
-            // 
-            this.createDebugLogToolStripMenuItem.Name = "createDebugLogToolStripMenuItem";
-            this.createDebugLogToolStripMenuItem.Size = new System.Drawing.Size(209, 22);
-            this.createDebugLogToolStripMenuItem.Text = "Create debug log...";
-            this.createDebugLogToolStripMenuItem.Click += new System.EventHandler(this.createDebugLogToolStripMenuItem_Click);
-            // 
             // settingsToolStripMenuItem
             // 
             this.settingsToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.modeToolStripMenuItem,
+            this.createProgramShortcutsToolStripMenuItem,
+            this.toolStripSeparatorSettingsMode,
             this.caseSensitiveFilteringToolStripMenuItem,
             this.disableConfigAutoloadToolStripMenuItem,
             this.disableMultitableToolStripMenuItem,
@@ -620,6 +648,7 @@ namespace UniversalPatcher
             this.showOnlyMappedTablesToolStripMenuItem,
             this.showTablesWithEmptyAddressToolStripMenuItem,
             this.treeviewSettingsToolStripMenuItem,
+            this.displayedUnitsToolStripMenuItem,
             this.unitsToolStripMenuItem,
             this.toolStripSeparator8,
             this.sortColumnsToolStripMenuItem,
@@ -634,6 +663,49 @@ namespace UniversalPatcher
             this.settingsToolStripMenuItem.Name = "settingsToolStripMenuItem";
             this.settingsToolStripMenuItem.Size = new System.Drawing.Size(61, 20);
             this.settingsToolStripMenuItem.Text = "&Settings";
+            // 
+            // modeToolStripMenuItem
+            // 
+            this.modeToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.touristToolStripMenuItem,
+            this.basicToolStripMenuItem,
+            this.advancedToolStripMenuItem});
+            this.modeToolStripMenuItem.Name = "modeToolStripMenuItem";
+            this.modeToolStripMenuItem.Size = new System.Drawing.Size(243, 22);
+            this.modeToolStripMenuItem.Text = "Mode";
+            // 
+            // touristToolStripMenuItem
+            // 
+            this.touristToolStripMenuItem.Name = "touristToolStripMenuItem";
+            this.touristToolStripMenuItem.Size = new System.Drawing.Size(127, 22);
+            this.touristToolStripMenuItem.Text = "Tourist";
+            this.touristToolStripMenuItem.Click += new System.EventHandler(this.touristToolStripMenuItem_Click);
+            // 
+            // basicToolStripMenuItem
+            // 
+            this.basicToolStripMenuItem.Name = "basicToolStripMenuItem";
+            this.basicToolStripMenuItem.Size = new System.Drawing.Size(127, 22);
+            this.basicToolStripMenuItem.Text = "Basic";
+            this.basicToolStripMenuItem.Click += new System.EventHandler(this.basicToolStripMenuItem_Click);
+            // 
+            // advancedToolStripMenuItem
+            // 
+            this.advancedToolStripMenuItem.Name = "advancedToolStripMenuItem";
+            this.advancedToolStripMenuItem.Size = new System.Drawing.Size(127, 22);
+            this.advancedToolStripMenuItem.Text = "Advanced";
+            this.advancedToolStripMenuItem.Click += new System.EventHandler(this.advancedToolStripMenuItem_Click);
+            // 
+            // createProgramShortcutsToolStripMenuItem
+            // 
+            this.createProgramShortcutsToolStripMenuItem.Name = "createProgramShortcutsToolStripMenuItem";
+            this.createProgramShortcutsToolStripMenuItem.Size = new System.Drawing.Size(243, 22);
+            this.createProgramShortcutsToolStripMenuItem.Text = "Create program shortcuts";
+            this.createProgramShortcutsToolStripMenuItem.Click += new System.EventHandler(this.createProgramShortcutsToolStripMenuItem_Click);
+            // 
+            // toolStripSeparatorSettingsMode
+            // 
+            this.toolStripSeparatorSettingsMode.Name = "toolStripSeparatorSettingsMode";
+            this.toolStripSeparatorSettingsMode.Size = new System.Drawing.Size(240, 6);
             // 
             // caseSensitiveFilteringToolStripMenuItem
             // 
@@ -693,7 +765,7 @@ namespace UniversalPatcher
             // 
             this.fontToolStripMenuItem.Name = "fontToolStripMenuItem";
             this.fontToolStripMenuItem.Size = new System.Drawing.Size(243, 22);
-            this.fontToolStripMenuItem.Text = "Font";
+            this.fontToolStripMenuItem.Text = "Table list font...";
             this.fontToolStripMenuItem.Click += new System.EventHandler(this.fontToolStripMenuItem_Click);
             // 
             // mirrorSegmentsFromCompareToolStripMenuItem
@@ -742,8 +814,54 @@ namespace UniversalPatcher
             // 
             this.unitsToolStripMenuItem.Name = "unitsToolStripMenuItem";
             this.unitsToolStripMenuItem.Size = new System.Drawing.Size(243, 22);
-            this.unitsToolStripMenuItem.Text = "Units";
+            this.unitsToolStripMenuItem.Text = "Unit abbreviations...";
             this.unitsToolStripMenuItem.Click += new System.EventHandler(this.unitsToolStripMenuItem_Click);
+            // 
+            // displayedUnitsToolStripMenuItem
+            // 
+            this.displayedUnitsToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.unitsNativeToolStripMenuItem,
+            this.unitsMetricToolStripMenuItem,
+            this.unitsImperialToolStripMenuItem,
+            this.toolStripSeparatorUnits,
+            this.editUnitConversionsToolStripMenuItem});
+            this.displayedUnitsToolStripMenuItem.Name = "displayedUnitsToolStripMenuItem";
+            this.displayedUnitsToolStripMenuItem.Size = new System.Drawing.Size(243, 22);
+            this.displayedUnitsToolStripMenuItem.Text = "Displayed units";
+            this.displayedUnitsToolStripMenuItem.DropDownOpening += new System.EventHandler(this.displayedUnitsToolStripMenuItem_DropDownOpening);
+            // 
+            // unitsNativeToolStripMenuItem
+            // 
+            this.unitsNativeToolStripMenuItem.Name = "unitsNativeToolStripMenuItem";
+            this.unitsNativeToolStripMenuItem.Size = new System.Drawing.Size(220, 22);
+            this.unitsNativeToolStripMenuItem.Text = "Native (as defined)";
+            this.unitsNativeToolStripMenuItem.Click += new System.EventHandler(this.unitsNativeToolStripMenuItem_Click);
+            // 
+            // unitsMetricToolStripMenuItem
+            // 
+            this.unitsMetricToolStripMenuItem.Name = "unitsMetricToolStripMenuItem";
+            this.unitsMetricToolStripMenuItem.Size = new System.Drawing.Size(220, 22);
+            this.unitsMetricToolStripMenuItem.Text = "Metric";
+            this.unitsMetricToolStripMenuItem.Click += new System.EventHandler(this.unitsMetricToolStripMenuItem_Click);
+            // 
+            // unitsImperialToolStripMenuItem
+            // 
+            this.unitsImperialToolStripMenuItem.Name = "unitsImperialToolStripMenuItem";
+            this.unitsImperialToolStripMenuItem.Size = new System.Drawing.Size(220, 22);
+            this.unitsImperialToolStripMenuItem.Text = "Imperial";
+            this.unitsImperialToolStripMenuItem.Click += new System.EventHandler(this.unitsImperialToolStripMenuItem_Click);
+            // 
+            // toolStripSeparatorUnits
+            // 
+            this.toolStripSeparatorUnits.Name = "toolStripSeparatorUnits";
+            this.toolStripSeparatorUnits.Size = new System.Drawing.Size(217, 6);
+            // 
+            // editUnitConversionsToolStripMenuItem
+            // 
+            this.editUnitConversionsToolStripMenuItem.Name = "editUnitConversionsToolStripMenuItem";
+            this.editUnitConversionsToolStripMenuItem.Size = new System.Drawing.Size(220, 22);
+            this.editUnitConversionsToolStripMenuItem.Text = "Edit unit conversions...";
+            this.editUnitConversionsToolStripMenuItem.Click += new System.EventHandler(this.editUnitConversionsToolStripMenuItem_Click);
             // 
             // toolStripSeparator8
             // 
@@ -827,16 +945,22 @@ namespace UniversalPatcher
             this.enableExtraoffsetButtonsToolStripMenuItem.Text = "Enable Extraoffset Buttons";
             this.enableExtraoffsetButtonsToolStripMenuItem.Click += new System.EventHandler(this.enableExtraoffsetButtonsToolStripMenuItem_Click);
             // 
-            // currentFileToolStripMenuItem
-            // 
-            this.currentFileToolStripMenuItem.Name = "currentFileToolStripMenuItem";
-            this.currentFileToolStripMenuItem.Size = new System.Drawing.Size(57, 20);
-            this.currentFileToolStripMenuItem.Text = "BIN file";
-            // 
             // tableListToolStripMenuItem
             // 
             this.tableListToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.newToolStripMenuItem});
+            this.newToolStripMenuItem,
+            this.renameTablelistToolStripMenuItem,
+            this.clearTableToolStripMenuItem,
+            this.deleteTablelistToolStripMenuItem,
+            this.toolStripSeparator5,
+            this.loadXMLToolStripMenuItem,
+            this.loadTablelistxmlTableseekImportToolStripMenuItem,
+            this.saveXMLToolStripMenuItem,
+            this.saveXMLAsToolStripMenuItem,
+            this.saveExtraOffsetTablelistAsToolStripMenuItem,
+            this.toolStripSeparatorTableDefinitions,
+            this.xmlToolStripMenuItem,
+            this.toolStripSeparatorTablelist});
             this.tableListToolStripMenuItem.Name = "tableListToolStripMenuItem";
             this.tableListToolStripMenuItem.Size = new System.Drawing.Size(61, 20);
             this.tableListToolStripMenuItem.Text = "Tablelist";
@@ -844,34 +968,141 @@ namespace UniversalPatcher
             // newToolStripMenuItem
             // 
             this.newToolStripMenuItem.Name = "newToolStripMenuItem";
-            this.newToolStripMenuItem.Size = new System.Drawing.Size(107, 22);
-            this.newToolStripMenuItem.Text = "New...";
+            this.newToolStripMenuItem.Size = new System.Drawing.Size(321, 22);
+            this.newToolStripMenuItem.Text = "New list...";
             this.newToolStripMenuItem.Click += new System.EventHandler(this.newToolStripMenuItem_Click);
+            // 
+            // renameTablelistToolStripMenuItem
+            // 
+            this.renameTablelistToolStripMenuItem.Name = "renameTablelistToolStripMenuItem";
+            this.renameTablelistToolStripMenuItem.Size = new System.Drawing.Size(321, 22);
+            this.renameTablelistToolStripMenuItem.Text = "Rename current list...";
+            this.renameTablelistToolStripMenuItem.Click += new System.EventHandler(this.renameTablelistToolStripMenuItem_Click);
+            // 
+            // clearTableToolStripMenuItem
+            // 
+            this.clearTableToolStripMenuItem.Name = "clearTableToolStripMenuItem";
+            this.clearTableToolStripMenuItem.Size = new System.Drawing.Size(321, 22);
+            this.clearTableToolStripMenuItem.Text = "&Clear current list";
+            this.clearTableToolStripMenuItem.Click += new System.EventHandler(this.clearTableToolStripMenuItem_Click);
+            // 
+            // deleteTablelistToolStripMenuItem
+            // 
+            this.deleteTablelistToolStripMenuItem.Name = "deleteTablelistToolStripMenuItem";
+            this.deleteTablelistToolStripMenuItem.Size = new System.Drawing.Size(321, 22);
+            this.deleteTablelistToolStripMenuItem.Text = "Delete current list";
+            this.deleteTablelistToolStripMenuItem.Click += new System.EventHandler(this.deleteTablelistToolStripMenuItem_Click);
+            // 
+            // toolStripSeparator5
+            // 
+            this.toolStripSeparator5.Name = "toolStripSeparator5";
+            this.toolStripSeparator5.Size = new System.Drawing.Size(318, 6);
+            // 
+            // loadXMLToolStripMenuItem
+            // 
+            this.loadXMLToolStripMenuItem.Name = "loadXMLToolStripMenuItem";
+            this.loadXMLToolStripMenuItem.Size = new System.Drawing.Size(321, 22);
+            this.loadXMLToolStripMenuItem.Text = "Load into current list...";
+            this.loadXMLToolStripMenuItem.ToolTipText = "Adds tables from xml file to the current tablelist";
+            this.loadXMLToolStripMenuItem.Click += new System.EventHandler(this.loadXMLToolStripMenuItem_Click);
+            // 
+            // loadTablelistxmlTableseekImportToolStripMenuItem
+            // 
+            this.loadTablelistxmlTableseekImportToolStripMenuItem.Name = "loadTablelistxmlTableseekImportToolStripMenuItem";
+            this.loadTablelistxmlTableseekImportToolStripMenuItem.Size = new System.Drawing.Size(321, 22);
+            this.loadTablelistxmlTableseekImportToolStripMenuItem.Text = "Load into current list + DTC/TableSeek import...";
+            this.loadTablelistxmlTableseekImportToolStripMenuItem.ToolTipText = "Adds tables from xml file to the current tablelist, then imports DTC and TableSee" +
+    "k tables";
+            this.loadTablelistxmlTableseekImportToolStripMenuItem.Click += new System.EventHandler(this.loadTablelistxmlTableseekImportToolStripMenuItem_Click);
+            // 
+            // saveXMLToolStripMenuItem
+            // 
+            this.saveXMLToolStripMenuItem.Name = "saveXMLToolStripMenuItem";
+            this.saveXMLToolStripMenuItem.Size = new System.Drawing.Size(321, 22);
+            this.saveXMLToolStripMenuItem.Text = "Save current list";
+            this.saveXMLToolStripMenuItem.Click += new System.EventHandler(this.saveXMLToolStripMenuItem_Click);
+            // 
+            // saveXMLAsToolStripMenuItem
+            // 
+            this.saveXMLAsToolStripMenuItem.Name = "saveXMLAsToolStripMenuItem";
+            this.saveXMLAsToolStripMenuItem.Size = new System.Drawing.Size(321, 22);
+            this.saveXMLAsToolStripMenuItem.Text = "Save current list As...";
+            this.saveXMLAsToolStripMenuItem.Click += new System.EventHandler(this.saveXMLAsToolStripMenuItem_Click);
+            // 
+            // saveExtraOffsetTablelistAsToolStripMenuItem
+            // 
+            this.saveExtraOffsetTablelistAsToolStripMenuItem.Name = "saveExtraOffsetTablelistAsToolStripMenuItem";
+            this.saveExtraOffsetTablelistAsToolStripMenuItem.Size = new System.Drawing.Size(321, 22);
+            this.saveExtraOffsetTablelistAsToolStripMenuItem.Text = "Save Mapped Tables As...";
+            this.saveExtraOffsetTablelistAsToolStripMenuItem.Click += new System.EventHandler(this.saveMappedTablesAsToolStripMenuItem_Click);
+            // 
+            // toolStripSeparatorTablelist
+            // 
+            this.toolStripSeparatorTablelist.Name = "toolStripSeparatorTablelist";
+            this.toolStripSeparatorTablelist.Size = new System.Drawing.Size(318, 6);
+            // 
+            // toolStripSeparatorTableDefinitions
+            // 
+            this.toolStripSeparatorTableDefinitions.Name = "toolStripSeparatorTableDefinitions";
+            this.toolStripSeparatorTableDefinitions.Size = new System.Drawing.Size(318, 6);
             // 
             // utilitiesToolStripMenuItem
             // 
             this.utilitiesToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.importToolStripMenuItem1,
             this.exportToolStripMenuItem1,
+            this.importToolStripMenuItem1,
             this.findDifferencesToolStripMenuItem,
             this.findDifferencesHEXToolStripMenuItem,
+            this.applyPatchToolStripMenuItem,
+            this.detectCPUToolStripMenuItem,
             this.editTableSeekToolStripMenuItem,
-            this.massModifyTableListsToolStripMenuItem,
-            this.massModifyTableListsSelectFilesToolStripMenuItem,
+            this.generateTableseekToolStripMenuItem,
+            this.readWritePCMToolStripMenuItem,
             this.renameDuplicateTablenamesToolStripMenuItem,
             this.histogramToolStripMenuItem,
             this.showOffsetVisualizerToolStripMenuItem,
+            this.swapSegmentsToolStripMenuItem,
+            this.massModifyTableListsToolStripMenuItem,
+            this.massModifyTableListsSelectFilesToolStripMenuItem,
             this.undoRedoToolStripMenuItem,
             this.toolStripSeparator6,
-            this.applyPatchToolStripMenuItem,
             this.launcherToolStripMenuItem,
             this.loggerToolStripMenuItem,
-            this.patcherToolStripMenuItem,
-            this.readWritePCMToolStripMenuItem,
-            this.swapSegmentsToolStripMenuItem});
+            this.patcherToolStripMenuItem});
             this.utilitiesToolStripMenuItem.Name = "utilitiesToolStripMenuItem";
-            this.utilitiesToolStripMenuItem.Size = new System.Drawing.Size(58, 20);
-            this.utilitiesToolStripMenuItem.Text = "Utilities";
+            this.utilitiesToolStripMenuItem.Size = new System.Drawing.Size(46, 20);
+            this.utilitiesToolStripMenuItem.Text = "Tools";
+            // 
+            // exportToolStripMenuItem1
+            // 
+            this.exportToolStripMenuItem1.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.cSVToolStripMenuItem,
+            this.xDFnewToolStripMenuItem,
+            this.xMLGeneratorExportToolStripMenuItem});
+            this.exportToolStripMenuItem1.Name = "exportToolStripMenuItem1";
+            this.exportToolStripMenuItem1.Size = new System.Drawing.Size(249, 22);
+            this.exportToolStripMenuItem1.Text = "Export";
+            // 
+            // cSVToolStripMenuItem
+            // 
+            this.cSVToolStripMenuItem.Name = "cSVToolStripMenuItem";
+            this.cSVToolStripMenuItem.Size = new System.Drawing.Size(177, 22);
+            this.cSVToolStripMenuItem.Text = "CSV";
+            this.cSVToolStripMenuItem.Click += new System.EventHandler(this.cSVToolStripMenuItem_Click);
+            // 
+            // xDFnewToolStripMenuItem
+            // 
+            this.xDFnewToolStripMenuItem.Name = "xDFnewToolStripMenuItem";
+            this.xDFnewToolStripMenuItem.Size = new System.Drawing.Size(177, 22);
+            this.xDFnewToolStripMenuItem.Text = "XDF";
+            this.xDFnewToolStripMenuItem.Click += new System.EventHandler(this.xDFnewToolStripMenuItem_Click);
+            // 
+            // xMLGeneratorExportToolStripMenuItem
+            // 
+            this.xMLGeneratorExportToolStripMenuItem.Name = "xMLGeneratorExportToolStripMenuItem";
+            this.xMLGeneratorExportToolStripMenuItem.Size = new System.Drawing.Size(177, 22);
+            this.xMLGeneratorExportToolStripMenuItem.Text = "XML Generator CSV";
+            this.xMLGeneratorExportToolStripMenuItem.Click += new System.EventHandler(this.xMLGeneratorExportToolStripMenuItem_Click);
             // 
             // importToolStripMenuItem1
             // 
@@ -887,7 +1118,7 @@ namespace UniversalPatcher
             this.intelHEXToolStripMenuItem,
             this.motorolaSrecordToolStripMenuItem});
             this.importToolStripMenuItem1.Name = "importToolStripMenuItem1";
-            this.importToolStripMenuItem1.Size = new System.Drawing.Size(233, 22);
+            this.importToolStripMenuItem1.Size = new System.Drawing.Size(249, 22);
             this.importToolStripMenuItem1.Text = "Import";
             // 
             // dTCToolStripMenuItem
@@ -961,43 +1192,12 @@ namespace UniversalPatcher
             this.motorolaSrecordToolStripMenuItem.Text = "Motorola S-record";
             this.motorolaSrecordToolStripMenuItem.Click += new System.EventHandler(this.motorolaSrecordToolStripMenuItem_Click);
             // 
-            // exportToolStripMenuItem1
-            // 
-            this.exportToolStripMenuItem1.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.cSVToolStripMenuItem,
-            this.xDFnewToolStripMenuItem,
-            this.xMLGeneratorExportToolStripMenuItem});
-            this.exportToolStripMenuItem1.Name = "exportToolStripMenuItem1";
-            this.exportToolStripMenuItem1.Size = new System.Drawing.Size(233, 22);
-            this.exportToolStripMenuItem1.Text = "Export";
-            // 
-            // cSVToolStripMenuItem
-            // 
-            this.cSVToolStripMenuItem.Name = "cSVToolStripMenuItem";
-            this.cSVToolStripMenuItem.Size = new System.Drawing.Size(177, 22);
-            this.cSVToolStripMenuItem.Text = "CSV";
-            this.cSVToolStripMenuItem.Click += new System.EventHandler(this.cSVToolStripMenuItem_Click);
-            // 
-            // xDFnewToolStripMenuItem
-            // 
-            this.xDFnewToolStripMenuItem.Name = "xDFnewToolStripMenuItem";
-            this.xDFnewToolStripMenuItem.Size = new System.Drawing.Size(177, 22);
-            this.xDFnewToolStripMenuItem.Text = "XDF";
-            this.xDFnewToolStripMenuItem.Click += new System.EventHandler(this.xDFnewToolStripMenuItem_Click);
-            // 
-            // xMLGeneratorExportToolStripMenuItem
-            // 
-            this.xMLGeneratorExportToolStripMenuItem.Name = "xMLGeneratorExportToolStripMenuItem";
-            this.xMLGeneratorExportToolStripMenuItem.Size = new System.Drawing.Size(177, 22);
-            this.xMLGeneratorExportToolStripMenuItem.Text = "XML Generator CSV";
-            this.xMLGeneratorExportToolStripMenuItem.Click += new System.EventHandler(this.xMLGeneratorExportToolStripMenuItem_Click);
-            // 
             // findDifferencesToolStripMenuItem
             // 
             this.findDifferencesToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.selectFileToolStripMenuItem});
             this.findDifferencesToolStripMenuItem.Name = "findDifferencesToolStripMenuItem";
-            this.findDifferencesToolStripMenuItem.Size = new System.Drawing.Size(233, 22);
+            this.findDifferencesToolStripMenuItem.Size = new System.Drawing.Size(249, 22);
             this.findDifferencesToolStripMenuItem.Text = "Find differences";
             // 
             // selectFileToolStripMenuItem
@@ -1012,7 +1212,7 @@ namespace UniversalPatcher
             this.findDifferencesHEXToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.selectFileToolStripMenuItem1});
             this.findDifferencesHEXToolStripMenuItem.Name = "findDifferencesHEXToolStripMenuItem";
-            this.findDifferencesHEXToolStripMenuItem.Size = new System.Drawing.Size(233, 22);
+            this.findDifferencesHEXToolStripMenuItem.Size = new System.Drawing.Size(249, 22);
             this.findDifferencesHEXToolStripMenuItem.Text = "Find differences (HEX)";
             // 
             // selectFileToolStripMenuItem1
@@ -1022,182 +1222,17 @@ namespace UniversalPatcher
             this.selectFileToolStripMenuItem1.Text = "Select file...";
             this.selectFileToolStripMenuItem1.Click += new System.EventHandler(this.selectFileToolStripMenuItem1_Click);
             // 
-            // editTableSeekToolStripMenuItem
-            // 
-            this.editTableSeekToolStripMenuItem.Name = "editTableSeekToolStripMenuItem";
-            this.editTableSeekToolStripMenuItem.Size = new System.Drawing.Size(233, 22);
-            this.editTableSeekToolStripMenuItem.Text = "Edit TableSeek";
-            this.editTableSeekToolStripMenuItem.Click += new System.EventHandler(this.editTableSeekToolStripMenuItem_Click);
-            // 
-            // massModifyTableListsToolStripMenuItem
-            // 
-            this.massModifyTableListsToolStripMenuItem.Name = "massModifyTableListsToolStripMenuItem";
-            this.massModifyTableListsToolStripMenuItem.Size = new System.Drawing.Size(233, 22);
-            this.massModifyTableListsToolStripMenuItem.Text = "TableList editor";
-            this.massModifyTableListsToolStripMenuItem.Click += new System.EventHandler(this.massModifyTableListsToolStripMenuItem_Click);
-            // 
-            // massModifyTableListsSelectFilesToolStripMenuItem
-            // 
-            this.massModifyTableListsSelectFilesToolStripMenuItem.Name = "massModifyTableListsSelectFilesToolStripMenuItem";
-            this.massModifyTableListsSelectFilesToolStripMenuItem.Size = new System.Drawing.Size(233, 22);
-            this.massModifyTableListsSelectFilesToolStripMenuItem.Text = "TableList editor (Select files)";
-            this.massModifyTableListsSelectFilesToolStripMenuItem.Click += new System.EventHandler(this.massModifyTableListsSelectFilesToolStripMenuItem_Click);
-            // 
-            // renameDuplicateTablenamesToolStripMenuItem
-            // 
-            this.renameDuplicateTablenamesToolStripMenuItem.Name = "renameDuplicateTablenamesToolStripMenuItem";
-            this.renameDuplicateTablenamesToolStripMenuItem.Size = new System.Drawing.Size(233, 22);
-            this.renameDuplicateTablenamesToolStripMenuItem.Text = "Rename duplicate tablenames";
-            this.renameDuplicateTablenamesToolStripMenuItem.Click += new System.EventHandler(this.renameDuplicateTablenamesToolStripMenuItem_Click);
-            // 
-            // histogramToolStripMenuItem
-            // 
-            this.histogramToolStripMenuItem.Name = "histogramToolStripMenuItem";
-            this.histogramToolStripMenuItem.Size = new System.Drawing.Size(233, 22);
-            this.histogramToolStripMenuItem.Text = "Show Histogram";
-            this.histogramToolStripMenuItem.Click += new System.EventHandler(this.histogramToolStripMenuItem_Click);
-            // 
-            // showOffsetVisualizerToolStripMenuItem
-            // 
-            this.showOffsetVisualizerToolStripMenuItem.Name = "showOffsetVisualizerToolStripMenuItem";
-            this.showOffsetVisualizerToolStripMenuItem.Size = new System.Drawing.Size(233, 22);
-            this.showOffsetVisualizerToolStripMenuItem.Text = "Show offset visualizer";
-            this.showOffsetVisualizerToolStripMenuItem.Click += new System.EventHandler(this.showOffsetVisualizerToolStripMenuItem_Click);
-            // 
-            // undoRedoToolStripMenuItem
-            // 
-            this.undoRedoToolStripMenuItem.Name = "undoRedoToolStripMenuItem";
-            this.undoRedoToolStripMenuItem.Size = new System.Drawing.Size(233, 22);
-            this.undoRedoToolStripMenuItem.Text = "Undo/Redo";
-            this.undoRedoToolStripMenuItem.Click += new System.EventHandler(this.undoRedoToolStripMenuItem_Click);
-            // 
-            // toolStripSeparator6
-            // 
-            this.toolStripSeparator6.Name = "toolStripSeparator6";
-            this.toolStripSeparator6.Size = new System.Drawing.Size(230, 6);
-            // 
-            // applyPatchToolStripMenuItem
-            // 
-            this.applyPatchToolStripMenuItem.Name = "applyPatchToolStripMenuItem";
-            this.applyPatchToolStripMenuItem.Size = new System.Drawing.Size(233, 22);
-            this.applyPatchToolStripMenuItem.Text = "Apply patch...";
-            this.applyPatchToolStripMenuItem.Click += new System.EventHandler(this.applyPatchToolStripMenuItem_Click);
-            // 
-            // launcherToolStripMenuItem
-            // 
-            this.launcherToolStripMenuItem.Name = "launcherToolStripMenuItem";
-            this.launcherToolStripMenuItem.Size = new System.Drawing.Size(233, 22);
-            this.launcherToolStripMenuItem.Text = "Launcher";
-            this.launcherToolStripMenuItem.Click += new System.EventHandler(this.launcherToolStripMenuItem_Click);
-            // 
-            // loggerToolStripMenuItem
-            // 
-            this.loggerToolStripMenuItem.Name = "loggerToolStripMenuItem";
-            this.loggerToolStripMenuItem.Size = new System.Drawing.Size(233, 22);
-            this.loggerToolStripMenuItem.Text = "Logger";
-            this.loggerToolStripMenuItem.Click += new System.EventHandler(this.loggerToolStripMenuItem_Click);
-            // 
-            // patcherToolStripMenuItem
-            // 
-            this.patcherToolStripMenuItem.Name = "patcherToolStripMenuItem";
-            this.patcherToolStripMenuItem.Size = new System.Drawing.Size(233, 22);
-            this.patcherToolStripMenuItem.Text = "Patcher";
-            this.patcherToolStripMenuItem.Click += new System.EventHandler(this.patcherToolStripMenuItem_Click_1);
-            // 
-            // readWritePCMToolStripMenuItem
-            // 
-            this.readWritePCMToolStripMenuItem.Name = "readWritePCMToolStripMenuItem";
-            this.readWritePCMToolStripMenuItem.Size = new System.Drawing.Size(233, 22);
-            this.readWritePCMToolStripMenuItem.Text = "Read/Write PCM";
-            this.readWritePCMToolStripMenuItem.Click += new System.EventHandler(this.readWritePCMToolStripMenuItem_Click);
-            // 
-            // swapSegmentsToolStripMenuItem
-            // 
-            this.swapSegmentsToolStripMenuItem.Name = "swapSegmentsToolStripMenuItem";
-            this.swapSegmentsToolStripMenuItem.Size = new System.Drawing.Size(233, 22);
-            this.swapSegmentsToolStripMenuItem.Text = "Swap segments...";
-            this.swapSegmentsToolStripMenuItem.Click += new System.EventHandler(this.swapSegmentsToolStripMenuItem_Click);
-            // 
             // xmlToolStripMenuItem
             // 
             this.xmlToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.loadXMLToolStripMenuItem,
-            this.loadTablelistxmlTableseekImportToolStripMenuItem,
-            this.loadTablelistnewToolStripMenuItem,
-            this.saveXMLToolStripMenuItem,
-            this.saveXMLAsToolStripMenuItem,
-            this.saveExtraOffsetTablelistAsToolStripMenuItem,
-            this.clearTableToolStripMenuItem,
-            this.renameTablelistToolStripMenuItem,
-            this.toolStripSeparator5,
             this.addNewTableToolStripMenuItem,
             this.updateAddressesByOSToolStripMenuItem,
             this.swapTablenameExtratablenameToolStripMenuItem,
-            this.undeleteTableconfigToolStripMenuItem});
+            this.undeleteTableconfigToolStripMenuItem,
+            this.originToolStripMenuItem});
             this.xmlToolStripMenuItem.Name = "xmlToolStripMenuItem";
-            this.xmlToolStripMenuItem.Size = new System.Drawing.Size(40, 20);
-            this.xmlToolStripMenuItem.Text = "Xml";
-            // 
-            // loadXMLToolStripMenuItem
-            // 
-            this.loadXMLToolStripMenuItem.Name = "loadXMLToolStripMenuItem";
-            this.loadXMLToolStripMenuItem.Size = new System.Drawing.Size(271, 22);
-            this.loadXMLToolStripMenuItem.Text = "Load Tablelist";
-            this.loadXMLToolStripMenuItem.Click += new System.EventHandler(this.loadXMLToolStripMenuItem_Click);
-            // 
-            // loadTablelistxmlTableseekImportToolStripMenuItem
-            // 
-            this.loadTablelistxmlTableseekImportToolStripMenuItem.Name = "loadTablelistxmlTableseekImportToolStripMenuItem";
-            this.loadTablelistxmlTableseekImportToolStripMenuItem.Size = new System.Drawing.Size(271, 22);
-            this.loadTablelistxmlTableseekImportToolStripMenuItem.Text = "Load tablelist(xml+Tableseek import)";
-            this.loadTablelistxmlTableseekImportToolStripMenuItem.Click += new System.EventHandler(this.loadTablelistxmlTableseekImportToolStripMenuItem_Click);
-            // 
-            // loadTablelistnewToolStripMenuItem
-            // 
-            this.loadTablelistnewToolStripMenuItem.Name = "loadTablelistnewToolStripMenuItem";
-            this.loadTablelistnewToolStripMenuItem.Size = new System.Drawing.Size(271, 22);
-            this.loadTablelistnewToolStripMenuItem.Text = "Load tablelist (new)";
-            this.loadTablelistnewToolStripMenuItem.Click += new System.EventHandler(this.loadTablelistnewToolStripMenuItem_Click);
-            // 
-            // saveXMLToolStripMenuItem
-            // 
-            this.saveXMLToolStripMenuItem.Name = "saveXMLToolStripMenuItem";
-            this.saveXMLToolStripMenuItem.Size = new System.Drawing.Size(271, 22);
-            this.saveXMLToolStripMenuItem.Text = "Save Tablelist";
-            this.saveXMLToolStripMenuItem.Click += new System.EventHandler(this.saveXMLToolStripMenuItem_Click);
-            // 
-            // saveXMLAsToolStripMenuItem
-            // 
-            this.saveXMLAsToolStripMenuItem.Name = "saveXMLAsToolStripMenuItem";
-            this.saveXMLAsToolStripMenuItem.Size = new System.Drawing.Size(271, 22);
-            this.saveXMLAsToolStripMenuItem.Text = "Save Tablelist As...";
-            this.saveXMLAsToolStripMenuItem.Click += new System.EventHandler(this.saveXMLAsToolStripMenuItem_Click);
-            // 
-            // saveExtraOffsetTablelistAsToolStripMenuItem
-            // 
-            this.saveExtraOffsetTablelistAsToolStripMenuItem.Name = "saveExtraOffsetTablelistAsToolStripMenuItem";
-            this.saveExtraOffsetTablelistAsToolStripMenuItem.Size = new System.Drawing.Size(271, 22);
-            this.saveExtraOffsetTablelistAsToolStripMenuItem.Text = "Save Mapped Tables As...";
-            this.saveExtraOffsetTablelistAsToolStripMenuItem.Click += new System.EventHandler(this.saveMappedTablesAsToolStripMenuItem_Click);
-            // 
-            // clearTableToolStripMenuItem
-            // 
-            this.clearTableToolStripMenuItem.Name = "clearTableToolStripMenuItem";
-            this.clearTableToolStripMenuItem.Size = new System.Drawing.Size(271, 22);
-            this.clearTableToolStripMenuItem.Text = "&Clear Tablelist";
-            this.clearTableToolStripMenuItem.Click += new System.EventHandler(this.clearTableToolStripMenuItem_Click);
-            // 
-            // renameTablelistToolStripMenuItem
-            // 
-            this.renameTablelistToolStripMenuItem.Name = "renameTablelistToolStripMenuItem";
-            this.renameTablelistToolStripMenuItem.Size = new System.Drawing.Size(271, 22);
-            this.renameTablelistToolStripMenuItem.Text = "Rename tablelist";
-            this.renameTablelistToolStripMenuItem.Click += new System.EventHandler(this.renameTablelistToolStripMenuItem_Click);
-            // 
-            // toolStripSeparator5
-            // 
-            this.toolStripSeparator5.Name = "toolStripSeparator5";
-            this.toolStripSeparator5.Size = new System.Drawing.Size(268, 6);
+            this.xmlToolStripMenuItem.Size = new System.Drawing.Size(321, 22);
+            this.xmlToolStripMenuItem.Text = "Table definitions";
             // 
             // addNewTableToolStripMenuItem
             // 
@@ -1227,12 +1262,140 @@ namespace UniversalPatcher
             this.undeleteTableconfigToolStripMenuItem.Text = "Undelete Tableconfigs...";
             this.undeleteTableconfigToolStripMenuItem.Click += new System.EventHandler(this.undeleteTableconfigToolStripMenuItem_Click);
             // 
+            // originToolStripMenuItem
+            // 
+            this.originToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.allToolStripMenuItem});
+            this.originToolStripMenuItem.Name = "originToolStripMenuItem";
+            this.originToolStripMenuItem.Size = new System.Drawing.Size(271, 22);
+            this.originToolStripMenuItem.Text = "Origin";
+            // 
+            // allToolStripMenuItem
+            // 
+            this.allToolStripMenuItem.Checked = true;
+            this.allToolStripMenuItem.CheckState = System.Windows.Forms.CheckState.Checked;
+            this.allToolStripMenuItem.Name = "allToolStripMenuItem";
+            this.allToolStripMenuItem.Size = new System.Drawing.Size(88, 22);
+            this.allToolStripMenuItem.Text = "All";
+            // 
+            // applyPatchToolStripMenuItem
+            // 
+            this.applyPatchToolStripMenuItem.Name = "applyPatchToolStripMenuItem";
+            this.applyPatchToolStripMenuItem.Size = new System.Drawing.Size(249, 22);
+            this.applyPatchToolStripMenuItem.Text = "Apply patch...";
+            this.applyPatchToolStripMenuItem.Click += new System.EventHandler(this.applyPatchToolStripMenuItem_Click);
+            // 
+            // detectCPUToolStripMenuItem
+            // 
+            this.detectCPUToolStripMenuItem.Name = "detectCPUToolStripMenuItem";
+            this.detectCPUToolStripMenuItem.Size = new System.Drawing.Size(249, 22);
+            this.detectCPUToolStripMenuItem.Text = "Detect CPU type...";
+            this.detectCPUToolStripMenuItem.Click += new System.EventHandler(this.detectCPUToolStripMenuItem_Click);
+            // 
+            // editTableSeekToolStripMenuItem
+            // 
+            this.editTableSeekToolStripMenuItem.Name = "editTableSeekToolStripMenuItem";
+            this.editTableSeekToolStripMenuItem.Size = new System.Drawing.Size(249, 22);
+            this.editTableSeekToolStripMenuItem.Text = "Edit TableSeek";
+            this.editTableSeekToolStripMenuItem.Click += new System.EventHandler(this.editTableSeekToolStripMenuItem_Click);
+            // 
+            // generateTableseekToolStripMenuItem
+            // 
+            this.generateTableseekToolStripMenuItem.Name = "generateTableseekToolStripMenuItem";
+            this.generateTableseekToolStripMenuItem.Size = new System.Drawing.Size(249, 22);
+            this.generateTableseekToolStripMenuItem.Text = "Generate Tableseek";
+            this.generateTableseekToolStripMenuItem.Click += new System.EventHandler(this.generateTableseekToolStripMenuItem_Click);
+            // 
+            // readWritePCMToolStripMenuItem
+            // 
+            this.readWritePCMToolStripMenuItem.Name = "readWritePCMToolStripMenuItem";
+            this.readWritePCMToolStripMenuItem.Size = new System.Drawing.Size(249, 22);
+            this.readWritePCMToolStripMenuItem.Text = "Read/Write PCM";
+            this.readWritePCMToolStripMenuItem.Click += new System.EventHandler(this.readWritePCMToolStripMenuItem_Click);
+            // 
+            // renameDuplicateTablenamesToolStripMenuItem
+            // 
+            this.renameDuplicateTablenamesToolStripMenuItem.Name = "renameDuplicateTablenamesToolStripMenuItem";
+            this.renameDuplicateTablenamesToolStripMenuItem.Size = new System.Drawing.Size(249, 22);
+            this.renameDuplicateTablenamesToolStripMenuItem.Text = "Rename duplicate tablenames";
+            this.renameDuplicateTablenamesToolStripMenuItem.Click += new System.EventHandler(this.renameDuplicateTablenamesToolStripMenuItem_Click);
+            // 
+            // histogramToolStripMenuItem
+            // 
+            this.histogramToolStripMenuItem.Name = "histogramToolStripMenuItem";
+            this.histogramToolStripMenuItem.Size = new System.Drawing.Size(249, 22);
+            this.histogramToolStripMenuItem.Text = "Show Histogram";
+            this.histogramToolStripMenuItem.Click += new System.EventHandler(this.histogramToolStripMenuItem_Click);
+            // 
+            // showOffsetVisualizerToolStripMenuItem
+            // 
+            this.showOffsetVisualizerToolStripMenuItem.Name = "showOffsetVisualizerToolStripMenuItem";
+            this.showOffsetVisualizerToolStripMenuItem.Size = new System.Drawing.Size(249, 22);
+            this.showOffsetVisualizerToolStripMenuItem.Text = "Show offset visualizer";
+            this.showOffsetVisualizerToolStripMenuItem.Click += new System.EventHandler(this.showOffsetVisualizerToolStripMenuItem_Click);
+            // 
+            // swapSegmentsToolStripMenuItem
+            // 
+            this.swapSegmentsToolStripMenuItem.Name = "swapSegmentsToolStripMenuItem";
+            this.swapSegmentsToolStripMenuItem.Size = new System.Drawing.Size(249, 22);
+            this.swapSegmentsToolStripMenuItem.Text = "Swap segments...";
+            this.swapSegmentsToolStripMenuItem.Click += new System.EventHandler(this.swapSegmentsToolStripMenuItem_Click);
+            // 
+            // massModifyTableListsToolStripMenuItem
+            // 
+            this.massModifyTableListsToolStripMenuItem.Name = "massModifyTableListsToolStripMenuItem";
+            this.massModifyTableListsToolStripMenuItem.Size = new System.Drawing.Size(249, 22);
+            this.massModifyTableListsToolStripMenuItem.Text = "TableList mass editor";
+            this.massModifyTableListsToolStripMenuItem.Click += new System.EventHandler(this.massModifyTableListsToolStripMenuItem_Click);
+            // 
+            // massModifyTableListsSelectFilesToolStripMenuItem
+            // 
+            this.massModifyTableListsSelectFilesToolStripMenuItem.Name = "massModifyTableListsSelectFilesToolStripMenuItem";
+            this.massModifyTableListsSelectFilesToolStripMenuItem.Size = new System.Drawing.Size(249, 22);
+            this.massModifyTableListsSelectFilesToolStripMenuItem.Text = "TableList mass editor (Select files)";
+            this.massModifyTableListsSelectFilesToolStripMenuItem.Click += new System.EventHandler(this.massModifyTableListsSelectFilesToolStripMenuItem_Click);
+            // 
+            // undoRedoToolStripMenuItem
+            // 
+            this.undoRedoToolStripMenuItem.Name = "undoRedoToolStripMenuItem";
+            this.undoRedoToolStripMenuItem.Size = new System.Drawing.Size(249, 22);
+            this.undoRedoToolStripMenuItem.Text = "Undo/Redo";
+            this.undoRedoToolStripMenuItem.Click += new System.EventHandler(this.undoRedoToolStripMenuItem_Click);
+            // 
+            // toolStripSeparator6
+            // 
+            this.toolStripSeparator6.Name = "toolStripSeparator6";
+            this.toolStripSeparator6.Size = new System.Drawing.Size(246, 6);
+            // 
+            // launcherToolStripMenuItem
+            // 
+            this.launcherToolStripMenuItem.Name = "launcherToolStripMenuItem";
+            this.launcherToolStripMenuItem.Size = new System.Drawing.Size(249, 22);
+            this.launcherToolStripMenuItem.Text = "Launcher";
+            this.launcherToolStripMenuItem.Click += new System.EventHandler(this.launcherToolStripMenuItem_Click);
+            // 
+            // loggerToolStripMenuItem
+            // 
+            this.loggerToolStripMenuItem.Name = "loggerToolStripMenuItem";
+            this.loggerToolStripMenuItem.Size = new System.Drawing.Size(249, 22);
+            this.loggerToolStripMenuItem.Text = "Logger";
+            this.loggerToolStripMenuItem.Click += new System.EventHandler(this.loggerToolStripMenuItem_Click);
+            // 
+            // patcherToolStripMenuItem
+            // 
+            this.patcherToolStripMenuItem.Name = "patcherToolStripMenuItem";
+            this.patcherToolStripMenuItem.Size = new System.Drawing.Size(249, 22);
+            this.patcherToolStripMenuItem.Text = "Patcher";
+            this.patcherToolStripMenuItem.Click += new System.EventHandler(this.patcherToolStripMenuItem_Click_1);
+            // 
             // helpToolStripMenuItem
             // 
             this.helpToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.aboutToolStripMenuItem,
             this.creditsToolStripMenuItem,
-            this.homepageToolStripMenuItem});
+            this.homepageToolStripMenuItem,
+            this.toolStripSeparatorHelp,
+            this.createDebugLogToolStripMenuItem});
             this.helpToolStripMenuItem.Name = "helpToolStripMenuItem";
             this.helpToolStripMenuItem.Size = new System.Drawing.Size(44, 20);
             this.helpToolStripMenuItem.Text = "&Help";
@@ -1240,23 +1403,35 @@ namespace UniversalPatcher
             // aboutToolStripMenuItem
             // 
             this.aboutToolStripMenuItem.Name = "aboutToolStripMenuItem";
-            this.aboutToolStripMenuItem.Size = new System.Drawing.Size(133, 22);
+            this.aboutToolStripMenuItem.Size = new System.Drawing.Size(174, 22);
             this.aboutToolStripMenuItem.Text = "&About...";
             this.aboutToolStripMenuItem.Click += new System.EventHandler(this.aboutToolStripMenuItem_Click);
             // 
             // creditsToolStripMenuItem
             // 
             this.creditsToolStripMenuItem.Name = "creditsToolStripMenuItem";
-            this.creditsToolStripMenuItem.Size = new System.Drawing.Size(133, 22);
+            this.creditsToolStripMenuItem.Size = new System.Drawing.Size(174, 22);
             this.creditsToolStripMenuItem.Text = "Credits";
             this.creditsToolStripMenuItem.Click += new System.EventHandler(this.creditsToolStripMenuItem_Click);
             // 
             // homepageToolStripMenuItem
             // 
             this.homepageToolStripMenuItem.Name = "homepageToolStripMenuItem";
-            this.homepageToolStripMenuItem.Size = new System.Drawing.Size(133, 22);
+            this.homepageToolStripMenuItem.Size = new System.Drawing.Size(174, 22);
             this.homepageToolStripMenuItem.Text = "Homepage";
             this.homepageToolStripMenuItem.Click += new System.EventHandler(this.homepageToolStripMenuItem_Click);
+            // 
+            // toolStripSeparatorHelp
+            // 
+            this.toolStripSeparatorHelp.Name = "toolStripSeparatorHelp";
+            this.toolStripSeparatorHelp.Size = new System.Drawing.Size(171, 6);
+            // 
+            // createDebugLogToolStripMenuItem
+            // 
+            this.createDebugLogToolStripMenuItem.Name = "createDebugLogToolStripMenuItem";
+            this.createDebugLogToolStripMenuItem.Size = new System.Drawing.Size(174, 22);
+            this.createDebugLogToolStripMenuItem.Text = "Create debug log...";
+            this.createDebugLogToolStripMenuItem.Click += new System.EventHandler(this.createDebugLogToolStripMenuItem_Click);
             // 
             // revToolStripMenuItem
             // 
@@ -1615,7 +1790,7 @@ namespace UniversalPatcher
             // label1
             // 
             this.label1.AutoSize = true;
-            this.label1.Location = new System.Drawing.Point(12, 37);
+            this.label1.Location = new System.Drawing.Point(12, 31);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(32, 13);
             this.label1.TabIndex = 17;
@@ -1624,7 +1799,7 @@ namespace UniversalPatcher
             // comboFilterBy
             // 
             this.comboFilterBy.FormattingEnabled = true;
-            this.comboFilterBy.Location = new System.Drawing.Point(190, 34);
+            this.comboFilterBy.Location = new System.Drawing.Point(182, 28);
             this.comboFilterBy.Name = "comboFilterBy";
             this.comboFilterBy.Size = new System.Drawing.Size(121, 21);
             this.comboFilterBy.TabIndex = 18;
@@ -1637,7 +1812,7 @@ namespace UniversalPatcher
             this.txtResult.HideSelection = false;
             this.txtResult.Location = new System.Drawing.Point(0, 0);
             this.txtResult.Name = "txtResult";
-            this.txtResult.Size = new System.Drawing.Size(529, 88);
+            this.txtResult.Size = new System.Drawing.Size(529, 87);
             this.txtResult.TabIndex = 19;
             this.txtResult.Text = "";
             // 
@@ -1655,7 +1830,7 @@ namespace UniversalPatcher
             // splitContainer1.Panel2
             // 
             this.splitContainer1.Panel2.Controls.Add(this.txtDescription);
-            this.splitContainer1.Size = new System.Drawing.Size(1066, 88);
+            this.splitContainer1.Size = new System.Drawing.Size(1066, 87);
             this.splitContainer1.SplitterDistance = 529;
             this.splitContainer1.TabIndex = 21;
             // 
@@ -1666,7 +1841,7 @@ namespace UniversalPatcher
             | System.Windows.Forms.AnchorStyles.Right)));
             this.txtDescription2.Location = new System.Drawing.Point(69, 36);
             this.txtDescription2.Name = "txtDescription2";
-            this.txtDescription2.Size = new System.Drawing.Size(300, 40);
+            this.txtDescription2.Size = new System.Drawing.Size(300, 39);
             this.txtDescription2.TabIndex = 20;
             this.txtDescription2.Text = "";
             this.txtDescription2.Visible = false;
@@ -1677,7 +1852,7 @@ namespace UniversalPatcher
             this.txtDescription.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F);
             this.txtDescription.Location = new System.Drawing.Point(0, 0);
             this.txtDescription.Name = "txtDescription";
-            this.txtDescription.Size = new System.Drawing.Size(533, 88);
+            this.txtDescription.Size = new System.Drawing.Size(533, 87);
             this.txtDescription.TabIndex = 0;
             this.txtDescription.Text = "";
             // 
@@ -1686,7 +1861,7 @@ namespace UniversalPatcher
             this.splitContainerListView.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.splitContainerListView.Location = new System.Drawing.Point(0, 72);
+            this.splitContainerListView.Location = new System.Drawing.Point(0, 78);
             this.splitContainerListView.Name = "splitContainerListView";
             this.splitContainerListView.Orientation = System.Windows.Forms.Orientation.Horizontal;
             // 
@@ -1697,8 +1872,8 @@ namespace UniversalPatcher
             // splitContainerListView.Panel2
             // 
             this.splitContainerListView.Panel2.Controls.Add(this.splitContainer1);
-            this.splitContainerListView.Size = new System.Drawing.Size(1066, 487);
-            this.splitContainerListView.SplitterDistance = 395;
+            this.splitContainerListView.Size = new System.Drawing.Size(1066, 481);
+            this.splitContainerListView.SplitterDistance = 390;
             this.splitContainerListView.TabIndex = 22;
             // 
             // splitContainerListMode
@@ -1716,7 +1891,7 @@ namespace UniversalPatcher
             // 
             this.splitContainerListMode.Panel2.Controls.Add(this.groupUndeleteTableConfig);
             this.splitContainerListMode.Panel2.Controls.Add(this.dataGridView1);
-            this.splitContainerListMode.Size = new System.Drawing.Size(1066, 395);
+            this.splitContainerListMode.Size = new System.Drawing.Size(1066, 390);
             this.splitContainerListMode.SplitterDistance = 492;
             this.splitContainerListMode.TabIndex = 3;
             // 
@@ -1981,7 +2156,7 @@ namespace UniversalPatcher
             this.tabControl1.Location = new System.Drawing.Point(381, 21);
             this.tabControl1.Name = "tabControl1";
             this.tabControl1.SelectedIndex = 0;
-            this.tabControl1.Size = new System.Drawing.Size(436, 360);
+            this.tabControl1.Size = new System.Drawing.Size(436, 355);
             this.tabControl1.TabIndex = 1;
             this.tabControl1.Visible = false;
             // 
@@ -1990,7 +2165,7 @@ namespace UniversalPatcher
             this.tabCategory.ImageKey = "category.png";
             this.tabCategory.Location = new System.Drawing.Point(4, 31);
             this.tabCategory.Name = "tabCategory";
-            this.tabCategory.Size = new System.Drawing.Size(428, 325);
+            this.tabCategory.Size = new System.Drawing.Size(428, 320);
             this.tabCategory.TabIndex = 2;
             this.tabCategory.UseVisualStyleBackColor = true;
             this.tabCategory.Click += new System.EventHandler(this.tabCategory_Click);
@@ -2000,7 +2175,7 @@ namespace UniversalPatcher
             this.tabMultiTree.ImageKey = "Multiview.png";
             this.tabMultiTree.Location = new System.Drawing.Point(4, 31);
             this.tabMultiTree.Name = "tabMultiTree";
-            this.tabMultiTree.Size = new System.Drawing.Size(428, 325);
+            this.tabMultiTree.Size = new System.Drawing.Size(428, 320);
             this.tabMultiTree.TabIndex = 7;
             this.tabMultiTree.UseVisualStyleBackColor = true;
             // 
@@ -2010,7 +2185,7 @@ namespace UniversalPatcher
             this.tabDimensions.Location = new System.Drawing.Point(4, 31);
             this.tabDimensions.Name = "tabDimensions";
             this.tabDimensions.Padding = new System.Windows.Forms.Padding(3);
-            this.tabDimensions.Size = new System.Drawing.Size(428, 325);
+            this.tabDimensions.Size = new System.Drawing.Size(428, 320);
             this.tabDimensions.TabIndex = 0;
             this.tabDimensions.UseVisualStyleBackColor = true;
             // 
@@ -2020,7 +2195,7 @@ namespace UniversalPatcher
             this.tabValueType.Location = new System.Drawing.Point(4, 31);
             this.tabValueType.Name = "tabValueType";
             this.tabValueType.Padding = new System.Windows.Forms.Padding(3);
-            this.tabValueType.Size = new System.Drawing.Size(428, 325);
+            this.tabValueType.Size = new System.Drawing.Size(428, 320);
             this.tabValueType.TabIndex = 1;
             this.tabValueType.UseVisualStyleBackColor = true;
             // 
@@ -2029,7 +2204,7 @@ namespace UniversalPatcher
             this.tabSegments.ImageKey = "segments.png";
             this.tabSegments.Location = new System.Drawing.Point(4, 31);
             this.tabSegments.Name = "tabSegments";
-            this.tabSegments.Size = new System.Drawing.Size(428, 325);
+            this.tabSegments.Size = new System.Drawing.Size(428, 320);
             this.tabSegments.TabIndex = 3;
             this.tabSegments.UseVisualStyleBackColor = true;
             // 
@@ -2046,7 +2221,7 @@ namespace UniversalPatcher
             this.tabSettings.ImageKey = "Settings.png";
             this.tabSettings.Location = new System.Drawing.Point(4, 31);
             this.tabSettings.Name = "tabSettings";
-            this.tabSettings.Size = new System.Drawing.Size(428, 325);
+            this.tabSettings.Size = new System.Drawing.Size(428, 320);
             this.tabSettings.TabIndex = 5;
             this.tabSettings.UseVisualStyleBackColor = true;
             // 
@@ -2210,7 +2385,7 @@ namespace UniversalPatcher
             this.tabPatches.ImageKey = "patch.png";
             this.tabPatches.Location = new System.Drawing.Point(4, 31);
             this.tabPatches.Name = "tabPatches";
-            this.tabPatches.Size = new System.Drawing.Size(428, 325);
+            this.tabPatches.Size = new System.Drawing.Size(428, 320);
             this.tabPatches.TabIndex = 4;
             this.tabPatches.UseVisualStyleBackColor = true;
             // 
@@ -2220,7 +2395,7 @@ namespace UniversalPatcher
             this.tabFileInfo.ImageKey = "info.png";
             this.tabFileInfo.Location = new System.Drawing.Point(4, 31);
             this.tabFileInfo.Name = "tabFileInfo";
-            this.tabFileInfo.Size = new System.Drawing.Size(428, 325);
+            this.tabFileInfo.Size = new System.Drawing.Size(428, 320);
             this.tabFileInfo.TabIndex = 6;
             this.tabFileInfo.UseVisualStyleBackColor = true;
             // 
@@ -2379,31 +2554,10 @@ namespace UniversalPatcher
             // 
             this.timerFilter.Tick += new System.EventHandler(this.timerFilter_Tick);
             // 
-            // label2
-            // 
-            this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(581, 6);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(37, 13);
-            this.label2.TabIndex = 29;
-            this.label2.Text = "Table:";
-            // 
-            // labelTableName
-            // 
-            this.labelTableName.AutoSize = true;
-            this.labelTableName.BackColor = System.Drawing.SystemColors.Window;
-            this.labelTableName.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.labelTableName.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.labelTableName.Location = new System.Drawing.Point(624, 4);
-            this.labelTableName.Name = "labelTableName";
-            this.labelTableName.Size = new System.Drawing.Size(74, 18);
-            this.labelTableName.TabIndex = 30;
-            this.labelTableName.Text = "tablename";
-            // 
             // labelBy
             // 
             this.labelBy.AutoSize = true;
-            this.labelBy.Location = new System.Drawing.Point(163, 37);
+            this.labelBy.Location = new System.Drawing.Point(155, 31);
             this.labelBy.Name = "labelBy";
             this.labelBy.Size = new System.Drawing.Size(21, 13);
             this.labelBy.TabIndex = 31;
@@ -2494,9 +2648,9 @@ namespace UniversalPatcher
             // 
             // txtMath
             // 
-            this.txtMath.Location = new System.Drawing.Point(514, 35);
+            this.txtMath.Location = new System.Drawing.Point(365, 52);
             this.txtMath.Name = "txtMath";
-            this.txtMath.Size = new System.Drawing.Size(82, 20);
+            this.txtMath.Size = new System.Drawing.Size(133, 20);
             this.txtMath.TabIndex = 33;
             this.txtMath.Text = "X*1";
             // 
@@ -2514,9 +2668,9 @@ namespace UniversalPatcher
             this.groupExtraOffset.Controls.Add(this.numExtraOffset);
             this.groupExtraOffset.Controls.Add(this.btnExtraOffsetPrev);
             this.groupExtraOffset.Controls.Add(this.btnExtraOffsetNext);
-            this.groupExtraOffset.Location = new System.Drawing.Point(662, 23);
+            this.groupExtraOffset.Location = new System.Drawing.Point(652, 31);
             this.groupExtraOffset.Name = "groupExtraOffset";
-            this.groupExtraOffset.Size = new System.Drawing.Size(402, 43);
+            this.groupExtraOffset.Size = new System.Drawing.Size(402, 37);
             this.groupExtraOffset.TabIndex = 35;
             this.groupExtraOffset.TabStop = false;
             this.groupExtraOffset.Text = "Extra offset";
@@ -2915,9 +3069,9 @@ namespace UniversalPatcher
             this.btnExecute.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnExecute.ImageKey = "Execute.png";
             this.btnExecute.ImageList = this.imageListPng;
-            this.btnExecute.Location = new System.Drawing.Point(602, 31);
+            this.btnExecute.Location = new System.Drawing.Point(504, 51);
             this.btnExecute.Name = "btnExecute";
-            this.btnExecute.Size = new System.Drawing.Size(39, 27);
+            this.btnExecute.Size = new System.Drawing.Size(25, 23);
             this.btnExecute.TabIndex = 34;
             this.btnExecute.UseVisualStyleBackColor = true;
             this.btnExecute.Click += new System.EventHandler(this.btnExecute_Click);
@@ -2940,7 +3094,7 @@ namespace UniversalPatcher
             this.btnCollapse.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnCollapse.ImageKey = "collapse.png";
             this.btnCollapse.ImageList = this.imageListPng;
-            this.btnCollapse.Location = new System.Drawing.Point(347, 32);
+            this.btnCollapse.Location = new System.Drawing.Point(335, 26);
             this.btnCollapse.Name = "btnCollapse";
             this.btnCollapse.Size = new System.Drawing.Size(24, 24);
             this.btnCollapse.TabIndex = 25;
@@ -2953,7 +3107,7 @@ namespace UniversalPatcher
             this.btnExpand.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnExpand.ImageKey = "expand.png";
             this.btnExpand.ImageList = this.imageListPng;
-            this.btnExpand.Location = new System.Drawing.Point(317, 32);
+            this.btnExpand.Location = new System.Drawing.Point(309, 26);
             this.btnExpand.Name = "btnExpand";
             this.btnExpand.Size = new System.Drawing.Size(24, 24);
             this.btnExpand.TabIndex = 24;
@@ -2966,16 +3120,30 @@ namespace UniversalPatcher
             this.btnCollapseTree.ImageList = this.imageListPngSmall;
             this.btnCollapseTree.Location = new System.Drawing.Point(0, 53);
             this.btnCollapseTree.Name = "btnCollapseTree";
-            this.btnCollapseTree.Size = new System.Drawing.Size(19, 19);
+            this.btnCollapseTree.Size = new System.Drawing.Size(25, 22);
             this.btnCollapseTree.TabIndex = 37;
             this.btnCollapseTree.UseVisualStyleBackColor = true;
             this.btnCollapseTree.Click += new System.EventHandler(this.btnCollapseTree_Click);
+            // 
+            // btnOriginFilter
+            // 
+            this.btnOriginFilter.FlatAppearance.BorderSize = 0;
+            this.btnOriginFilter.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnOriginFilter.Font = new System.Drawing.Font("Microsoft Sans Serif", 6.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnOriginFilter.Location = new System.Drawing.Point(41, 52);
+            this.btnOriginFilter.Name = "btnOriginFilter";
+            this.btnOriginFilter.Size = new System.Drawing.Size(318, 21);
+            this.btnOriginFilter.TabIndex = 43;
+            this.btnOriginFilter.Text = "All";
+            this.btnOriginFilter.UseVisualStyleBackColor = true;
+            this.btnOriginFilter.Click += new System.EventHandler(this.btnOriginFilter_Click);
             // 
             // FrmTuner
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1066, 559);
+            this.Controls.Add(this.btnOriginFilter);
             this.Controls.Add(this.btnCollapseTree);
             this.Controls.Add(this.labelMatch);
             this.Controls.Add(this.groupExtraOffset);
@@ -2986,8 +3154,6 @@ namespace UniversalPatcher
             this.Controls.Add(this.radioTreeMode);
             this.Controls.Add(this.labelBy);
             this.Controls.Add(this.txtFilter);
-            this.Controls.Add(this.labelTableName);
-            this.Controls.Add(this.label2);
             this.Controls.Add(this.btnCollapse);
             this.Controls.Add(this.btnExpand);
             this.Controls.Add(this.comboFilterBy);
@@ -3069,11 +3235,24 @@ namespace UniversalPatcher
         private ToolStripMenuItem disableMultitableToolStripMenuItem;
         private ToolStripMenuItem saveBinAsToolStripMenuItem;
         private ToolStripMenuItem unitsToolStripMenuItem;
+        private ToolStripMenuItem displayedUnitsToolStripMenuItem;
+        private ToolStripMenuItem unitsNativeToolStripMenuItem;
+        private ToolStripMenuItem unitsMetricToolStripMenuItem;
+        private ToolStripMenuItem unitsImperialToolStripMenuItem;
+        private ToolStripSeparator toolStripSeparatorUnits;
+        private ToolStripMenuItem editUnitConversionsToolStripMenuItem;
         private RichTextBox txtResult;
         private SplitContainer splitContainer1;
         private SplitContainer splitContainerListView;
         private ToolStripMenuItem resetTunerModeColumnsToolStripMenuItem;
         private ToolStripMenuItem loadBINToolStripMenuItem;
+        private ToolStripMenuItem recentFilesToolStripMenuItem;
+        private ToolStripSeparator toolStripSeparatorFileSession;
+        private ToolStripMenuItem closeBINToolStripMenuItem;
+        private ToolStripMenuItem closeLoadedBINToolStripMenuItem;
+        private ToolStripMenuItem closeAllBINsToolStripMenuItem;
+        private ToolStripSeparator toolStripSeparatorSettingsMode;
+        private ToolStripSeparator toolStripSeparatorHelp;
         private ToolStripMenuItem currentFileToolStripMenuItem;
         private ToolStripMenuItem tableListToolStripMenuItem;
         private ToolStripMenuItem newToolStripMenuItem;
@@ -3096,12 +3275,12 @@ namespace UniversalPatcher
         private ToolStripMenuItem cSVToolStripMenuItem;
         private ToolStripMenuItem xMLGeneratorExportToolStripMenuItem;
         private ToolStripMenuItem xmlToolStripMenuItem;
+        private System.Windows.Forms.ToolStripSeparator toolStripSeparatorTableDefinitions;
         private ToolStripMenuItem loadXMLToolStripMenuItem;
         private ToolStripMenuItem saveXMLToolStripMenuItem;
         private ToolStripMenuItem saveXMLAsToolStripMenuItem;
         private ToolStripMenuItem clearTableToolStripMenuItem;
         private ToolStripMenuItem loadTablelistxmlTableseekImportToolStripMenuItem;
-        private ToolStripMenuItem loadTablelistnewToolStripMenuItem;
         private ToolStripMenuItem openMultipleBINToolStripMenuItem;
         private ToolStripMenuItem saveAllBINFilesToolStripMenuItem;
         private ToolStripMenuItem disableConfigAutoloadToolStripMenuItem;
@@ -3137,8 +3316,6 @@ namespace UniversalPatcher
         private ToolStripMenuItem booleanToolStripMenuItem;
         private ToolStripMenuItem bitmaskToolStripMenuItem;
         private ToolStripMenuItem numberToolStripMenuItem;
-        private Label label2;
-        public Label labelTableName;
         private Label labelBy;
         private TabPage tabSettings;
         private CheckBox chkShowCategorySubfolder;
@@ -3236,6 +3413,8 @@ namespace UniversalPatcher
         private ToolStripMenuItem updateAddressesByOSToolStripMenuItem;
         private ToolStripMenuItem editOSAddressPairsToolStripMenuItem;
         private ToolStripMenuItem renameTablelistToolStripMenuItem;
+        private ToolStripMenuItem deleteTablelistToolStripMenuItem;
+        private ToolStripSeparator toolStripSeparatorTablelist;
         private ToolStripSeparator toolStripSeparator5;
         private ToolStripMenuItem showOnlyMappedTablesToolStripMenuItem;
         private ToolStripMenuItem saveExtraOffsetTablelistAsToolStripMenuItem;
@@ -3306,5 +3485,11 @@ namespace UniversalPatcher
         private GroupBox groupUndeleteTableConfig;
         private Button btnCloseUndelete;
         private Button btnRestoreTableConfig;
+        private ToolStripMenuItem originToolStripMenuItem;
+        private ToolStripMenuItem allToolStripMenuItem;
+        private Button btnOriginFilter;
+        private ToolStripSeparator toolStripSeparator9;
+        private ToolStripMenuItem generateTableseekToolStripMenuItem;
+        private ToolStripMenuItem detectCPUToolStripMenuItem;
     }
 }
